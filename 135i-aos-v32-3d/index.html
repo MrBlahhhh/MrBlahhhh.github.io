@@ -3,7 +3,7 @@
 <title>AOS v3 · Case A</title>
 <script>
 if (!new URLSearchParams(location.search).has("view") && location.protocol !== "file:") {
-  const next = new URL(location.search ? "track-oil.html" : "airflow.html", location.href);
+  const next = new URL(location.search ? "track-oil.html" : "v32-streamlines.html", location.href);
   next.search = location.search;
   location.replace(next.href);
 }
