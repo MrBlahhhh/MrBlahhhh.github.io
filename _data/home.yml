@@ -37,22 +37,6 @@ socials:
 
 contact_email: matt@geekopolis.com
 
-# The big card at the top. `post` is the post's filename without .md.
-# That post is left out of the grid below so it doesn't show twice.
-now_building:
-  post: 2026-09-16-touge-offline-routing-and-recording
-  # Which part of the cover survives the crop: left, center, right.
-  # The Touge cover has a blank strip down its right edge.
-  image_position: left
-  status: In progress
-  kind: App
-  latest:
-    label: Oct 1
-    title: Radios on the bench
-    text: Retook the group and radio screens on build 158 with both radios up. 2.4 GHz updates every 1.4 s, the LoRa relay every 3.8 s.
-  button: Read the write-up
-  note: This post gets updated as the app does.
-
 # Filter chips over the grid. A post lands in every filter that shares a tag
 # with it, so new posts sort themselves as long as they're tagged as usual.
 filters:

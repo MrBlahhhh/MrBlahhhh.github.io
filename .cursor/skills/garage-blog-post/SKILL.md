@@ -16,7 +16,7 @@ Create new posts for **https://mrblahhhh.github.io** — a Jekyll site using the
 | Theme | `remote_theme: kitian616/jekyll-TeXt-theme@v2.2.6` |
 | Timezone | `America/New_York` |
 | Post layout | `article` (set via `_config.yml` defaults) |
-| Homepage | `_layouts/landing.html`, content in `_data/home.yml`: sidebar, a Now Building card, then a card grid with filter chips. Every post **must** have a `cover:` or its card has no photo. Filters pick posts up by tag (`android`, `esp32`, `3d-printing`, `track`…), so tag as usual and the post sorts itself |
+| Homepage | `_layouts/landing.html`, content in `_data/home.yml`: sidebar, then a card grid with filter chips, most recently updated post first (`last_modified_at` when a post has one, else its `date`). Every post **must** have a `cover:` or its card has no photo. Filters pick posts up by tag (`android`, `esp32`, `3d-printing`, `track`…), so tag as usual and the post sorts itself |
 | Site CSS/helpers | Posts: `_includes/head/custom.html` (image classes). Homepage: `assets/css/home.css` |
 | URL pattern | `/{category}/YYYY/MM/DD/{slug}.html` |
 

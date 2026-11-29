@@ -1,29 +1,42 @@
 ---
 ---
 {%- comment -%}
-  Home page: sidebar, the Now Building card and a filterable grid of posts.
+  Home page: sidebar and a filterable grid of posts, most recently updated first.
   Stands alone instead of extending the TeXt theme, whose header and footer
   don't fit a sidebar. Content lives in _data/home.yml.
 {%- endcomment -%}
 {%- assign home = site.data.home -%}
 {%- assign profile = home.profile -%}
-{%- assign now_building = home.now_building -%}
 
-{%- assign featured = nil -%}
-{%- for post in site.posts -%}
-  {%- if post.path contains now_building.post -%}{%- assign featured = post -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
-
-{%- assign grid_posts = "" | split: "" -%}
+{%- assign listed = "" | split: "" -%}
 {%- assign seen_titles = "" -%}
 {%- for post in site.posts -%}
-  {%- if featured and post.url == featured.url -%}{%- continue -%}{%- endif -%}
   {%- comment -%} The R53 Logger page is published at two dates so old links still work. List it once. {%- endcomment -%}
   {%- capture title_key -%}|{{ post.title }}|{%- endcapture -%}
   {%- if seen_titles contains title_key -%}{%- continue -%}{%- endif -%}
   {%- assign seen_titles = seen_titles | append: title_key -%}
-  {%- assign grid_posts = grid_posts | push: post -%}
+  {%- assign listed = listed | push: post -%}
 {%- endfor -%}
+
+{%- comment -%}
+  Most recently updated first. A post's update date is last_modified_at when it has one, else its date.
+  Liquid can't sort on a computed value, so sort "updated|posted|slot" strings and look each post up by its slot.
+{%- endcomment -%}
+{%- assign keys = "" | split: "" -%}
+{%- for post in listed -%}
+  {%- assign updated = post.last_modified_at | default: post.date | date: "%Y%m%d%H%M%S" -%}
+  {%- assign posted = post.date | date: "%Y%m%d%H%M%S" -%}
+  {%- assign slot = forloop.index0 | plus: 1000 -%}
+  {%- capture key -%}{{ updated }}|{{ posted }}|{{ slot }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+{%- assign grid_posts = "" | split: "" -%}
+{%- for key in keys -%}
+  {%- assign slot = key | split: "|" | last | minus: 1000 -%}
+  {%- assign grid_posts = grid_posts | push: listed[slot] -%}
+{%- endfor -%}
+{%- assign lead = grid_posts | first -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en' }}">
 <head>
@@ -36,8 +49,8 @@
   <meta property="og:title" content="{{ site.title | escape }}">
   <meta property="og:description" content="{{ site.description | strip | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {%- if featured %}
-  <meta property="og:image" content="{{ featured.cover | absolute_url }}">
+  {%- if lead and lead.cover %}
+  <meta property="og:image" content="{{ lead.cover | absolute_url }}">
   {%- endif %}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1f3f7" media="(prefers-color-scheme: light)">
@@ -96,15 +109,6 @@
     </div>
 
     <div class="side__foot">
-      {%- if featured %}
-      <a class="side-card" href="{{ featured.url | relative_url }}">
-        <img class="side-card__thumb" src="{{ featured.cover | relative_url }}" alt="" loading="lazy">
-        <span>
-          <span class="label">Now building</span>
-          <span class="side-card__title">{{ featured.title }}</span>
-        </span>
-      </a>
-      {%- endif %}
       <a class="side-mail" href="mailto:{{ home.contact_email }}">
         {% include home/icon.html name="mail" %}<span>{{ home.contact_email }}</span>
       </a>
@@ -150,35 +154,8 @@
         <p class="hero__lede">{{ site.description | strip }}</p>
       </header>
 
-      {%- if featured %}
-      <section class="section" aria-labelledby="now-building">
-        <h2 class="section__title" id="now-building">Now building</h2>
-        <article class="feature">
-          <a class="feature__media frame" href="{{ featured.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ featured.cover | relative_url }}" alt=""{% if now_building.image_position %} style="object-position: {{ now_building.image_position }}"{% endif %}>
-            <span class="pill pill--dark pill--top"><span class="dot dot--live"></span>{{ now_building.status }}</span>
-            <span class="pill pill--light pill--bottom">{{ now_building.kind }}</span>
-          </a>
-          <div class="feature__body">
-            <h3 class="feature__title"><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h3>
-            <p class="feature__text">{{ featured.excerpt | strip_html | strip }}</p>
-            <p class="feature__meta">Started {{ featured.date | date: "%B %Y" }}</p>
-            {%- if now_building.latest %}
-            <div class="entry">
-              <p class="label"><span class="dot dot--live"></span>Latest entry</p>
-              <p class="entry__head"><span class="entry__when label">{{ now_building.latest.label }}</span><span class="entry__title">{{ now_building.latest.title }}</span></p>
-              <p class="entry__text">{{ now_building.latest.text }}</p>
-            </div>
-            {%- endif %}
-            <a class="button" href="{{ featured.url | relative_url }}">{{ now_building.button }}</a>
-            <p class="feature__note">{{ now_building.note }}</p>
-          </div>
-        </article>
-      </section>
-      {%- endif %}
-
-      <section class="section" aria-labelledby="more-projects">
-        <h2 class="section__title" id="more-projects">More projects</h2>
+      <section class="section" aria-labelledby="projects">
+        <h2 class="section__title" id="projects">Projects</h2>
 
         <div class="filters" role="group" aria-label="Filter posts">
           <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">
