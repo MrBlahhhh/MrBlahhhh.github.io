@@ -1169,6 +1169,12 @@ $('conditions').textContent='250 L/min imposed · '+data.static_kpa.toFixed(2)+'
 if(data.preview_iteration)$('conditions').textContent='Flow preview · iteration '+data.preview_iteration+' of 320 · 250 L/min';
 if(data.version==='v3.2')$('heading').textContent+=' · in design';
 const gasConditions=$('conditions').textContent;
+if(data.version==='v3.2' && !data.preview_iteration){
+ const p=document.createElement('p'),a=document.createElement('a');
+ a.href='https://mrblahhhh.github.io/135i-aos-v32-3d/track-oil.html';
+ a.textContent='Watch oil climb the riser at 350 and 500 L/min';
+ p.append(a); document.querySelector('aside nav').after(p);
+}
 if(!data.frames.length){document.querySelector('[data-view="drain"]').hidden=true;
  const link=document.createElement('a');link.href='https://mrblahhhh.github.io/135i-aos-v3-3d/?view=drain';link.textContent='See the v3 baseline liquid-return run';
  $('related').append('The '+data.version+' flap is closed in Case A. ',link,'.');}
