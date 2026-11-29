@@ -1,0 +1,111 @@
+<!-- LS-swapped E82 135i printed air/oil separator: why the old one passed oil, and the redesign in CFD.
+     Rendered by _posts/2026-11-29-135i-air-oil-separator-cfd.md. Edit here, not in the post.
+     Running order and how every picture was made: _posts/135I-AOS-POST-ORDER.md. Images in assets/images/135i-aos. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rajdhani:wght@600;700&display=swap">
+<style>
+.aos{--ink:#EAF2F7;--mute:#A9B9C4;--accent:#3FA7F5;--accent-hi:#8CCBFF;--line:rgba(63,167,245,.18);--line2:rgba(63,167,245,.38);--card:rgba(20,26,34,.85);
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55;
+  background:radial-gradient(ellipse 80% 40% at 85% 0%,rgba(63,167,245,.12),transparent 60%),linear-gradient(180deg,#141a22,#0b0f14 40%,#07090c);
+  border-radius:22px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.aos *{box-sizing:border-box}
+.aos a{color:var(--accent-hi)}
+.aos .k{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.aos h1,.aos h2,.aos h3,.aos .stat b{font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;letter-spacing:.01em}
+.aos .hero{padding:4px 0 22px;border-bottom:1px solid var(--line)}
+.aos .hero h1{font-size:clamp(34px,6.2vw,56px);line-height:1;margin:0;color:var(--ink)}
+.aos .hero p.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.aos .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:20px 0 0}
+.aos .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.aos .stat b{display:block;font-size:32px;line-height:1;color:var(--accent-hi)}
+.aos .stat span{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.aos h2{font-size:clamp(26px,3.6vw,36px);margin:44px 0 6px;color:var(--ink);border:0}
+.aos p{margin:0 0 12px}
+.aos .lead{font-size:18px;color:var(--mute);margin:0 0 16px;max-width:68ch}
+.aos ul.tight{margin:0 0 14px;padding-left:20px}
+.aos ul.tight li{margin:6px 0;color:var(--mute)}
+.aos ul.tight li b{color:var(--ink)}
+.aos figure{margin:0 0 20px;min-width:0}
+.aos figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);background:#07090c}
+.aos figure.narrow{max-width:640px;margin-left:auto;margin-right:auto}
+.aos figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
+.aos .viewer{position:relative;width:100%;height:min(86vh,900px);min-height:520px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#eef2f9;margin:22px 0 8px}
+.aos .viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aos .cap{font-size:13px;color:var(--mute);margin:0 0 18px;line-height:1.4}
+.aos .tbl{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:14px}
+.aos table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px;margin:0}
+.aos th,.aos td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;color:var(--mute);background:transparent;overflow-wrap:normal;word-break:normal}
+.aos th{color:var(--ink);font-weight:700}
+.aos td b{color:var(--ink)}
+.aos tr:last-child td{border-bottom:0}
+.aos .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
+.aos ol.src{margin:0 0 6px;padding-left:20px;color:var(--mute);font-size:15px}
+.aos ol.src li{margin:8px 0}
+</style>
+
+<div class="aos">
+
+<div class="hero">
+  <span class="k">BMW E82 135i · LS swap · printed air/oil separator · CFD</span>
+  <h1>A catch can that passed oil, and the one I'm replacing it with</h1>
+  <p class="sub">The printed air/oil separator on my LS-swapped 135i loses about half a quart of oil in a 20-minute session. I put it through CFD to find out why, then redesigned it. This is the new one and its first airflow run. It isn't printed yet.</p>
+  <div class="stats">
+    <div class="stat"><b>200</b><span>of every 250 L/min came up the old can's drain line</span></div>
+    <div class="stat"><b>2.4</b><span>kPa across the new can at 250 L/min. The version before it: 13.3</span></div>
+    <div class="stat"><b>16</b><span>m/s jet at part throttle, by hand. About 5 without the gate</span></div>
+  </div>
+</div>
+
+<div class="viewer"><iframe src="/135i-aos-v32-3d/v33-first-streamlines.html" title="Airflow through the new air/oil separator in 3D" loading="eager" allowfullscreen></iframe></div>
+<p class="cap">The new can at 250 L/min (8.8 CFM) of blow-by. Drag to orbit, scroll or pinch to zoom. The buttons jump to the wet chamber, the bell and the slow corners. Air comes in from the valve cover on the left, goes up into the top of the can, down through the filter and out through the pipe in the middle. <a href="/135i-aos-v32-3d/v33-first-streamlines.html">Open the 3D view full screen</a>.</p>
+
+<h2 id="old">Why the old one passed oil</h2>
+<p class="lead">The can on the car has two lines to the valve cover: one that brings the blow-by in, and one that lets the caught oil drain back. That second line is the problem.</p>
+<ul class="tight">
+  <li><b>The way in is tight.</b> The blow-by enters through a 10 mm tube coiled round the inside of the can.</li>
+  <li><b>The drain is wide open.</b> It's a full-size line with nothing in it, and it sees the same crankcase pressure as the inlet.</li>
+  <li><b>So the gas takes the drain.</b> In the simulation at 250 L/min, about 200 L/min came up the drain line and only about 50 went through the inlet. It comes up through the oil that's trying to drain. My read is that this is how the oil gets carried out the clean side.</li>
+</ul>
+<p><a href="/135i-aos-v32-3d/original-cap-streamlines.html">The old can in the same 3D viewer</a>.</p>
+
+<h2 id="new">What's different in the new one</h2>
+<figure><img src="/assets/images/135i-aos/cutaway.jpg" width="1140" height="780" alt="Cutaway render of the new separator: grey body with a sump at the bottom, a red insert carrying the filter ring, a green lid, a pipe down the middle that bends out to a threaded port on the right" loading="lazy"><figcaption>Cut through the middle. Body in grey, the drop-in insert in red, the lid in green. The light grey ring is the filter. Clean air leaves down the pipe in the middle and out of the port on the right. The space under the insert is the sump.</figcaption></figure>
+<ul class="tight">
+  <li><b>A flap on the drain.</b> It hangs open so oil can run back to the engine. Gas trying to come up the drain line lifts it shut. Caught oil waits in the sump until the flow drops.</li>
+  <li><b>A jet aimed at a pad.</b> The air comes up one side of the can and out of a slot, square into a small pad of polyester batting. Fine oil mist can't make the turn and sticks in the fibres. Published tests of this idea caught 74% of a 1.2 micron oil mist with a pad on the plate, against 26% with a bare plate, at the same pressure drop.</li>
+  <li><b>A gate on the jet.</b> A jet sized for full throttle is too slow to work at part throttle, where there's much less blow-by. So a small printed gate hangs over the slot, held shut by its own weight, about a gram. A 44 mm² gap stays open under it. When the pressure across it reaches about 155 Pa it lifts, up to 156 mm² fully open.</li>
+  <li><b>A stainless filter and a spin.</b> After the pad the air goes down through a ring of stainless scouring pad, which catches the bigger drops the pad lets go. Curved vanes then spin it into a bell before it leaves.</li>
+  <li><b>A bigger way out.</b> The clean side is 15 mm all the way, with a proper bend and a -12 port. The version before this one had a 9 mm pipe and a -6 port, and that's where most of its pressure went.</li>
+</ul>
+<figure><img src="/assets/images/135i-aos/gate-and-pad.jpg" width="1500" height="1059" alt="Close render looking down into the can with the lid off: a purple gate hinged on top of the inlet riser, and a yellow pad held in a red box a short distance in front of it" loading="lazy"><figcaption>Lid off, looking down at the jet. The gate is purple and hangs from a 2 mm steel pin. The pad is yellow, in its box on the insert. The jet crosses the gap between them.</figcaption></figure>
+<figure class="narrow"><img src="/assets/images/135i-aos/lid-off.jpg" width="780" height="780" alt="Render of the whole can from above with the lid off: the blue retainer ring over the filter in the middle, the gate and pad at the top edge, the clean-side port at the lower right" loading="lazy"><figcaption>The whole can with the lid off. The blue ring holds the filter down. The gate and pad are at the top edge.</figcaption></figure>
+
+<h2 id="results">What the first run shows</h2>
+<p class="lead">One run so far: 250 L/min with the gate fully open, on a coarse mesh. The version before this one had the same layout without the pad, the gate or the bigger clean side.</p>
+<div class="tbl"><table>
+  <tr><th></th><th>Version before</th><th>This one</th></tr>
+  <tr><td>Pressure across the can at 250 L/min</td><td>13.3 kPa (1.9 psi)</td><td><b>2.4 kPa (0.34 psi)</b></td></tr>
+  <tr><td>Pressure across the filter drain's oil seal, which holds 183 Pa</td><td>155 to 175 Pa</td><td><b>65 Pa</b></td></tr>
+</table></div>
+<ul class="tight">
+  <li><b>The can adds about a third of a psi to the crankcase</b> at 250 L/min, where the last version added almost two.</li>
+  <li><b>The oil seal has room now.</b> Oil caught by the filter drains through a small trap that gas could blow back through if the pressure across it got to 183 Pa. The last version ran right up against that.</li>
+</ul>
+<p class="note">The jet speeds are hand calculations, not from this run: about 16 m/s from 33 L/min up to about 120 L/min with the gate floating, then rising to about 33 m/s at 250. Without the gate the same slot gives about 5 m/s at 40 L/min.</p>
+
+<h2 id="limits">What it doesn't show yet</h2>
+<ul class="tight">
+  <li><b>No oil.</b> This run is air only. How much mist the pad and the filter catch hasn't been simulated.</li>
+  <li><b>The mesh is coarse</b> and the numbers were still moving a little when the run stopped. Treat them as a first look.</li>
+  <li><b>The gate is untested.</b> Its 155 Pa comes from its weight and its shape on paper. It needs a printed one on a pressure gauge.</li>
+  <li><b>Part throttle hasn't been run</b> for this version, with the gate shut.</li>
+  <li><b>Nothing is printed.</b> No part of the new can has been on the car.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ol class="src">
+  <li>Wu, Otani, Konishi, Emi and Igarashi, 2000, an inertial impactor with a nonwoven fabric on the plate. The 74% against 26% result, and that an open pad works where a dense one doesn't. <a href="https://www.jstage.jst.go.jp/article/jar/15/2/15_2_143/_pdf">PDF</a> · <a href="https://www.jstage.jst.go.jp/article/jar/15/2/15_2_143/_article/-char/en">abstract</a></li>
+  <li>US patent 6,290,738 (expired): a jet fired into a rough, fibrous surface in place of a smooth plate, for crankcase oil mist. <a href="https://patents.google.com/patent/US6290738">Google Patents</a></li>
+  <li>US patent 7,238,216 (expired): opening more nozzle area as the flow rises, so the jet stays fast at low flow. <a href="https://patents.google.com/patent/US7238216">Google Patents</a></li>
+</ol>
+
+</div>
