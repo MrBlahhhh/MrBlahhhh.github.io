@@ -66,6 +66,7 @@
 </table>
 <p>The under-plate pressure is the area-weighted static pressure at Y = 71 mm. The downstream pressure is the area-weighted static pressure at the outlet patch. This difference includes passage and fitting losses. The flow split sums signed native face fluxes crossing Y = 74.3 mm. The independent centre-throat cut at Y = 86.75 mm passes 136.89 L/min.</p>
 <p>The pressure drop from the under-plate section to the internal dry bore at Z = 43 mm was <strong>14.95 kPa</strong>. Moving the under-plate section from Y = 70 to 72 mm changes its static pressure by 1.5 Pa. The actual centre throat has 375.1 mm² of open area and a signed mean axial speed of 6.1 m/s.</p>
+<p>The physical run now records the internal bore at every time step. All 180 native cells cut by Z = 43 mm contribute in proportion to their intersected areas (44.65 mm² in total). At the 10 ms checkpoint, pressure fell <strong>15.02 kPa from below the plate to the internal bore</strong> and <strong>12.00 kPa from below the plate to the end of the fitting</strong>. These are instantaneous readings. The 1 mm under-plate monitor band agreed with the full Y = 71 mm section within 0.05 Pa at that instant. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/original-v8-cap-a/cap-pressure-sections.json">Pressure stations and independent checks</a></p>
 <p>The two meshes differ by 1.5% in the under-plate-to-outlet pressure drop and 17% in the small floor-hole flow (relative to the fine mesh). Use that hole’s flux as an approximate value.</p>
 <h2>Flow through each opening</h2>
 <p>Positive net flow points upward from the can. Upward and downward components can cross different parts of one opening simultaneously.</p>
@@ -320,4 +321,9 @@
 </table>
 <h2>Mesh resolution</h2>
 <p>The nominal finest spacing is 0.25 mm. Lines across the CAD gaps count distinct native cells. The three 1.98 mm duct-roof probes cross 8, 8, 8 cells. The ten 3.1 mm slot probes cross 13–17 cells. The 3.7 mm bead-to-dome probes cross 19–24 cells. The mesh is connected. Skew faces and a low-determinant cell limit local velocity accuracy.</p>
+<p>The bore monitor can be regenerated on the capped original with the native geometry, its existing VTK export at iteration 320 and a writable transient case. Install the probes before the sampling window begins.</p>
+<pre><code class="language-sh">python cap_pressure_sections.py weights &quot;$geometry&quot; /tmp/cap-sections.npz
+python cap_pressure_sections.py install &quot;$transient&quot; /tmp/cap-sections.npz --geometry &quot;$geometry&quot;
+python transient_report_a.py &quot;$transient&quot; cap time-average.json --after 0.02
+</code></pre>
 </main></html>
