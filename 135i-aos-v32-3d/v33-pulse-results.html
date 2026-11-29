@@ -164,9 +164,16 @@ bash ../brake-ducts/of.sh simpleFoam -postProcess -case &quot;$base&quot; -time 
 bash ../brake-ducts/of.sh postProcess -case &quot;$base&quot; -time 520 -func 'grad(p)'
 &quot;$py&quot; -c 'import json,sys; r=json.load(open(sys.argv[1])); x=next(t for t in r if t[&quot;end&quot;].startswith(&quot;wall&quot;)); json.dump([{&quot;population&quot;:&quot;coarse&quot;,&quot;end&quot;:x[&quot;end&quot;],&quot;points&quot;:x[&quot;points&quot;],&quot;cad_wall_normal&quot;:[0,1,0]}],open(sys.argv[2],&quot;w&quot;))' &quot;$work/release.json&quot; &quot;$work/film-dummy.json&quot;
 &quot;$py&quot; track_v33_film.py &quot;$base&quot; &quot;$base&quot; 520 &quot;$work/film-dummy.json&quot; &quot;$work/film&quot;
-&quot;$py&quot; v33_pulse_initial.py &quot;$work/film&quot; &quot;$work/pool-1.25.json&quot; &quot;$work/release.json&quot; &quot;$work/pulse&quot;
-&quot;$py&quot; solve_wall_oil.py &quot;$work/film&quot; &quot;$work/pulse/nominal&quot; --seconds 5 --dt .02 --save-dt .1 --grid-mm 1.5 --width 4 --feed 0 --initial &quot;$work/pulse/initial.npy&quot;
-&quot;$py&quot; post_v33_film_inventory.py &quot;$work/film&quot; &quot;$work/pulse/nominal&quot; geom/v3.3/gate-open/gate_as_modelled.stl &quot;$work/film-regions.json&quot;
+&quot;$py&quot; v33_pulse_initial.py &quot;$work/film&quot; &quot;$work/pool-1.25.json&quot; &quot;$work/release.json&quot; &quot;$work/film/pulse&quot;
+&quot;$py&quot; solve_wall_oil.py &quot;$work/film&quot; &quot;$work/film/pulse/nominal&quot; --seconds 5 --dt .02 --save-dt .1 --grid-mm 1.5 --width 4 --feed 0 --initial &quot;$work/film/pulse/initial.npy&quot;
+&quot;$py&quot; post_v33_film_inventory.py &quot;$work/film&quot; &quot;$work/film/pulse/nominal&quot; geom/v3.3/gate-open/gate_as_modelled.stl &quot;$work/film-regions.json&quot;
 </code></pre>
-<p>Generate the viewer using the existing frozen-field dense streamline export, then pass its HTML, the coarse pool case, film directory and 100 µm release file to export_v33_pulse.py.</p>
+<p>Then generate the viewer from the same native gas field and the saved pulse outputs:</p>
+<pre><code>mkdir -p &quot;$work/view/empty&quot;
+bash ../brake-ducts/of.sh postProcess -case &quot;$base&quot; -time 520 -func writeCellCentres
+bash ../brake-ducts/of.sh postProcess -case &quot;$base&quot; -time 520 -func writeCellVolumes
+&quot;$py&quot; dense_airflow.py compute /dev/shm/aos-cfd v32 &quot;$work/view&quot; --snapshot &quot;$base&quot; --time 520 --geometry geom/v3.3/gate-open
+&quot;$py&quot; dense_airflow.py publish &quot;$work/view&quot; v32 /home/hermes/cfd/aos-separator/viewer-libs &quot;$work/view/gas.html&quot; --field-label &quot;v3.3 gate open · 250 L/min · modeled 1 mL oil pulse&quot; --asset-prefix v33-pulse --geometry geom/v3.3/gate-open --oil-dir &quot;$work/view/empty&quot;
+&quot;$py&quot; export_v33_pulse.py &quot;$work/view/gas.html&quot; &quot;$work/pool-1.25&quot; &quot;$work/film&quot; &quot;$work/release.json&quot; &quot;$work/view/v33-pulse-streamlines.html&quot;
+</code></pre>
 </main></html>
