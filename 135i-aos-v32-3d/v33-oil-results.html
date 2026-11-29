@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v3.3 gate-open follow-up at 250 L/min</title><style>*{box-sizing:border-box}body{background:#101c29;color:#e4eef6;font:16px/1.55 system-ui;margin:0}main{max-width:990px;margin:auto;padding:16px clamp(10px,3vw,32px) 60px}a{color:#8bddff}h1,h2{line-height:1.2}h2{margin-top:1.5em}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #3c5163}tr:nth-child(odd){background:#172a3b}code{overflow-wrap:anywhere}</style><main><h1>v3.3 gate-open follow-up at 250 L/min</h1>
+<p>These calculations use the original screening mesh and iteration-520 velocity and pressure field. The 100-iteration steady criterion was not met. The polyester pad and estimated stainless filter resistances remain as in the screen. Matt confirmed stainless scouring pads for the filter. Their actual resistance depends on packing.</p>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/v33-oil-streamlines.html">Open the 3D gas and oil viewer</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/v33-oil-streamlines.mp4">Watch the flow film</a></p>
+<p>The displayed oil trajectories use the transparent-pad rule. Select a drop size and turn on Play oil flight paths.</p>
+<h2>Gate load</h2>
+<p>The pressure-moment estimate matches native wall faces to the gate STL by distance and normal direction. The 0.15–1.0 mm matching tolerances yield +0.000244 to +0.000277 N m about the specified hinge axis. Negative rotation opens the gate. This estimate therefore points toward closing, with a magnitude about twice the 0.000121 N m weight moment. It must not be treated as a prediction of the real gate position. The surface match includes 698–724 mm² against 893 mm² of STL surface, with buried portions and possible nearby-wall contamination. The field is not converged and the mesh quality is limited. The range, selected areas and pressure-reference sensitivity are in gate-moment-520.json.</p>
+<h2>Pressure stations and speed</h2>
+<p>At iteration 520, area-averaged inlet pressure was 2,356.5 Pa above the outlet. Selected volume-weighted regions had 1,100 Pa near the jet-side pocket, 992 Pa in the ring away from the pocket, and 908 Pa in the annular low bell region. These are local static-pressure samples, so their differences depend on station placement and include dynamic-pressure changes. The highest native cell speed was 62.6 m/s at (X, Y, Z) = (-32.62, 85.22, 16.99) mm, just downstream of the gate.</p>
+<p>The sampled jet-side pocket was 108 Pa above the selected ring region. Native internal-face fluxes show 105.10 L/min entering and 105.10 L/min leaving the pad cell zone. The net difference was 0.0007 L/min. The pocket's two exit flows have not yet been isolated; initial section cuts included additional passages.</p>
+<h2>Drains</h2>
+<p>Over iterations 420–520 the 222° drain averaged 6.48 L/min down, ranging from 6.29 to 6.62 L/min down. Sump minus trap averaged 64.6 Pa and ranged from 62.2 to 66.2 Pa. Individual drain flows varied and the 1% convergence test failed. The gas-only solve does not resolve a liquid film and cannot establish whether upward-flowing slots retain oil or how much liquid reaches the sump.</p>
+<h2>Gate-closed case at 40 L/min</h2>
+<p>At iteration 280, the selected riser region averaged 260.8 Pa and the selected downstream pocket region 34.8 Pa, giving 226.0 Pa across those sample regions. The 180–280 iteration window did not meet the 1% convergence criterion. The selected-face moment was approximately 0.000070–0.000073 N m in the opening direction against a 0.000121 N m weight moment. Its pressure-reference sensitivity was 0.000062–0.000080 N m per 100 Pa, which is too large to support a lift decision without better gate-face identification. Both the pressure and moment are preliminary screening estimates.</p>
+<h2>Oil releases and pad capture rules</h2>
+<p>Each case released 48 drops per diameter at the front inlet. All 240 releases per case had a unique recorded first wall contact or boundary exit. These are conditional release counts on frozen, unconverged screening fields with a sticky-wall rule. The fibre model uses 15 µm fibres, 1.5% solids, local gas speed and the stated single-fibre efficiency equation. Expected values are sums of individual capture probabilities. They are not measured engine oil recovery or drain rates. Native trajectory segments are assigned to the pad zone by their midpoint, so a short grazing segment may be missed.</p>
+<h3>Gate open, 250 L/min</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Diameter µm</th>
+<th style="text-align:right">Released</th>
+<th style="text-align:right">Entered pad</th>
+<th style="text-align:right">Fibre expected captures</th>
+<th style="text-align:right">Dry exits, transparent</th>
+<th style="text-align:right">Dry exits, perfect pad</th>
+<th style="text-align:right">Dry exits, fibre expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">9.7</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5.2</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">9.8</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3.0</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7.8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.1</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2.0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+</tr>
+</tbody>
+</table>
+<h3>Gate closed, 40 L/min</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Diameter µm</th>
+<th style="text-align:right">Released</th>
+<th style="text-align:right">Entered pad</th>
+<th style="text-align:right">Fibre expected captures</th>
+<th style="text-align:right">Dry exits, transparent</th>
+<th style="text-align:right">Dry exits, perfect pad</th>
+<th style="text-align:right">Dry exits, fibre expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">5.0</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4.6</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">10.5</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4.1</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">17.3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.0</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">9.0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3.9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>The tracking stops at first wall contact. It does not follow a liquid film, quantify oil returning through the drain, or model re-entrainment. Fine-drop outcomes were sensitive to particle time step in earlier v3.2 checks. The pocket exit split and oil held up by upward-flowing slots remain unverified.</p>
+</main></html>
