@@ -104,6 +104,9 @@
 </tbody>
 </table>
 <p>These are conditional release counts for the earlier frozen carrier field. Every wall sticks, the porous zone supplies gas resistance, and deposited oil stops at first contact. A wall contact can occur in the feed pipe. The distinction matters when estimating how much oil reaches the sump or returns to the engine.</p>
+<h2>Physical time-step check</h2>
+<p>Two physical runs started from the same iteration-520 field. Over the first 0.5 ms, at ten matched times, halving the step from 50 to 25 µs changed the mean sump-minus-trap result from <strong>158.01 to 158.29 Pa</strong>. The largest paired difference was 6.23 Pa. The mean overall pressure drop changed from 13.44 to 13.65 kPa. The largest paired difference across any individual drain was 0.024 L/min. This short test measures start-up sensitivity. The longer sampling window is needed to estimate operating means. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/physical-stepcheck.json">Matched samples</a></p>
+<p>A diagnostic with a smaller particle step and a 0.01 µm control also reached walls in the native mesh. By 1.5 s, 34 of the 48 controls had recorded wall contact, five had exited and nine were still in native cells. The median age at first wall contact was 0.032 s for the 34 controls. The numerical transport and sticking rule strongly influence the fine-drop counts.</p>
 <h2>Reproducing the calculation</h2>
 <p>From <code>aos-separator/</code>, use the same OpenFOAM v2412 and Python environment as Case A. Paths below refer to the evaluated native case and separate writable output directories. The original mesh, geometry, porous resistance and boundary conditions carry over.</p>
 <pre><code class="language-sh">bash ../brake-ducts/of.sh postProcess -case &quot;$case_a&quot; -time 320 -func writeCellCentres

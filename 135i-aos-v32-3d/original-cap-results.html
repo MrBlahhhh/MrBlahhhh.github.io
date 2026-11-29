@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Original v8 with the real cap at 250 L/min</title><style>*{box-sizing:border-box}body{background:#101c29;color:#e4eef6;font:16px/1.55 system-ui;margin:0}main{max-width:990px;margin:auto;padding:16px clamp(10px,3vw,32px) 60px}a{color:#8bddff}h1,h2{line-height:1.2}h2{margin-top:1.5em}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #3c5163}tr:nth-child(odd){background:#172a3b}code{overflow-wrap:anywhere}</style><main><h1>Original v8 with the real cap at 250 L/min</h1>
-<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/original-cap-streamlines.html">Rotate the gas streamlines</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/original-cap-oil.html">Explore oil stops and the ten slots</a></p>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/original-cap-streamlines.mp4">Watch the dense airflow video</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/original-cap-streamlines.html">Rotate the gas streamlines</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/original-cap-oil.html">Explore oil stops and the ten slots</a></p>
 <p>At steady-solver iteration 320, the fine mesh carried <strong>136.9 L/min up the centre</strong>. The ten slots passed <strong>100.8 L/min net upward</strong> and the small duct-floor hole passed <strong>12.0 L/min upward</strong>. The separate floor hole is included in the total flow. The measured pressure drop from below the plate to the dry fitting was <strong>15.09 kPa</strong>. These are checkpoint values while the stability test runs.</p>
 <p>Both inlets have equal imposed total pressure. The dry outlet draws 250 actual L/min. The 20% printed gyroid is a porous resistance. Individual strands, wet loading, the external hoses and the intake are outside the mesh. The model leaves the unvalved rear return open.</p>
 <table>
@@ -63,6 +63,8 @@
 </tbody>
 </table>
 <p>The under-plate pressure is the area-weighted static pressure at Y = 71 mm. The downstream pressure is the area-weighted static pressure at the outlet patch. This difference includes passage and fitting losses. The flow split sums signed native face fluxes crossing Y = 74.3 mm. The independent centre-throat cut at Y = 86.75 mm passes 136.89 L/min.</p>
+<p>The pressure drop from the under-plate section to the internal dry bore at Z = 43 mm was <strong>14.95 kPa</strong>. Moving the under-plate section from Y = 70 to 72 mm changes its static pressure by 1.5 Pa. The actual centre throat has 375.1 mm² of open area and a signed mean axial speed of 6.1 m/s.</p>
+<p>The two meshes differ by 1.5% in the under-plate-to-outlet pressure drop and 17% in the small floor-hole flow (relative to the fine mesh). Use that hole’s flux as an approximate value.</p>
 <h2>Flow through each opening</h2>
 <p>Positive net flow points upward from the can. Upward and downward components can cross different parts of one opening simultaneously.</p>
 <table>
