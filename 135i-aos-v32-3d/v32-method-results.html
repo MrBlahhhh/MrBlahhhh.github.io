@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v3.2 Case A at 250 L/min</title><style>*{box-sizing:border-box}body{background:#101c29;color:#e4eef6;font:16px/1.55 system-ui;margin:0}main{max-width:990px;margin:auto;padding:16px clamp(10px,3vw,32px) 60px}a{color:#8bddff}h1,h2{line-height:1.2}h2{margin-top:1.5em}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #3c5163}tr:nth-child(odd){background:#172a3b}code{overflow-wrap:anywhere}</style><main><h1>v3.2 Case A at 250 L/min</h1>
+<p>The original steady solution failed the 1% test in two successive 100-iteration windows. At iterations 420–520, sump minus trap ranged from <strong>155.0 to 162.8 Pa</strong>. The inlet-to-dry pressure drop ranged from <strong>13.14 to 13.49 kPa</strong>. Four of the eight funnel drains changed flow direction during that window. The steady solution alone cannot establish a reliable margin relative to the 150 Pa trigger or 183 Pa seal. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/steady-history.json">Native monitor samples</a></p>
+<p><img src="steady-monitors.png" alt="Pressure differential, inlet-to-outlet drop and eight individual drain flows over iterations 320 to 520" /></p>
+<p>The continuation starts on the existing v3.2 mesh at iteration 320. Every iteration records the signed face flux through each drain at Y = 72.2 mm, the volume-weighted static pressures inside the original sump and trap probes, and area-weighted port static pressures. Positive drain flow points up out of the sump. The test uses the full range divided by the absolute mean over 101 samples, covering 100 iteration intervals. All ten monitor ranges must be within 1% simultaneously.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Drain angle</th>
+<th style="text-align:right">Minimum (L/min)</th>
+<th style="text-align:right">Maximum (L/min)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5°</td>
+<td style="text-align:right">1.62</td>
+<td style="text-align:right">2.57</td>
+</tr>
+<tr>
+<td style="text-align:right">42°</td>
+<td style="text-align:right">−0.79</td>
+<td style="text-align:right">2.20</td>
+</tr>
+<tr>
+<td style="text-align:right">80°</td>
+<td style="text-align:right">−3.45</td>
+<td style="text-align:right">−0.44</td>
+</tr>
+<tr>
+<td style="text-align:right">115°</td>
+<td style="text-align:right">−1.59</td>
+<td style="text-align:right">0.07</td>
+</tr>
+<tr>
+<td style="text-align:right">150°</td>
+<td style="text-align:right">−7.07</td>
+<td style="text-align:right">−5.91</td>
+</tr>
+<tr>
+<td style="text-align:right">222°</td>
+<td style="text-align:right">5.23</td>
+<td style="text-align:right">6.26</td>
+</tr>
+<tr>
+<td style="text-align:right">268°</td>
+<td style="text-align:right">−0.11</td>
+<td style="text-align:right">1.30</td>
+</tr>
+<tr>
+<td style="text-align:right">305°</td>
+<td style="text-align:right">−0.77</td>
+<td style="text-align:right">1.13</td>
+</tr>
+</tbody>
+</table>
+<h2>Droplet tracking check at iteration 320</h2>
+<p>OpenFOAM transported the same 48 inlet seeds per diameter on the solver mesh, with gravity, sphere drag and one-way coupling. The native wall detector checks the swept oil sphere against the wall triangles that bound the solver's cells. A radius of half the specified diameter sets the physical wall-contact distance. Each parcel ID has exactly one terminal event. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/native-drops-320.json">All 240 events with coordinates</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Diameter (µm)</th>
+<th style="text-align:right">Released</th>
+<th style="text-align:right">First wall contact</th>
+<th style="text-align:right">Dry outlet</th>
+<th style="text-align:right">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>These are conditional release counts for the earlier frozen carrier field. Every wall sticks, the porous zone supplies gas resistance, and deposited oil stops at first contact. A wall contact can occur in the feed pipe. The distinction matters when estimating how much oil reaches the sump or returns to the engine.</p>
+<h2>Reproducing the calculation</h2>
+<p>From <code>aos-separator/</code>, use the same OpenFOAM v2412 and Python environment as Case A. Paths below refer to the evaluated native case and separate writable output directories. The original mesh, geometry, porous resistance and boundary conditions carry over.</p>
+<pre><code class="language-sh">bash ../brake-ducts/of.sh postProcess -case &quot;$case_a&quot; -time 320 -func writeCellCentres
+bash ../brake-ducts/of.sh postProcess -case &quot;$case_a&quot; -time 320 -func writeCellVolumes
+python convergence_a.py prepare &quot;$case_a&quot; &quot;$monitored&quot; v32
+bash ../brake-ducts/of.sh postProcess -case &quot;$monitored&quot; -time 320 -fields '(p phi)'
+bash ../brake-ducts/of.sh decomposePar -case &quot;$monitored&quot; -time 320 -force
+bash ../brake-ducts/of.sh mpirun -np 4 simpleFoam -case &quot;$monitored&quot; -parallel
+python convergence_a.py audit &quot;$monitored&quot; v32 steady-history.json
+</code></pre>
+<p>The physical-time continuation starts from iteration 520 when the steady test fails. It uses backward differencing, SST, two pressure correctors and a 50 µs step. The planned first sampling interval spans 0.02–0.12 s. The solver accumulates native <code>UMean</code>, <code>pMean</code> and <code>phiMean</code>. Reporting compares consecutive equal-duration blocks as well as the full time range.</p>
+<pre><code class="language-sh">python transient_method_a.py &quot;$monitored&quot; &quot;$transient&quot; 520
+bash ../brake-ducts/of.sh mpirun -np 4 pimpleFoam -case &quot;$transient&quot; -parallel
+python transient_report_a.py &quot;$transient&quot; v32 time-average.json
+bash ../brake-ducts/of.sh reconstructPar -case &quot;$transient&quot; -time 0.12 -fields '(UMean pMean phiMean k omega nut)'
+python method_field_a.py &quot;$transient&quot; &quot;$case_a&quot; &quot;$frozen&quot; 0.12 --mean
+python run_native_cloud.py &quot;$cloud&quot; &quot;$frozen&quot; 0.12 v32-inlet native-drops.json
+</code></pre>
+<p>For the capped original, use <code>cap</code> for the design and run two independent native clouds with <code>bowl</code> and <code>pipe</code> as the release stations. Its own 64-drop coarse front spray uses the Python tracer.</p>
+</main></html>
