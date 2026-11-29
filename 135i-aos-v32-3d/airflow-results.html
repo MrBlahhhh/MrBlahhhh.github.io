@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airflow through the v3.2 separator</title><style>*{box-sizing:border-box}body{background:#101c29;color:#e4eef6;font:16px/1.55 system-ui;margin:0}main{max-width:990px;margin:auto;padding:16px clamp(10px,3vw,32px) 60px}a{color:#8bddff}h1,h2{line-height:1.2}h2{margin-top:1.5em}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #3c5163}tr:nth-child(odd){background:#172a3b}code{overflow-wrap:anywhere}</style><main><h1>Airflow through the v3.2 separator</h1>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/airflow.html">Open the 3D gas field</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/airflow.mp4">Watch the 350 L/min movie</a></p>
+<p>At <strong>350 L/min</strong> the air climbs the front riser and enters the upper chamber as a <strong>36 m/s tangential jet</strong>. In the top view the jet wraps around the outer wall. Gas crosses the weir and takes two routes into the filter. About <strong>255 L/min</strong> goes through the retainer slots and <strong>95 L/min</strong> descends inside the retainer’s inner edge. Every connected inlet-to-outlet route in this mesh crosses the porous bed.</p>
+<p>Downstream, the filter spreads the flow. The mean inward velocity at its cylindrical clean face is <strong>1.39 m/s</strong>. The twenty vanes turn the air into the bell. Air rises around the pickup, turns over its mouth, and descends the standpipe. It accelerates through the delivery passage to <strong>157 m/s</strong> at the 7.6 mm dry fitting in the separate compressible solution. This fitting feeds the intake vacuum port continuously. The atmosphere leg is a bypass. The simulated geometry ends at the fitting.</p>
+<h2>Compare the four airflow cases</h2>
+<p>The inlet, jet and dry fitting entries are mean velocities normal to their sections. The colors in the viewer show the local three-dimensional speed. Retainer fluxes are net values, including areas of reverse flow.</p>
+<table>
+<thead>
+<tr>
+<th>Gas quantity</th>
+<th style="text-align:right">40 L/min</th>
+<th style="text-align:right">250 L/min</th>
+<th style="text-align:right">350 L/min</th>
+<th style="text-align:right">500 L/min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front inlet, m/s</td>
+<td style="text-align:right">3.32</td>
+<td style="text-align:right">20.74</td>
+<td style="text-align:right">29.04</td>
+<td style="text-align:right">41.49</td>
+</tr>
+<tr>
+<td>Riser jet, m/s</td>
+<td style="text-align:right">4.11</td>
+<td style="text-align:right">25.66</td>
+<td style="text-align:right">35.94</td>
+<td style="text-align:right">51.33</td>
+</tr>
+<tr>
+<td>Jet 95th percentile, m/s</td>
+<td style="text-align:right">5.80</td>
+<td style="text-align:right">35.31</td>
+<td style="text-align:right">49.55</td>
+<td style="text-align:right">70.61</td>
+</tr>
+<tr>
+<td>Net flow through retainer slots, L/min</td>
+<td style="text-align:right">27.44</td>
+<td style="text-align:right">175.80</td>
+<td style="text-align:right">254.54</td>
+<td style="text-align:right">364.69</td>
+</tr>
+<tr>
+<td>Net flow inside retainer inner edge, L/min</td>
+<td style="text-align:right">12.57</td>
+<td style="text-align:right">74.17</td>
+<td style="text-align:right">95.45</td>
+<td style="text-align:right">135.20</td>
+</tr>
+<tr>
+<td>Inward through filter side face, m/s</td>
+<td style="text-align:right">0.16</td>
+<td style="text-align:right">0.99</td>
+<td style="text-align:right">1.39</td>
+<td style="text-align:right">1.98</td>
+</tr>
+<tr>
+<td>Down through filter step, m/s</td>
+<td style="text-align:right">0.24</td>
+<td style="text-align:right">1.49</td>
+<td style="text-align:right">2.09</td>
+<td style="text-align:right">2.99</td>
+</tr>
+<tr>
+<td>Tangential velocity inside vanes, m/s</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">6.52</td>
+<td style="text-align:right">9.10</td>
+<td style="text-align:right">12.99</td>
+</tr>
+<tr>
+<td>Dry fitting, m/s</td>
+<td style="text-align:right">14.77</td>
+<td style="text-align:right">92.30</td>
+<td style="text-align:right">157.15</td>
+<td style="text-align:right">218.18</td>
+</tr>
+<tr>
+<td>Sump minus trap inlet, Pa</td>
+<td style="text-align:right">3.4</td>
+<td style="text-align:right">149</td>
+<td style="text-align:right">330</td>
+<td style="text-align:right">696</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The dry passage accounts for most of the 250 L/min pressure loss.</strong> The standpipe, delivery passage and fitting together consume 5.26 kPa of the 7.12 kPa stage-by-stage total-pressure loss, about 74%. The inlet static pressure exceeds the dry fitting static pressure by 13.34 kPa at 250 L/min and by 0.42 kPa at 40 L/min. Static and total pressure differ because the gas accelerates substantially toward the fitting. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-a/README.md">250 L/min station pressures</a></p>
+<p><strong>Gas moves both ways through the funnel drains.</strong> At 350 L/min the 150° slot carries 7.98 L/min down into the sump, while the 222° slot carries 8.64 L/min back up. At 500 L/min those net flows reach 10.35 down and 13.63 up. The rear flap was closed. The coalescer drain seal was modeled as primed and closed. Its nominal 183 Pa liquid head is below the calculated 330 and 696 Pa differentials. Gas breakthrough could change those flow paths on the car. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-track-oil/README.md">Seal and dry passage results</a></p>
+<h2>Reading the arrows</h2>
+<p>The viewer opens at 350 L/min. Select <strong>Whole can</strong> to follow the inlet and dry outlet in a single view. <strong>Upper chamber</strong> looks down on the jet, weir and filter. <strong>Filter &amp; outlet</strong> looks across the bell and pickup. <strong>Sump</strong> reveals slower gas circulating below the funnel deck. Drag to rotate or pinch to zoom. <strong>Velocity section</strong> adds arrows on a plane through the selected region, including air away from the displayed streamlines. The common color scale covers all four cases. Arrow length is enlarged for legibility. Motion is slowed and the number of arrows does not measure flow rate.</p>
+<h2>Where the fields come from</h2>
+<p>This analysis samples the saved OpenFOAM v2412 gas velocity and integrates new streamlines. The 40 and 250 L/min fields each cover the entire 1,630,451-cell v3.2 volume with steady SST turbulence, dry porous media and a closed rear flap. The modeled dry outlets carry 39.997 and 249.957 L/min respectively. Each field includes trajectories reaching both the front and dry port planes. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-40/README.md">Part-throttle gas setup</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-a/README.md">Case A gas setup</a></p>
+<p>At 350 and 500 L/min the wet domain has 1,606,966 cells ending at the standpipe, coupled one way by reference mass flow to a compressible 23,485-cell dry passage. Both fields appear in one assembly. Each streamline stays in its own solved domain. The dry arrows follow the 3 ms velocity snapshot with a fixed 0.2 psig downstream pressure. The late dry inlet/outlet mass averages were 7.233/7.236 and 10.333/10.352 g/s, respectively. Peak dry Mach numbers were 0.48 and 0.67. The imposed flows bracket the requested track conditions. <strong>500 L/min is a stress case</strong>. Engine flow at 4 psig and the split at the external tee are unmeasured. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-track-oil/README.md">Pressure and operating-point checks</a></p>
+<p>The visualization uses linear tetrahedra to interpolate the exported point velocities within the native gas mesh. Adaptive Runge–Kutta integration follows the field forward from the inlet and regional seeds, and backward from the outlet. Backward traces are displayed in the downstream direction. Traces stop at their first CAD wall contact. Selected through-traces reach within 1.35 mm of both patch surfaces. The first percentile of the cosine between each saved through-trace segment and its velocity exceeds 0.9994 in all six domains. Regional seeds reveal recirculation. A streamline in the dry transient field shows the instantaneous direction at 3 ms. The gas analysis assumes fixed dry packing and omits changes in gas resistance from oil saturation.</p>
+<h2>Rebuilding on Hermes</h2>
+<p>Run from <code>aos-separator</code> with the reconstructed cases and their OpenFOAM VTK exports in the existing CFD work directory. The required fields are the wet or full <code>U</code> at iteration 180 (320 for Case A), the compressible dry <code>U</code> at 0.003 s, and the native wet flux and cell centers. Each case's VTK series must include both the internal grid and boundary patches. The exporter records the case metrics and streamline checks in <code>airflow.json</code> beside the self-contained HTML.</p>
+<pre><code class="language-bash">set -e
+work=/dev/shm/aos-cfd
+fields=$(mktemp -d)
+py=&quot;$HOME/venvs/cfd/bin/python&quot;
+for rate in 40 250 350 500; do
+    case &quot;$rate&quot; in
+        40) wet=&quot;$work/part-throttle/gas-40&quot;; time_index=180 ;;
+        250) wet=&quot;$work/v32-a&quot;; time_index=320 ;;
+        *) wet=&quot;$work/wet-track-$rate&quot;; time_index=180 ;;
+    esac
+    &quot;$py&quot; airflow_fields.py &quot;$work&quot; &quot;$rate&quot; &quot;$fields/final-$rate.json&quot;
+    &quot;$py&quot; post_filter_path.py &quot;$wet&quot; &quot;$time_index&quot; &quot;$fields/filter-$rate.json&quot;
+done
+&quot;$py&quot; export_airflow.py &quot;$fields&quot; &quot;$HOME/cfd/aos-separator/viewer-libs&quot; results/v32-airflow
+</code></pre>
+</main></html>
