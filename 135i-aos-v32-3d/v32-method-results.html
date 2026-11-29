@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v3.2 Case A at 250 L/min</title><style>*{box-sizing:border-box}body{background:#101c29;color:#e4eef6;font:16px/1.55 system-ui;margin:0}main{max-width:990px;margin:auto;padding:16px clamp(10px,3vw,32px) 60px}a{color:#8bddff}h1,h2{line-height:1.2}h2{margin-top:1.5em}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #3c5163}tr:nth-child(odd){background:#172a3b}code{overflow-wrap:anywhere}</style><main><h1>v3.2 Case A at 250 L/min</h1>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/v32-method-streamlines.html">Rotate the whole 250 L/min flow and show oil endpoints</a>. Select <strong>Front inlet</strong> and a drop diameter. The flow and oil endpoints in this viewer use the iteration-320 checkpoint.</p>
 <p>The original steady solution failed the 1% test in two successive 100-iteration windows. At iterations 420–520, sump minus trap ranged from <strong>155.0 to 162.8 Pa</strong>. The inlet-to-dry pressure drop ranged from <strong>13.14 to 13.49 kPa</strong>. Four of the eight funnel drains changed flow direction during that window. The steady solution alone cannot establish a reliable margin relative to the 150 Pa trigger or 183 Pa seal. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/steady-history.json">Native monitor samples</a></p>
 <p><img src="steady-monitors.png" alt="Pressure differential, inlet-to-outlet drop and eight individual drain flows over iterations 320 to 520" /></p>
 <p>The continuation starts on the existing v3.2 mesh at iteration 320. Every iteration records the signed face flux through each drain at Y = 72.2 mm, the volume-weighted static pressures inside the original sump and trap probes, and area-weighted port static pressures. Positive drain flow points up out of the sump. The test uses the full range divided by the absolute mean over 101 samples, covering 100 iteration intervals. All ten monitor ranges must be within 1% simultaneously.</p>
@@ -104,6 +105,57 @@
 </tbody>
 </table>
 <p>These are conditional release counts for the earlier frozen carrier field. Every wall sticks, the porous zone supplies gas resistance, and deposited oil stops at first contact. A wall contact can occur in the feed pipe. The distinction matters when estimating how much oil reaches the sump or returns to the engine.</p>
+<h2>How high the first wall contacts occur</h2>
+<p>The lower edge of the riser discharge is at Y = 78 mm. The underside of the funnel deck is at Y = 72 mm. The native endpoints show airborne oil reaching the upper part of this design in this checkpoint. A hit below 72 mm can be on a feed passage, riser or dry passage as well as a sump surface. First-contact height alone cannot distinguish those surfaces or trace the later wall film.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Drop (µm)</th>
+<th style="text-align:right">Wall below 72 mm</th>
+<th style="text-align:right">Wall from 72 to below 78 mm</th>
+<th style="text-align:right">Wall at 78 mm or above</th>
+<th style="text-align:right">Dry outlet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>The 250 L/min velocity field has 320.7 of 341.5 mL of the sampled sump below 1 m/s. Its volume-weighted median speed is 0.21 m/s. A sump streamline in the recirculation close-up travels 136 mm and returns to within 2 mm of its starting point. Dense seeding shows the neighboring flow reversal.</p>
 <h2>Physical time-step check</h2>
 <p>Two physical runs started from the same iteration-520 field. Over the first 0.5 ms, at ten matched times, halving the step from 50 to 25 µs changed the mean sump-minus-trap result from <strong>158.01 to 158.29 Pa</strong>. The largest paired difference was 6.23 Pa. The mean overall pressure drop changed from 13.44 to 13.65 kPa. The largest paired difference across any individual drain was 0.024 L/min. This short test measures start-up sensitivity. The longer sampling window is needed to estimate operating means. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/physical-stepcheck.json">Matched samples</a></p>
 <p>A diagnostic with a smaller particle step and a 0.01 µm control also reached walls in the native mesh. By 1.5 s, 34 of the 48 controls had recorded wall contact, five had exited and nine were still in native cells. The median age at first wall contact was 0.032 s for the 34 controls. The numerical transport and sticking rule strongly influence the fine-drop counts.</p>
