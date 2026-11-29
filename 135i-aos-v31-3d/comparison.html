@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>135i AOS · Case A comparison</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111c29;color:#e7eef2;font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:1020px;padding:24px clamp(14px,4vw,50px) 60px}h1,h2{line-height:1.18}h1{font-size:clamp(25px,5vw,42px)}h2{margin-top:1.7em;font-size:1.36rem;color:#b6e6f7}a{color:#8bd6f5}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #445161}th{background:#223748;color:#d2f2ff}tr:nth-child(even){background:#192736}code{overflow-wrap:anywhere;color:#bdeaca}p{max-width:80ch}table{font-size:.92rem}
+@media(max-width:630px){table{font-size:.8rem}td,th{padding:5px 4px}main{padding-top:12px}}
+</style></head><body><main><h1>135i LS3 AOS v3.1 at 250 L/min</h1>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v31-3d/flow.mp4">Watch the 24-second gas and oil animation</a> · <a href="https://mrblahhhh.github.io/135i-aos-v31-3d/?view=gas">Follow the gas in 3D</a> · <a href="https://mrblahhhh.github.io/135i-aos-v31-3d/?view=oil">Inlet oil impact</a> · <a href="https://mrblahhhh.github.io/135i-aos-v31-3d/?view=deck">Funnel drain map</a> · <a href="https://mrblahhhh.github.io/135i-aos-v31-3d/?view=vanes">Drops at the vanes</a></p>
+<p><strong>Keep the shortened inlet and the current seal-pot rim at Y = 50 mm.</strong> v3.1 sends the full inlet flow up the riser, reduces the final static drop by 0.98 kPa and keeps the trap differential below 183 Pa in all three saved solutions. Coarse oil still lands at the foot of the riser, roughly 41 mm below the funnel. The first priority for improving oil recovery is to establish where that deposited film goes.</p>
+<h2>Case A against the corrected v3</h2>
+<p>Both runs impose 250 L/min. Positive drain flow means gas blowing upward out of the sump. Speeds and pressures below are from the final saved solution unless a range is given.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right">Corrected v3</th>
+<th>v3.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boot leak and riser</td>
+<td style="text-align:right">9.50 L/min into sump, 240.52 up riser</td>
+<td>Boot opening closed. 250.01 L/min up riser. Eight-drain net +0.23 L/min is within the 0.29 L/min section imbalance.</td>
+</tr>
+<tr>
+<td>Individual drain gas flows, L/min</td>
+<td style="text-align:right">2° +4.81, 40° +4.54, 97.5° −0.31, 152.5° +0.45</td>
+<td>5° +1.72, 42° +1.30, 80° −1.12, 115° −3.46, 150° −3.14, 222° +4.72, 268° −1.12, 305° +1.33</td>
+</tr>
+<tr>
+<td>Gas above the collector</td>
+<td style="text-align:right">Flat deck 74.4% of area above 10 m/s, 95th percentile 28.5 m/s</td>
+<td>Funnel land 79.0% above 10 m/s, 95th percentile 27.9 m/s. Groove interiors 83.9%, 22.5 m/s.</td>
+</tr>
+<tr>
+<td>Speed normal to downstream media</td>
+<td style="text-align:right">Gate face mean 4.42 m/s, 83.1% above 2.8 m/s</td>
+<td>Cylindrical face mean 0.99 m/s, 0% above 2.8. Horizontal step mean 1.49 m/s, 7.8% above 2.8.</td>
+</tr>
+<tr>
+<td>Open vane throats</td>
+<td style="text-align:right">Twelve radial gates</td>
+<td>Twenty CAD throats, 3.127 mm minimum width. Mean normal speed 5.85 m/s, 95th percentile 8.46. Mean speed magnitude 5.94 m/s. The media re-entrainment screen applies upstream, on the media faces.</td>
+</tr>
+<tr>
+<td>Sump pressure minus trap-inlet pressure</td>
+<td style="text-align:right">127–149 Pa across three saved solutions</td>
+<td>110, 115 and 118 Pa at iterations 240, 280 and 320. Smallest observed margin to 183 Pa is 65 Pa.</td>
+</tr>
+<tr>
+<td>Standpipe, dry passage and outlet loss / whole-device total-pressure loss</td>
+<td style="text-align:right">6.69 / 8.62 kPa</td>
+<td>5.28 / 7.20 kPa. The downstream section still accounts for 73%.</td>
+</tr>
+<tr>
+<td>Inlet-to-outlet static drop / assumed available drop</td>
+<td style="text-align:right">14.47 / 13.79 kPa</td>
+<td>13.49 / 13.79 kPa. Final margin 0.30 kPa. Last nine monitor readings span 13.24–13.53 kPa.</td>
+</tr>
+<tr>
+<td>First impact of coarse spray</td>
+<td style="text-align:right">254/256 in lower boot</td>
+<td>253/256 in the same lower-boot region, one on the riser wall at Y = 46.4 mm, one in the inlet feed and one at the jet/outer ring. All 256 hit a wall upstream of the weir.</td>
+</tr>
+<tr>
+<td>Spin in the bell and at the pickup</td>
+<td style="text-align:right">No matched baseline sample</td>
+<td>Mean tangential speed +6.52 m/s at r = 20 mm across vane height, +5.26 m/s just above it and +23.38 m/s across the mouth. Positive follows the inlet jet. See local droplet releases below.</td>
+</tr>
+</tbody>
+</table>
+<p>The funnel samples are 1 mm vertically above the land and the nominal groove floor. The interpolated media-face fluxes are 115 and 102 L/min. Conservative solver face fluxes across the corresponding two stepped surfaces are 124.0 and 126.1 L/min. The 2.8 m/s area fractions are velocity samples. The throat statistics use 20 minimum-gap planes from the Fusion walls across the 9 mm vane height. The velocity integral on those planes is 198 L/min. Dividing the full supply by the CAD throat area gives 7.40 m/s and assumes the full supply crosses those rectangles. Gas can rise in the passages. A separate conservative radial cut near the vane exits carries 229 L/min across that height band.</p>
+<h2>Does the gas actually pass through the filter?</h2>
+<p>Yes, in the supplied closed-flap model. Removing all 106,103 porous cells disconnected the inlet from <strong>all 152 outlet faces</strong>, even when allowing flow in either direction through the remaining mesh. The net gas flow at the dry outlet was 249.97 L/min.</p>
+<p>The clamp has two real entry routes. At Y = 97.9 mm on the upstream side of the media, <strong>177.66 L/min net passed down through the retainer slots and 72.35 L/min inside the retainer’s inner rim</strong>. Outer-rim flow was zero. Both routes lead through media. The viewer lets you switch between them. The route counts on screen are illustrative. The native section fluxes quantify the split.</p>
+<p>The earlier preview shortened curved routes to roughly 200 points, which let some visible segments cross solid walls. The final viewer preserves the finite-volume face and cell waypoints. All 149 port-to-port routes passed the ordered part checks and all 188,390 displayed segments cleared the Fusion wall triangles at the viewer’s coordinate precision. The guided view follows seven at a time and labels each part. These are paths along signed solver face flux. The velocity streamlines are available separately and can end in recirculation.</p>
+<h2>Where oil can go</h2>
+<table>
+<thead>
+<tr>
+<th>Drop released just inside vane exits</th>
+<th style="text-align:right">Reached pickup mouth</th>
+<th>First surface touched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 µm, 48 releases</td>
+<td style="text-align:right">46</td>
+<td>2 pickup exterior</td>
+</tr>
+<tr>
+<td>2 µm, 48 releases</td>
+<td style="text-align:right">48</td>
+<td>None</td>
+</tr>
+<tr>
+<td>5 µm, 48 releases</td>
+<td style="text-align:right">48</td>
+<td>None</td>
+</tr>
+<tr>
+<td>10 µm, 48 releases</td>
+<td style="text-align:right">7</td>
+<td>37 bell roof, 4 bell side</td>
+</tr>
+<tr>
+<td>20 µm, 48 releases</td>
+<td style="text-align:right">0</td>
+<td>48 bell side</td>
+</tr>
+<tr>
+<td>100 µm, 48 releases</td>
+<td style="text-align:right">0</td>
+<td>22 vane, 17 bell side, 2 bell floor, 7 other wall</td>
+</tr>
+</tbody>
+</table>
+<p>These releases test what happens after a drop reaches the vane exits. The upstream media determines how much oil reaches that point. In the separate inlet-seeded mist screen, 1, 1, 0, 0 and 0 of 48 reached the dry outlet at 1, 2, 5, 10 and 20 µm. The unresolved counts were 30, 33, 24, 1 and 0. The near-zero-inertia control also left 35/48 unresolved. The run cannot give a reliable fine-oil efficiency or oil return rate on the car.</p>
+<h3>Design actions from the Astra review</h3>
+<ol>
+<li><strong>Measure recovery from the inlet turn before changing the can again.</strong> Feed a known oil mass at the existing inlet position and weigh boot hold-up, oil returned from the drain, and oil reaching the dry outlet. If oil stays in the boot, try a swept internal turn within the hose envelope or verify downhill drain-back through the feed after lift. Preserve the sealed riser wall.</li>
+<li><strong>Keep the Y = 50 mm pot rim for Case A.</strong> The proposed drop to Y = 41 mm would add head, but the current dry-field result already clears the 183 Pa limit. Measure the primed, wetted trap differential to check the margin with real media.</li>
+<li><strong>Inspect the 222° drain and the roof above the pickup.</strong> Gas blows up fastest at 222°. All four upward drains together carry 9.06 L/min, while 8.84 L/min flows down through the other four. A sheltered collector at the exposed drains is worth testing if wet oil is stripped there. The 10 µm vane releases often hit the roof above the upward-facing pickup. Give oil deposited there a slope away from the mouth and toward the collector if a wet test shows it dripping into the outlet.</li>
+<li><strong>Keep the bellmouth and investigate the downstream restriction.</strong> The 9 mm bore, square turn and −6 fitting remain the largest identified loss group. Evaluate their combined restriction with the actual valve before committing to a larger passage. The modeled 0.30 kPa static margin is small.</li>
+</ol>
+<h2>Run and limits</h2>
+<p>The Fusion gas export is commit <code>00b42b0</code>. Its single watertight volume measures 931.77 mL. The gas mesh has one connected region, 1,417,294 cells and 931.13 mL of gas volume. The porous zone occupies 69.60 mL against 70.16 mL in CAD. The mesh has positive cell volumes and passes the non-orthogonality and determinant checks. Extended checks flag 53 highly skewed faces and concave cells. This is a single-mesh design screen.</p>
+<p>The ten inlet, outlet, turbulence, porous and numerical input files match the v3 baseline byte for byte. OpenFOAM v2412 used steady incompressible SST, 320 iterations, gas density 1.24 kg/m³ and kinematic viscosity 1.73×10⁻⁵ m²/s at the 90 °C, 4 psig reference. The available 13.79 kPa assumes a 2 psig relief. Peak speed in the dry fitting was 126.5 m/s, about Mach 0.33. The peak in the separation chamber was 49.9 m/s. The dry pressure margin is small relative to modeling uncertainty.</p>
+<p>The wet screen uses the same nominal 1 g/s coarse input, 10–500 µm distribution, oil density of 830 kg/m³, 256 coarse samples and 48 per fine size. The model stops droplets at their first CAD-wall contact. The v3.1 case has a closed flap. Film transport, re-entrainment, wetted-media behavior and liquid exiting the rear fitting need separate evidence. Matt’s reported ½ US quart per 20 minutes measures total track loss. The <a href="https://mrblahhhh.github.io/135i-aos-v3-3d/?view=drain">v3 baseline gravity animation</a> uses a different, open-flap geometry and equal external reservoir pressures.</p>
+<p><a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/gas.json">Gas and pressure stations</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/deck.json">Signed drains and seal pressure</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/features.json">Media, funnel and vane releases</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/throats.json">CAD throat speeds</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/filter-path.json">Retainer split and filter connectivity</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/oil.json">Inlet oil tracking</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/display-audit.json">Display path audit</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/recut-a/AOS-v3-design-review.md">Corrected v3 baseline</a></p>
+</main></body></html>
