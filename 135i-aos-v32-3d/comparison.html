@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>135i AOS v3.2 versus v3.1 · Case A</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111c29;color:#e7eef2;font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:1020px;padding:24px clamp(14px,4vw,50px) 60px}h1,h2{line-height:1.18}h1{font-size:clamp(25px,5vw,42px)}h2{margin-top:1.7em;font-size:1.36rem;color:#b6e6f7}a{color:#8bd6f5}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #445161}th{background:#223748;color:#d2f2ff}tr:nth-child(even){background:#192736}code{overflow-wrap:anywhere;color:#bdeaca}p{max-width:80ch}img{max-width:100%;height:auto}table{font-size:.92rem}pre{overflow-x:auto}.table-scroll{overflow-x:auto;max-width:100%}th,td{overflow-wrap:break-word}
+@media(max-width:630px){table{font-size:.8rem}td,th{padding:5px 4px}main{padding-top:12px}}
+</style></head><body><main><h1>135i LS3 oil separator · v3.2 versus v3.1 at 250 L/min</h1>
+<p><a href="https://mrblahhhh.github.io/135i-aos-v32-3d/?view=gas">Follow the gas in 3D</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/?view=oil">First oil impacts</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/?view=slot">Jet section</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/?view=deck">Funnel drain map</a> · <a href="https://mrblahhhh.github.io/135i-aos-v32-3d/flow.mp4">Play the 24-second movie</a></p>
+<p><strong>The hood shelters the gutter. Oil recovery from the inlet turn is still the deciding question.</strong> Mean gas speed at the drains fell from 8.53 to 4.15 m/s in the matched gutter volume. Of 256 coarse oil tracks, 254 first hit the lower turn and none reached the jet slot airborne. Sump minus trap inlet climbed to 149.0 Pa, just 1.0 Pa below the design review trigger. Astra recommends v3.2 for a measured wet bench test, with v3.1 retained as the tested reference.</p>
+<h2>Case A against tested v3.1</h2>
+<p>Both cases use 250 L/min at the same gas reference of 90 °C and 4 psig. v3.2 is the Fusion design at <code>4b21448</code>. The tested v3.1 reference is <code>00b42b0</code>. Values are from the final field unless iterations are listed. P95 is the 95th percentile.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>v3.1 · tested reference</th>
+<th>v3.2 · in design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First contact of coarse inlet oil</td>
+<td>253/256 lower-turn contacts. 1 reached the 78 mm slot-lip elevation while airborne.</td>
+<td>254/256 lower-turn contacts. 0 reached the 78 mm slot-lip elevation while airborne.</td>
+</tr>
+<tr>
+<td>Gas exchanged through eight drain slots, L/min</td>
+<td>9.06 up / 8.84 down</td>
+<td>8.76 up / 8.77 down</td>
+</tr>
+<tr>
+<td>Funnel land / grooves, area above 10 m/s</td>
+<td>79.0% / 83.9%</td>
+<td>65.5% / 77.3%</td>
+</tr>
+<tr>
+<td>Same gutter volume, gas speed in m/s</td>
+<td>8.53 mean, 13.93 P95, 38.7% above 10 m/s</td>
+<td>4.15 mean, 10.29 P95, 5.5% above 10 m/s</td>
+</tr>
+<tr>
+<td>Sump minus trap inlet at iterations 240, 280, 320, Pa</td>
+<td>109.6, 115.4, 117.9</td>
+<td>136.3, 144.6, 149.0</td>
+</tr>
+<tr>
+<td>Inlet-to-outlet static drop / available, kPa</td>
+<td>13.49 / 13.79</td>
+<td>13.34 / 13.79</td>
+</tr>
+<tr>
+<td>Mean media side / media step / vane throat / tangential at r = 20 mm, m/s</td>
+<td>0.99 / 1.49 / 5.85 / +6.52</td>
+<td>0.99 / 1.49 / 5.85 / +6.52</td>
+</tr>
+<tr>
+<td>Jet-slot forward velocity, m/s, and reversed area</td>
+<td>25.66 mean / 35.60 P95, 7.2% in reverse</td>
+<td>25.66 mean / 35.35 P95, 6.9% in reverse</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where the oil first hits</h2>
+<p>232 of the 254 lower-turn contacts landed directly on the 16 mm curved sweep. Their median location was Y = 30.5 mm and radius 54.2 mm from the can axis. The middle 80% hit between Y = 25.4 and 36.2 mm. The angle of impact relative to the local surface was 53.5° at the median, with a middle 80% range of 32.8–69.8°. Zero is grazing and 90° is head-on. The v3.1 lower turn had a median of 74.8° at Y = 31.2 mm.</p>
+<p>Across all lower-turn hits, the median incidence fell from 74.8° to 52.5° while the median height changed only from 31.2 to 31.0 mm. Twenty-two v3.2 drops hit adjacent lower-turn walls. One 11.2 µm drop reached the riser sidewall at Y = 48.8 mm and one 108.4 µm drop struck the inlet feed. Three crossed Y = 40 mm airborne and none crossed Y = 50 mm. In v3.1 one drop reached the upper jet. All 256 v3.2 tracks ended upstream of the weir.</p>
+<p>At 0.5 mm above those sweep contacts, gas pointed uphill at 97.0% of 232 valid locations. The median uphill component was 6.6 m/s. The slot lip is 47.5 mm above the median impact. This measures the gas beside the oil. How much deposited liquid climbs that distance, drains back to the inlet on lift, or reaches the sump remains open. The 1 g/s nominal oil load and 830 kg/m³ oil density match v3.1. Each of the 256 coarse tracks stops at its first surface contact. These counts give neither a returned-oil rate nor a recovered fraction of Matt’s reported track loss.</p>
+<h2>What the hood does at the eight drains</h2>
+<p>Positive flow goes up from the sump. Negative flow goes down into it. Mouth speed is the area-weighted mean gas speed 1 mm above the nominal deck surface over each opening.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">Slot</th>
+<th style="text-align:right">v3.1 gas, L/min</th>
+<th style="text-align:right">v3.2 gas, L/min</th>
+<th style="text-align:right">v3.2 range across last three fields</th>
+<th style="text-align:right">Mouth speed, v3.1 → v3.2, m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5°</td>
+<td style="text-align:right">+1.72</td>
+<td style="text-align:right">+2.08</td>
+<td style="text-align:right">+2.08 to +3.64</td>
+<td style="text-align:right">9.16 → 7.05</td>
+</tr>
+<tr>
+<td style="text-align:right">42°</td>
+<td style="text-align:right">+1.30</td>
+<td style="text-align:right">+0.32</td>
+<td style="text-align:right">−0.46 to +0.32</td>
+<td style="text-align:right">7.59 → 4.07</td>
+</tr>
+<tr>
+<td style="text-align:right">80°</td>
+<td style="text-align:right">−1.12</td>
+<td style="text-align:right">−0.57</td>
+<td style="text-align:right">−2.15 to −0.57</td>
+<td style="text-align:right">10.26 → 4.06</td>
+</tr>
+<tr>
+<td style="text-align:right">115°</td>
+<td style="text-align:right">−3.46</td>
+<td style="text-align:right">−2.82</td>
+<td style="text-align:right">−2.82 to −2.03</td>
+<td style="text-align:right">10.10 → 6.95</td>
+</tr>
+<tr>
+<td style="text-align:right">150°</td>
+<td style="text-align:right">−3.14</td>
+<td style="text-align:right">−5.37</td>
+<td style="text-align:right">−5.37 to −4.86</td>
+<td style="text-align:right">8.28 → 5.32</td>
+</tr>
+<tr>
+<td style="text-align:right">222°</td>
+<td style="text-align:right">+4.72</td>
+<td style="text-align:right">+5.35</td>
+<td style="text-align:right">+5.35 to +5.74</td>
+<td style="text-align:right">6.28 → 7.32</td>
+</tr>
+<tr>
+<td style="text-align:right">268°</td>
+<td style="text-align:right">−1.12</td>
+<td style="text-align:right">+0.05</td>
+<td style="text-align:right">−1.55 to +0.63</td>
+<td style="text-align:right">10.75 → 5.48</td>
+</tr>
+<tr>
+<td style="text-align:right">305°</td>
+<td style="text-align:right">+1.33</td>
+<td style="text-align:right">+0.97</td>
+<td style="text-align:right">+0.59 to +1.93</td>
+<td style="text-align:right">10.83 → 6.43</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hood cut the volume-weighted fraction of the gutter above 10 m/s from 38.7% to 5.5%. Seven of the eight drain mouths had slower gas. The exception is <strong>222°</strong>, just downstream of the jet. It blew upward in all three late fields, and mean mouth speed rose from 6.28 to 7.32 m/s. The expected downward gas flow at that pocket did not materialize. The <strong>150°</strong> drain had the strongest downward flow. Around 8.7 L/min still recirculates each way through the eight slots, so shelter and direction of flow have to be assessed separately.</p>
+<p>Outside the hood lip at r ≥ 51.5 mm, the exposed areas above 10 m/s were 88.0% / 84.2% for v3.1 land / grooves and 78.8% / 79.9% for v3.2. The gutter comparison samples identical coordinates at three heights within the new hood envelope, excluding its ends and the fence footprints in both versions. Different pressures around the eight slots can drive gas up one and down another even when their signed sum is nearly zero.</p>
+<h2>Sump pressure and the seal pot</h2>
+<p>The final differential rose from 117.9 to <strong>149.0 Pa</strong>. The v3.2 series increased from 136.3 through 144.6 to 149.0 Pa over the last 80 iterations. The continuing rise makes the final value a poor upper bound. The final field sits only 1.0 Pa below Matt’s 150 Pa review trigger and 34.0 Pa below the nominal seal head, about 4.2 mm of oil at the modeled density. Keep the Y = 41 mm rim option on the table. A pressure measurement across a primed trap with hot oil and wetted packing would decide whether the extra head is needed. The current Y = 50 mm rim was used throughout. The proposed Y = 41 mm rim would raise the design allowance to about 250 Pa.</p>
+<p>At a common zero outlet pressure, final bulk sump pressure fell from 12,224 to 12,166 Pa and the computed trap entrance fell further, from 12,106 to 12,017 Pa. That larger drop at the trap accounts for the higher differential. Assigning it to a particular pocket would need another geometry comparison.</p>
+<p>Sump pressure is volume-averaged in the bulk sump, and trap-inlet pressure just above the tube entrance. Both versions use the same regions. The nominal 183 Pa capacity assumes a primed 22 mm oil head. The calculation has a solid representation of the sealed trap. It measures the gas load across it. It cannot show a liquid seal breaking. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/pressure-history.json">Every saved pressure and drain measurement</a></p>
+<p>The v3.2 inlet-to-outlet static drop ranged from 13.11 to 13.45 kPa over the last nine port readings, compared with 13.24–13.53 kPa in v3.1. The available 13.79 kPa assumes 4 psig at the source and 2 psig at relief. The downstream standpipe, passage and fitting account for 5.26 kPa of 7.12 kPa total-pressure loss in v3.2. Static and total pressure use different definitions.</p>
+<h2>How the curved roof feeds the slot</h2>
+<p>The curved roof substantially reduced local backflow along the ceiling. At the lip, both versions still show a narrow band of reverse flow along the bottom of the slot, directly above Y = 78 mm. The upper two thirds carry faster gas. The roof improved the approach flow and left the slot profile broadly similar.</p>
+<p>Across the 12 × 13 mm opening at 200.5°, lower / middle / upper third mean forward speeds were 18.0 / 30.1 / 29.3 m/s in v3.1 and 18.5 / 29.0 / 29.9 m/s in v3.2. The coefficient of variation was 0.44 and 0.43, respectively. Native face flux measured 7.34 and 7.22 L/min of local reverse flow, with 250.01 and 250.00 L/min net forward. Gas moving back from the slot faster than 0.5 m/s covered 19.7% of the baseline roof probes and 2.0% of the new roof probes 0.5 mm off the surface. At 1.0 mm the corresponding fractions were 19.5% and 1.5%. These are steady, near-wall velocity samples.</p>
+<p><img src="jet-slot-profile.png" alt="Matched jet sections in v3.1 and v3.2 showing gas velocity toward the wet ring. Purple indicates reverse flow." /></p>
+<h2>Does the path still go through the filter?</h2>
+<p>The final v3.2 field carried 250.00 L/min up the riser and 249.96 L/min out of the dry port. On the inlet side of the filter, 175.80 L/min net passed through the retainer slots and 74.17 L/min inside the inner rim. Removing the 118,024 porous cells left 0 of 152 outlet faces reachable from the inlet, even allowing travel against the flow. All 149 displayed port-to-port routes follow native signed face flux through the labeled parts. All 192,522 rendered segments cleared the supplied CAD wall triangles. Counts of representative routes are illustrative. The face fluxes give the volumetric split.</p>
+<h2>Design review</h2>
+<p>Astra reviewed the final gas, droplet and drain fields. Its recommendation is to retain the hood and curved roof for the next wet bench test and keep v3.1 as the tested reference.</p>
+<ol>
+<li>Feed a known mass of hot oil at the existing wet inlet. Weigh oil held in the lower turn, collected in the sump, returned through the inlet after shutdown, and carried out of the dry port. This tests whether oil can climb from the sweep to the slot at 250 L/min.</li>
+<li>Watch the 222° pocket during the wet test. Its stronger upward gas opposes oil entering that drain. A local change to its fence or shielding is worth testing if oil is visibly stripped or held up there. A fluorescent tracer at this pocket would distinguish film arriving there from oil reaching the sump through another slot.</li>
+<li>Measure pressure across the primed trap with wetted packing. The 34 Pa modeled reserve and late upward trend justify retaining the deeper-pot option. The existing dry-side dimensions already repeat the v3.1 media, throat and spin measurements closely.</li>
+</ol>
+<h2>Numerical checks and limits</h2>
+<p>All ten physics and numerical input files have identical SHA-256 hashes in the two native cases. OpenFOAM v2412 used 320 steady SIMPLE iterations, incompressible SST turbulence, gas density 1.24 kg/m³ and kinematic viscosity 1.73 × 10⁻⁵ m²/s. The CAD is one closed, consistently wound gas volume of 921.98 mL. The v3.2 mesh contains 1,630,451 cells in one connected region, compared with 1,417,294 cells in v3.1. It holds 921.26 mL of gas and 69.60 mL of porous media. The v3.2 mesh targets 0.5 mm around the hood and sweep and 0.25 mm at the fences and slots. The exported CAD is unchanged.</p>
+<p>All cell volumes are positive. The extended mesh check flagged 71 highly skew faces, 58,859 face-plane concave cells and one low-determinant cell at r = 64.9 mm, Y = 71.7 mm, outside the hood. It also reported two duplicate faces. This is a single-mesh comparison. Peak local gas speed was 125.3 m/s in the dry passage and 49.4 m/s in the separation chamber. The high-speed dry restriction and solver variation limit the precision of small pressure differences.</p>
+<p>Both cases have a closed rear flap, dry porous media and one-way droplet tracking. Film breakup, wet packing, re-entrainment, track acceleration and the rear-hose pressure are outside this run. The separate older, fixed-open-flap gravity example used 300 mL and equal end pressures. <a href="https://mrblahhhh.github.io/135i-aos-v3-3d/?view=drain">Older v3 gravity-return viewer</a></p>
+<p><a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/input-sha256.json">Ten input hashes</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/wet.json">Wet-side probes and first impacts</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/v31-matched-wet.json">Matched v3.1 probes</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/gas.json">Gas and pressure stations</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/deck.json">Signed drains</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/features.json">Media, funnel and vanes</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/throats.json">Vane throats</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/oil.json">Droplet tracking</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/filter-path.json">Filter connectivity</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-a/display-audit.json">3D route audit</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v31-a/README.md">Archived v3.1 comparison</a></p>
+</main></body></html>
