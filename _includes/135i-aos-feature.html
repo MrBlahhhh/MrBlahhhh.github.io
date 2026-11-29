@@ -19,6 +19,7 @@
 .aos .stat b{display:block;font-size:32px;line-height:1;color:var(--accent-hi)}
 .aos .stat span{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .aos h2{font-size:clamp(26px,3.6vw,36px);margin:44px 0 6px;color:var(--ink);border:0}
+.aos h3{font-size:22px;line-height:1.15;margin:28px 0 8px;color:var(--accent-hi)}
 .aos p{margin:0 0 12px}
 .aos .lead{font-size:18px;color:var(--mute);margin:0 0 16px;max-width:68ch}
 .aos ul.tight{margin:0 0 14px;padding-left:20px}
@@ -37,6 +38,8 @@
 .aos th{color:var(--ink);font-weight:700}
 .aos td b{color:var(--ink)}
 .aos tr:last-child td{border-bottom:0}
+.aos table.mist td:first-child{white-space:nowrap}
+@media (max-width:560px){.aos table{min-width:0;font-size:14px}.aos th,.aos td{padding:8px 8px}}
 .aos .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
 .aos ol.src{margin:0 0 6px;padding-left:20px;color:var(--mute);font-size:15px}
 .aos ol.src li{margin:8px 0}
@@ -47,16 +50,16 @@
 <div class="hero">
   <span class="k">BMW E82 135i · LS swap · printed air/oil separator · CFD</span>
   <h1>A catch can that passed oil, and the one I'm replacing it with</h1>
-  <p class="sub">The printed air/oil separator on my LS-swapped 135i loses about half a quart of oil in a 20-minute session. I put it through CFD to find out why, then redesigned it. This is the new one and its first airflow run. It isn't printed yet.</p>
+  <p class="sub">The printed air/oil separator on my LS-swapped 135i loses about half a quart of oil in a 20-minute session. I put it through CFD to find out why, then redesigned it. This is the new one, with its airflow and oil mist runs at full and part throttle. It isn't printed yet.</p>
   <div class="stats">
     <div class="stat"><b>200</b><span>of every 250 L/min came up the old can's drain line</span></div>
     <div class="stat"><b>2.4</b><span>kPa across the new can at 250 L/min. The version before it: 13.3</span></div>
-    <div class="stat"><b>16</b><span>m/s jet at part throttle, by hand. About 5 without the gate</span></div>
+    <div class="stat"><b>15</b><span>m/s through the gate's gap at part throttle. About 4 with no gate</span></div>
   </div>
 </div>
 
-<div class="viewer"><iframe src="/135i-aos-v32-3d/v33-first-streamlines.html" title="Airflow through the new air/oil separator in 3D" loading="eager" allowfullscreen></iframe></div>
-<p class="cap">The new can at 250 L/min (8.8 CFM) of blow-by. Drag to orbit, scroll or pinch to zoom. The buttons jump to the wet chamber, the bell and the slow corners. Air comes in from the valve cover on the left, goes up into the top of the can, down through the filter and out through the pipe in the middle. <a href="/135i-aos-v32-3d/v33-first-streamlines.html">Open the 3D view full screen</a>.</p>
+<div class="viewer"><iframe src="/135i-aos-v32-3d/v33-oil-streamlines.html" title="Airflow and oil mist through the new air/oil separator in 3D" loading="eager" allowfullscreen></iframe></div>
+<p class="cap">The new can at 250 L/min (8.8 CFM) of blow-by, gate open. Drag to orbit, scroll or pinch to zoom. Air comes in from the valve cover on the left, goes up into the top of the can, down through the filter and out through the pipe in the middle. To follow oil mist through it, set <b>Oil release</b> to Front inlet under the picture, pick a drop size and tick <b>Play oil flight paths</b>. <a href="/135i-aos-v32-3d/v33-oil-streamlines.html">Open it full screen</a> · <a href="/135i-aos-v32-3d/v33-closed-streamlines.html">the same can at part throttle</a> · <a href="/135i-aos-v32-3d/v33-oil-streamlines.mp4">watch it as a film</a>.</p>
 
 <h2 id="old">Why the old one passed oil</h2>
 <p class="lead">The can on the car has two lines to the valve cover: one that brings the blow-by in, and one that lets the caught oil drain back. That second line is the problem.</p>
@@ -72,32 +75,75 @@
 <ul class="tight">
   <li><b>A flap on the drain.</b> It hangs open so oil can run back to the engine. Gas trying to come up the drain line lifts it shut. Caught oil waits in the sump until the flow drops.</li>
   <li><b>A jet aimed at a pad.</b> The air comes up one side of the can and out of a slot, square into a small pad of polyester batting. Fine oil mist can't make the turn and sticks in the fibres. Published tests of this idea caught 74% of a 1.2 micron oil mist with a pad on the plate, against 26% with a bare plate, at the same pressure drop.</li>
-  <li><b>A gate on the jet.</b> A jet sized for full throttle is too slow to work at part throttle, where there's much less blow-by. So a small printed gate hangs over the slot, held shut by its own weight, about a gram. A 44 mm² gap stays open under it. When the pressure across it reaches about 155 Pa it lifts, up to 156 mm² fully open.</li>
+  <li><b>A gate on the jet.</b> A jet sized for full throttle is too slow to work at part throttle, where there's much less blow-by. So a small printed gate hangs over the slot, held shut by its own weight, about a gram. A 44 mm² gap stays open under it. As the flow rises the pressure lifts it, up to 156 mm² fully open.</li>
   <li><b>A stainless filter and a spin.</b> After the pad the air goes down through a ring of stainless scouring pad, which catches the bigger drops the pad lets go. Curved vanes then spin it into a bell before it leaves.</li>
   <li><b>A bigger way out.</b> The clean side is 15 mm all the way, with a proper bend and a -12 port. The version before this one had a 9 mm pipe and a -6 port, and that's where most of its pressure went.</li>
 </ul>
 <figure><img src="/assets/images/135i-aos/gate-and-pad.jpg" width="1500" height="1059" alt="Close render looking down into the can with the lid off: a purple gate hinged on top of the inlet riser, and a yellow pad held in a red box a short distance in front of it" loading="lazy"><figcaption>Lid off, looking down at the jet. The gate is purple and hangs from a 2 mm steel pin. The pad is yellow, in its box on the insert. The jet crosses the gap between them.</figcaption></figure>
 <figure class="narrow"><img src="/assets/images/135i-aos/lid-off.jpg" width="780" height="780" alt="Render of the whole can from above with the lid off: the blue retainer ring over the filter in the middle, the gate and pad at the top edge, the clean-side port at the lower right" loading="lazy"><figcaption>The whole can with the lid off. The blue ring holds the filter down. The gate and pad are at the top edge.</figcaption></figure>
 
-<h2 id="results">What the first run shows</h2>
-<p class="lead">One run so far: 250 L/min with the gate fully open, on a coarse mesh. The version before this one had the same layout without the pad, the gate or the bigger clean side.</p>
+<h2 id="results">What the runs show</h2>
+<p class="lead">Two cases: full throttle at 250 L/min (8.8 CFM) with the gate held fully open, and part throttle at 40 L/min (1.4 CFM) with it shut. Oil mist was then tracked through both. "The version before" had the same layout without the pad, the gate or the bigger clean side.</p>
+
+<h3>Pressure</h3>
 <div class="tbl"><table>
   <tr><th></th><th>Version before</th><th>This one</th></tr>
   <tr><td>Pressure across the can at 250 L/min</td><td>13.3 kPa (1.9 psi)</td><td><b>2.4 kPa (0.34 psi)</b></td></tr>
-  <tr><td>Pressure across the filter drain's oil seal, which holds 183 Pa</td><td>155 to 175 Pa</td><td><b>65 Pa</b></td></tr>
+  <tr><td>Pressure across the filter drain's oil seal, which holds 183 Pa</td><td>155 to 175 Pa</td><td><b>65 to 68 Pa</b></td></tr>
 </table></div>
 <ul class="tight">
-  <li><b>The can adds about a third of a psi to the crankcase</b> at 250 L/min, where the last version added almost two.</li>
+  <li><b>The can adds about a third of a psi to the crankcase</b> at 250 L/min with the gate fully open. The last version added almost two.</li>
+  <li><b>Where the 2.4 kPa goes:</b> about 1.3 getting the air in, up and through the jet, 0.2 through the filter and vanes, and 0.9 down the clean pipe and out of the port.</li>
   <li><b>The oil seal has room now.</b> Oil caught by the filter drains through a small trap that gas could blow back through if the pressure across it got to 183 Pa. The last version ran right up against that.</li>
+  <li><b>A finer mesh agrees.</b> Refining it round the gate and the pad moved the two numbers in the table by 2% and 6%.</li>
 </ul>
-<p class="note">The jet speeds are hand calculations, not from this run: about 16 m/s from 33 L/min up to about 120 L/min with the gate floating, then rising to about 33 m/s at 250. Without the gate the same slot gives about 5 m/s at 40 L/min.</p>
 
-<h2 id="limits">What it doesn't show yet</h2>
+<h3>The jet and the pad</h3>
 <ul class="tight">
-  <li><b>No oil.</b> This run is air only. How much mist the pad and the filter catch hasn't been simulated.</li>
-  <li><b>The mesh is coarse</b> and the numbers were still moving a little when the run stopped. Treat them as a first look.</li>
-  <li><b>The gate is untested.</b> Its 155 Pa comes from its weight and its shape on paper. It needs a printed one on a pressure gauge.</li>
-  <li><b>Part throttle hasn't been run</b> for this version, with the gate shut.</li>
+  <li><b>At full throttle the air reaches the face of the pad at 16 m/s</b> on average, and about 29 m/s in the fastest part of the jet.</li>
+  <li><b>105 of the 250 L/min goes through the pad.</b> The rest turns away over the top and round the side. The idea is that the oil drops can't make that turn.</li>
+  <li><b>At part throttle the gate keeps the jet fast.</b> 40 L/min through the 44 mm² gap is 15 m/s. Through the whole slot it would be about 4. Both are flow divided by area.</li>
+</ul>
+
+<h3>Oil mist</h3>
+<p>48 drops of each size were released at the inlet and followed until they stuck to a wall or left through the clean side. The table is how many of the 48 got out.</p>
+<figure><img src="/assets/images/135i-aos/oil-mist-1um.jpg" width="1184" height="624" alt="The 3D airflow view with the paths of one-micron oil drops drawn on it: pink squares scattered through the inlet pipe and the top of the can, a few dark green ones near the middle" loading="lazy"><figcaption>One-micron drops at full throttle. A pink square is where a drop stuck to a wall. The dark green ones got out through the clean side.</figcaption></figure>
+<div class="tbl"><table class="mist">
+  <tr><th>Drop size</th><th>Version before, full throttle</th><th>This one, full throttle</th><th>This one, part throttle</th></tr>
+  <tr><td>1 micron</td><td>7</td><td><b>5</b> (11)</td><td><b>5</b> (6)</td></tr>
+  <tr><td>2 micron</td><td>3</td><td><b>3</b> (4)</td><td><b>4</b> (6)</td></tr>
+  <tr><td>5 micron</td><td>0</td><td><b>0</b> (1)</td><td><b>1</b> (4)</td></tr>
+  <tr><td>10 micron</td><td>0</td><td><b>0</b> (0)</td><td><b>0</b> (2)</td></tr>
+  <tr><td>20 micron</td><td>0</td><td><b>0</b> (0)</td><td><b>0</b> (0)</td></tr>
+</table></div>
+<p class="cap">In brackets: the count if the pad caught nothing. The pad's own catch comes from a fibre capture model with 15 micron fibres filling 1.5% of the pad, and is rounded to whole drops.</p>
+<ul class="tight">
+  <li><b>Big drops don't get out.</b> Nothing of 10 micron or more reached the clean side at full throttle, in this version or the one before.</li>
+  <li><b>On the finest mist it's a tie.</b> 5 of 48 against 7 at one micron, 3 against 3 at two. With 48 drops a size that isn't a difference.</li>
+  <li><b>What gets out goes round the pad.</b> At full throttle only 10 of the 48 one-micron drops went into the pad, and the model has it catching nearly all of those. The 5 that got out never went into it.</li>
+  <li><b>Part throttle lets more of the mid-size drops through</b>, and the slower jet catches less of the finest mist: 5 of the 12 one-micron drops that went into the pad. There's no run of this can at part throttle without a gate, so these runs don't show what the gate is worth.</li>
+</ul>
+
+<h3>The gate</h3>
+<ul class="tight">
+  <li><b>At part throttle it stays shut</b>, which is what it's for. The pressure across it is 226 Pa, and the lifting force on it works out at 60 to 85% of what its weight takes. My hand calculation had it lifting at 155 Pa, so it'll lift later than I worked out.</li>
+  <li><b>At full throttle it isn't settled.</b> The run holds it fully open. The force on it in that position changes with the mesh and with how it's measured, and most of the estimates say the flow would pull it back toward shut. If it floats part shut, the pressure across the can will be more than 2.4 kPa and the jet faster. A printed gate on a bench will answer it.</li>
+</ul>
+
+<h3>The drains</h3>
+<ul class="tight">
+  <li><b>Gas goes down the drain under the pad</b>, at 6.5 L/min. That's the way the caught oil needs to go. In the version before, gas came up through that drain.</li>
+  <li><b>About 8 L/min loops through the sump:</b> down three of the eight drains in the deck and back up the other five. Mist can't fall against that. Whether a film of oil can drain against it isn't known, because these runs have no liquid oil in them.</li>
+</ul>
+
+<h2 id="limits">What they don't show</h2>
+<ul class="tight">
+  <li><b>Oil stops at the first wall.</b> Every wall is treated as sticky, and a drop that touches one counts as caught. Real oil runs along walls as a film and can be blown off again. That isn't modelled, and neither is how much oil makes it down to the sump.</li>
+  <li><b>The filter catches nothing in the model.</b> It's only a resistance to the air. Whatever the stainless pad catches is on top of these counts.</li>
+  <li><b>48 drops a size is a small sample</b>, and the counts for the finest drops move with the tracking settings.</li>
+  <li><b>The runs hadn't fully settled.</b> The readings were still moving by a few percent when they stopped.</li>
+  <li><b>The gate is fixed in each run</b>, shut at 40 L/min and fully open at 250. Where it floats in between isn't simulated, and it hasn't been on a bench.</li>
+  <li><b>The pad and filter resistances are estimates.</b> The stainless pad's depends on how tightly it's packed.</li>
   <li><b>Nothing is printed.</b> No part of the new can has been on the car.</li>
 </ul>
 

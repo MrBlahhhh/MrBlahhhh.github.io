@@ -5,7 +5,7 @@ categories: car tech
 tags: [bmw, 135i, e82, ls-swap, air-oil-separator, catch-can, crankcase-ventilation, cfd, openfoam, 3d-printing, fusion-360, track]
 cover: /assets/images/135i-aos/airflow-v33.jpg
 lightbox: true
-excerpt: "My printed catch can loses about half a quart of oil a session. CFD showed most of the blow-by was coming up its drain line. This is the redesign and its first airflow run, in 3D: a jet into a fibre pad, a gate that keeps the jet fast at part throttle, and a much bigger clean side."
+excerpt: "My printed catch can loses about half a quart of oil a session. CFD showed most of the blow-by was coming up its drain line. This is the redesign with its airflow and oil mist runs, in 3D: a jet into a fibre pad, a gate that keeps the jet fast at part throttle, and a much bigger clean side."
 article_header:
   type: overlay
   theme: dark
