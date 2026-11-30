@@ -61,6 +61,7 @@ permalink: date
 
 exclude:
   - README.md
+  - tools
 
 defaults:
   - scope:

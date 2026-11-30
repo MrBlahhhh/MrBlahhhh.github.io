@@ -285,7 +285,7 @@
 <p>The earlier step-size test on the same v3.2 checkpoint changed 11 of 48 individual one-micron wall/outlet fates, although total exits differed by only one. Treat small changes in fine-mist exit counts as tracking-sensitive.</p>
 <h2>Short time-step comparison</h2>
 <p>From identical initial fields, the first 0.5 ms gave 158.01 / 158.29 Pa for sump minus trap at 50 / 25 µs. The overall drop gave 13.44 / 13.65 kPa. The initial test does not bound time-step error across the full sampling interval.</p>
-<p><a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/README.md">Initial droplet and steady-solver comparison</a></p>
+
 <h2>Gas time resolution</h2>
 <p>At 0.020 s, the volume-weighted Courant number was 0.44. Its maximum of 75.6 occurred at the dry fitting. 0.8% of mesh cells exceeded 10. The short, rapid outlet pressure swings are sensitive to temporal resolution.</p>
 <p>The same physical checkpoint at 0.020 s was advanced for another 0.8 ms at 25 µs with three pressure–velocity outer corrections. The base case used 50 µs and one outer correction. Means at 16 common sample times are below.</p>
