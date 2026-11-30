@@ -165,23 +165,4 @@
 <p>At physical time 0.020 s, the gas Courant number averaged 0.44 by volume and peaked at 75.6 near the dry outlet. 0.8% of cells exceeded 10. The instantaneous front-to-dry pressure alternates between adjacent solver steps. A developed-field comparison below tests the effect on the mean. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/courant-sample.json">Native face-flux Courant distribution</a></p>
 <p>Starting both runs from the same developed field at 20 ms gave 16 matched samples over the next 0.8 ms. Halving the gas time step to 25 µs and increasing the outer pressure–velocity corrections from one to three changed the <strong>mean sump-minus-trap differential from 174.91 to 175.13 Pa</strong>. The mean front-to-dry drop changed from <strong>13.19 to 13.28 kPa</strong>, but its instantaneous range narrowed from <strong>11.92–14.71 to 13.20–13.39 kPa</strong>. When all 32 refined samples enter the time average, front-to-dry pressure is 13.18 kPa, versus 13.19 kPa on the 16 nominal samples. The large rapid outlet-pressure swings have a numerical contribution. Each individual drain mean changed by less than 0.09 L/min. These paired samples test numerical sensitivity at one operating point in the transient. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/developed-correctors.json">All matched pressures and eight signed drain flows</a></p>
 <p>Reducing the parcel time step from 5 to 1 ms and the parcel Courant limit from 0.25 to 0.10 gave a fate for all 240 oil drops again. Six 1 µm drops exited, versus seven at the nominal setting. Only one of those one-micron seeds exited at both settings. Eleven of 48 switched between wall and outlet. The two-micron exit counts both totaled three, with two of the three exiting at both settings. The 5–20 µm wall-versus-outlet fates matched for every seed. Of 48 nearly massless 0.01 µm controls, 34 reached a wall, five exited, and nine remained in known native cells after 6.5 s. The numerical transport and sticking rule strongly influence the fine-drop counts. <a href="https://github.com/MrBlahhhh/car-aero/blob/main/aos-separator/results/v32-method-a/particle-stepcheck.json">Step comparison and nine resident control locations</a></p>
-<h2>Reproducing the calculation</h2>
-<p>From <code>aos-separator/</code>, use the same OpenFOAM v2412 and Python environment as Case A. Paths below refer to the evaluated native case and separate writable output directories. The original mesh, geometry, porous resistance and boundary conditions carry over.</p>
-<pre><code class="language-sh">bash ../brake-ducts/of.sh postProcess -case &quot;$case_a&quot; -time 320 -func writeCellCentres
-bash ../brake-ducts/of.sh postProcess -case &quot;$case_a&quot; -time 320 -func writeCellVolumes
-python convergence_a.py prepare &quot;$case_a&quot; &quot;$monitored&quot; v32
-bash ../brake-ducts/of.sh postProcess -case &quot;$monitored&quot; -time 320 -fields '(p phi)'
-bash ../brake-ducts/of.sh decomposePar -case &quot;$monitored&quot; -time 320 -force
-bash ../brake-ducts/of.sh mpirun -np 4 simpleFoam -case &quot;$monitored&quot; -parallel
-python convergence_a.py audit &quot;$monitored&quot; v32 steady-history.json
-</code></pre>
-<p>The physical-time continuation starts from iteration 520 when the steady test fails. It uses backward differencing, SST, two pressure correctors and a 50 µs step. The planned first sampling interval spans 0.02–0.12 s. The solver accumulates native <code>UMean</code>, <code>pMean</code> and <code>phiMean</code>. Reporting compares consecutive equal-duration blocks as well as the full time range.</p>
-<pre><code class="language-sh">python transient_method_a.py &quot;$monitored&quot; &quot;$transient&quot; 520
-bash ../brake-ducts/of.sh mpirun -np 4 pimpleFoam -case &quot;$transient&quot; -parallel
-python transient_report_a.py &quot;$transient&quot; v32 time-average.json
-bash ../brake-ducts/of.sh reconstructPar -case &quot;$transient&quot; -time 0.12 -fields '(UMean pMean phiMean k omega nut)'
-python method_field_a.py &quot;$transient&quot; &quot;$case_a&quot; &quot;$frozen&quot; 0.12 --mean
-python run_native_cloud.py &quot;$cloud&quot; &quot;$frozen&quot; 0.12 v32-inlet native-drops.json
-</code></pre>
-<p>For the capped original, use <code>cap</code> for the design and run two independent native clouds with <code>bowl</code> and <code>pipe</code> as the release stations. Its own 64-drop coarse front spray uses the Python tracer.</p>
 </main></html>

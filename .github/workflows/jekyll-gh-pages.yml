@@ -35,6 +35,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Block private reproduction sections
+        run: python3 tools/check_aos_public_sections.py ./_site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 

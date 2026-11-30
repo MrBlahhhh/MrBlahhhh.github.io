@@ -98,21 +98,4 @@
 <p>This analysis samples the saved OpenFOAM v2412 gas velocity and integrates new streamlines. The 40 and 250 L/min fields each cover the entire 1,630,451-cell v3.2 volume with steady SST turbulence, dry porous media and a closed rear flap. The modeled dry outlets carry 39.997 and 249.957 L/min respectively. Each field includes trajectories reaching both the front and dry port planes. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-40/README.md">Part-throttle gas setup</a> · <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-a/README.md">Case A gas setup</a></p>
 <p>At 350 and 500 L/min the wet domain has 1,606,966 cells ending at the standpipe, coupled one way by reference mass flow to a compressible 23,485-cell dry passage. Both fields appear in one assembly. Each streamline stays in its own solved domain. The dry arrows follow the 3 ms velocity snapshot with a fixed 0.2 psig downstream pressure. The late dry inlet/outlet mass averages were 7.233/7.236 and 10.333/10.352 g/s, respectively. Peak dry Mach numbers were 0.48 and 0.67. The imposed flows bracket the requested track conditions. <strong>500 L/min is a stress case</strong>. Engine flow at 4 psig and the split at the external tee are unmeasured. <a href="https://github.com/MrBlahhhh/car-aero/blob/b617383/aos-separator/results/v32-track-oil/README.md">Pressure and operating-point checks</a></p>
 <p>The visualization uses linear tetrahedra to interpolate the exported point velocities within the native gas mesh. Adaptive Runge–Kutta integration follows the field forward from the inlet and regional seeds, and backward from the outlet. Backward traces are displayed in the downstream direction. Traces stop at their first CAD wall contact. Selected through-traces reach within 1.35 mm of both patch surfaces. The first percentile of the cosine between each saved through-trace segment and its velocity exceeds 0.9994 in all six domains. Regional seeds reveal recirculation. A streamline in the dry transient field shows the instantaneous direction at 3 ms. The gas analysis assumes fixed dry packing and omits changes in gas resistance from oil saturation.</p>
-<h2>Rebuilding on Hermes</h2>
-<p>Run from <code>aos-separator</code> with the reconstructed cases and their OpenFOAM VTK exports in the existing CFD work directory. The required fields are the wet or full <code>U</code> at iteration 180 (320 for Case A), the compressible dry <code>U</code> at 0.003 s, and the native wet flux and cell centers. Each case's VTK series must include both the internal grid and boundary patches. The exporter records the case metrics and streamline checks in <code>airflow.json</code> beside the self-contained HTML.</p>
-<pre><code class="language-bash">set -e
-work=/dev/shm/aos-cfd
-fields=$(mktemp -d)
-py=&quot;$HOME/venvs/cfd/bin/python&quot;
-for rate in 40 250 350 500; do
-    case &quot;$rate&quot; in
-        40) wet=&quot;$work/part-throttle/gas-40&quot;; time_index=180 ;;
-        250) wet=&quot;$work/v32-a&quot;; time_index=320 ;;
-        *) wet=&quot;$work/wet-track-$rate&quot;; time_index=180 ;;
-    esac
-    &quot;$py&quot; airflow_fields.py &quot;$work&quot; &quot;$rate&quot; &quot;$fields/final-$rate.json&quot;
-    &quot;$py&quot; post_filter_path.py &quot;$wet&quot; &quot;$time_index&quot; &quot;$fields/filter-$rate.json&quot;
-done
-&quot;$py&quot; export_airflow.py &quot;$fields&quot; &quot;$HOME/cfd/aos-separator/viewer-libs&quot; results/v32-airflow
-</code></pre>
 </main></html>
