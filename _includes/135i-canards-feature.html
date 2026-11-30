@@ -1,0 +1,110 @@
+<!-- LS-swapped 135i front canards: two shapes compared in CFD, neither printed. Rendered by _posts/2026-11-30-135i-front-canards-cfd.md.
+     Edit here, not in the post. Running order and how every picture was made: _posts/135I-CANARDS-POST-ORDER.md.
+     Images in assets/images/135i-canards. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rajdhani:wght@600;700&display=swap">
+<style>
+.cn{--ink:#EAF2F7;--mute:#A9B9C4;--accent:#FF4D42;--accent-hi:#FF8F86;--line:rgba(255,77,66,.16);--line2:rgba(255,77,66,.36);--card:rgba(20,26,34,.85);
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55;
+  background:radial-gradient(ellipse 80% 40% at 85% 0%,rgba(255,77,66,.12),transparent 60%),linear-gradient(180deg,#141a22,#0b0f14 40%,#07090c);
+  border-radius:22px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.cn *{box-sizing:border-box}
+.cn a{color:var(--accent-hi)}
+.cn .k{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.cn h1,.cn h2,.cn h3,.cn .stat b{font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;letter-spacing:.01em}
+.cn .hero{padding:4px 0 22px;border-bottom:1px solid var(--line)}
+.cn .hero h1{font-size:clamp(34px,6.2vw,56px);line-height:1;margin:0;color:var(--ink)}
+.cn .hero p.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.cn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px;margin:20px 0 0}
+.cn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cn .stat b{display:block;font-size:32px;line-height:1;color:var(--accent-hi)}
+.cn .stat span{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.cn h2{font-size:clamp(26px,3.6vw,36px);margin:44px 0 6px;color:var(--ink);border:0}
+.cn h3{font-size:21px;margin:22px 0 6px;color:var(--ink)}
+.cn p{margin:0 0 12px}
+.cn .lead{font-size:18px;color:var(--mute);margin:0 0 16px;max-width:68ch}
+.cn ul.tight{margin:0 0 14px;padding-left:20px}
+.cn ul.tight li{margin:6px 0;color:var(--mute)}
+.cn ul.tight li b{color:var(--ink)}
+.cn figure{margin:0 0 20px;min-width:0}
+.cn figure img,.cn figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);background:#07090c}
+.cn figure.portrait{max-width:640px;margin-left:auto;margin-right:auto}
+.cn figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
+.cn .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 10px}
+.cn .shots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 10px}
+.cn .tbl{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:14px}
+.cn table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;margin:0}
+.cn th,.cn td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;color:var(--mute);background:transparent;overflow-wrap:normal;word-break:normal}
+.cn th,.cn td:nth-child(2),.cn td:nth-child(3){white-space:nowrap}
+.cn th{color:var(--ink);font-weight:700}
+.cn td b{color:var(--ink)}
+.cn tr:last-child td{border-bottom:0}
+.cn .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
+</style>
+
+<div class="cn">
+
+<div class="hero">
+  <span class="k">BMW E82 135i · LS swap · printed canards · CFD</span>
+  <h1>Two front canards for the 135i, compared in CFD</h1>
+  <p class="sub">I want printed canards on the front corners of my LS-swapped 135i track car, and I want to pick the shape from airflow, not looks. I drew two: one that makes the most downforce I could get in the space, and a low-drag one. These are the first simulation runs of both at 165 mph. Neither is printed yet, and the runs have limits I list at the bottom.</p>
+  <div class="stats">
+    <div class="stat"><b>17.2 lb</b><span>downforce per side, high-downforce canard, 165 mph</span></div>
+    <div class="stat"><b>12.9 lb</b><span>downforce per side, low-drag canard</span></div>
+    <div class="stat"><b>9.1 / 5.7 lb</b><span>drag per side, high-downforce / low-drag</span></div>
+    <div class="stat"><b>0</b><span>printed so far</span></div>
+  </div>
+</div>
+
+<h2 id="videos">The airflow, side by side</h2>
+<p class="lead">Same car, same speed, same camera. The high-downforce canard is on the left and the low-drag one on the right. The lines are the simulated air coming round the bumper corner, coloured by speed.</p>
+<figure><video src="/assets/images/135i-canards/canards-side-by-side.mp4" poster="/assets/images/135i-canards/canards-side-by-side.jpg" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Simulated airflow over the two canards side by side at 165 mph"><a href="/assets/images/135i-canards/canards-side-by-side.mp4">Watch: Simulated airflow over the two canards side by side at 165 mph</a></video><figcaption>Left: the high-downforce canard. Right: the low-drag canard. Both at 165 mph. The labels in the corner are my run names.</figcaption></figure>
+
+<h2 id="why">Why the first try didn't work</h2>
+<p class="lead">My first canards were a stacked pair of small curved cups, like the ones you see on most track cars. In the simulation the pair made 2.7 lb of downforce per side at 125 mph. That's nothing.</p>
+<p>The run showed why. By the time the air reaches the bumper corner it isn't coming straight at the car any more. It's moving at about 83% of road speed, heading 33&deg; outward and 15&deg; upward as it goes round the corner. My cups were set for air coming straight on, so most of what hit them pushed sideways on the outer wall and very little pushed down.</p>
+<p>So I started over and set the blade to the air that is really there. My only rules were that nothing sticks out past the fender flares or past the splitter's end plates.</p>
+
+<h2 id="v2">The high-downforce canard</h2>
+<p class="lead">One wide, nearly flat blade per side. Its front edge sits at 18&deg; and it curves up to 52&deg; at the back. It's 150 mm wide at the front and narrows to 75 mm at the back, with a fence that fades in along the outer edge to stop the air spilling off the side.</p>
+<figure><video src="/assets/images/135i-canards/canard-v2-airflow.mp4" poster="/assets/images/135i-canards/canard-v2-airflow.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Simulated airflow over the high-downforce canard at 165 mph"><a href="/assets/images/135i-canards/canard-v2-airflow.mp4">Watch: Simulated airflow over the high-downforce canard at 165 mph</a></video><figcaption>The high-downforce canard at 165 mph, orbiting from the front corner round to behind the wheel.</figcaption></figure>
+<p>Per side at 165 mph it makes 17.2 lb of downforce for 9.1 lb of drag. The first pair made 4.7 lb at the same speed, so this is nearly four times as much. The cost is the drag and the side load: it pushes outward on the bumper about as hard as it pushes down.</p>
+
+<h2 id="v3">The low-drag canard</h2>
+<p class="lead">The same blade in the same place, but the curve stops at 40&deg; instead of 52&deg;. The steep back end of the first one makes about as much drag as downforce, so this one leaves it off.</p>
+<figure><video src="/assets/images/135i-canards/canard-v3-airflow.mp4" poster="/assets/images/135i-canards/canard-v3-airflow.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Simulated airflow over the low-drag canard at 165 mph"><a href="/assets/images/135i-canards/canard-v3-airflow.mp4">Watch: Simulated airflow over the low-drag canard at 165 mph</a></video><figcaption>The low-drag canard at 165 mph, same camera path.</figcaption></figure>
+<p>It makes 12.9 lb of downforce for 5.7 lb of drag per side. That's 75% of the downforce for 63% of the drag, and about half the side load.</p>
+
+<h2 id="numbers">The numbers</h2>
+<p>All per side, at 165 mph, from the simulation. Double them for the pair.</p>
+<div class="tbl"><table>
+  <thead><tr><th></th><th>High downforce</th><th>Low drag</th></tr></thead>
+  <tbody>
+    <tr><td><b>Downforce</b></td><td><b>17.2 lb</b> (76 N)</td><td><b>12.9 lb</b> (57 N)</td></tr>
+    <tr><td>Drag</td><td>9.1 lb (40 N)</td><td>5.7 lb (26 N)</td></tr>
+    <tr><td>Downforce per pound of drag</td><td>1.9</td><td>2.3</td></tr>
+    <tr><td>Side load on the bumper</td><td>17.0 lb (76 N)</td><td>9.1 lb (40 N)</td></tr>
+    <tr><td>Power to push it at 165 mph</td><td>4.0 hp</td><td>2.5 hp</td></tr>
+    <tr><td>Power at 150 mph, scaled from the 165 mph run</td><td>3.0 hp</td><td>1.9 hp</td></tr>
+    <tr><td>Plastic, before the mounting tabs</td><td>145 cm&sup3;</td><td>136 cm&sup3;</td></tr>
+  </tbody>
+</table></div>
+<p>A pair of the high-downforce ones is about 34 lb on the nose for 8 hp at 165 mph. A pair of the low-drag ones is about 26 lb for 5 hp. On a car with a big rear wing I need front grip more than I need 3 hp, so I'm leaning toward the high-downforce one, but I haven't decided.</p>
+<p class="note">The drag and power figures are for the canard itself. They don't include what the canard does to the drag of the rest of the car, because I don't have a run without canards at the same speed yet.</p>
+
+<h2 id="mounting">Mounting</h2>
+<p>Both get a flange that follows the bumper skin and sticks on with body tape. My hand estimate of the peeling load on the tape at 165 mph puts the low-drag canard comfortably inside what the tape should hold and the high-downforce one closer to the edge, so that one also gets rivets along its top edge. The flange, rivet tabs and the mirrored passenger side aren't drawn yet. That's an estimate from the simulated loads, not a test.</p>
+
+<h2 id="limits">What these runs don't show</h2>
+<ul class="tight">
+  <li><b>The splitter in the model is too long.</b> These runs had it 170 mm ahead of the bumper. I measured the car afterwards and it's 102 mm. The splitter changes the air the canard sees, so both shapes get rerun with the right one before I print.</li>
+  <li><b>No matching run without canards.</b> My no-canard run is at 125 mph, so I can't yet say what either canard does to the whole car's drag or to the air going into the brake ducts.</li>
+  <li><b>Short runs.</b> 300 steps each. The loads on the canards had flattened out to within about 2%, but the flow through the brake ducts was still moving around, so I'm not quoting anything about the ducts.</li>
+  <li><b>A steady picture.</b> The videos follow air through one fixed solution. The real wake behind a canard and a front wheel moves around.</li>
+  <li><b>One side of the car</b>, simulated against a mirror plane down the middle.</li>
+  <li><b>Nothing is printed or tested.</b> Every number on this page is from the simulation or from arithmetic on it.</li>
+</ul>
+
+<h2 id="next">What's next</h2>
+<p>Rerun both with the measured splitter and a matching no-canard run, pick one, draw the printable parts with their flanges and rivet tabs, print a pair and put them on the car. I'll update this page with the rerun and with photos.</p>
+
+</div>
