@@ -14,15 +14,18 @@ canvas{display:block;height:100%;width:100%;touch-action:none}.legend,.badge{poi
 .marker{position:absolute;z-index:1;font:11px system-ui,sans-serif;padding:2px 5px;background:#101d2ae0}.marker:before{content:"";position:absolute;height:1px;width:11px;background:currentColor;top:50%}
 #bladeTag{color:#ead7ff;transform:translate(10px,-100%)}#bladeTag:before{right:100%}
 #plateTag{color:#ffd39a;transform:translate(calc(-100% - 10px),2px)}#plateTag:before{left:100%}
+#intakeTag,#dischargeTag{pointer-events:none;background:#101d2aee;color:#d1f7ee;border:1px solid #577e85;border-radius:4px}
+#intakeTag{transform:translate(12px,4px)}#intakeTag:before{right:100%}#dischargeTag{transform:translate(calc(-100% - 12px),-100%)}#dischargeTag:before{left:100%}
 .readout{display:flex;flex-wrap:wrap;gap:6px 26px;margin:9px 16px}.readout b{font-size:16px;font-variant-numeric:tabular-nums}.readout small{display:block;color:#b9cbd5}.hint{font-size:13px;color:#bfd0da;margin:5px 16px 10px}#count{float:right;margin-left:12px}
 @media(max-width:680px){header,.controls{padding:7px 8px;gap:5px 8px}body{font-size:13px}.stage{height:52vh;min-height:265px}.legend{width:139px}.badge{left:6px;top:6px;font-size:11px}.hint,.readout{margin-left:8px;margin-right:8px}button,select{font-size:12px;padding:5px}#count{float:none;display:block;margin:0}}
 </style></head><body><main>
 <header><h1>135i whole-car airflow</h1><div class="cases" role="group" aria-label="Canard configuration"><button data-case="base">No canard</button><button data-case="high">High downforce</button><button data-case="low">Low drag</button></div></header>
-<div class="stage" id="stage"><button class="marker" id="bladeTag" hidden title="Follow air at the blade">Canard</button><button class="marker" id="plateTag" hidden title="Follow air at the splitter end plate">End plate</button><div class="badge" id="status" role="status">Loading airflow…</div><div class="legend">Air speed (mph)<div class="bar"></div><div class="ticks"><span>0</span><span>55</span><span>110</span><span>165</span><span>220</span></div></div></div>
-<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="ducts">Front ducts · cutaway</option></select></label>
-<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option></select></label>
+<div class="stage" id="stage"><span class="marker" id="intakeTag" hidden>Air in</span><span class="marker" id="dischargeTag" hidden>Toward brake</span><button class="marker" id="bladeTag" hidden title="Follow air at the blade">Canard</button><button class="marker" id="plateTag" hidden title="Follow air at the splitter end plate">End plate</button><div class="badge" id="status" role="status">Loading airflow…</div><div class="legend">Air speed (mph)<div class="bar"></div><div class="ticks"><span>0</span><span>55</span><span>110</span><span>165</span><span>220</span></div></div></div>
+<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="arm">Control-arm duct intake</option><option value="ducts">Front ducts · cutaway</option></select></label>
+<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option></select></label>
 <label>Density <select id="density"><option value=".08">Light</option><option value=".35">Medium</option><option value="1" selected>Dense</option></select></label>
 <button id="play">Pause flow</button><label><input type="checkbox" id="mirror" checked> Mirror solved half</label><label><input type="checkbox" id="arrows" checked> Arrows</label><button id="reset">Reset camera</button></div>
+<p id="armReadout" class="hint" aria-live="polite" hidden></p>
 <div class="readout" aria-live="polite"><div><small>Modeled half · mean drag</small><b id="drag">…</b></div><div><small>Change from no canard</small><b id="delta">…</b></div><div><small>Canard alone · drag</small><b id="bladeDrag">…</b></div></div>
 <p class="hint"><span id="count" role="status"></span><span id="range"></span> Seven force readings at iterations 240–300. The end plate stays fitted in all three cases.</p>
 <p class="hint">165 mph · 102 mm splitter · steady mean flow at iteration 300. The passenger side reflects the solved driver’s side. Lavender marks the canard and amber marks the end plate. Drag to orbit, scroll to zoom or right-drag to pan.</p>
@@ -1397,6 +1400,7 @@ class DenseProjection {
 }
 </script><script>const $=id=>document.getElementById(id);
 const stage=$('stage'), directory='whole-flow/';
+const armSections={"high": [164, 165, 164, 164], "base": [189, 187, 188, 187], "low": [178, 175, 175, 175]},armWindows={"high": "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", "base": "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", "low": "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"};
 const views={
   whole:[[-.4,.49,-1.50],[1,.32,.45],3.4,6.65],
   side:[[.23,.32,-1.45],[1,.19,.10],2.40,6.55],
@@ -1404,6 +1408,7 @@ const views={
   blade:[[.35,.268,.417],[1,.23,.32],.43,.64],
   endplate:[[.35,-.005,.47],[1,.16,.36],.45,.70],
   roof:[[-.36,.73,-1.93],[.65,.85,-.78],3.20,5.95],
+  arm:[[.067,-.030,-.026],[-1,.30,.76],.255,.39],
   ducts:[[.095,.049,.20],[-1,-.25,.35],.64,1.1]
 };
 const styles={body:[0x9ab7c8,.26],wheel:[0x475666,1],wheelR:[0x475666,1],
@@ -1438,15 +1443,16 @@ class DirectionArrows{
       gl_FragColor=vec4(mix(hi,vec3(.98,.34,.49),clamp((mph-165.)/55.,0.,1.)),.65);}`});
     this.obj=new THREE.Points(this.geo,this.material);this.obj.frustumCulled=false;
   }
-  append({n,samples,positions,clocks,speeds,family}){
-    const step=family==='profile'?55:13;
+  append({n,samples,positions,clocks,speeds,family},windows){
+    const step=family==='profile'?55:family==='arm'?5:13;
     for(let k=(step>>1);k<n;k+=step){
       const i=k*samples,xyz=Float32Array.from(positions.subarray(3*i,3*(i+samples)),v=>v/4096);
       const ts=clocks.slice(i,i+samples);
       if(ts[samples-1]-ts[0]<.0001)continue;
       let hash=Math.imul(positions[3*i],73856093)^Math.imul(positions[3*i+1],19349663)^Math.imul(k+1,83492791);
       hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
-      this.rows.push({xyz,ts,mph:speeds.slice(i,i+samples),family,phase:((hash^(hash>>>16))>>>0)/4294967296});
+      const window=family==='arm'?[ts[windows[2*k]],ts[windows[2*k+1]]]:null;
+      this.rows.push({xyz,ts,window,reachesWake:xyz[2]>.80 && xyz[xyz.length-1]<-3.658,mph:speeds.slice(i,i+samples),family,phase:((hash^(hash>>>16))>>>0)/4294967296});
     }
     for(const [name,size] of [['position',3],['tangent',3],['speed',1]]){
       const old=this.geo.getAttribute(name);
@@ -1455,14 +1461,16 @@ class DirectionArrows{
       attr.setUsage(THREE.DynamicDrawUsage);this.geo.setAttribute(name,attr);
     }
   }
-  advance(time,enabled,mirror,fraction){
+  advance(time,enabled,mirror,fraction,arm,wake){
     const pos=this.geo.getAttribute('position');if(!pos)return;
     const dirs=this.geo.getAttribute('tangent'),speed=this.geo.getAttribute('speed');
     let count=0;
     for(let k=0;k<this.rows.length;k++){
-      const {xyz,ts,mph,family,phase}=this.rows[k];
+      const {xyz,ts,mph,family,phase,window,reachesWake}=this.rows[k];
       if(!enabled(family) || ((k*.61803399)%1)>Math.sqrt(fraction))continue;
-      const duration=ts[ts.length-1]-ts[0],age=ts[0]+(time/.005+phase*duration)%duration;
+      if((arm && !window) || (wake && !reachesWake))continue;
+      const t0=arm?window[0]:ts[0],duration=(arm?window[1]:ts[ts.length-1])-t0;
+      const age=t0+(time/.005+phase*duration)%duration;
       let a=0,b=ts.length-1;
       while(b-a>1){const mid=(a+b)>>1;if(age<ts[mid])b=mid;else a=mid}
       const w=(age-ts[a])/Math.max(.000001,ts[b]-ts[a]),i=3*a,j=3*b;
@@ -1476,6 +1484,84 @@ class DirectionArrows{
   dispose(){this.geo.dispose();this.material.dispose()}
 }
 
+// Draw continuous world-space lines during playback and orbit. The profile
+// uses vertical and horizontal seed rakes. Component paths retain every sample.
+class WholeStrands {
+  constructor(){
+    this.group=new THREE.Group();
+    this.layers=[];
+    this.material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+      uniforms:{now:{value:0},opacity:{value:1}},vertexShader:`
+        attribute float speed,clock;
+        varying float mph,phase,seed;
+        void main(){
+          mph=speed;phase=clock;
+          seed=fract(float(gl_VertexID/128)*.61803399);
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position/4096.,1.);
+        }`,
+      fragmentShader:`
+        uniform float now,opacity;
+        varying float mph,phase,seed;
+        void main(){
+          float v=clamp(mph/55.,0.,4.);
+          vec3 a=vec3(72.,97.,183.),b=vec3(59.,197.,229.),c=vec3(84.,205.,129.),d=vec3(246.,219.,84.),e=vec3(250.,87.,126.);
+          vec3 hue=(v<1.?mix(a,b,v):v<2.?mix(b,c,v-1.):v<3.?mix(c,d,v-2.):mix(d,e,v-3.))/255.;
+          float pulse=smoothstep(.20,.95,cos(6.2831853*(.55*(phase-now)+seed)));
+          float ink=mix(.025,.30,step(.89,seed));
+          gl_FragColor=vec4(mix(hue,min(vec3(1.),hue+.22),pulse),opacity*ink*(.70+2.2*pulse));
+        }`});
+  }
+  add(data,source,windows){
+    const {n,samples,family,positions,offsets,kept}=data;
+    const paths=[],ends=[],intake=[],intakeEnds=[],wake=[],wakeEnds=[];
+    const order=Array.from({length:n},(_,i)=>i);
+    // Prefix draw ranges for reduced density must span the entire inlet rake.
+    let rng=43;
+    for(let k=n-1;k>0;k--){rng=(rng*16807)%2147483647;const j=rng%(k+1);[order[k],order[j]]=[order[j],order[k]]}
+    for(const k of order){
+      const i=k*samples,x=positions[i*3]/4096,y=positions[i*3+1]/4096;
+      if(family==='profile'){
+        const col=Math.round((x+.441)*256/1.171-.5),row=Math.round((y+.1655)*200/1.5755-.5);
+        if(!((col%24===9 && row%2===0)||(row%26===7 && col%5===2)))continue;
+      }
+      if(kept){for(let j=offsets[k];j<offsets[k+1];j++)paths.push(i+kept[j])}
+      else{for(let j=0;j<samples;j++)paths.push(i+j)}
+      paths.push(0xffffffff);ends.push(paths.length);
+      if(family==='blade' && positions[3*i+2]/4096>.80 && positions[3*(i+samples-1)+2]/4096< -3.658){
+        for(let j=0;j<samples;j++)wake.push(i+j);
+        wake.push(0xffffffff);wakeEnds.push(wake.length);
+      }
+      if(family==='arm'){
+        for(let j=windows[2*k];j<=windows[2*k+1];j++)intake.push(i+j);
+        intake.push(0xffffffff);intakeEnds.push(intake.length);
+      }
+    }
+    const geo=new THREE.BufferGeometry();
+    for(const [name,attr] of Object.entries(source.attributes))geo.setAttribute(name,attr);
+    geo.setIndex(new THREE.Uint32BufferAttribute(paths,1));
+    const line=new THREE.Line(geo,this.material),mirror=line.clone();
+    line.frustumCulled=mirror.frustumCulled=false;line.renderOrder=mirror.renderOrder=3;
+    mirror.scale.x=-1;mirror.position.x=-.882;this.group.add(line,mirror);
+    this.layers.push({line,mirror,ends,family,fullIndex:geo.index,intakeEnds,
+      intakeIndex:intake.length?new THREE.Uint32BufferAttribute(intake,1):null,
+      wakeIndex:wake.length?new THREE.Uint32BufferAttribute(wake,1):null,wakeEnds});
+  }
+  setView(enabled,reflected,fraction,arm,wake){
+    this.material.uniforms.opacity.value=enabled('profile')?.40:.85;
+    this.shown=0;
+    for(const {line,mirror,ends,family,fullIndex,intakeIndex,intakeEnds,wakeIndex,wakeEnds} of this.layers){
+      line.visible=enabled(family);mirror.visible=line.visible && reflected;
+      if(!line.visible)continue;
+      const index=arm?intakeIndex:wake?wakeIndex:fullIndex,range=arm?intakeEnds:wake?wakeEnds:ends;
+      const n=Math.ceil(range.length*fraction);
+      this.shown+=n;
+      if(line.geometry.index!==index)line.geometry.setIndex(index);
+      line.geometry.setDrawRange(0,range[n-1]||0);
+    }
+  }
+  dispose(){for(const {line} of this.layers)line.geometry.dispose();this.material.dispose()}
+}
+
 async function start(){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   if(!renderer.capabilities.isWebGL2)throw Error('This viewer needs WebGL 2');
@@ -1487,27 +1573,41 @@ async function start(){
   const light=new THREE.DirectionalLight(0xfff0da,.88);light.position.set(3,5,4);scene.add(light);
   const [common,baseline]=await Promise.all([getData('car.json.gz',true),getData('base.json')]);
   const cache={base:Promise.resolve(baseline)};
-  let key,token=0,shell,projection,arrows,clock=0,frame,previous,timer,visible=true;
+  let key,token=0,shell,projection,arrows,strands,meta,clock=0,frame,previous,timer,visible=true;
   let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function enabled(family){
     const region=$('region').value;
+    if($('view').value==='arm')return family==='arm';
+    if(region==='wake')return family==='blade';
     if(region!=='all')return region===family;
     if($('view').value==='ducts')return family==='arm'||family==='bumper';
     return true;
   }
-  function localView(){return ['blade','endplate','ducts'].includes($('view').value)}
+  function localView(){return ['blade','endplate','ducts','arm'].includes($('view').value)}
   function mirror(){return $('mirror').checked && !localView()}
   function updateParts(){
     $('mirror').disabled=localView();
+    $('armReadout').hidden=$('view').value!=='arm' || !meta;
+    $('region').disabled=$('view').value==='arm';
+    if(meta && !$('armReadout').hidden)$('armReadout').textContent='Control-arm duct · '+armSections[key].join(' → ')+' CFM from inlet to downstream section · iteration 300';
+    strands?.setView(enabled,mirror(),Number($('density').value),$('view').value==='arm',$('region').value==='wake');
     if(!shell)return;
     for(const obj of shell.children){
+      if(obj.name==='duct')obj.material.opacity=$('view').value==='arm'?.12:styles.duct[1];
       obj.visible=(!obj.userData.mirrored || mirror()) &&
-        ($('view').value!=='ducts'||ductParts.has(obj.name));
+        ($('view').value!=='ducts'||ductParts.has(obj.name)) &&
+        ($('view').value!=='arm'||obj.name==='duct');
     }
   }
   const labels=[['bladeTag',new THREE.Vector3(.40,.31,.41),'blade'],['plateTag',new THREE.Vector3(.41,.006,.47),'endplate']];
+  const intakeLabels=[['intakeTag',new THREE.Vector3(.065,-.045,.012)],['dischargeTag',new THREE.Vector3(.095,.001,-.060)]];
   const projected=new THREE.Vector3();
   function locateParts(){
+    for(const [id,point] of intakeLabels){
+      const tag=$(id);projected.copy(point).project(camera);
+      tag.hidden=$('view').value!=='arm' || !shell || Math.abs(projected.x)>.85 || Math.abs(projected.y)>.86 || Math.abs(projected.z)>1;
+      tag.style.left=((1+projected.x)*stage.clientWidth/2)+'px';tag.style.top=((1-projected.y)*stage.clientHeight/2)+'px';
+    }
     for(const [id,point,view] of labels){
       const tag=$(id);
       projected.copy(point).project(camera);
@@ -1520,9 +1620,10 @@ async function start(){
   for(const [id,,view] of labels)$(id).onclick=()=>{$('view').value=view;changeView()};
   function draw(){
     locateParts();
+    if(strands)strands.material.uniforms.now.value=clock/.005;
     if(arrows){
       arrows.obj.visible=$('arrows').checked;
-      if(arrows.obj.visible)arrows.advance(clock,enabled,mirror(),Number($('density').value));
+      if(arrows.obj.visible)arrows.advance(clock,enabled,mirror(),Number($('density').value),$('view').value==='arm',$('region').value==='wake');
     }
     renderer.render(scene,camera);
     if(projection?.ready)projection.paint(clock);
@@ -1533,9 +1634,12 @@ async function start(){
     projection.ready=false;
     timer=setTimeout(()=>{
       if(!projection?.count)return;
-      projection.composite.uniforms.opacity.value=enabled('profile')?.40:.86;
-      projection.capture(camera,Number($('density').value),enabled,mirror());
-      const count=projection.visibleTracks.toLocaleString('en-US');
+      const directOnly=$('view').value==='arm' || $('region').value==='wake';
+      if(!directOnly){
+        projection.composite.uniforms.opacity.value=enabled('profile')?.15:.28;
+        projection.capture(camera,Number($('density').value),enabled,mirror());
+      }
+      const count=(directOnly?strands.shown:projection.visibleTracks).toLocaleString('en-US');
       $('count').textContent=count+' solved paths'+(mirror()?' + reflection':'')+(projection.complete?'':' · loading…');
       draw();
     },100);
@@ -1561,7 +1665,7 @@ async function start(){
   }
   function changeView(){
     const v=$('view').value;
-    $('region').value=v==='blade' && key!=='base'?'blade':v==='endplate'?'endplate':'all';
+    $('region').value=v==='side' && key!=='base'?'wake':v==='arm'?'arm':v==='blade' && key!=='base'?'blade':v==='endplate'?'endplate':'all';
     cameraToView();
   }
   function loop(now){
@@ -1598,19 +1702,21 @@ async function start(){
     clearTimeout(timer);projection?.dispose();projection=null;
     if(shell){
       scene.remove(shell);shell.children.filter(o=>!o.userData.mirrored).forEach(o=>{o.geometry.dispose();o.material.dispose()});
-      scene.remove(arrows.obj);arrows.dispose();shell=null;arrows=null;
+      scene.remove(arrows.obj,strands.group);arrows.dispose();strands.dispose();shell=null;arrows=null;strands=null;meta=null;
     }
     for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===id));
-    $('region').querySelector('[value="blade"]').disabled=id==='base';
-    if(id==='base' && $('region').value==='blade')$('region').value='profile';
+    for(const name of ['blade','wake'])$('region').querySelector('[value="'+name+'"]').disabled=id==='base';
+    if(id==='base' && ['blade','wake'].includes($('region').value))$('region').value='profile';
     if(id!=='base' && $('view').value==='blade')$('region').value='blade';
     $('count').textContent='Loading paths…';
     $('status').textContent='165 mph · 102 mm splitter · iteration 300';
     for(const k of ['drag','delta','bladeDrag'])$(k).textContent='…';
     $('range').textContent='';
     cache[id]??=getData(id+'.json');
-    const [meta,blade]=await Promise.all([cache[id],id==='base'?[]:getData(id+'-blade.json.gz',true)]);
+    const [stats,blade]=await Promise.all([cache[id],id==='base'?[]:getData(id+'-blade.json.gz',true)]);
     if(token!==request)return;
+    const windows=Uint8Array.from(atob(armWindows[id]),c=>c.charCodeAt(0));
+    meta=stats;strands=new WholeStrands();scene.add(strands.group);
     shell=new THREE.Group();scene.add(shell);[...common,...blade].forEach(addMesh);
     arrows=new DirectionArrows();arrows.material.uniforms.aspect.value=camera.aspect;
     arrows.material.uniforms.pixels.value=2.8*renderer.getPixelRatio();scene.add(arrows.obj);
@@ -1622,7 +1728,9 @@ async function start(){
     projection=new DenseProjection(renderer,shell,$('worker').textContent,capture,fail,{
       directory,perCase:true,scale:4096,samples:128,mirrorX:-.441,progressive:true,
       onBatch:data=>{
-        arrows.append(data);
+        strands.add(data,projection.lines[projection.lines.length-1].geometry,windows);
+        strands.setView(enabled,mirror(),Number($('density').value),$('view').value==='arm',$('region').value==='wake');
+        arrows.append(data,windows);
         if(projection.lines.length===1 || projection.lines.length%5===0)capture();
       }});
     projection.load(id);draw();
@@ -1639,8 +1747,9 @@ async function start(){
   $('view').onchange=changeView;$('reset').onclick=cameraToView;
   const deep=location.hash.slice(1);
   if(['canard','canard-low'].includes(deep)){$('view').value='blade';$('region').value='blade'}
-  if(deep==='arm-duct'){$('view').value='ducts';$('region').value='arm'}
-  resize();cameraToView();await select(deep==='canard-low'?'low':'high');
+  if(deep==='side-high' || deep==='side-low'){$('view').value='side';$('region').value='wake'}
+  if(deep==='arm-duct'){$('view').value='arm';$('region').value='arm'}
+  resize();cameraToView();await select(['side-low','canard-low'].includes(deep)?'low':'high');
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(stage);
   document.addEventListener('visibilitychange',schedule);schedule();
