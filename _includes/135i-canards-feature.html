@@ -47,7 +47,7 @@
 <div class="hero">
   <span class="k">BMW E82 135i · LS swap · printed canards · CFD</span>
   <h1>Two front canards for the 135i, compared in CFD</h1>
-  <p class="sub">I want printed canards on the front corners of my LS-swapped 135i track car, and I want to pick the shape from airflow, not looks. I drew two: one that makes the most downforce I could get in the space, and a low-drag one. These are the first simulation runs of both at 165 mph. Neither is printed yet, and the runs have limits I list at the bottom.</p>
+  <p class="sub">I want printed canards on the front corners of my LS-swapped 135i track car, and I want to pick the shape from airflow, not looks. I drew two: one that makes the most downforce I could get in the space, and a low-drag one. The headline figures and videos come from the first 165 mph runs with a 170 mm splitter. The <a href="#measured-splitter">measured-splitter update</a> follows the comparison with the 102 mm splitter I run on the car. Neither is printed yet, and the runs have limits I list at the bottom.</p>
   <div class="stats">
     <div class="stat"><b>17.2 lb</b><span>downforce per side, high-downforce canard, 165 mph</span></div>
     <div class="stat"><b>12.9 lb</b><span>downforce per side, low-drag canard</span></div>
@@ -61,10 +61,12 @@
 <iframe class="flow-viewer" src="/assets/images/135i-canards/front-airflow-3d.html?v=duct-exterior" title="Interactive 135i front airflow and canard comparison" loading="lazy" allowfullscreen></iframe>
 <p><a href="/assets/images/135i-canards/front-airflow-3d.html?v=duct-exterior" target="_blank" rel="noopener">Open the airflow viewer in a new tab</a></p>
 
-<h2 id="measured-splitter">November 30 update: the measured splitter</h2>
+<h2 id="measured-splitter">December 1 update · the measured 102 mm splitter</h2>
 <p>My splitter sticks out 102 mm ahead of the bumper. The first simulations used 170 mm, so I started a fresh comparison at 165 mph with the measured splitter. First up was the car without canards. Air enters across the whole driver-side half, from the centerline past the flare and from the ground to well above the roof.</p>
 <figure><img src="/assets/images/135i-canards/baseline-front-airflow.png" alt="Speed-coloured streamlines approaching the driver-side grille, splitter and wheel arch and passing over the hood" width="1500" height="950" loading="lazy"><figcaption>No canard, 165 mph. These 100 streamlines trace the baseline flow at iteration 300. Their starting points span the nose from just above the ground to above the hood. Colour shows local airspeed in mph.</figcaption></figure>
-<p>The baseline reached 800 iterations. Across the six readings from iterations 750 to 800, downforce on the modeled half ranged from 134 to 176 lb (596 to 785 N), and the bumper-duct flow varied about twofold. That spread matters when I try to measure what one blade adds. At 8:50 p.m. Eastern the high-downforce case started meshing. The low-drag shape is next in the queue.</p>
+<p>At 165 mph, both the no-canard baseline and the high-downforce canard reached 800 iterations with the 102 mm splitter. The high-downforce run finished exporting at 4:33 a.m. Eastern on December 1. By 5:43 a.m., the low-drag run had completed 13 of its planned 800 iterations.</p>
+<p>On the measured splitter, the high-downforce blade averaged <strong>17.7 lb (78.7 N) downforce</strong> and <strong>9.7 lb (43.2 N) drag</strong> per side over the six readings from iterations 750–800. Across those readings, downforce ranged from 17.6 to 17.8 lb (78.4–79.0 N) and drag from 9.6 to 9.8 lb (42.7–43.5 N).</p>
+<p>The baseline moved around more. Over the same six readings, downforce on the modeled half ranged from 134 to 176 lb (596 to 785 N), and the bumper-duct monitor varied about twofold. I’ll compare whole-car loads and duct flows once I’ve checked how much each varies across all three runs.</p>
 
 <h2 id="videos">The airflow, side by side</h2>
 <p class="lead">Same car, same speed, same camera. The high-downforce canard is on the left and the low-drag one on the right. The lines are the simulated air coming round the bumper corner, coloured by speed.</p>
@@ -107,9 +109,9 @@
 
 <h2 id="limits">What these runs don't show</h2>
 <ul class="tight">
-  <li><b>The splitter in the original videos is too long.</b> These runs had it 170 mm ahead of the bumper. I measured the car afterwards and it's 102 mm. The splitter changes the air the canard sees, so both shapes get rerun with the right one before I print.</li>
+  <li><b>The splitter in the original videos is too long.</b> These runs had it 170 mm ahead of the bumper. I measured the car afterwards and it's 102 mm. The splitter changes the air the canard sees, so I’m using the <a href="#measured-splitter">102 mm comparison</a> to choose what to print.</li>
   <li><b>The original comparison lacked a matched baseline.</b> The earlier no-canard run was at 125 mph. The new comparison uses 165 mph for all three configurations. The whole-car and brake-duct effects are still open questions.</li>
-  <li><b>Short runs.</b> 300 steps each. The loads on the canards had flattened out to within about 2%, but the flow through the brake ducts was still moving around, so I'm not quoting anything about the ducts.</li>
+  <li><b>Short runs.</b> 300 steps each. The loads on the canards had flattened out to within about 2%, but the flow through the brake ducts was still moving around, so those readings alone can’t tell me how either canard changes brake cooling.</li>
   <li><b>A steady picture.</b> The videos follow air through one fixed solution. The real wake behind a canard and a front wheel moves around.</li>
   <li><b>One side of the car</b>, simulated against a mirror plane down the middle.</li>
   <li><b>Nothing is printed or tested.</b> Every number on this page is from the simulation or from arithmetic on it.</li>
