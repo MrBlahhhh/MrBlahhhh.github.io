@@ -58,17 +58,241 @@ track is whichever one the GPS says I have just driven into.
 ![The full overlay](/assets/images/trackencoder-metrics/hud-nccar.jpg){:.img-lg}
 *The whole thing as it ships today, on the in-car Moto G at NCCAR on 12 September 2026: lap 4, turning in to T10 at 42 mph, 0.35 s up on the reference lap, the yaw panel and the corner card both live. Everything sits on the A-pillar, the headliner and the dashboard, the parts of the frame the car body blocks anyway. Only about 20% of a bolted-in camera's frame ever carries road, and the overlay is laid out around that. The ghost-car panel is top-left, on satellite imagery of the circuit.*
 
-This is the whole system in one post: [every card on the screen, clockwise,
-plain English first and the maths under it](#the-overlay-card-by-card),
-[the rules the metrics follow](#two-rules-everything-follows), [the ghost-car
-racing line](#the-ghost-car), [how it finds the track by
-itself](#it-knows-which-track-it-is-at), [the cameras it takes and how it
-exposes them for the road](#cameras-and-a-picture-exposed-for-the-road),
-[running it from my pocket](#run-it-from-the-paddock),
-[the voice in my helmet](#turn-eight-brake-at-475), [the session handoff to a
-language model](#the-handoff-one-button-three-findings), [a street mode
-that puts most of it away](#street-mode), and [setting it up for another
-car, driver or logger](#any-car-any-driver-any-logger).
+This post is long, so here is where things are.
+
+**Setting it up and using it**
+
+- [Set up a car, the logger and its CAN bus, step by step](#setting-it-up-step-by-step)
+- [Cameras](#cameras-and-a-picture-exposed-for-the-road)
+- [How it finds the track](#it-knows-which-track-it-is-at)
+- [Running it from your pocket](#run-it-from-the-paddock)
+- [Street mode](#street-mode)
+
+**What is on the screen and how it works**
+
+- [Every card on the overlay, one at a time](#the-overlay-card-by-card)
+- [The ghost car and the racing line](#the-ghost-car)
+- [The voice in the helmet](#turn-eight-brake-at-475)
+- [The session handed to a language model](#the-handoff-one-button-three-findings)
+- [The rules the metrics follow](#two-rules-everything-follows)
+
+## Setting it up, step by step
+
+This is the manual for getting a car onto the overlay: the car itself, the
+logger, and the car's CAN bus. Every picture is the app's own screen. Do the
+steps in order. Steps 1 to 4 are on the phone, steps 5 to 10 are in a web
+browser on any phone or laptop.
+
+**What you need**
+
+- The Android phone with TrackEncoder installed.
+- The logger (GPS, motion sensor and CAN on one board), powered.
+- A tap into the car's CAN bus: CAN high, CAN low and ground, wired to the
+  logger. The logger only listens. It never sends anything to the car.
+- A second phone or a laptop on the same wifi or hotspot as the TrackEncoder
+  phone, for the web page.
+- The car's ignition on whenever you want to see CAN traffic.
+
+### Step 1. Open the settings
+
+On the app's main screen, tap **MENU** at the bottom left.
+
+![The main screen](/assets/images/trackencoder-setup/01-main-screen.png){:.img-lg}
+*The main screen with no camera plugged in. MENU is bottom left.*
+
+The settings screen opens. Note the address at the right of the status
+block, such as `192.168.1.245:8080`. That is the web page you will use from
+step 5.
+
+![The settings screen](/assets/images/trackencoder-setup/02-settings-top.png){:.img-lg}
+*The top of SETTINGS. The web page's address is on the right of the status
+block.*
+
+### Step 2. Describe the car
+
+Scroll down to **SETUP & FEATURES** and open **Vehicle**.
+
+1. Tap the **Car** button and choose **My car — configure geometry and
+   drive layout**.
+2. Tap **Car name** and type the car's name. Each named car keeps its own
+   best laps.
+3. Tap the **Drive layout** button and pick front-, rear- or all-wheel
+   drive.
+4. Tap **Wheelbase (mm)** and **Steering ratio** and enter the car's
+   figures.
+
+![The Vehicle section](/assets/images/trackencoder-setup/03-vehicle.png){:.img-lg}
+*The Vehicle section, set to all-wheel drive.*
+
+![Drive layout choices](/assets/images/trackencoder-setup/04-drive-layout.png){:.img-lg}
+*The Drive layout choices.*
+
+With all-wheel drive the app records, times laps and coaches as normal and
+takes speed from GPS. It leaves out the wheel-spin and lock-up verdicts,
+because there is no undriven axle to compare with.
+
+### Step 3. Choose the logger
+
+Still on the phone, open **Telemetry connections**. Tap the **Telemetry
+source** button and choose **VTP/1 ESP32 - BLE**. That is the logger. Leave
+**Car data (engine and chassis)** on **None**: that row is only for OBD
+dongles.
+
+![Telemetry source choices](/assets/images/trackencoder-setup/05b-telemetry-source-choices.png){:.img-lg}
+*Telemetry source: pick VTP/1 ESP32 - BLE for the logger.*
+
+![Telemetry connections](/assets/images/trackencoder-setup/05-telemetry-source.png){:.img-lg}
+*The section after choosing it.*
+
+### Step 4. Set the CAN bus speed
+
+In the same section, scroll down to **CAN bus speed** and tap its button.
+Pick the speed of the car's bus. 500 kbit/s is the usual one to try first. A
+Haltech is 1000.
+
+![CAN bus speed choices](/assets/images/trackencoder-setup/06-bus-speed.png){:.img-lg}
+*CAN bus speed. "Leave the logger alone" changes nothing and only asks the
+logger what it is set to.*
+
+The app sends this to the logger every time it connects. At the wrong speed
+the logger hears nothing and gives no error, so if step 7 shows nothing, come
+back here and try the next speed.
+
+**Now close the app and open it again.** The car you set in step 2 takes
+effect on the next launch.
+
+### Step 5. Open the web page
+
+On the second phone or laptop, open a browser and type the address from
+step 1. This is the TrackEncoder control page.
+
+![The control page](/assets/images/trackencoder-setup/07-web-home.png){:.img-md}
+*The control page. BUS SCAN and CHANNELS are the two buttons this manual
+uses.*
+
+### Step 6. Remove the channels that are not this car's
+
+Tap **CHANNELS**. A new "My car" starts with eight rows under **K-line**
+that belong to a different car. Tap **DELETE** on each one until that
+section says *No K-line channels*.
+
+This matters because a name can only be used once. If a row called `RPM` is
+already there, adding your own `RPM` in step 8 is refused with *There is
+already a channel called RPM.*
+
+### Step 7. Listen to the bus
+
+Go back and tap **BUS SCAN**, then **LISTEN TO EVERYTHING**. Wait a few
+seconds and refresh the page.
+
+![Bus scan before anything is heard](/assets/images/trackencoder-setup/08-bus-scan.png){:.img-md}
+*BUS SCAN before anything has been heard.*
+
+With the ignition on, every message the car sends appears as its own box:
+
+![Bus scan with messages](/assets/images/trackencoder-setup/09-bus-scan-frames.png){:.img-md}
+*What the page looks like once messages arrive. These are example messages
+in a Haltech's layout. Each box is one identifier: its number, how many
+times a second it arrives, its length, and its latest bytes.*
+
+If the page stays empty:
+
+| What you see | What to do |
+|---|---|
+| *Nothing heard yet* with the ignition on | Wrong bus speed (step 4), or the tap. Check ground first, then the 120 Ω on the logger's CAN transceiver. |
+| *bus scan needs the VTP link* | The telemetry source is not the logger. Redo step 3 and reopen the app. |
+| *no device connected* | The logger is not powered or not in range. |
+
+When you have finished adding channels, tap **STOP — BACK TO MY ROWS**.
+Listening to everything uses radio time the GPS and motion sensor need.
+
+### Step 8. Turn a message into a channel
+
+Each box on the BUS SCAN page has a small form. Fill it in and tap **add**.
+
+| Box | What to put in it |
+|---|---|
+| **name** | What the channel is. Start typing and pick from the list, so the overlay recognises it. |
+| **at** | The byte the value starts at. The first byte is byte 0. |
+| **bytes** | How long the value is: 1, 2 or 4 bytes. |
+| **order** | *big* if the first byte is the large one, *little* if the second is. |
+| **signed** | *yes* if the value can go negative. |
+| **×** and **+** | The arithmetic: `value = raw × mult + add`. |
+| **unit** | What it is measured in, such as `mph`. |
+
+**A worked example.** In the picture above, message `0x360` reads
+`0C 80 03 D4 00 D7 00 00`. On a Haltech, engine speed is the first two
+bytes, large byte first:
+
+```
+bytes 0 and 1   0C 80   =  3200
+× 1, + 0                =  3200 rpm
+```
+
+So the form is: name `RPM`, at `byte 0`, bytes `2`, order `big`, × `1`,
++ `0`. Throttle is in the same message at byte 4, in tenths of a percent:
+`00 D7` is 215, times 0.1 is 21.5%. That is a second row: name `TPS`, at
+`byte 4`, bytes `2`, order `big`, × `0.1`.
+
+To find out which bytes are which on a car with no published list, watch the
+page while you change one thing: rev the engine, press the brake, turn the
+wheel. The bytes that move are the ones you want.
+
+**The names the overlay looks for:**
+
+| Part of the overlay | Channel names it needs |
+|---|---|
+| Lap timing, delta, position, grip circle, the painted line and the ghost | none: these run on GPS and the motion sensor |
+| Input trace, pedal colours on the line, brake points, corner verdicts | `TPS`, `BrakeApplicationPressure` |
+| Steering bar, yaw panel | `SteeringWheelAngle` |
+| Wheel slip | `WheelSpeedFrontLeft`, `WheelSpeedFrontRight`, `WheelSpeedRearLeft`, `WheelSpeedRearRight` |
+| Rev dial | `RPM` |
+| Engine row | `EOP`, `EOT`, `ECT` |
+
+A car with nothing but the logger stuck to it still gets the first row.
+Each channel you add brings another part of the overlay to life. The logger
+can follow up to sixteen identifiers at once.
+
+### Step 9. Check each row
+
+Tap **CHANNELS**. Every channel you added is a row under **CAN**, with all
+its boxes, and you can change any of them and tap **SAVE**.
+
+![A channel row](/assets/images/trackencoder-setup/10-channel-row.png){:.img-md}
+*One row on the CHANNELS page. The grey line near the bottom is a check: it
+shows what a raw value of 16384 would read with your arithmetic, so a wrong
+multiplier shows up before the car moves.*
+
+Two boxes are only on this page:
+
+- **mask (hex)**: use it when the value is not a whole number of bytes. A
+  12-bit value in two bytes takes the mask `0FFF`. A single on/off bit, such
+  as a brake switch in bit 4 of a byte, takes bytes `1`, mask `10` and
+  × `0.0625`, which reads 1 when the switch is on.
+- **sign bit**: use it when the direction is a separate bit from the size,
+  as some steering sensors send it.
+
+You can also type a channel in from scratch with **Add a channel** at the
+bottom of the same page, when you already know the identifier.
+
+![Add a channel](/assets/images/trackencoder-setup/11-add-channel.png){:.img-md}
+*Add a channel, at the bottom of the CHANNELS page. Leave "input" on CAN.*
+
+### Step 10. Reopen the app
+
+**Close the app and open it again.** Channel changes take effect on the
+next launch, and they are refused while a recording is running. With the
+ignition on, the parts of the overlay you added channels for now show the
+car's values.
+
+### Shortcut: load a whole car at once
+
+If the car runs a Haltech ECU, the box at the top of the CHANNELS page
+loads all 25 channels in one tap and sets the bus speed to 1000. It replaces
+every row of the selected car, so pick the car in step 2 first.
+
+![The preset box](/assets/images/trackencoder-setup/12-preset.png){:.img-md}
+*The preset box at the top of the CHANNELS page.*
 
 ## The overlay, card by card
 
@@ -1723,77 +1947,30 @@ verdicts, because there is no undriven axle to compare with.
 
 ### The car's CAN bus
 
-Nothing about a particular car's CAN bus is built into the app. What the
-bus speed is, which messages matter and what their bytes mean are all
-settings, so a car I have never seen is set up from the phone or the web
-page, in four steps.
-
-**1. Tap the bus.** The logger is listen-only: it never transmits, so it
-cannot upset the car. It needs CAN high, CAN low and a ground.
-
-**2. Set the bus speed.** It is kept per car and sent to the logger on every
-connect: 125, 250, 500 or 1000 kbit/s. A listen-only node at the wrong speed
-hears nothing and raises no error, so the sign of a wrong speed is every car
-channel blank while GPS and motion are fine. The row shows what the logger
-answered.
-
-**3. Listen.** The web page has a bus survey. Press LISTEN and it shows
-everything the car is sending: each identifier, how many times a second it
-arrives, its length, and its latest bytes.
+Nothing about a particular car's CAN bus is built into the app. The bus
+speed, which messages matter and what their bytes mean are all settings, so
+a car I have never seen is set up from the phone and a web page. [The
+step-by-step manual is at the top of this post](#setting-it-up-step-by-step).
+This is why it is built the way it is.
 
 Identifiers copied from a forum are a starting point and no more, because
 for some cars the public tables disagree with each other. The bus cannot be
-wrong about what it sends. So the page shows what arrived, and each line
-carries a form that turns it into a channel: pick the name, the byte it
-starts at, how many bytes, the byte order, and the arithmetic.
+wrong about what it sends. So the app listens, shows what arrived, and lets
+you say which bytes are which.
 
-**4. Describe each channel.** A channel is one row:
-
-```
-name        what everything downstream calls it
-identifier  which message
-byte        where the field starts
-width       1, 2 or 4 bytes
-order       big- or little-endian
-signed      two's complement, or a separate sign bit
-mask        which bits to keep, for a field that is not a whole number of bytes
-value       raw × mult + add
-```
-
-The arithmetic is deliberately only that. It is the form the published
-standards use: a J1939 parameter is a resolution and an offset, an OBD-II
-PID is a scale and an offset, and Haltech documents its channels the same
-way. Two boxes anyone can fill in beat an expression parser nobody can debug
-in a paddock, and the page shows a worked example for each row, so a wrong
-multiplier is visible before the car moves.
+The arithmetic is deliberately only `value = raw × mult + add`. It is the
+form the published standards use: a J1939 parameter is a resolution and an
+offset, an OBD-II PID is a scale and an offset, and Haltech documents its
+channels the same way. Two boxes anyone can fill in beat an expression
+parser nobody can debug in a paddock.
 
 The mask and the sign bit are there because real cars need them. My R53
 packs four 12-bit wheel speeds into one message and uses the spare top four
 bits of the first as a rolling counter, so reading all 16 bits gives 25084
-where the wheel is doing 556. Its steering angle is 15 bits of magnitude
-with the direction in a separate bit. Both are a row each, with no code. A
-field that reads all ones is taken as the sender's "no reading" and
-dropped, which is the convention J1939 writes down.
-
-The name is what connects a row to the overlay. The app offers the list as
-you type, using the standards' own names where they exist, and each card
-comes alive when the channels it needs arrive:
-
-| What | Channels it needs from the car |
-|---|---|
-| Lap timing, delta, position, grip circle, the painted line and the ghost | none: GPS and the motion sensor |
-| Input trace, pedal colours on the line, brake points, corner verdicts | `TPS`, `BrakeApplicationPressure` |
-| Steering bar, yaw panel | `SteeringWheelAngle` |
-| Wheel slip | `WheelSpeedFrontLeft`, `FrontRight`, `RearLeft`, `RearRight` |
-| Rev dial | `RPM` |
-| Engine row | `EOP`, `EOT`, `ECT` |
-
-So a car with nothing but a logger stuck to it still gets the lap half of
-the overlay, and each channel found on its bus adds a card. The logger is
-asked for only the identifiers the rows name, up to sixteen of them, because
-a message nothing decodes is airtime spent on nothing. A whole car can also
-be loaded in one go as a preset: mine is a Haltech's broadcast set, 25
-channels on 13 identifiers.
+where the wheel is doing 556. Its steering angle is 15 bits of size with the
+direction in a separate bit. Both are a row each, with no code. A field that
+reads all ones is taken as the sender's "no reading" and dropped, which is
+the convention J1939 writes down.
 
 A different car is a page edit.
 
