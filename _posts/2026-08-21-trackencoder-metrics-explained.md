@@ -809,9 +809,12 @@ track arrives.
 
 ## Cameras, and a picture exposed for the road
 
-The camera started as one USB webcam. It is a setting now:
+The camera started as one USB webcam. It is a setting now, but a plain old
+USB Sony CCD camera is still what it works best with. There is nothing to
+pair, no wake key to send and no mode to put it in: it is a camera the
+moment the hub has power, and its exposure and picture are the app's to set.
 
-- **A USB webcam**, as before.
+- **A plain USB camera**, a Sony CCD one for preference.
 - **A DJI Osmo Action** (4 or 5 Pro) in its USB webcam mode. Every time its
   cable is plugged in, a DJI asks on its own screen what the cable is for,
   which is no use bolted to a roll bar. The phone pairs with it over
@@ -1833,7 +1836,3 @@ the tyres can do does not shrink when a novice gets in.
   with a bounded deceleration.
 - **Racing games** — the painted driving line coloured by pedal phase, and the
   ghost car as the natural display for "ahead or behind".
-
-Source is at [github.com/MrBlahhhh/TrackEncoder](https://github.com/MrBlahhhh/TrackEncoder)
-— `docs/metrics-explained.md` has the same content as a reference, and
-`tools/calibrate.py` regenerates the numbers from a log directory.
