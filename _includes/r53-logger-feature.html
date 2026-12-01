@@ -94,9 +94,9 @@
     </div>
   </div>
   <p class="sub">Flash MINI's own Stage 1 from an Android phone, put the options you want on top, then log the car and see exactly where the tune misses.</p>
-  <div class="news"><b>This week:</b> it's on <a href="#get-it">Google Play</a> for everyone, no test group to join. And there's a <a href="#stage-0-flash">Stage 0 flash</a>: BMW's original 200 hp JCW kit tuning, for any manual Cooper S with a pulley on its factory injectors.</div>
+  <div class="news"><b>This week:</b> <a href="#can-bus-logging">CAN bus logging</a>. A board on the car's CAN bus logs RPM, throttle, road speed and AFR 100 times a second, and a new flash option, the <a href="#can-logging-broadcast">CAN logging broadcast</a>, has the ECU send its own tuning channels on CAN 25 times a second.</div>
   <div class="stats">
-    <div class="stat"><b>~8/s</b><span>time-aligned rows</span></div>
+    <div class="stat"><b>100/s</b><span>rows over CAN</span></div>
     <div class="stat"><b>512 KB</b><span>full ECU backup</span></div>
     <div class="stat"><b>13</b><span>flash options</span></div>
     <div class="stat"><b>3</b><span>ways to connect</span></div>
@@ -114,6 +114,7 @@
   <div class="tile"><span class="tag">Stage 0</span><b>JCW kit</b><p>BMW's 200 hp kit tuning for a manual Cooper S with a pulley, on factory injectors. <a href="#stage-0-flash">More</a>.</p></div>
   <div class="tile"><span class="tag ok">stock</span><b>Stock S</b><p>The factory Cooper S calibration, to go back to stock.</p></div>
   <div class="tile"><span class="tag ok">options</span><b>Twelve options</b><p>Pops, redline, pedal map, injectors, fans and more, on any of the above or your own bin. <a href="#options">See them</a>.</p></div>
+  <div class="tile"><span class="tag beta">beta</span><b>CAN logging broadcast</b><p>Changes the ECU's program so it sends its tuning channels on CAN 25 times a second. <a href="#can-logging-broadcast">More</a>.</p></div>
 </div>
 
 <h3 class="part" id="stage-1-flash">Stage 1: MINI's JCW and GP1</h3>
@@ -191,6 +192,19 @@
   <figure><img src="/assets/images/r53-logger/v2/options-redline.jpg" alt="Redline presets"><figcaption>Redline presets, with the tune's current limit shown.</figcaption></figure>
 </div>
 
+<h3 class="part" id="can-logging-broadcast">CAN logging broadcast</h3>
+<p class="lead">One flash option goes further than the calibration. It changes the ECU's program, so the ECU itself sends its tuning channels onto the car's CAN bus 25 times a second.</p>
+
+<div class="grid3">
+  <div class="tile"><b>What the ECU sends</b><p>Spark for each cylinder, knock retard on all four, MAF, MAP and its target, blower inlet pressure, fuel trims, load, throttle and temperatures.</p></div>
+  <div class="tile"><b>Three times the rate</b><p>Over the K-line those channels arrive about 8 times a second. On CAN they arrive 25 times a second, without the app asking for them.</p></div>
+  <div class="tile"><b>On and off from the options screen</b><p><b>Modify</b> installs the broadcast, <b>Stock</b> takes it back out and <b>BIN</b> leaves the program as it is. It goes in with your tune, in one write.</p></div>
+  <div class="tile"><b>Checked against your backup</b><p>Before anything is erased, the ECU's program is checked against this car's own saved backup.</p></div>
+  <div class="tile"><b>Program recovery</b><p>One button writes the ECU's program back from this car's backup and verifies it.</p></div>
+  <div class="tile"><span class="tag beta">beta</span><b>740P10</b><p>The facelift, silver cover ECU. Written over the K+DCAN cable, or through the K-line board.</p></div>
+</div>
+<p class="note">It's a beta, and it writes the ECU's program, not only the calibration. Key on, engine off, charger connected. To log what it sends you need a <a href="#can-bus-logging">board on the CAN bus</a>.</p>
+
 <h2 id="prices">What it costs</h2>
 <p class="lead">One-off in-app purchases, no subscription. The app unlock is the base, and a flash needs one of the two add-ons on top of it.</p>
 
@@ -225,7 +239,7 @@
     <p>Two other ways onto the K-line:</p>
     <ul class="tight">
       <li><b>OBDLink CX or MX+</b> over Bluetooth. Logging, diagnostics and flashing, no cable. It only reaches pin 7, so name the car by hand. An LX won't work: it has no Bluetooth LE and can't set the parity this ECU needs.</li>
-      <li><b>ESP32 bridge</b> (optional). Adds CAN channels and an AEM wideband over AEMnet, and can carry the K-line for logging.</li>
+      <li><b>ESP32 bridge</b> (optional). Sits on the car's CAN bus and logs it 100 times a second, brings in an AEM wideband over AEMnet, and can carry the K-line. Its firmware, and the dash screen's, update from Settings over Bluetooth. <a href="/car/tech/2026/08/27/r53-kline-canbus-bridge-hardware.html">The hardware</a>.</li>
     </ul>
   </div>
 </div>
@@ -238,7 +252,8 @@
     <ul class="tight">
       <li><b>Flash</b> MINI's JCW or GP1 (Stage 1), the first JCW kit's software (Stage 0, any manual Cooper S), or stock S, with the options on top.</li>
       <li><b>Back up</b> the whole 512 KB ECU before it writes anything.</li>
-      <li><b>Log</b> the ECU at about eight time-aligned rows a second, plus a wideband over the bridge.</li>
+      <li><b>Log</b> the ECU at about eight time-aligned rows a second over the K-line, or up to 100 rows a second with a board on the CAN bus, wideband included.</li>
+      <li><b>Patch the ECU's program</b> (beta, <code>740P10</code>) so it broadcasts its tuning channels on CAN 25 times a second, and take the patch back out.</li>
       <li><b>Show where the tune misses:</b> AFR and spark in 3D and on cell maps, with knock pinned to the cell.</li>
       <li><b>Propose fuel changes</b> from a log, and simulate them against it.</li>
       <li><b>Read fault codes</b> from the engine, body, EWS, cluster, ABS and airbag in plain English, clear them, and reset adaptations.</li>
@@ -280,6 +295,8 @@
   <div class="tile"><b>Quick write</b><p>Only the calibration region, about 60 KB, over OBD.</p></div>
   <div class="tile"><b>Survives the screen</b><p>The write runs in the background and nothing else can take the cable.</p></div>
   <div class="tile"><b>Send report</b><p>If a write stops, one tap sends me the log that says where and why.</p></div>
+  <div class="tile"><b>Program checked first</b><p>A program write is checked against this car's own backup before anything is erased.</p></div>
+  <div class="tile"><b>Program recovery</b><p>Writes the ECU's program back from this car's backup, verified.</p></div>
 </div>
 <p class="note">It's writing a twenty-year-old ECU. Keep the car on a battery charger, key on and engine off, and keep a desktop OBD recovery path ready.</p>
 
@@ -293,6 +310,18 @@
     <p>Everything else still logs: spark per cylinder, knock level and energy, trims, injector time and duty. Set each block Fast, Slow or Off and spend the K-line on what you're tuning.</p>
     <p>A wideband joins over the ESP32 bridge and lands in the same CSV. Logs share as plain CSV or straight to Datazap.</p>
   </div>
+</div>
+
+<h3 class="part" id="can-bus-logging">CAN bus logging</h3>
+<p class="lead">Put a board on the car's CAN bus and the log stops waiting on the K-line. What the car already says on CAN is logged 100 times a second, in the same time-aligned file.</p>
+
+<div class="grid3">
+  <div class="tile"><span class="tag ok">100 Hz</span><b>Straight off the bus</b><p>RPM, throttle pedal, engine temp, road speed, fuel level, outside temp, blower boost and AFR from an AEM wideband.</p></div>
+  <div class="tile"><span class="tag ok">25 Hz</span><b>The ECU's tuning channels</b><p>With the <a href="#can-logging-broadcast">CAN logging broadcast</a> in the ECU: spark per cylinder, knock, MAF, MAP and its target, blower inlet, trims, load and temperatures.</p></div>
+  <div class="tile"><b>CAN first</b><p>One button sets it up. Everything CAN carries comes from CAN, and the K-line asks the ECU only for the rest. With the broadcast installed that's just injection, battery and O2 voltage.</p></div>
+  <div class="tile"><b>Pick the log rate</b><p>25 rows a second matches the ECU's broadcast. 100 keeps every CAN frame, in files four times the size.</p></div>
+  <div class="tile"><b>It says what it hears</b><p>Channels &amp; logging shows whether the CAN board is live and whether the ECU is broadcasting, while you log.</p></div>
+  <div class="tile"><b>CAN on its own</b><p>A board with no ECU link still logs RPM, throttle, coolant, road speed and AFR at 100 Hz.</p></div>
 </div>
 
 <div class="row flip">

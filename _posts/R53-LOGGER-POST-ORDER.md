@@ -36,6 +36,11 @@ can't do. The logging screens and dashboards come after. (Reordered
      G00, where the kit was read.
    - **Options on any tune** (h3 `#options`): BIN / Stock / Modify, the twelve
      option tiles, injector and redline shots.
+   - **CAN logging broadcast** (h3 `#can-logging-broadcast`, added 2026-12-01):
+     the beta program patch. What the ECU sends at 25 Hz, Modify / Stock / BIN,
+     the backup check and Program recovery. Released for `740P10` only
+     (`CanBroadcastPorts`, `released = 1`); don't name other families until
+     their ports are released.
 3. **What it costs**: the three unlocks, then what each job costs in total
    ($25 log, $75 Stage 1, $75 options, $125 both) and the free backup read.
    A write needs `appunlock` plus either add-on (`WriteGate.allowsFlashWrite`).
@@ -46,7 +51,9 @@ can't do. The logging screens and dashboards come after. (Reordered
    tiles. No ECU family is beta. The fuel recommendation never writes the
    bin (`TableEdits.kt`), so don't claim the app flashes the fix.
 6. **Why it's safe to flash**: backup, tune check, wrong-family refusal.
-7. **Log it**: fast aligned mode, autolog, the graph, the video.
+7. **Log it**: fast aligned mode, CAN bus logging (h3 `#can-bus-logging`: 100 Hz
+   off the bus, 25 Hz from the patched ECU, CAN first, log rate), autolog, the
+   graph, the video.
 8. **See the tune**: AFR 3D, fuel and trims maps, spark map with knock,
    Ign 3D.
 9. **Fuel recommendation** (`#close-the-loop`): the recommendation and the
