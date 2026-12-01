@@ -1718,20 +1718,81 @@ as the wheel-slip reference. All-wheel drive records, times and coaches as
 normal, takes its speed from GPS, and leaves out the axle-based slip
 verdicts, because there is no undriven axle to compare with.
 
-Every channel read off the car's buses is a row I can edit: a name, where it
-sits on the bus, and the arithmetic.
+### The car's CAN bus
+
+Nothing about a particular car's CAN bus is built into the app. What the
+bus speed is, which messages matter and what their bytes mean are all
+settings, so a car I have never seen is set up from the phone or the web
+page, in four steps.
+
+**1. Tap the bus.** The logger is listen-only: it never transmits, so it
+cannot upset the car. It needs CAN high, CAN low and a ground.
+
+**2. Set the bus speed.** It is kept per car and sent to the logger on every
+connect: 125, 250, 500 or 1000 kbit/s. A listen-only node at the wrong speed
+hears nothing and raises no error, so the sign of a wrong speed is every car
+channel blank while GPS and motion are fine. The row shows what the logger
+answered.
+
+**3. Listen.** The web page has a bus survey. Press LISTEN and it shows
+everything the car is sending: each identifier, how many times a second it
+arrives, its length, and its latest bytes.
+
+Identifiers copied from a forum are a starting point and no more, because
+for some cars the public tables disagree with each other. The bus cannot be
+wrong about what it sends. So the page shows what arrived, and each line
+carries a form that turns it into a channel: pick the name, the byte it
+starts at, how many bytes, the byte order, and the arithmetic.
+
+**4. Describe each channel.** A channel is one row:
 
 ```
-value = raw × mult + add
+name        what everything downstream calls it
+identifier  which message
+byte        where the field starts
+width       1, 2 or 4 bytes
+order       big- or little-endian
+signed      two's complement, or a separate sign bit
+mask        which bits to keep, for a field that is not a whole number of bytes
+value       raw × mult + add
 ```
 
-That is the form the published standards use. A J1939 parameter is a
-resolution and an offset, an OBD-II PID is a scale and an offset, and
-Haltech documents its channels the same way. Two boxes anyone can fill in
-beat an expression parser nobody can debug in a paddock, and the page shows
-a worked example for each row, so a wrong multiplier is visible before the
-car moves. The identifiers named in the rows are also the ones the logger is
-asked to send. A different car is a page edit.
+The arithmetic is deliberately only that. It is the form the published
+standards use: a J1939 parameter is a resolution and an offset, an OBD-II
+PID is a scale and an offset, and Haltech documents its channels the same
+way. Two boxes anyone can fill in beat an expression parser nobody can debug
+in a paddock, and the page shows a worked example for each row, so a wrong
+multiplier is visible before the car moves.
+
+The mask and the sign bit are there because real cars need them. My R53
+packs four 12-bit wheel speeds into one message and uses the spare top four
+bits of the first as a rolling counter, so reading all 16 bits gives 25084
+where the wheel is doing 556. Its steering angle is 15 bits of magnitude
+with the direction in a separate bit. Both are a row each, with no code. A
+field that reads all ones is taken as the sender's "no reading" and
+dropped, which is the convention J1939 writes down.
+
+The name is what connects a row to the overlay. The app offers the list as
+you type, using the standards' own names where they exist, and each card
+comes alive when the channels it needs arrive:
+
+| What | Channels it needs from the car |
+|---|---|
+| Lap timing, delta, position, grip circle, the painted line and the ghost | none: GPS and the motion sensor |
+| Input trace, pedal colours on the line, brake points, corner verdicts | `TPS`, `BrakeApplicationPressure` |
+| Steering bar, yaw panel | `SteeringWheelAngle` |
+| Wheel slip | `WheelSpeedFrontLeft`, `FrontRight`, `RearLeft`, `RearRight` |
+| Rev dial | `RPM` |
+| Engine row | `EOP`, `EOT`, `ECT` |
+
+So a car with nothing but a logger stuck to it still gets the lap half of
+the overlay, and each channel found on its bus adds a card. The logger is
+asked for only the identifiers the rows name, up to sixteen of them, because
+a message nothing decodes is airtime spent on nothing. A whole car can also
+be loaded in one go as a preset: mine is a Haltech's broadcast set, 25
+channels on 13 identifiers.
+
+A different car is a page edit.
 
 ### The driver
 
