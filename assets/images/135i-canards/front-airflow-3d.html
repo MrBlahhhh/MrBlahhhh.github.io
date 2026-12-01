@@ -14,7 +14,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .overlay{position:absolute;pointer-events:none;z-index:1;background:#101d2ae8;border:1px solid #385366;border-radius:5px;padding:7px 10px}
 .callout{position:absolute;pointer-events:none;z-index:1;transform:translate(10px,-108%);border-left:2px solid #f1c77e;background:#10202cdb;padding:2px 6px;color:#f5dfbb;font-size:12px}.callout:before{content:"";position:absolute;width:12px;height:1px;left:-12px;bottom:0;background:#f1c77e;transform:rotate(-22deg);transform-origin:right}#status{top:10px;left:12px;font-size:13px}.legend{bottom:10px;left:12px;width:195px;font-size:12px}.scale{height:6px;margin:4px 0;background:linear-gradient(90deg,#4861b7,#3bc5e5,#54cd81,#f6db54,#fa577e)}.ticks{display:flex;justify-content:space-between}
 .controls{border-bottom:1px solid #2d4352;font-size:14px}.controls label{display:inline-flex;gap:5px;align-items:center}.controls input{accent-color:#9ddad2}
-#ductKey,#detail,.hint{margin:7px 16px;color:#cbdae3}.hint{font-size:13px;color:#aabdc9;margin-bottom:12px}
+#bladeKey,#ductKey,#detail,.hint{margin:7px 16px;color:#cbdae3}.hint{font-size:13px;color:#aabdc9;margin-bottom:12px}
 @media(max-width:620px){header,.controls{padding:8px;gap:6px}.stage{height:53vh;min-height:290px}button,select{font-size:13px;padding:6px 8px}.legend{width:145px}#status{font-size:11px}#detail,.hint{margin:6px 8px}.controls{justify-content:flex-start}}
 </style></head><body><main>
 <header><h1>135i front airflow</h1><div class="cases" role="group" aria-label="Airflow case">
@@ -24,7 +24,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <label>Playback <select id="rate"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
 <label>Density <select id="density"><option value=".01">Light</option><option value=".10">Medium</option><option value="1" selected>Dense</option></select></label>
 <label><input type="checkbox" id="paths" checked> Lines</label><label><input type="checkbox" id="glyphs" checked> Arrows</label></div>
-<div class="tools"><label>View <select id="view"><option value="front">Front overview</option><option value="corner">Bumper corner</option><option value="under">Splitter edge</option><option value="ducts">Front brake ducts · cutaway</option><option value="wake">Wheel arch</option></select></label><button id="reset">Reset camera</button></div></div>
+<div class="tools"><label>View <select id="view"><option value="front">Front overview</option><option value="blade">Canard close-up</option><option value="corner">Bumper corner</option><option value="under">Splitter edge</option><option value="ducts">Front brake ducts · cutaway</option><option value="wake">Wheel arch</option></select></label><button id="reset">Reset camera</button></div></div>
+<div id="bladeKey" hidden><label>Follow <select id="bladeFocus"><option value="all">All near-blade paths</option><option value="above">Above the blade</option><option value="below">Below the blade</option><option value="edge">Around the edges</option></select></label></div>
 <div id="ductKey" hidden><label>Follow <select id="ductFocus"><option value="both">Both ducts</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option></select></label> <b style="color:#65d8ba">Control-arm duct</b> · <b style="color:#87c6f4">Bumper duct</b> · <b style="color:#af9cde">Round-port plug</b> · <b style="color:#edb06a">Brake deflector</b></div><p id="detail"></p><p class="hint">Drag to orbit · Scroll or pinch to zoom · Right-drag to pan. Arrows follow the steady velocity field in slow motion.</p>
 </main><!-- The MIT License
 
@@ -1341,6 +1342,9 @@ class DenseProjection {
 const $=id=>document.getElementById(id);
 const stage=$('stage'), views={
   front:{target:[-.02,.42,.07],direction:[.78,.43,1],height:1.99,width:2.25},
+  blade:{target:[.355,.31,.355],direction:[1,.22,.29],height:.52,width:.76},
+  above:{target:[.33,.26,.402],direction:[.5,1,.31],height:.43,width:.64},
+  below:{target:[.33,.26,.402],direction:[.85,-.52,.34],height:.43,width:.64},
   corner:{target:[.27,.25,.31],direction:[1,.44,.87],height:.74,width:.91},
   under:{target:[.23,.065,.39],direction:[.86,.13,1],height:.52,width:.96},
   arm:{target:[.086,-.007,-.046],direction:[-.80,.27,.80],height:.39,width:.55},
@@ -1360,7 +1364,7 @@ function tint(mph,out){
   return out.setRGB((a[0]+(b[0]-a[0])*w)/255,(a[1]+(b[1]-a[1])*w)/255,(a[2]+(b[2]-a[2])*w)/255);
 }
 // Shaft and head share transforms, following the front-corner viewer's timed glyphs.
-function makeFlow(field,base){
+function makeFlow(field,base,nearBlade=false){
   const group=new THREE.Group(), color=new THREE.Color(), spacing=base ? .0048 : .004;
   const length=base ? .004 : .0025;
   // These lightweight paths remain legible over the dense projection.
@@ -1397,7 +1401,7 @@ function makeFlow(field,base){
   // As in the AOS renderer, pass travel time down the line for moving highlights.
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{clock:{value:0}},
     vertexShader:'attribute vec3 tint;attribute float travel;varying vec3 hue;varying float t;void main(){hue=tint;t=travel;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'uniform float clock;varying vec3 hue;varying float t;void main(){float ph=fract(t-clock);float glow=smoothstep(.58,.93,ph)*(1.0-smoothstep(.93,1.0,ph));vec3 c=mix(hue*.80,min(hue+vec3(.27),vec3(1.)),glow);gl_FragColor=vec4(c,.15+.45*glow);}'});
+    fragmentShader:`uniform float clock;varying vec3 hue;varying float t;void main(){float ph=fract(t-clock);float glow=smoothstep(.58,.93,ph)*(1.0-smoothstep(.93,1.0,ph));vec3 c=mix(hue*.80,min(hue+vec3(.27),vec3(1.)),glow);gl_FragColor=vec4(c,${nearBlade?'.024+.24*glow':'.15+.45*glow'});}`});
   const trails=new THREE.LineSegments(geo,mat);group.add(trails);
   const transform=new THREE.Object3D(), up=new THREE.Vector3(0,1,0), direction=new THREE.Vector3();
   function advance(time){
@@ -1442,13 +1446,15 @@ async function start(){
   controls.minDistance=.14;controls.maxDistance=12;
   let ductAnchor=null,bumperAnchor=null,anchor=null,dense=null,denseStarted=false,captureTimer;
   let group,flow,ductFlows={},exteriorCount,current,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let bladeFlows={},bladeRequest=null,bladeError=false;
+  const bladeView=()=>$('view').value==='blade';
   function capture(){
     clearTimeout(captureTimer);
-    if(!dense?.complete || !$('paths').checked || $('view').value==='ducts')return;
+    if(!dense?.complete || !$('paths').checked || $('view').value==='ducts' || bladeView())return;
     dense.ready=false;
     const target=dense;
     captureTimer=setTimeout(()=>{
-      if(target!==dense || $('view').value==='ducts')return;
+      if(target!==dense || $('view').value==='ducts' || bladeView())return;
       target.capture(camera,Number($('density').value));
       $('count').textContent=exteriorCount=target.visibleTracks.toLocaleString('en-US')+' streamlines';
       $('count').dataset.exteriorStreaks=String(target.streakCount);
@@ -1457,7 +1463,7 @@ async function start(){
   }
   const projected=new THREE.Vector3();
   const draw=()=>{
-    const projectedFlow=$('view').value!=='ducts' && dense?.ready && $('paths').checked;
+    const projectedFlow=!bladeView() && $('view').value!=='ducts' && dense?.ready && $('paths').checked;
     if(flow)flow.trails.visible=$('paths').checked;
     renderer.render(scene,camera);
     if(projectedFlow)dense.paint(time);
@@ -1468,7 +1474,7 @@ async function start(){
       projected.copy(point).project(camera);
       const x=(1+projected.x)*stage.clientWidth/2,y=(1-projected.y)*stage.clientHeight/2;
       const tag=$('part');tag.textContent=ductView?(bumper?'Bumper duct':'Control-arm duct'):current==='base'?'Splitter':'Canard';
-      tag.hidden=projected.z < -1 || projected.z > 1 || x<0 || x>stage.clientWidth-85 || y<50 || y>stage.clientHeight-50;
+      tag.hidden=bladeView() || projected.z < -1 || projected.z > 1 || x<0 || x>stage.clientWidth-85 || y<50 || y>stage.clientHeight-50;
       tag.style.left=x+'px';tag.style.top=y+'px';
     }
   };controls.addEventListener('change',()=>{capture();draw()});
@@ -1481,7 +1487,7 @@ async function start(){
     if(!playing||!visible||document.hidden)return;
     if(previous!==null)time+=Math.min((now-previous)/1000,.12)*Number($('rate').value)/200;
     previous=now;
-    for(const f of [flow,...Object.values(ductFlows)])if(f.group.visible)f.advance(time);
+    for(const f of [flow,...Object.values(ductFlows),...Object.values(bladeFlows)])if(f.group.visible)f.advance(time);
     draw();frame=requestAnimationFrame(tick);
   }
   function schedule(){
@@ -1490,32 +1496,71 @@ async function start(){
     if(playing && visible && !document.hidden)frame=requestAnimationFrame(tick);
   }
 
+  const bladeParts=new Set(['canardLower','bladeOutline','wheel','body','flare','splitter','splitterparts']);
   const cutawayParts=new Set(['overlay','plug','deflector','duct','rotor','caliper']);
+  async function loadBlade(id,selectedGroup,request){
+    try{
+      const response=await fetch('blade-flow/'+id+'.json.gz',{signal:request.signal});
+      if(!response.ok)throw Error('Blade data unavailable');
+      const tracks=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+      if(group!==selectedGroup)return;
+      for(const [region,lines] of Object.entries(tracks)){
+        const layer=makeFlow({lines},false,true);
+        selectedGroup.add(layer.group);bladeFlows[region]=layer;
+      }
+      showParts();draw();
+    }catch(error){
+      if(group!==selectedGroup || request.signal.aborted)return;
+      bladeError=true;showParts();draw();console.error(error);
+    }
+  }
   function showParts(){
     const cutaway=$('view').value==='ducts';
+    const blade=bladeView();
+    $('bladeKey').hidden=!blade;
     $('ductKey').hidden=!cutaway;
     if(!group)return;
-    if(!cutaway && dense && !denseStarted){
+    if(blade && !bladeRequest){
+      bladeRequest=new AbortController();
+      loadBlade(current,group,bladeRequest);
+    }
+    if(!blade && !cutaway && dense && !denseStarted){
       denseStarted=true;dense.load(current);
     }
     const focus=$('ductFocus').value;
     let throughCount=0;
     for(const [label, layer] of Object.entries(ductFlows)){
-      layer.group.visible=!cutaway || focus==='both' || focus===label;
+      layer.group.visible=!blade && (!cutaway || focus==='both' || focus===label);
       layer.trails.visible=$('paths').checked;
       layer.shaft.visible=layer.head.visible=$('glyphs').checked;
       const shown=layer.setFraction(Number($('density').value));
       if(layer.group.visible){throughCount+=shown;layer.advance(time)}
     }
-    flow.group.visible=!cutaway;
+    let nearCount=0;
+    for(const [region,layer] of Object.entries(bladeFlows)){
+      layer.group.visible=blade && ($('bladeFocus').value==='all' || $('bladeFocus').value===region);
+      layer.trails.visible=$('paths').checked;layer.shaft.visible=layer.head.visible=$('glyphs').checked;
+      if(layer.group.visible){nearCount+=layer.setFraction(Number($('density').value));layer.advance(time)}
+    }
+    flow.group.visible=!cutaway && !blade;
     $('detail').textContent=notes[current][1]+(cutaway?
       ' Each duct path crosses three internal sections in flow order.'+
       (current==='base'?' Four control-arm duct sections carried 187–189 CFM in this snapshot.':''):'');
 
     $('count').textContent=cutaway?(throughCount?throughCount+' duct streamlines':'Loading duct flow…'):exteriorCount;
+    if(blade){
+      $('count').textContent=bladeError?'Blade flow unavailable':nearCount?nearCount.toLocaleString('en-US')+' near-blade paths':'Loading near-blade flow…';
+      $('detail').textContent=notes[current][1]+' Paths pass within 15 mm of the lavender blade. Follow them from the bumper toward the wheel arch. The region labels describe their closest approach.';
+    }
     for(const object of group.children){
       if(object.isGroup)continue;
-      object.visible=!cutaway || cutawayParts.has(object.name);
+      object.visible=blade?bladeParts.has(object.name):!cutaway || cutawayParts.has(object.name);
+      if(object.name==='canardLower')object.material.color.set(blade?0xb798f5:0xfab866);
+      if(object.name==='bladeOutline'){
+        object.material.color.set(blade?0xf1e9ff:0xffda93);
+        object.material.depthTest=!blade;object.renderOrder=blade?3:0;
+      }
+      if(object.name==='splitterparts')object.material.color.set(blade?0x65798a:0xe9924b);
       if(object.name==='overlay'){
         object.material.opacity=cutaway?.16:.42;
         object.material.color.set(0x87c6f4);
@@ -1531,14 +1576,20 @@ async function start(){
     showParts();
     const focus=$('ductFocus').value;
     const key=$('view').value==='ducts' && focus!=='both'?focus:$('view').value;
-    const view=views[key],distance=Math.max(view.height,view.width/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360));
+    const region=$('bladeFocus').value;
+    const view=views[bladeView() && ['above','below'].includes(region)?region:key],distance=Math.max(view.height,view.width/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360));
     controls.target.fromArray(view.target);
     camera.position.copy(controls.target).addScaledVector(new THREE.Vector3(...view.direction).normalize(),distance);
     controls.update();draw();
   }
   function select(id,refresh=false){
     if(id===current && !refresh)return;
-    const switchToCorner=current==='base' && id!=='base' && $('view').value==='front';
+    const enterBlade=id!=='base' && current==='base' && $('view').value==='front';
+    const leaveBlade=id==='base' && bladeView();
+    if(enterBlade)$('view').value='blade';
+    if(leaveBlade)$('view').value='front';
+    $('view').querySelector('[value="blade"]').disabled=id==='base';
+    bladeRequest?.abort();bladeRequest=null;bladeFlows={};bladeError=false;
     clearTimeout(captureTimer);dense?.dispose();dense=null;denseStarted=false;
     if(group){scene.remove(group);group.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}
     group=new THREE.Group();scene.add(group);current=id;
@@ -1562,8 +1613,10 @@ async function start(){
       const surface=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color:blade ? 0xfab866 : shell ? 0x859eae : part.color,transparent:opacity<1,
         opacity,depthWrite:opacity===1,side:THREE.DoubleSide,shininess:20}));surface.name=part.name;group.add(surface);
       if(blade||part.name==='splitterparts'){
-        group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,40),
-          new THREE.LineBasicMaterial({color:blade?0xffda93:0xa2b7c1,transparent:true,opacity:blade?.52:.22})));
+        const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,40),
+          new THREE.LineBasicMaterial({color:blade?0xffda93:0xa2b7c1,transparent:true,opacity:blade?.75:.22,depthWrite:false}));
+        if(blade)edges.name='bladeOutline';
+        group.add(edges);
       }
     }
     flow=makeFlow(field,id==='base');group.add(flow.group);flow.trails.visible=$('paths').checked;flow.shaft.visible=flow.head.visible=$('glyphs').checked;flow.advance(time);
@@ -1582,26 +1635,28 @@ async function start(){
     });
     for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===id));
     $('status').textContent='165 mph · '+notes[id][0]+' · Iteration 300';$('detail').textContent=notes[id][1];
-    const failed=()=>{exteriorCount=field.lines.length.toLocaleString('en-US')+' streamlines · preview';if($('view').value!=='ducts')$('count').textContent=exteriorCount};
+    const failed=()=>{exteriorCount=field.lines.length.toLocaleString('en-US')+' streamlines · preview';if(!bladeView() && $('view').value!=='ducts')$('count').textContent=exteriorCount};
     if(renderer.capabilities.isWebGL2){
       exteriorCount='Loading '+(id==='base'?'102,400':'62,100')+' streamlines…';
       dense=new DenseProjection(renderer,group,$('worker').textContent,capture,failed);
 
     }else failed();
     showParts();
-    if(switchToCorner){$('view').value='corner';setView()}else draw();
+    if(enterBlade || leaveBlade)setView();else draw();
   }
   for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>select(b.dataset.case);
   $('density').onchange=()=>{showParts();capture();draw()};
   $('view').onchange=setView;$('reset').onclick=setView;
   $('play').onclick=()=>{playing=!playing;schedule()};
   $('glyphs').onchange=()=>{showParts();draw()};
-  $('ductFocus').onchange=setView;
+  $('ductFocus').onchange=$('bladeFocus').onchange=setView;
   $('paths').onchange=()=>{showParts();capture();draw()};
   function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();capture();draw()}
   if(['#ducts','#arm-duct'].includes(location.hash))$('view').value='ducts';
   if(location.hash==='#arm-duct')$('ductFocus').value='arm';
-  resize();setView();select('base');new ResizeObserver(resize).observe(stage);
+  const bladeLink=['#canard','#canard-low'].includes(location.hash);
+  if(bladeLink)$('view').value='blade';
+  resize();setView();select(bladeLink?(location.hash==='#canard-low'?'low':'high'):'base');new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(stage);
   document.addEventListener('visibilitychange',schedule);schedule();
 }
