@@ -49,16 +49,26 @@ coaching overlay into the video live, and writes the lot to an SD card in the
 car. No post-processing, no syncing data to footage afterwards — the analysis
 is already in the frame when I get home.
 
+The parts are no longer fixed. The camera can be a plain USB webcam, a DJI
+Osmo Action, a GoPro or the Garmin Catalyst's remote camera. The telemetry
+can come from a RaceCapture, a RaceBox, or [the logger I designed for
+it](/car/tech/2026/11/30/trackencoder-logger-boards.html). The car is a page of settings rather than my 135i built in, and the
+track is whichever one the GPS says I have just driven into.
+
 ![The full overlay](/assets/images/trackencoder-metrics/hud-nccar.jpg){:.img-lg}
 *The whole thing as it ships today, on the in-car Moto G at NCCAR on 12 September 2026: lap 4, turning in to T10 at 42 mph, 0.35 s up on the reference lap, the yaw panel and the corner card both live. Everything sits on the A-pillar, the headliner and the dashboard, the parts of the frame the car body blocks anyway. Only about 20% of a bolted-in camera's frame ever carries road, and the overlay is laid out around that. The ghost-car panel is top-left, on satellite imagery of the circuit.*
 
 This is the whole system in one post: [every card on the screen, clockwise,
 plain English first and the maths under it](#the-overlay-card-by-card),
 [the rules the metrics follow](#two-rules-everything-follows), [the ghost-car
-racing line](#the-ghost-car), [running it from my pocket](#run-it-from-the-paddock),
+racing line](#the-ghost-car), [how it finds the track by
+itself](#it-knows-which-track-it-is-at), [the cameras it takes and how it
+exposes them for the road](#cameras-and-a-picture-exposed-for-the-road),
+[running it from my pocket](#run-it-from-the-paddock),
 [the voice in my helmet](#turn-eight-brake-at-475), [the session handoff to a
-language model](#the-handoff-one-button-three-findings), and [a street mode
-that puts most of it away](#street-mode).
+language model](#the-handoff-one-button-three-findings), [a street mode
+that puts most of it away](#street-mode), and [setting it up for another
+car, driver or logger](#any-car-any-driver-any-logger).
 
 ## The overlay, card by card
 
@@ -100,7 +110,9 @@ spread along the road, the gap is the lesson.
 georeferenced into the same local-metre frame as the surveyed centreline,
 so the painted line and the photographed asphalt cannot drift apart by
 construction. NCCAR's image is 3010 by 4841 pixels at 0.240 m per pixel,
-built offline and cached on the phone for a venue with no signal. The line
+built offline and cached on the phone for a venue with no signal. Photos
+for other circuits are [fetched over wifi before I get
+there](#it-knows-which-track-it-is-at). The line
 is my best lap's position recorded metre by metre, and the ghost is that lap
 replayed through the delta grid's per-metre clocks (card 3). Nothing on this
 card is scaled: a metre across the road on screen is a metre across the
@@ -424,7 +436,9 @@ smooth input, a red one is me catching something. The number next to it is
 the rate, because a colour with no number behind it is not reviewable.
 
 **The technical details.** Speed is the calibrated mph channel that every
-cross-channel comparison in the app uses, never a raw wheel count. The
+cross-channel comparison in the app uses, never a raw wheel count. The dial
+reads GPS speed while there is a fix and the undriven wheels when there is
+not, the same choice lap distance makes. The
 steering bar's colour scale is measured from every log I have: ordinary
 driving lives under 150 °/s, catching a slide runs 175 to 400, so full
 scale is 400 °/s and the session maximum is capped at 800 because one
@@ -482,7 +496,7 @@ pieces, with the number of joins it took.*
 give you. BEST is the reference everything else on the screen compares
 against, and which lap that is, is a setting: the best of this session, the
 best of today, or the best of the last 48 hours, which is a track weekend.
-The stored laps are filed by track, car, tyre and surface, so yesterday's
+The stored laps are filed by track, car, driver, tyre and surface, so yesterday's
 dry lap is never the target in the rain, and a lap driven today that beats
 the stored one takes over on the spot. PRED is this lap's time if I hold the
 gap I have right now. OPT
@@ -745,6 +759,133 @@ built from the same per-metre laterals with the same smoothing over about
 each other, and where they sit apart it is me, not the drawing. The
 receiver repeats lap to lap to about a foot and a half; that is what a gap
 between the two lines is worth.
+
+## It knows which track it is at
+
+Picking the track used to be my job, and with three maps it was a small one.
+The app now carries 243. Eight are built by hand, each with its satellite
+photo inside the app: CMP, NCCAR, VIR, Roebling Road, Summit Point, Road
+Atlanta, the Rockingham roval and Atlanta Motorsports Park. The other 235 are
+US road-course layouts taken from published circuit maps, each with its line
+in driving order from the start line, its numbered turns and its width.
+Nobody picks one of 243 from a list on a phone in a glovebox, so the app
+picks.
+
+**The venue comes from the GPS.** Once a second, while nothing is recording,
+the app checks which maps the car is inside. None means I am on the road or
+at home, and nothing changes. It never switches mid-session, because the
+laps, the bests and the painted line are all filed under the track.
+
+**The layout comes from the laps.** VIR has five layouts and Summit Point
+has three circuits side by side, and a position alone cannot tell them
+apart. Laps can:
+
+```
+score(layout) = share of my trace that lies on its line
+              × share of its line my trace covered
+              × share driven the right way round
+```
+
+A lap of VIR's North Course covers all of the North map and about 70% of
+the Full one, so North wins. A lap driven anticlockwise fails a clockwise
+map on direction. Before any laps exist the app keeps the current map if it
+belongs to this venue, then the one I used here last, then a hand-built
+map, then the nearest line. A map I picked by hand is left alone for as long
+as the car is at that venue.
+
+**Picking by hand is two taps.** The 🗺 button on the Telegram card,
+`/track` on its own, and the Track button on the phone all open the same
+chooser: venues, nearest the car first, the current one ticked at the top,
+eight to a page. Tap a venue for its layouts. A venue with one layout is
+picked straight away, and `/track summit jefferson` skips the menu.
+
+**The photos fetch themselves.** The satellite card needs an aerial photo of
+the circuit, and a photo of every track in the country does not fit in an
+app. So whenever the phone is on unmetered wifi and not recording, it builds
+a photo for every venue within 600 km of where the car last was: full detail
+within 110 m of the line, coarse beyond that, about 1.3 MB a venue. The card
+uses whichever photo covers the line and redraws when the one for the active
+track arrives.
+
+## Cameras, and a picture exposed for the road
+
+The camera started as one USB webcam. It is a setting now:
+
+- **A USB webcam**, as before.
+- **A DJI Osmo Action** (4 or 5 Pro) in its USB webcam mode. Every time its
+  cable is plugged in, a DJI asks on its own screen what the cable is for,
+  which is no use bolted to a roll bar. The phone pairs with it over
+  Bluetooth and tells it to go to webcam mode. It also sends the camera to
+  sleep when the car's supply goes off and sends its wake key when the supply
+  and the car's telemetry come back. If the camera comes back asleep anyway,
+  the REC row and Telegram say to press its button.
+- **A GoPro**, HERO9 to HERO13 Black, with its USB connection set to GoPro
+  Connect.
+- **The Garmin Catalyst's Remote Cam.**
+- **The phone's own camera**, with a choice of lens and rotation. It is an
+  explicit choice and never a fallback: a recording that quietly switches to
+  filming the inside of the glovebox looks like a working recording until
+  somebody watches it.
+
+Recording size is a setting too: `2560x1440@30 30M` in one box, or empty for
+1080p30 at 20 Mbit/s.
+
+### The overlay lines up with the picture
+
+Every camera delivers its picture late, each by a different amount.
+Telemetry drawn the moment it arrives runs ahead of the video: the brake
+trace rises before the nose dips. So each camera has its own delay, and the
+overlay is drawn that far behind the telemetry. MEASURE on the settings
+screen finds the figure with the phone's screen held up to the lens: the
+screen flashes, and the app times the flash coming back through the camera.
+
+The telemetry has an age of its own, so that is measured and taken off:
+
+```
+overlay hold = camera delay − telemetry age
+```
+
+With my own logger every sample carries the logger's clock, so the app knows
+how old each one is when it lands. It takes the median once a second and
+reads the logger's clock again every minute, so a drifting crystal is not
+mistaken for lag. Only the drawing is held back. Lap timing, coaching and
+the saved data never are.
+
+### Exposed for the windows, not the cabin
+
+A webcam's automatic exposure meters the whole frame, and from a cabin mount
+most of the frame is cabin: dark trim, with the windscreen burning white
+above it. The road is the part of the picture that matters, so the app works
+out where the windows are and exposes for those.
+
+It needs no setting up. It reads a 16 by 9 grid of the raw picture three
+times a second, and once the car is over about 18 mph it learns which cells
+keep changing. The cabin is bolted to the camera and does not change. The
+view through the glass does. Changes are compared in stops, so a cloud going
+over is not counted as movement, and about ten seconds of driving is enough.
+Then it takes the camera to manual and walks a ladder of exposure times from
+0.1 ms up to one frame, adding gain only where exposure time cannot reach:
+
+```
+target    70th percentile of the window cells at luma 145, at most 8% clipped
+decide    on the median of about 1.5 s of readings, so a bridge shadow is outvoted
+learn     how bright each step really came out, so a step that clipped is not stepped into again
+hand back to the camera's own auto exposure if the meter stops for 10 s
+```
+
+The cabin goes dark, which is what I want: that is where the overlay sits.
+Action cameras set their own exposure and are left alone.
+
+### The CAMERA panel
+
+**CAM** on the left of the screen opens a strip along the bottom of the
+picture, over the dash, with the windscreen still in view. EXPOSURE moves
+the target in thirds of a stop. CONTRAST, COLOUR and SHARPNESS step the
+camera's own controls. **AUTO** settles the exposure, then sweeps the
+contrast and keeps the value that spreads the view outside widest with no
+more than 6% of it white and 10% black. RESET puts the camera's defaults
+back. The values are kept per camera and written back every time it opens,
+so two cameras can be swapped without setting either up again.
 
 ## It records sound
 
@@ -1216,6 +1357,7 @@ button that sends the session's numbers to the language model.*
 - storage, and how much has been written this session
 - phone temperature and whether Android has started throttling
 - last lap
+- the track, as a chooser: venues nearest the car first, then layouts
 - the phone's address, as a button that opens the file browser
 
 It works from anywhere with signal, because the phone dials out rather than
@@ -1228,6 +1370,19 @@ internet. Buttons are sized for a gloved thumb, and it's plain links rather
 than JavaScript, so it can't get stuck in a state its own script invented.
 
 **The notification shade**, for when the phone is already in your hand.
+
+### One settings menu, on the phone and on the page
+
+Every setting the app has is described once, in one table: what it is
+called, what it does, whether it takes effect now or at the next launch, and
+whether it is refused while recording. The phone's MENU screen and the web
+page are both drawn from that table, so a setting cannot exist on one and be
+missing from the other. Both group them the same way: driver, vehicle, track
+and driving mode, telemetry, camera and recording, motion sensor, overlay
+and coaching, remote control and AI, diagnostics.
+
+Setting up the remote control is one of those rows. Paste the bot's token
+into it, send the bot any message, and it learns which chat to talk to.
 
 ### Pull the session onto the laptop over wifi
 
@@ -1258,6 +1413,25 @@ alive on its own battery — closes the file properly and tells Telegram it did.
 Power comes back and it starts recording again on its own, retrying while the
 powered hub re-enumerates the camera. Measured on the bench, cut-to-recording-again was about **16 seconds**,
 most of which was me.
+
+Starting has a net under it. A launch, the supply coming back, or a session
+that failed part-way opens a window in which the app keeps trying to start,
+because the hub power-cycles with the supply and the camera takes several
+seconds to return. If the window runs out with nothing recording it says so
+once, with the reason, and keeps trying for as long as there is power. Under
+that is a second net: if the car is being driven and nothing is recording,
+the app sends an alert and starts a recording, without the camera if it has
+to, so a session at speed keeps its telemetry and overlay. After I have
+pressed STOP the bar is track pace, ten seconds at 75 mph or more inside two
+minutes, so going back out after a pit stop gets its recording back and the
+drive home from the paddock does not.
+
+The phone's home screen is part of the same machinery. It is a small
+launcher of mine that counts ten seconds and opens the recorder every time
+it shows. Any touch stops the count, which is how I get to another app. So a
+recorder that dies mid-session is back, and recording, ten seconds later,
+and power arriving while some other app is in front brings the recorder
+forward.
 
 This is also why the card sits in the phone's SIM tray rather than in a reader
 on the hub. The hub's supply is the one being switched, and everything
@@ -1450,12 +1624,15 @@ of derived numbers:
 - the circuit's kerb map, so "use more kerb at T6" is only ever said where a
   kerb exists
 
-The provider is one text file on the card — key, URL, model. The request
+The provider is one row in the settings: paste a key, or a key, a URL and a
+model. The request
 speaks the standard OpenAI-compatible chat format, so OpenRouter, Nous,
 Together, a local llama.cpp on the bench, or Anthropic's API (its shape is
-auto-detected from the URL) all work by editing one line. Mine currently
+auto-detected from the URL) all work by changing that row. Mine currently
 points at DeepSeek. The model is capped at a few hundred tokens of reply:
-three findings and their evidence, not an essay.
+three findings and their evidence, not an essay. With the end-of-session
+summary switched on, the same debrief arrives by itself when the session
+ends.
 
 ## Street mode
 
@@ -1464,7 +1641,7 @@ absurd — and worse, actively wrong: a lap timer and a corner-by-corner
 scoreboard on a public road are scoring me against a track I am not on,
 which is not a thing I want burned into video or in my eyeline.
 
-So one empty file on the card, `config/street.txt`, puts the lap-shaped half
+So one switch, Street mode in the settings, puts the lap-shaped half
 away: the ghost car, the timing stack, the consistency figures, the track
 position bar, the lap metrics, and the whole coaching chain including the
 brake calls in my helmet. What stays is everything that is about the *car*
@@ -1472,7 +1649,7 @@ rather than the lap — wheel slip and the radar pings, the grip circle, the
 yaw panel, the steering rate, the dials, the input traces. Those mean
 exactly as much on a back road as they do at CMP.
 
-Delete the file and the next launch is a track day again.
+Switch it off and it is a track day again.
 
 ## Conditions, and why the coaching never mixes them
 
@@ -1491,6 +1668,81 @@ the Telegram card too, right when the car is being driven home. Changing any
 of it re-points the history at a different file rather than mixing buckets,
 and takes about two seconds when it starts raining at lunchtime and I am
 nowhere near the car.
+
+## Any car, any driver, any logger
+
+The app started as my 135i, my RaceCapture and me. All three are settings
+now.
+
+### The logger
+
+**Telemetry source** chooses the radio that feeds the channels:
+
+- **RaceCapture** over Bluetooth, or over WiFi, which sustains about 50
+  samples a second against Bluetooth's 10.
+- **My own logger**, [the three boards in their own post](/car/tech/2026/11/30/trackencoder-logger-boards.html): GPS, a motion
+  sensor and a listen-only CAN connection on an ESP32, sending all three to
+  the phone over Bluetooth as one compressed stream.
+- **A RaceBox** Mini, Mini S or Micro: 25 Hz position and motion, and
+  nothing from the car.
+
+The car's own data can come separately, through an OBDLink reading the CAN
+bus or the K-line. One adapter reads one or the other, so both at once takes
+two adapters or the ESP32 logger.
+
+With my logger the app also does the setting up that a logger normally wants
+done by hand. It sets the CAN bus speed per car on every connect, 500 kbit/s
+on the R53 and 1 Mbit/s on a Haltech, because a listen-only node at the
+wrong speed hears nothing and raises no error. It asks for the GPS and
+motion-sensor rates it wants, and for smoothing where an engine shakes the
+sensor. And it works out how the logger is mounted from ordinary driving:
+
+```
+down      gravity, at a few stops
+forward   braking and accelerating, against the GPS
+left      corners both ways, against the GPS
+accepted  only once it fits part of the driving, checks on the rest, and is found again a minute later
+```
+
+The result is saved per car, and the gyro is zeroed at stops.
+
+### The car
+
+**Vehicle** in the settings takes a car name, the wheelbase in millimetres,
+the steering ratio, which axle is driven, and which way the steering channel
+counts positive. A new installation starts as "My car" rather than as a BMW.
+Each named setup keeps its own bests, grip envelope and balance calibration,
+because the wrong car does not merely mis-scale a dial, it scores this car
+against another one's laps. Front- and rear-drive cars use the undriven axle
+as the wheel-slip reference. All-wheel drive records, times and coaches as
+normal, takes its speed from GPS, and leaves out the axle-based slip
+verdicts, because there is no undriven axle to compare with.
+
+Every channel read off the car's buses is a row I can edit: a name, where it
+sits on the bus, and the arithmetic.
+
+```
+value = raw × mult + add
+```
+
+That is the form the published standards use. A J1939 parameter is a
+resolution and an offset, an OBD-II PID is a scale and an offset, and
+Haltech documents its channels the same way. Two boxes anyone can fill in
+beat an expression parser nobody can debug in a paddock, and the page shows
+a worked example for each row, so a wrong multiplier is visible before the
+car moves. The identifiers named in the rows are also the ones the logger is
+asked to send. A different car is a page edit.
+
+### The driver
+
+**Menu → Driver** before a session: pick a saved name or add one. Each
+driver keeps their own lap and corner bests, so BEST, the delta, the ghost
+and the corner coaching compare a driver with themselves. **Compare with**
+chooses the target: *My best*, or *Car best (all drivers)* for the day the
+point is chasing whoever was quickest in this car. The choice is remembered
+per driver. A new driver always starts on My best, with no target, and
+builds their own baseline. Grip stays shared between drivers, because what
+the tyres can do does not shrink when a novice gets in.
 
 ## Where the ideas came from
 
