@@ -55,6 +55,11 @@
   </div>
 </div>
 
+<h2 id="measured-splitter">November 30 update: the measured splitter</h2>
+<p>My splitter sticks out 102 mm ahead of the bumper. The first simulations used 170 mm, so I started a fresh comparison at 165 mph with the measured splitter. First up was the car without canards. Air enters across the whole driver-side half, from the centerline past the flare and from the ground to well above the roof.</p>
+<figure><img src="/assets/images/135i-canards/baseline-front-airflow.png" alt="Speed-coloured streamlines approaching the driver-side grille, splitter and wheel arch and passing over the hood" width="1500" height="950" loading="lazy"><figcaption>No canard, 165 mph. These 100 streamlines trace the baseline flow at iteration 300. Their starting points span the nose from just above the ground to above the hood. Colour shows local airspeed in mph.</figcaption></figure>
+<p>The baseline reached 800 iterations. Across the six readings from iterations 750 to 800, downforce on the modeled half ranged from 134 to 176 lb (596 to 785 N), and the bumper-duct flow varied about twofold. That spread matters when I try to measure what one blade adds. At 8:50 p.m. Eastern the high-downforce case started meshing. The low-drag shape is next in the queue.</p>
+
 <h2 id="videos">The airflow, side by side</h2>
 <p class="lead">Same car, same speed, same camera. The high-downforce canard is on the left and the low-drag one on the right. The lines are the simulated air coming round the bumper corner, coloured by speed.</p>
 <figure><video src="/assets/images/135i-canards/canards-side-by-side.mp4" poster="/assets/images/135i-canards/canards-side-by-side.jpg" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Simulated airflow over the two canards side by side at 165 mph"><a href="/assets/images/135i-canards/canards-side-by-side.mp4">Watch: Simulated airflow over the two canards side by side at 165 mph</a></video><figcaption>Left: the high-downforce canard. Right: the low-drag canard. Both at 165 mph. The labels in the corner are my run names.</figcaption></figure>
@@ -75,7 +80,7 @@
 <p>It makes 12.9 lb of downforce for 5.7 lb of drag per side. That's 75% of the downforce for 63% of the drag, and about half the side load.</p>
 
 <h2 id="numbers">The numbers</h2>
-<p>All per side, at 165 mph, from the simulation. Double them for the pair.</p>
+<p>The aerodynamic figures below are for one blade at 165 mph with the original 170 mm splitter. I averaged iterations 240–300. Double the blade loads for the pair.</p>
 <div class="tbl"><table>
   <thead><tr><th></th><th>High downforce</th><th>Low drag</th></tr></thead>
   <tbody>
@@ -89,15 +94,15 @@
   </tbody>
 </table></div>
 <p>A pair of the high-downforce ones is about 34 lb on the nose for 8 hp at 165 mph. A pair of the low-drag ones is about 26 lb for 5 hp. On a car with a big rear wing I need front grip more than I need 3 hp, so I'm leaning toward the high-downforce one, but I haven't decided.</p>
-<p class="note">The drag and power figures are for the canard itself. They don't include what the canard does to the drag of the rest of the car, because I don't have a run without canards at the same speed yet.</p>
+<p class="note">The drag and power figures are for the canard itself. To measure the change in whole-car drag, I need settled loads from each shape and the no-canard baseline with the same splitter.</p>
 
 <h2 id="mounting">Mounting</h2>
 <p>Both get a flange that follows the bumper skin and sticks on with body tape. My hand estimate of the peeling load on the tape at 165 mph puts the low-drag canard comfortably inside what the tape should hold and the high-downforce one closer to the edge, so that one also gets rivets along its top edge. The flange, rivet tabs and the mirrored passenger side aren't drawn yet. That's an estimate from the simulated loads, not a test.</p>
 
 <h2 id="limits">What these runs don't show</h2>
 <ul class="tight">
-  <li><b>The splitter in the model is too long.</b> These runs had it 170 mm ahead of the bumper. I measured the car afterwards and it's 102 mm. The splitter changes the air the canard sees, so both shapes get rerun with the right one before I print.</li>
-  <li><b>No matching run without canards.</b> My no-canard run is at 125 mph, so I can't yet say what either canard does to the whole car's drag or to the air going into the brake ducts.</li>
+  <li><b>The splitter in the original videos is too long.</b> These runs had it 170 mm ahead of the bumper. I measured the car afterwards and it's 102 mm. The splitter changes the air the canard sees, so both shapes get rerun with the right one before I print.</li>
+  <li><b>The original comparison lacked a matched baseline.</b> The earlier no-canard run was at 125 mph. The new comparison uses 165 mph for all three configurations. The whole-car and brake-duct effects are still open questions.</li>
   <li><b>Short runs.</b> 300 steps each. The loads on the canards had flattened out to within about 2%, but the flow through the brake ducts was still moving around, so I'm not quoting anything about the ducts.</li>
   <li><b>A steady picture.</b> The videos follow air through one fixed solution. The real wake behind a canard and a front wheel moves around.</li>
   <li><b>One side of the car</b>, simulated against a mirror plane down the middle.</li>
@@ -105,6 +110,6 @@
 </ul>
 
 <h2 id="next">What's next</h2>
-<p>Rerun both with the measured splitter and a matching no-canard run, pick one, draw the printable parts with their flanges and rivet tabs, print a pair and put them on the car. I'll update this page with the rerun and with photos.</p>
+<p>Once both shapes have run with the measured splitter, I’ll compare their whole-car loads against the baseline and check whether the duct flows settled. Then I can pick a shape, draw the flanges and rivet tabs, and print a pair. I'll update this page with the rerun and with photos.</p>
 
 </div>
