@@ -1,0 +1,1835 @@
+<!-- TrackEncoder logger boards feature page. Rendered by _posts/2026-11-30-trackencoder-logger-boards.md.
+     Generated: edit the builder, not this file. Running order and standing rules: _posts/TRACKENCODER-BOARDS-POST-ORDER.md.
+     Images in assets/images/trackencoder-boards. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+.teb{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--line:rgba(230,236,234,.11);
+  --line2:rgba(230,236,234,.24);--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--acc:#ff7b6c;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;
+  background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(255,123,108,.13),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);
+  border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.teb *{box-sizing:border-box}
+.teb a{color:var(--wire)}
+.teb h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:48px 0 8px;color:var(--ink);border:0;text-wrap:balance}
+.teb h3{font:600 20px/1.25 var(--display);margin:0;color:var(--ink);text-wrap:balance}
+.teb p{margin:0 0 12px;max-width:70ch}
+.teb .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
+.teb .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0;color:var(--ink);letter-spacing:.005em}
+.teb .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.teb .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
+.teb .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.teb .stat b{display:block;font:600 28px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.teb .stat span{color:var(--mute);font-size:13px}
+.teb .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
+.teb figure{margin:0;min-width:0}
+.teb figure img{display:block;width:100%;height:auto;border-radius:14px}
+.teb figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch}
+.teb .shot{margin:22px 0 0}
+.teb .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
+.teb .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.teb .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
+.teb .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.teb .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.teb .tourfig{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 4px}
+.teb svg.tour{display:block;width:100%;height:auto;min-width:860px}
+.teb svg.tour .ct{font:600 31px var(--display);fill:var(--ink)}
+.teb svg.tour .cd{font:400 25px var(--text);fill:var(--mute)}
+.teb svg.tour .ld{fill:none;stroke:#eef4f2;stroke-width:2.2;stroke-linejoin:round}
+.teb svg.tour .ld-u{fill:none;stroke:#05080a;stroke-width:6;stroke-opacity:.75;stroke-linejoin:round}
+.teb svg.tour .ld-dot{fill:var(--wire);stroke:#eef4f2;stroke-width:2.5}
+.teb .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
+.teb .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.teb .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.teb th,.teb td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.teb th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
+.teb td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.teb tr:last-child td{border-bottom:none}
+.teb .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--mute);align-items:center;margin:6px 0 14px}
+.teb .legend svg{vertical-align:middle;margin-right:6px}
+.teb .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px}
+.teb .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.teb .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.teb .refs{font:12px var(--mono);color:var(--mute);text-align:right}
+.teb figure.sch{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.teb figure.sch .scroll{padding:12px 10px 4px}
+.teb figure.sch svg{display:block;width:100%;height:auto}
+.teb figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.teb .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.teb .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.teb .jump a:hover,.teb .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
+.teb .last{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+@media (max-width:640px){.teb .tb{grid-template-columns:auto 1fr}.teb .refs{grid-column:1/-1;text-align:left}}
+
+.teb .sch svg text{font-family:var(--mono)}
+.teb .sch .w{fill:none;stroke:var(--wire);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.teb .sch .w.r{stroke:var(--rail);stroke-width:2.3}
+.teb .sch .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.teb .sch .s.thin{stroke-width:1.2}
+.teb .sch .b{fill:var(--body);stroke:var(--ink);stroke-width:1.6}
+.teb .sch .f{fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.teb .sch .ic{stroke-width:1.8}
+.teb .sch .dot{fill:var(--wire)} .teb .sch .dot.r{fill:var(--rail)}
+.teb .sch .tag{fill:var(--panel);stroke:var(--wire);stroke-width:1.4} .teb .sch .tag.r{stroke:var(--rail)}
+.teb .sch .mk{fill:var(--wire)} .teb .sch .mk.r{fill:var(--rail)}
+.teb .sch .ref{font-size:12px;font-weight:600;fill:var(--ink)}
+.teb .sch .val{font-size:11px;fill:var(--mute)}
+.teb .sch .pn{font-size:9.5px;fill:var(--mute)}
+.teb .sch .pnm{font-size:11px;fill:var(--ink)}
+.teb .sch .icref{font-size:12px;font-weight:700;fill:var(--ink)}
+.teb .sch .icname{font-size:13px;font-weight:600;fill:var(--ink)}
+.teb .sch .net{font-size:11px;fill:var(--wire);font-weight:500}
+.teb .sch .rail,.teb .sch .tagt.r{font-size:11.5px;font-weight:700;fill:var(--rail)}
+.teb .sch .tagt{font-size:11px;font-weight:600;fill:var(--wire)}
+.teb .sch .note{font-size:11px;fill:var(--mute);font-style:italic}
+.teb .sch .ovt{font:600 14px var(--display);fill:var(--ink)}
+.teb .sch .ovlink:hover .ovbox,.teb .sch .ovlink:focus-visible .ovbox{stroke:var(--wire);stroke-width:2.4}
+
+.teb .figbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px 6px}
+.teb svg.inst{display:block;width:100%;height:auto}
+.teb svg.inst.car{min-width:660px}
+.teb svg.inst .bd{fill:var(--body);stroke:var(--line2);stroke-width:2;stroke-linejoin:round}
+.teb svg.inst .gl{fill:rgba(79,208,180,.07);stroke:var(--line2);stroke-width:1.5;stroke-linejoin:round}
+.teb svg.inst .tyre{fill:#0b0f10;stroke:var(--line2);stroke-width:2}
+.teb svg.inst .rim{fill:none;stroke:var(--line2);stroke-width:2}
+.teb svg.inst .gnd{stroke:var(--line2);stroke-width:2}
+.teb svg.inst .part{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:5 4;stroke-linejoin:round}
+.teb svg.inst .hose{fill:none;stroke:var(--wire);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.teb svg.inst .hose.fat{stroke-width:9;stroke-opacity:.6}
+.teb svg.inst .ref{fill:none;stroke:var(--rail);stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
+.teb svg.inst .tap{fill:var(--wire);stroke:#eef4f2;stroke-width:2}
+.teb svg.inst .node{fill:#a3151d;stroke:#eef4f2;stroke-width:1.5}
+.teb svg.inst .nodet{font:600 13px var(--mono);fill:#fff}
+.teb svg.inst .metal{fill:#c9d3d0;stroke:#eef4f2;stroke-width:1}
+.teb svg.inst .hole{fill:var(--bg)}
+.teb svg.inst .glue{fill:var(--mute);fill-opacity:.7}
+.teb svg.inst .tape{fill:rgba(255,123,108,.24);stroke:var(--rail);stroke-width:1;stroke-dasharray:3 3}
+.teb svg.inst .fin{stroke:var(--line2);stroke-width:1}
+.teb svg.inst .tie{fill:var(--mute)}
+.teb svg.inst .air{stroke:var(--mute);stroke-width:2} .teb svg.inst .airh{fill:var(--mute)}
+.teb svg.inst .ldr{stroke:var(--mute);stroke-width:1.2;fill:none}
+.teb svg.inst .lb{font:600 18px var(--display);fill:var(--ink)}
+.teb svg.inst .sm{font:400 15px var(--text);fill:var(--mute)}
+.teb svg.inst .num{font:700 15px var(--mono);fill:var(--wire)}
+.teb ol.steps{margin:10px 0 4px;padding-left:22px;max-width:70ch}
+.teb ol.steps li{margin:0 0 10px;color:var(--ink)}
+.teb ol.steps li b{font-weight:600}
+.teb .note{font-size:14.5px;color:var(--mute);margin-top:12px}
+.teb h3+p{margin-top:8px}
+.teb .tablewrap table.plumb{min-width:640px;overflow-wrap:normal}
+.teb ol.src{margin:10px 0 0;padding-left:24px;max-width:84ch;font-size:14px;color:var(--mute);line-height:1.5}
+.teb ol.src li{margin:0 0 7px}
+.teb ol.src .pdf{font:600 11px var(--mono);color:var(--rail);letter-spacing:.06em;margin-left:4px}
+.teb .tablewrap table.cmp{min-width:760px;overflow-wrap:normal}
+.teb table.cmp th:not(:first-child){color:var(--ink);font-size:12.5px}
+.teb table.cmp td:first-child{color:var(--mute)}
+.teb table.cmp td:not(:first-child){font-family:var(--text);font-size:14.5px;white-space:normal}
+.teb table.cmp tr.sum td{font-weight:600;border-top:1px solid var(--line2)}
+.teb .boardno{display:inline-block;font:600 13px var(--mono);color:var(--bg);background:var(--rail);padding:2px 8px;border-radius:4px;margin-right:10px;vertical-align:4px}
+.teb figure.iso{max-width:680px;margin:22px auto 0}
+.teb h3.board{font:600 24px/1.2 var(--display);margin:40px 0 4px}
+.teb .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:16px 0 8px}
+</style>
+<div class="teb">
+
+<div class="hero">
+  <span class="k">TrackEncoder logger · three board designs</span>
+  <h1>Three ways to build the TrackEncoder logger</h1>
+  <p class="sub">The logger sends 25 Hz GPS, 400 Hz gyro and accelerometer readings and the car's CAN data to the TrackEncoder app on the phone over Bluetooth. These three boards do that job on power from the USB-C hub that already runs the phone and the camera. The first takes the plug-in modules as they are. The second keeps the plug-in AtomS3R and solders a better GPS receiver to the board. The third has every chip soldered on.</p>
+  <div class="stats">
+    <div class="stat"><b>25 Hz</b><span>GPS position and speed, with a PPS line</span></div>
+    <div class="stat"><b>400 Hz</b><span>BMI270 gyro and accelerometer</span></div>
+    <div class="stat"><b>CAN</b><span>listen-only, on a screw terminal</span></div>
+    <div class="stat"><b>BLE</b><span>to the TrackEncoder app</span></div>
+    <div class="stat"><b>USB-C</b><span>power from the hub, nothing from the car</span></div>
+  </div>
+  <figure class="shot"><a href="/assets/images/trackencoder-boards/hero.jpg"><img src="/assets/images/trackencoder-boards/hero.jpg" alt="Renders of the three boards at an angle, left to right: board 1, small, with the AtomS3R's grey case and the blue GPS breakout standing beside it; board 2, wider, with the AtomS3R in the middle, the NEO-M9N receiver and backup cell on the right and a gold SMA jack off the edge; board 3, the largest, a bare board with the ESP32 module, the screen seat and the connectors along one edge" width="1568" height="520" decoding="async"></a>
+  <figcaption>Rendered from the board files: board 1, board 2 and board 3, at the same scale. The AtomS3R, the GPS breakout, the receiver and the connectors are simple stand-in models; board 3 is shown bare. None of the three has been made yet.</figcaption></figure>
+</div>
+
+<h2 id="capabilities">Capabilities</h2>
+<p class="lead">What all three do. They differ in how they are built, not in what the phone gets.</p>
+<div class="tablewrap"><table><tbody>
+<tr><td>GPS</td><td>A u-blox receiver at 25 Hz: position, speed and heading 25 times a second, and a PPS line that marks each second for timing.</td></tr>
+<tr><td>Motion</td><td>A Bosch BMI270 gyro and accelerometer read at 400 Hz from its FIFO, batched and sent with each sample's time.</td></tr>
+<tr><td>CAN</td><td>The car's CAN bus on a three-way screw terminal: CANH, CANL and ground. Listen-only: the logger never transmits on the car's bus. No terminator on the board.</td></tr>
+<tr><td>Phone link</td><td>Bluetooth LE to the TrackEncoder app, which records it beside the video.</td></tr>
+<tr><td>Power</td><td>USB-C from the PD hub that powers the phone and the camera, at 5 V. Nothing is wired to the car's 12 V.</td></tr>
+<tr><td>Screen</td><td>A 0.85 in, 128 × 128 colour screen with the GC9107 controller.</td></tr>
+<tr><td>Processor</td><td>An ESP32-S3, running the logger firmware the AtomS3R runs today.</td></tr>
+<tr><td>Probe pads</td><td>Drilled pads, named on the silk, on the supplies, the GPS lines, CAN and the spare GPIO, for a meter or a scope.</td></tr>
+</tbody></table></div>
+
+<h2 id="compare">Side by side</h2>
+<p class="lead">The same job three ways. The numbers come from the board files.</p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th></th><th>1 · Plug-in modules</th><th>2 · AtomS3R + NEO-M9N</th><th>3 · All surface mount</th></tr></thead><tbody>
+<tr><td>Size</td><td>39.0 × 31.7 mm</td><td>52.6 × 34.5 mm</td><td>59 × 50 mm</td></tr>
+<tr><td>Processor</td><td>AtomS3R, plugs in</td><td>AtomS3R, plugs in</td><td>ESP32-S3-WROOM-1 module, 8 MB flash, 8 MB PSRAM, soldered</td></tr>
+<tr><td>Gyro</td><td>The Atom's own BMI270</td><td>The Atom's own BMI270</td><td>BMI270 on the board</td></tr>
+<tr><td>GPS receiver</td><td>MAX-M10S breakout in a socket</td><td>NEO-M9N soldered to the board</td><td>MAX-M10S chip soldered to the board</td></tr>
+<tr><td>At 25 Hz</td><td>GPS alone, after a permanent one-time setting in the chip (18 Hz without it)</td><td>GPS, GLONASS, Galileo and BeiDou together, as shipped</td><td>GPS alone, after the same one-time setting</td></tr>
+<tr><td>Fix after a restart</td><td>Fast: the breakout has its own backup cell</td><td>Fast: a backup cell on the board holds about five days</td><td>Cold start every power-up: no backup supply</td></tr>
+<tr><td>GPS antenna</td><td>u.FL on the breakout</td><td>SMA jack on the board edge</td><td>SMA jack on the board edge</td></tr>
+<tr><td>Screen</td><td>The Atom's</td><td>The Atom's</td><td>Panel on the board, same controller and size, folded over its tail</td></tr>
+<tr><td>Power in</td><td>The Atom's own USB-C</td><td>The Atom's own USB-C</td><td>The board's USB-C, 0.5 A resettable fuse, 1 A regulator</td></tr>
+<tr><td>Buttons</td><td>The Atom's screen</td><td>The Atom's screen</td><td>RESET, BOOT and USER, plus a colour status LED</td></tr>
+<tr><td>Spare I/O</td><td>G39 on a probe pad</td><td>G39 on a probe pad</td><td>IO39 on its own screw terminal with 3V3 and ground</td></tr>
+<tr><td>Mounting</td><td>Three M3 holes</td><td>Three M3 holes</td><td>Four M3 holes</td></tr>
+<tr><td>Placed by the board house</td><td>6 small parts</td><td>19 parts, the receiver included</td><td>38 parts; the terminals and the SMA jack on its hand line</td></tr>
+<tr><td>Soldered by you</td><td>Atom headers, GPS socket, CAN terminal</td><td>Atom headers, CAN terminal, backup cell</td><td>The screen panel</td></tr>
+<tr><td>Firmware</td><td>Unchanged</td><td>GPS setup changes; pins unchanged</td><td>New pin map; the gyro gets its own bus</td></tr>
+</tbody></table></div>
+
+<h2 id="price">What each costs in parts</h2>
+<p class="lead">One board's parts at single-unit prices. Boards, assembly and shipping are left out, since they depend on the order.</p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th></th><th>1 · Plug-in modules</th><th>2 · AtomS3R + NEO-M9N</th><th>3 · All surface mount</th></tr></thead><tbody>
+<tr><td>Parts the board house places</td><td>$0.90</td><td>$17.88, of which the receiver $16.30</td><td>$21.65, of which the ESP32 module $4.98, the MAX-M10S $10.78 and the BMI270 $3.63</td></tr>
+<tr><td>Through-hole parts</td><td>$0.38, the CAN terminal</td><td>$0.38, the CAN terminal</td><td>$1.17, two terminals and the SMA jack</td></tr>
+<tr><td>AtomS3R</td><td>$17.50</td><td>$17.50</td><td>none</td></tr>
+<tr><td>GPS breakout</td><td>about $18</td><td>none</td><td>none</td></tr>
+<tr><td>Screen panel</td><td>in the Atom</td><td>in the Atom</td><td>$3.72</td></tr>
+<tr><td>Not priced</td><td>GPS socket, Atom headers</td><td>Atom headers, backup cell</td><td>nothing left out</td></tr>
+<tr class="sum"><td>Priced parts</td><td>about $36.80</td><td>about $35.80</td><td>$26.55</td></tr>
+<tr><td>Extended-part lines</td><td>2</td><td>9</td><td>13</td></tr>
+</tbody></table></div>
+<p class="note">Prices checked 2026-11-30: board-house parts from JLCPCB's and LCSC's public listings, the AtomS3R from DigiKey's US listing, the GPS breakout approximate. JLCPCB charges a setup fee for each extended-part line on an order, whatever the quantity, so on a small order board 3's 13 lines matter more than its parts total suggests. All three also need an active GPS antenna: a u.FL one for board 1, SMA for boards 2 and 3.</p>
+
+<h2 id="boards">The three boards</h2>
+<p class="lead">Each one as it comes out of the board files. Cables leave from one edge on all three.</p>
+
+<h3 class="board" id="modules"><span class="boardno">1</span>Plug-in modules</h3>
+<p>The smallest of the three, and a carrier for the modules already in use. The AtomS3R plugs in on its header pins, screen up, with its USB-C and Grove port on the cable edge. The MAX-M10S GPS breakout plugs into a socket beside it and stands 11 mm up, over the CAN transceiver and the four small parts under it. The CAN wires go into a screw terminal. The board has no power input of its own: a USB-C cable from the hub goes into the Atom, and the Atom's 3.3 V regulator runs the GPS and the transceiver.</p>
+<figure class="tourfig"><div class="scroll"><svg class="tour" viewBox="0 0 1840 828" role="img" aria-label="Top view of board 1, 39 by 31.7 mm: the AtomS3R in the bottom-left corner with its USB-C on the bottom edge, the MAX-M10S GPS breakout standing on its socket at the top right over the CAN transceiver, the CAN screw terminal below it, probe pads along the top, three mounting holes"><image href="/assets/images/trackencoder-boards/mod-top.jpg" x="470" y="60.0" width="900" height="708.4"/><polyline class="ld-u" points="452.0,257.2 464.0,257.2 631.3,190.1"/><polyline class="ld" points="452.0,257.2 464.0,257.2 631.3,190.1"/><circle class="ld-dot" cx="631.3" cy="190.1" r="7"/><text class="ct" x="444" y="267.2" text-anchor="end">Three M3 holes</text><text class="cd" x="444" y="298.2" text-anchor="end">Pegged and clamped in the case</text><polyline class="ld-u" points="452.0,355.2 464.0,355.2 732.8,176.7"/><polyline class="ld" points="452.0,355.2 464.0,355.2 732.8,176.7"/><circle class="ld-dot" cx="732.8" cy="176.7" r="7"/><text class="ct" x="444" y="365.2" text-anchor="end">Probe pads</text><text class="cd" x="444" y="396.2" text-anchor="end">5V, 3V3, GND, G39, PPS</text><polyline class="ld-u" points="452.0,453.2 464.0,453.2 793.3,472.0"/><polyline class="ld" points="452.0,453.2 464.0,453.2 793.3,472.0"/><circle class="ld-dot" cx="793.3" cy="472.0" r="7"/><text class="ct" x="444" y="463.2" text-anchor="end">AtomS3R</text><text class="cd" x="444" y="494.2" text-anchor="end">ESP32-S3, BMI270 gyro, screen</text><polyline class="ld-u" points="452.0,551.2 464.0,551.2 793.3,682.8"/><polyline class="ld" points="452.0,551.2 464.0,551.2 793.3,682.8"/><circle class="ld-dot" cx="793.3" cy="682.8" r="7"/><text class="ct" x="444" y="561.2" text-anchor="end">Atom&#x27;s USB-C</text><text class="cd" x="444" y="592.2" text-anchor="end">Power in from the hub</text><polyline class="ld-u" points="1388.0,208.2 1376.0,208.2 1065.4,167.7"/><polyline class="ld" points="1388.0,208.2 1376.0,208.2 1065.4,167.7"/><circle class="ld-dot" cx="1065.4" cy="167.7" r="7"/><text class="ct" x="1396" y="218.2" text-anchor="start">GPS antenna</text><text class="cd" x="1396" y="249.2" text-anchor="start">u.FL on top of the breakout</text><polyline class="ld-u" points="1388.0,306.2 1376.0,306.2 1126.9,241.3"/><polyline class="ld" points="1388.0,306.2 1376.0,306.2 1126.9,241.3"/><circle class="ld-dot" cx="1126.9" cy="241.3" r="7"/><text class="ct" x="1396" y="316.2" text-anchor="start">CAN transceiver</text><text class="cd" x="1396" y="347.2" text-anchor="start">Under the GPS, with D1 and caps</text><polyline class="ld-u" points="1388.0,404.2 1376.0,404.2 1141.5,353.7"/><polyline class="ld" points="1388.0,404.2 1376.0,404.2 1141.5,353.7"/><circle class="ld-dot" cx="1141.5" cy="353.7" r="7"/><text class="ct" x="1396" y="414.2" text-anchor="start">MAX-M10S breakout</text><text class="cd" x="1396" y="445.2" text-anchor="start">In a 1x5 socket, 11 mm up</text><polyline class="ld-u" points="1388.0,502.2 1376.0,502.2 1098.2,621.1"/><polyline class="ld" points="1388.0,502.2 1376.0,502.2 1098.2,621.1"/><circle class="ld-dot" cx="1098.2" cy="621.1" r="7"/><text class="ct" x="1396" y="512.2" text-anchor="start">CAN terminal</text><text class="cd" x="1396" y="543.2" text-anchor="start">CANH, CANL, GND</text><polyline class="ld-u" points="1388.0,600.2 1376.0,600.2 1224.3,591.2"/><polyline class="ld" points="1388.0,600.2 1376.0,600.2 1224.3,591.2"/><circle class="ld-dot" cx="1224.3" cy="591.2" r="7"/><text class="ct" x="1396" y="610.2" text-anchor="start">CAN probe pads</text><text class="cd" x="1396" y="641.2" text-anchor="start">CANH and CANL</text></svg></div></figure>
+<figure class="shot iso"><a href="/assets/images/trackencoder-boards/mod-iso.jpg"><img src="/assets/images/trackencoder-boards/mod-iso.jpg" alt="Board 1 at an angle: the AtomS3R's dark grey case on the left, the blue GPS breakout standing on its socket behind it, the blue CAN screw terminal on the near edge" width="1600" height="1279" loading="lazy" decoding="async"></a>
+<figcaption>Board 1 with the AtomS3R and the GPS breakout plugged in. <a href="/assets/images/trackencoder-boards/mod-top.jpg">Full-size top view.</a></figcaption></figure>
+<div class="grid2">
+  <div class="tile"><b>Runs today's firmware</b><p>Every module pin lands on the same ESP32 pin as on the current logger, so nothing in the firmware changes.</p></div>
+  <div class="tile"><b>Fewest parts</b><p>Six small surface-mount parts for the board house: the transceiver, its ESD clamp, a 0 Ω link and three capacitors. Two of them are extended parts.</p></div>
+  <div class="tile"><b>What it keeps from the modules</b><p>The breakout's limits: 25 Hz only on GPS alone, and only after the receiver's permanent high-clock setting. The antenna plugs into a small u.FL socket on top of the breakout, and the pigtail leaves over the top edge.</p></div>
+  <div class="tile"><b>Height</b><p>The GPS board sits 11 mm above the carrier and the u.FL about 13 mm. There is 6.8 mm between the parts underneath and the GPS module above them.</p></div>
+</div>
+
+<h3 class="board" id="m9n"><span class="boardno">2</span>AtomS3R and a NEO-M9N</h3>
+<p>Board 1 with the GPS breakout and its socket replaced by a u-blox NEO-M9N soldered to the board. The NEO-M9N reaches 25 Hz with GPS, GLONASS, Galileo and BeiDou all on, as it ships, where the M10 does 25 Hz on GPS alone. More satellites in view means a steadier fix under trees and beside grandstands. The receiver gets its own 3.3 V regulator from the Atom's 5V pin, a rechargeable backup cell, and a screw-on SMA jack on the cable edge. The AtomS3R and the CAN block are as on board 1, with the CAN terminal moved to the far side from the antenna.</p>
+<figure class="tourfig"><div class="scroll"><svg class="tour" viewBox="0 0 1840 800" role="img" aria-label="Top view of board 2, 52.6 by 34.5 mm: CAN terminal, AtomS3R and SMA jack along the bottom edge, the NEO-M9N receiver on the right with its antenna feed below it, the backup cell, regulator and CAN transceiver along the top with a row of probe pads"><image href="/assets/images/trackencoder-boards/m9n-top.jpg" x="470" y="60.0" width="900" height="679.6"/><polyline class="ld-u" points="452.0,193.8 464.0,193.8 595.7,205.4"/><polyline class="ld" points="452.0,193.8 464.0,193.8 595.7,205.4"/><circle class="ld-dot" cx="595.7" cy="205.4" r="7"/><text class="ct" x="444" y="203.8" text-anchor="end">CAN probe pads</text><text class="cd" x="444" y="234.8" text-anchor="end">CANH and CANL</text><polyline class="ld-u" points="452.0,291.8 464.0,291.8 841.7,156.3"/><polyline class="ld" points="452.0,291.8 464.0,291.8 841.7,156.3"/><circle class="ld-dot" cx="841.7" cy="156.3" r="7"/><text class="ct" x="444" y="301.8" text-anchor="end">Probe pads</text><text class="cd" x="444" y="332.8" text-anchor="end">5V 3V3 GND G39 PPS RXD TXD</text><polyline class="ld-u" points="452.0,389.8 464.0,389.8 755.9,214.8"/><polyline class="ld" points="452.0,389.8 464.0,389.8 755.9,214.8"/><circle class="ld-dot" cx="755.9" cy="214.8" r="7"/><text class="ct" x="444" y="399.8" text-anchor="end">CAN transceiver</text><text class="cd" x="444" y="430.8" text-anchor="end">SN65HVD230 and ESD clamp</text><polyline class="ld-u" points="452.0,487.8 464.0,487.8 874.7,428.5"/><polyline class="ld" points="452.0,487.8 464.0,487.8 874.7,428.5"/><circle class="ld-dot" cx="874.7" cy="428.5" r="7"/><text class="ct" x="444" y="497.8" text-anchor="end">AtomS3R</text><text class="cd" x="444" y="528.8" text-anchor="end">Plugs in; power in on its USB-C</text><polyline class="ld-u" points="452.0,585.8 464.0,585.8 634.4,546.1"/><polyline class="ld" points="452.0,585.8 464.0,585.8 634.4,546.1"/><circle class="ld-dot" cx="634.4" cy="546.1" r="7"/><text class="ct" x="444" y="595.8" text-anchor="end">CAN terminal</text><text class="cd" x="444" y="626.8" text-anchor="end">CANH, CANL, GND</text><polyline class="ld-u" points="1388.0,144.8 1376.0,144.8 1231.2,183.0"/><polyline class="ld" points="1388.0,144.8 1376.0,144.8 1231.2,183.0"/><circle class="ld-dot" cx="1231.2" cy="183.0" r="7"/><text class="ct" x="1396" y="154.8" text-anchor="start">Backup cell</text><text class="cd" x="1396" y="185.8" text-anchor="start">MS621FE, soldered by hand</text><polyline class="ld-u" points="1388.0,242.8 1376.0,242.8 1003.3,201.3"/><polyline class="ld" points="1388.0,242.8 1376.0,242.8 1003.3,201.3"/><circle class="ld-dot" cx="1003.3" cy="201.3" r="7"/><text class="ct" x="1396" y="252.8" text-anchor="start">GNSS regulator</text><text class="cd" x="1396" y="283.8" text-anchor="start">LP5907: 3.3 V for the receiver</text><polyline class="ld-u" points="1388.0,340.8 1376.0,340.8 1164.2,366.8"/><polyline class="ld" points="1388.0,340.8 1376.0,340.8 1164.2,366.8"/><circle class="ld-dot" cx="1164.2" cy="366.8" r="7"/><text class="ct" x="1396" y="350.8" text-anchor="start">NEO-M9N</text><text class="cd" x="1396" y="381.8" text-anchor="start">25 Hz on four GNSS systems</text><polyline class="ld-u" points="1388.0,438.8 1376.0,438.8 1236.0,480.5"/><polyline class="ld" points="1388.0,438.8 1376.0,438.8 1236.0,480.5"/><circle class="ld-dot" cx="1236.0" cy="480.5" r="7"/><text class="ct" x="1396" y="448.8" text-anchor="start">Antenna feed</text><text class="cd" x="1396" y="479.8" text-anchor="start">Bias-T and ESD diode</text><polyline class="ld-u" points="1388.0,536.8 1376.0,536.8 1067.2,488.9"/><polyline class="ld" points="1388.0,536.8 1376.0,536.8 1067.2,488.9"/><circle class="ld-dot" cx="1067.2" cy="488.9" r="7"/><text class="ct" x="1396" y="546.8" text-anchor="start">SAFE and RST pads</text><text class="cd" x="1396" y="577.8" text-anchor="start">Receiver recovery</text><polyline class="ld-u" points="1388.0,634.8 1376.0,634.8 1246.4,653.8"/><polyline class="ld" points="1388.0,634.8 1376.0,634.8 1246.4,653.8"/><circle class="ld-dot" cx="1246.4" cy="653.8" r="7"/><text class="ct" x="1396" y="644.8" text-anchor="start">SMA jack</text><text class="cd" x="1396" y="675.8" text-anchor="start">GPS antenna, edge launch</text></svg></div></figure>
+<figure class="shot iso"><a href="/assets/images/trackencoder-boards/m9n-iso.jpg"><img src="/assets/images/trackencoder-boards/m9n-iso.jpg" alt="Board 2 at an angle: the blue CAN terminal on the left, the AtomS3R's dark grey case in the middle, the white NEO-M9N receiver and the backup cell behind it on the right, and the gold SMA jack sticking out of the near right corner" width="1600" height="1133" loading="lazy" decoding="async"></a>
+<figcaption>Board 2 with the AtomS3R plugged in. <a href="/assets/images/trackencoder-boards/m9n-top.jpg">Full-size top view.</a></figcaption></figure>
+<div class="grid2">
+  <div class="tile"><b>Four systems at 25 Hz</b><p>The NEO-M9N's data sheet gives 25 Hz with all four constellations; it needs no one-time setting.</p></div>
+  <div class="tile"><b>A fast fix after the car has been off</b><p>A 3 V, 5.5 mAh MS621FE cell keeps the receiver's time and satellite data for about five days with USB out, so the next start is a hot start. It recharges from the receiver's supply while the logger runs.</p></div>
+  <div class="tile"><b>A connector that stays put</b><p>The antenna screws onto an SMA jack soldered on both faces of the board, instead of a snap-on u.FL. The feed powers an active antenna, holds a shorted cable to about 140 mA and has an ESD diode.</p></div>
+  <div class="tile"><b>Firmware</b><p>The pins stay as they are. The GPS setup changes: turn on the other three constellations, drop the M10's clock check and accept the M9's firmware version. The receiver also has flash, so its settings can survive a flat cell.</p></div>
+</div>
+
+<h3 class="board" id="smt"><span class="boardno">3</span>All surface mount</h3>
+<p>No modules. The ESP32-S3, the BMI270, the MAX-M10S and a screen with the Atom's controller and size are all on one board that the board house assembles, with its own USB-C, buttons and a status LED. Every cable leaves from the bottom edge: the CAN terminal, USB-C, the GPS antenna's SMA jack and a spare terminal. The screen is the one part soldered by hand. Its tail is soldered to twelve pads and the panel folds over onto foam tape on its seat.</p>
+<figure class="tourfig"><div class="scroll"><svg class="tour" viewBox="0 0 1840 896" role="img" aria-label="Top view of board 3, 59 by 50 mm, bare board without part models: the ESP32-S3 module at the top left with its antenna on the top edge, the three buttons on the left, the screen seat at the top right, the BMI270 near the centre, the MAX-M10S at the lower right, and the CAN terminal, USB-C, SMA jack and spare terminal along the bottom edge"><image href="/assets/images/trackencoder-boards/smt-top.jpg" x="470" y="60.0" width="900" height="775.5"/><polyline class="ld-u" points="452.0,143.8 464.0,143.8 786.6,283.4"/><polyline class="ld" points="452.0,143.8 464.0,143.8 786.6,283.4"/><circle class="ld-dot" cx="786.6" cy="283.4" r="7"/><text class="ct" x="444" y="153.8" text-anchor="end">ESP32-S3 module</text><text class="cd" x="444" y="184.8" text-anchor="end">Antenna over the top edge</text><polyline class="ld-u" points="452.0,241.8 464.0,241.8 585.3,356.8"/><polyline class="ld" points="452.0,241.8 464.0,241.8 585.3,356.8"/><circle class="ld-dot" cx="585.3" cy="356.8" r="7"/><text class="ct" x="444" y="251.8" text-anchor="end">Buttons</text><text class="cd" x="444" y="282.8" text-anchor="end">RESET, USER, BOOT</text><polyline class="ld-u" points="452.0,339.8 464.0,339.8 711.0,524.7"/><polyline class="ld" points="452.0,339.8 464.0,339.8 711.0,524.7"/><circle class="ld-dot" cx="711.0" cy="524.7" r="7"/><text class="ct" x="444" y="349.8" text-anchor="end">3.3 V regulator</text><text class="cd" x="444" y="380.8" text-anchor="end">TLV76733, 1 A</text><polyline class="ld-u" points="452.0,437.8 464.0,437.8 740.1,598.8"/><polyline class="ld" points="452.0,437.8 464.0,437.8 740.1,598.8"/><circle class="ld-dot" cx="740.1" cy="598.8" r="7"/><text class="ct" x="444" y="447.8" text-anchor="end">USB protection</text><text class="cd" x="444" y="478.8" text-anchor="end">USBLC6 on D+, D− and VBUS</text><polyline class="ld-u" points="452.0,535.8 464.0,535.8 580.7,566.9"/><polyline class="ld" points="452.0,535.8 464.0,535.8 580.7,566.9"/><circle class="ld-dot" cx="580.7" cy="566.9" r="7"/><text class="ct" x="444" y="545.8" text-anchor="end">CAN transceiver</text><text class="cd" x="444" y="576.8" text-anchor="end">SN65HVD230 and ESD clamp</text><polyline class="ld-u" points="452.0,633.8 464.0,633.8 814.7,739.5"/><polyline class="ld" points="452.0,633.8 464.0,633.8 814.7,739.5"/><circle class="ld-dot" cx="814.7" cy="739.5" r="7"/><text class="ct" x="444" y="643.8" text-anchor="end">USB-C</text><text class="cd" x="444" y="674.8" text-anchor="end">Power and programming</text><polyline class="ld-u" points="452.0,731.8 464.0,731.8 675.8,738.0"/><polyline class="ld" points="452.0,731.8 464.0,731.8 675.8,738.0"/><circle class="ld-dot" cx="675.8" cy="738.0" r="7"/><text class="ct" x="444" y="741.8" text-anchor="end">CAN terminal</text><text class="cd" x="444" y="772.8" text-anchor="end">CANH, CANL, GND</text><polyline class="ld-u" points="1388.0,94.8 1376.0,94.8 962.6,294.6"/><polyline class="ld" points="1388.0,94.8 1376.0,94.8 962.6,294.6"/><circle class="ld-dot" cx="962.6" cy="294.6" r="7"/><text class="ct" x="1396" y="104.8" text-anchor="start">Backlight switch</text><text class="cd" x="1396" y="135.8" text-anchor="start">AO3400A from IO16</text><polyline class="ld-u" points="1388.0,192.8 1376.0,192.8 962.6,401.0"/><polyline class="ld" points="1388.0,192.8 1376.0,192.8 962.6,401.0"/><circle class="ld-dot" cx="962.6" cy="401.0" r="7"/><text class="ct" x="1396" y="202.8" text-anchor="start">Status LED</text><text class="cd" x="1396" y="233.8" text-anchor="start">WS2812B, any colour</text><polyline class="ld-u" points="1388.0,290.8 1376.0,290.8 1136.0,358.9"/><polyline class="ld" points="1388.0,290.8 1376.0,290.8 1136.0,358.9"/><circle class="ld-dot" cx="1136.0" cy="358.9" r="7"/><text class="ct" x="1396" y="300.8" text-anchor="start">Screen seat</text><text class="cd" x="1396" y="331.8" text-anchor="start">0.85 in panel folds over here</text><polyline class="ld-u" points="1388.0,388.8 1376.0,388.8 898.0,518.9"/><polyline class="ld" points="1388.0,388.8 1376.0,388.8 898.0,518.9"/><circle class="ld-dot" cx="898.0" cy="518.9" r="7"/><text class="ct" x="1396" y="398.8" text-anchor="start">Motion sensor</text><text class="cd" x="1396" y="429.8" text-anchor="start">BMI270 near the centre</text><polyline class="ld-u" points="1388.0,486.8 1376.0,486.8 1021.2,593.1"/><polyline class="ld" points="1388.0,486.8 1376.0,486.8 1021.2,593.1"/><circle class="ld-dot" cx="1021.2" cy="593.1" r="7"/><text class="ct" x="1396" y="496.8" text-anchor="start">GPS receiver</text><text class="cd" x="1396" y="527.8" text-anchor="start">MAX-M10S</text><polyline class="ld-u" points="1388.0,584.8 1376.0,584.8 1207.9,580.7"/><polyline class="ld" points="1388.0,584.8 1376.0,584.8 1207.9,580.7"/><circle class="ld-dot" cx="1207.9" cy="580.7" r="7"/><text class="ct" x="1396" y="594.8" text-anchor="start">Probe pads</text><text class="cd" x="1396" y="625.8" text-anchor="start">Twelve, named on the silk</text><polyline class="ld-u" points="1388.0,682.8 1376.0,682.8 1159.4,738.0"/><polyline class="ld" points="1388.0,682.8 1376.0,682.8 1159.4,738.0"/><circle class="ld-dot" cx="1159.4" cy="738.0" r="7"/><text class="ct" x="1396" y="692.8" text-anchor="start">Spare terminal</text><text class="cd" x="1396" y="723.8" text-anchor="start">3V3, IO39, GND</text><polyline class="ld-u" points="1388.0,780.8 1376.0,780.8 975.0,792.8"/><polyline class="ld" points="1388.0,780.8 1376.0,780.8 975.0,792.8"/><circle class="ld-dot" cx="975.0" cy="792.8" r="7"/><text class="ct" x="1396" y="790.8" text-anchor="start">SMA jack</text><text class="cd" x="1396" y="821.8" text-anchor="start">GPS antenna, edge launch</text></svg></div></figure>
+<figure class="shot iso"><a href="/assets/images/trackencoder-boards/smt-iso.jpg"><img src="/assets/images/trackencoder-boards/smt-iso.jpg" alt="Board 3 at an angle, bare: the ESP32 module's outline at the back left with its antenna on the far edge, the screen seat and its twelve tail pads at the back right, and the terminals, USB-C and SMA footprints along the near edge" width="1600" height="1124" loading="lazy" decoding="async"></a>
+<figcaption>Board 3, shown bare: no part models were available for it. <a href="/assets/images/trackencoder-boards/smt-top.jpg">Full-size top view.</a></figcaption></figure>
+<div class="grid2">
+  <div class="tile"><b>Cheapest in parts</b><p>$26.55 for everything, the screen included, with no modules to buy. The board house places all but the screen.</p></div>
+  <div class="tile"><b>Buttons, LED and a spare terminal</b><p>RESET and BOOT give a way into the ESP32 that the Atom hides. USER stands in for the Atom's screen button. A WS2812B shows status in any colour, and IO39 has its own screw terminal with 3V3 and ground.</p></div>
+  <div class="tile"><b>No backup supply for the GPS</b><p>No backup cell can be reflow-soldered from the board house's library, so every power-up is a cold start and the first fix takes longer after the car has been off.</p></div>
+  <div class="tile"><b>What changes in the firmware</b><p>The modules' pins keep their numbers. The gyro moves from the Atom's internal bus to IO1 and IO2 with an interrupt on IO4. The backlight becomes a PWM output on IO16 instead of the Atom's LED driver, and the status LED is new.</p></div>
+</div>
+
+<h2 id="choose">Choosing</h2>
+<div class="grid3">
+  <div class="tile"><b>Board 1</b><p>The smallest board, the fewest parts and no firmware change. It keeps the modules' limits: GPS alone at 25 Hz and a u.FL antenna.</p></div>
+  <div class="tile"><b>Board 2</b><p>Four constellations at 25 Hz, a backup cell and an SMA antenna, for about the same parts cost as board 1. It still needs the AtomS3R, and nine extended lines make a small order dearer.</p></div>
+  <div class="tile"><b>Board 3</b><p>The lowest parts cost and nothing to plug in, with buttons and a spare terminal. It is the largest, has no GPS backup, and changes the firmware's pin map.</p></div>
+</div>
+
+<h2 id="schematic">Schematics</h2>
+<p class="lead">Drawn by function, one sheet per block, with the boards' real part references, values and pin numbers. Every connection on these sheets was checked against each board's netlist. Click a block in an overview to jump to its sheet.</p>
+<div class="legend sch"><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w r"/></svg>power rail</span><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w"/></svg>signal</span><span><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" class="w"/><line x1="17" y1="7" x2="17" y2="14" class="w"/><circle cx="17" cy="7" r="3" class="dot"/></svg>joined</span><span><svg width="34" height="16" aria-hidden="true"><line x1="2" y1="8" x2="32" y2="8" class="w"/><path class="w" d="M17 0V3A5 5 0 0 1 17 13V16"/></svg>crosses, not joined</span><span><svg width="40" height="18" aria-hidden="true"><polygon class="tag" points="2,9 8,2 38,2 38,16 8,16"/></svg>continues on another sheet</span><span><svg width="20" height="16" aria-hidden="true"><circle cx="10" cy="8" r="4.5" class="b"/></svg>probe pad</span><span><svg width="20" height="16" aria-hidden="true"><path class="s thin" d="M6 4l8 8m0 -8l-8 8"/></svg>pin left open</span></div>
+<h3 class="board" id="sch-mod"><span class="boardno">1</span>Plug-in modules</h3>
+<section class="sheet" id="mod-overview"><div class="tb"><span class="no">A0</span><h3>Plug-in board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R through its own USB-C; the AtomS3R gives 3V3 to the MAX-M10S breakout and the CAN transceiver, talks to the GPS over UART with a PPS line, and to the CAN transceiver, which goes to the car through J1; the AtomS3R sends everything to the phone over Bluetooth" style="min-width:820px">
+<defs><marker id="mk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-a-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
+<polyline class="w r arrow" points="190,67 298,67" marker-end="url(#mk-a-r)"/>
+<text class="rail" x="244" y="61" text-anchor="middle">USB-C</text>
+<polyline class="w r arrow" points="480,56 618,56" marker-end="url(#mk-a-r)"/>
+<text class="rail" x="549" y="50" text-anchor="middle">3V3</text>
+<polyline class="w arrow" points="480,80 618,80" marker-start="url(#mk-a)" marker-end="url(#mk-a)"/>
+<text class="net" x="549" y="96" text-anchor="middle">UART · PPS</text>
+<polyline class="w arrow" points="440,94 440,197 618,197" marker-start="url(#mk-a)" marker-end="url(#mk-a)"/>
+<text class="net" x="530" y="191" text-anchor="middle">TX · RX</text>
+<polyline class="w arrow" points="340,94 340,197 192,197" marker-end="url(#mk-a)"/>
+<text class="net" x="266" y="191" text-anchor="middle">Bluetooth LE</text>
+<polyline class="w arrow" points="800,197 858,197" marker-start="url(#mk-a)" marker-end="url(#mk-a)"/>
+<text class="net" x="829" y="191" text-anchor="middle">H · L</text>
+<polyline class="w arrow" points="920,224 920,243" marker-start="url(#mk-a)" marker-end="url(#mk-a)"/>
+<rect class="b ic" x="20" y="40" width="170" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="63">USB PD hub</text><text class="val" x="30" y="81">phone and camera too</text>
+<a href="#mod-atom" class="ovlink"><rect class="b ic ovbox" x="300" y="40" width="180" height="54" rx="4"/><text class="ovt" x="310" y="63">AtomS3R</text><text class="val" x="310" y="81">J2 · ESP32-S3 · BMI270</text></a>
+<a href="#mod-atom" class="ovlink"><rect class="b ic ovbox" x="620" y="40" width="180" height="54" rx="4"/><text class="ovt" x="630" y="63">MAX-M10S breakout</text><text class="val" x="630" y="81">J3 · 25 Hz GPS</text></a>
+<a href="#mod-can" class="ovlink"><rect class="b ic ovbox" x="620" y="170" width="180" height="54" rx="4"/><text class="ovt" x="630" y="193">CAN transceiver</text><text class="val" x="630" y="211">U1 SN65HVD230</text></a>
+<a href="#mod-can" class="ovlink"><rect class="b ic ovbox" x="860" y="170" width="120" height="54" rx="4"/><text class="ovt" x="870" y="193">Terminal</text><text class="val" x="870" y="211">J1</text></a>
+<rect class="b ic" x="20" y="170" width="170" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="193">Phone</text><text class="val" x="30" y="211">TrackEncoder app</text>
+<rect class="b ic" x="860" y="245" width="120" height="44" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="870" y="268">Car CAN</text><text class="val" x="870" y="286"></text>
+</svg></div><figcaption>Board 1 is a socket for each module and a CAN transceiver. The AtomS3R does the work: its own regulator feeds the GPS breakout and the transceiver, and its own BMI270 is the gyro. The board has no power input of its own.</figcaption></figure></section>
+<nav class="jump" aria-label="Board 1 · Plug-in modules sheets"><a href="#mod-atom">A1 · AtomS3R, GPS socket and probe pads</a><a href="#mod-can">A2 · CAN</a></nav>
+<section class="sheet" id="mod-atom"><div class="tb"><span class="no">A1</span><h3>AtomS3R, GPS socket and probe pads</h3><span class="refs">J2 · J3 · C2 · C3 · TP1–TP3 · TP6 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="The AtomS3R header J2: 3V3 to the GPS socket J3 with C2 and C3, G7 to the GPS PPS pin, G8 from the GPS TX, G38 to the GPS RX, G5 and G6 to the CAN sheet, G39 and 5V to probe pads only" style="min-width:820px">
+<polyline class="w r" points="388,75 430,75"/>
+<polyline class="w r" points="430,75 520,75"/>
+<polyline class="w r" points="520,75 640,75"/>
+<polyline class="w r" points="640,75 700,75"/>
+<polyline class="w r" points="700,75 762,75"/>
+<polyline class="w r" points="430,75 430,48"/>
+<path class="w r" d="M520 75V63M512 63H528"/>
+<polyline class="w r" points="640,75 640,75"/>
+<polyline class="w r" points="700,75 700,75"/>
+<polyline class="w" points="388,100 408,100"/>
+<polyline class="w" points="388,125 408,125"/>
+<polyline class="w" points="388,150 600,150"/>
+<polyline class="w" points="600,150 762,150"/>
+<polyline class="w" points="600,150 600,122"/>
+<polyline class="w" points="388,175 762,175"/>
+<polyline class="w" points="388,200 430,200"/>
+<polyline class="w" points="388,225 762,225"/>
+<polyline class="w r" points="388,250 430,250"/>
+<polyline class="w" points="388,275 410,275"/>
+<polyline class="w" points="410,275 450,275"/>
+<rect class="b ic" x="220" y="50" width="150" height="250" rx="3"/>
+<path class="s" d="M388 75L370 75"/>
+<path class="s" d="M388 100L370 100"/>
+<path class="s" d="M388 125L370 125"/>
+<path class="s" d="M388 150L370 150"/>
+<path class="s" d="M388 175L370 175"/>
+<path class="s" d="M388 200L370 200"/>
+<path class="s" d="M388 225L370 225"/>
+<path class="s" d="M388 250L370 250"/>
+<path class="s" d="M388 275L370 275"/>
+<rect class="b ic" x="780" y="50" width="140" height="250" rx="3"/>
+<path class="s" d="M762 75L780 75"/>
+<path class="s" d="M762 150L780 150"/>
+<path class="s" d="M762 175L780 175"/>
+<path class="s" d="M762 225L780 225"/>
+<path class="s" d="M762 275L780 275"/>
+<circle class="b" cx="430" cy="48" r="4.5"/>
+<circle class="dot r" cx="430" cy="75" r="3"/>
+<circle class="dot r" cx="520" cy="75" r="3"/>
+<g transform="translate(640 95) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="640" cy="75" r="3"/>
+<path class="s" d="M640 115V123M632 123H648M635 127H645M638 131H642"/>
+<g transform="translate(700 95) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="700" cy="75" r="3"/>
+<path class="s" d="M700 115V123M692 123H708M695 127H705M698 131H702"/>
+<polygon class="tag" points="408,100 415,92 490,92 490,108 415,108"/>
+<polygon class="tag" points="408,125 415,117 490,117 490,133 415,133"/>
+<circle class="b" cx="600" cy="122" r="4.5"/>
+<circle class="dot" cx="600" cy="150" r="3"/>
+<circle class="b" cx="430" cy="200" r="4.5"/>
+<circle class="b" cx="430" cy="250" r="4.5"/>
+<path class="s" d="M410 275V283M402 283H418M405 287H415M408 291H412"/>
+<circle class="dot" cx="410" cy="275" r="3"/>
+<circle class="b" cx="450" cy="275" r="4.5"/>
+<path class="s" d="M762 275V283M754 283H770M757 287H767M760 291H764"/>
+<text class="pn" x="379" y="71" text-anchor="middle">1</text>
+<text class="pnm" x="365" y="79" text-anchor="end">3V3</text>
+<text class="pn" x="379" y="96" text-anchor="middle">2</text>
+<text class="pnm" x="365" y="104" text-anchor="end">G5</text>
+<text class="pn" x="379" y="121" text-anchor="middle">3</text>
+<text class="pnm" x="365" y="129" text-anchor="end">G6</text>
+<text class="pn" x="379" y="146" text-anchor="middle">4</text>
+<text class="pnm" x="365" y="154" text-anchor="end">G7</text>
+<text class="pn" x="379" y="171" text-anchor="middle">5</text>
+<text class="pnm" x="365" y="179" text-anchor="end">G8</text>
+<text class="pn" x="379" y="196" text-anchor="middle">6</text>
+<text class="pnm" x="365" y="204" text-anchor="end">G39</text>
+<text class="pn" x="379" y="221" text-anchor="middle">7</text>
+<text class="pnm" x="365" y="229" text-anchor="end">G38</text>
+<text class="pn" x="379" y="246" text-anchor="middle">8</text>
+<text class="pnm" x="365" y="254" text-anchor="end">5V</text>
+<text class="pn" x="379" y="271" text-anchor="middle">9</text>
+<text class="pnm" x="365" y="279" text-anchor="end">GND</text>
+<text class="icref" x="295" y="167" text-anchor="middle">J2</text>
+<text class="icname" x="295" y="182" text-anchor="middle">AtomS3R</text>
+<text class="val" x="295" y="197" text-anchor="middle">plugs in on its</text>
+<text class="val" x="295" y="210" text-anchor="middle">header pins</text>
+<text class="pn" x="771" y="71" text-anchor="middle">1</text>
+<text class="pnm" x="785" y="79" text-anchor="start">V</text>
+<text class="pn" x="771" y="146" text-anchor="middle">5</text>
+<text class="pnm" x="785" y="154" text-anchor="start">P</text>
+<text class="pn" x="771" y="171" text-anchor="middle">3</text>
+<text class="pnm" x="785" y="179" text-anchor="start">T</text>
+<text class="pn" x="771" y="221" text-anchor="middle">4</text>
+<text class="pnm" x="785" y="229" text-anchor="start">R</text>
+<text class="pn" x="771" y="271" text-anchor="middle">2</text>
+<text class="pnm" x="785" y="279" text-anchor="start">G</text>
+<text class="icref" x="850" y="167" text-anchor="middle">J3</text>
+<text class="icname" x="850" y="182" text-anchor="middle">MAX-M10S</text>
+<text class="val" x="850" y="197" text-anchor="middle">breakout on a</text>
+<text class="val" x="850" y="210" text-anchor="middle">1x5 socket</text>
+<text class="ref" x="439" y="52" text-anchor="start">TP1 3V3</text>
+<text class="rail" x="520" y="58" text-anchor="middle">3V3</text>
+<text class="ref" x="652" y="91" text-anchor="start">C2</text>
+<text class="val" x="652" y="104" text-anchor="start">10uF</text>
+<text class="ref" x="712" y="91" text-anchor="start">C3</text>
+<text class="val" x="712" y="104" text-anchor="start">100nF</text>
+<text class="tagt" x="419" y="104" text-anchor="start">G5 CAN_RXD</text>
+<text class="tagt" x="419" y="129" text-anchor="start">G6 CAN_TXD</text>
+<text class="ref" x="591" y="126" text-anchor="end">PPS TP7</text>
+<text class="ref" x="439" y="204" text-anchor="start">TP6 G39</text>
+<text class="ref" x="439" y="254" text-anchor="start">TP2 5V</text>
+<text class="ref" x="459" y="279" text-anchor="start">TP3 GND</text>
+<text class="note" x="220" y="335" text-anchor="start">G8 is the Atom&#x27;s receive pin and G38 its transmit pin: T is the module&#x27;s TX, R its RX.</text>
+</svg></div><figcaption>J2 is the Atom's two header strips drawn as one connector. Its 3V3 output runs the GPS breakout and the CAN transceiver; C2 and C3 sit at the GPS socket. The 5V pin is USB VBUS coming out of the Atom: it reaches TP2 and nothing else. J3 is drawn with its pins in the order they meet the Atom's, not in socket order: 1 V, 2 G, 3 T, 4 R, 5 P.</figcaption></figure></section>
+<section class="sheet" id="mod-can"><div class="tb"><span class="no">A2</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<polyline class="w" points="312,130 130,130"/>
+<polyline class="w" points="312,180 130,180"/>
+<polyline class="w" points="312,240 250,240"/>
+<polyline class="w r" points="380,72 380,50"/>
+<path class="w r" d="M380 50V40M372 40H388"/>
+<polyline class="w r" points="380,50 270,50 270,50"/>
+<polyline class="w" points="498,130 590,130"/>
+<polyline class="w" points="590,130 730,130"/>
+<polyline class="w" points="498,240 630,240"/>
+<polyline class="w" points="630,240 750,240"/>
+<path class="w" d="M590 130V235A5 5 0 0 1 590 245V272"/>
+<polyline class="w" points="630,240 630,272"/>
+<polyline class="w" points="730,130 730,100"/>
+<polyline class="w" points="750,240 750,275"/>
+<polyline class="w" points="730,130 852,130"/>
+<polyline class="w" points="750,240 852,240"/>
+<polyline class="w" points="852,260 835,260 835,272"/>
+<rect class="b ic" x="330" y="90" width="150" height="200" rx="3"/>
+<path class="s" d="M312 130L330 130"/>
+<path class="s" d="M312 180L330 180"/>
+<path class="s" d="M312 240L330 240"/>
+<path class="s" d="M380 72L380 90"/>
+<path class="s" d="M405 308L405 290"/>
+<path class="s" d="M498 130L480 130"/>
+<path class="s" d="M498 190L480 190"/>
+<path class="s thin" d="M494 186l8 8m0 -8l-8 8"/>
+<path class="s" d="M498 240L480 240"/>
+<polygon class="tag" points="130,130 123,122 48,122 48,138 123,138"/>
+<polygon class="tag" points="130,180 123,172 48,172 48,188 123,188"/>
+<g transform="translate(250 260) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M250 280V288M242 288H258M245 292H255M248 296H252"/>
+<g transform="translate(270 70) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="380" cy="50" r="3"/>
+<path class="s" d="M270 90V98M262 98H278M265 102H275M268 106H272"/>
+<path class="s" d="M405 308V316M397 316H413M400 320H410M403 324H407"/>
+<rect class="b ic" x="570" y="290" width="80" height="40" rx="3"/>
+<path class="s" d="M590 272L590 290"/>
+<path class="s" d="M630 272L630 290"/>
+<path class="s" d="M610 348L610 330"/>
+<circle class="dot" cx="590" cy="130" r="3"/>
+<circle class="dot" cx="630" cy="240" r="3"/>
+<path class="s" d="M610 348V356M602 356H618M605 360H615M608 364H612"/>
+<circle class="b" cx="730" cy="100" r="4.5"/>
+<circle class="dot" cx="730" cy="130" r="3"/>
+<circle class="b" cx="750" cy="275" r="4.5"/>
+<circle class="dot" cx="750" cy="240" r="3"/>
+<rect class="b ic" x="870" y="110" width="60" height="170" rx="3"/>
+<path class="s" d="M852 130L870 130"/>
+<path class="s" d="M852 240L870 240"/>
+<path class="s" d="M852 260L870 260"/>
+<path class="s" d="M835 272V280M827 280H843M830 284H840M833 288H837"/>
+<text class="pn" x="321" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="335" y="134" text-anchor="start">D</text>
+<text class="pn" x="321" y="176" text-anchor="middle">4</text>
+<text class="pnm" x="335" y="184" text-anchor="start">R</text>
+<text class="pn" x="321" y="236" text-anchor="middle">8</text>
+<text class="pnm" x="335" y="244" text-anchor="start">Rs</text>
+<text class="pn" x="384" y="84" text-anchor="start">3</text>
+<text class="pnm" x="380" y="104" text-anchor="middle">VCC</text>
+<text class="pn" x="409" y="303" text-anchor="start">2</text>
+<text class="pnm" x="405" y="284" text-anchor="middle">GND</text>
+<text class="pn" x="489" y="126" text-anchor="middle">7</text>
+<text class="pnm" x="475" y="134" text-anchor="end">CANH</text>
+<text class="pn" x="489" y="186" text-anchor="middle">5</text>
+<text class="pnm" x="475" y="194" text-anchor="end">Vref</text>
+<text class="pn" x="489" y="236" text-anchor="middle">6</text>
+<text class="pnm" x="475" y="244" text-anchor="end">CANL</text>
+<text class="icref" x="405" y="182" text-anchor="middle">U1</text>
+<text class="icname" x="405" y="197" text-anchor="middle">SN65HVD230</text>
+<text class="val" x="405" y="212" text-anchor="middle">SOIC-8</text>
+<text class="tagt" x="119" y="134" text-anchor="end">G6 CAN_TXD</text>
+<text class="tagt" x="119" y="184" text-anchor="end">G5 CAN_RXD</text>
+<text class="ref" x="262" y="256" text-anchor="start">R1</text>
+<text class="val" x="262" y="269" text-anchor="start">0R</text>
+<text class="rail" x="380" y="35" text-anchor="middle">3V3</text>
+<text class="ref" x="282" y="66" text-anchor="start">C1</text>
+<text class="val" x="282" y="79" text-anchor="start">100nF</text>
+<text class="pn" x="594" y="284" text-anchor="start">1</text>
+<text class="pnm" x="590" y="304" text-anchor="middle"></text>
+<text class="pn" x="634" y="284" text-anchor="start">2</text>
+<text class="pnm" x="630" y="304" text-anchor="middle"></text>
+<text class="pn" x="614" y="343" text-anchor="start">3</text>
+<text class="pnm" x="610" y="324" text-anchor="middle"></text>
+<text class="icref" x="610" y="305" text-anchor="middle">D1</text>
+<text class="icname" x="610" y="320" text-anchor="middle">PESD1CAN</text>
+<text class="ref" x="739" y="104" text-anchor="start">TP4 CANH</text>
+<text class="ref" x="759" y="279" text-anchor="start">TP5 CANL</text>
+<text class="pn" x="861" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="875" y="134" text-anchor="start">H</text>
+<text class="pn" x="861" y="236" text-anchor="middle">2</text>
+<text class="pnm" x="875" y="244" text-anchor="start">L</text>
+<text class="pn" x="861" y="256" text-anchor="middle">3</text>
+<text class="pnm" x="875" y="264" text-anchor="start">G</text>
+<text class="icref" x="900" y="300" text-anchor="middle">J1</text>
+<text class="val" x="900" y="315" text-anchor="middle">screw terminal</text>
+<text class="note" x="520" y="44" text-anchor="start">C1 100nF at VCC. No terminator: the car terminates its own bus.</text>
+</svg></div><figcaption>U1 runs from the Atom's 3V3, so its logic levels match the ESP32-S3 directly. R1, 0 Ω on Rs, selects high-speed mode. D1 clamps ESD on both bus lines. The firmware keeps the ESP32's CAN controller listen-only, so the logger never transmits on the car's bus. TP4 and TP5 are drilled probe pads at the board's corner.</figcaption></figure></section>
+<h3 class="board" id="sch-m9n"><span class="boardno">2</span>AtomS3R and NEO-M9N</h3>
+<section class="sheet" id="m9n-overview"><div class="tb"><span class="no">B0</span><h3>NEO-M9N board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R; the AtomS3R&#x27;s 5V pin feeds the LP5907 regulator for the NEO-M9N; the AtomS3R talks to the receiver over UART through 1k resistors and takes its PPS; the receiver feeds the antenna through a bias-T to the SMA jack; a backup cell keeps its almanac; CAN as on board 1" style="min-width:820px">
+<defs><marker id="mk-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-b-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
+<polyline class="w r arrow" points="180,67 278,67" marker-end="url(#mk-b-r)"/>
+<text class="rail" x="229" y="61" text-anchor="middle">USB-C</text>
+<polyline class="w r arrow" points="460,67 558,67" marker-end="url(#mk-b-r)"/>
+<text class="rail" x="509" y="61" text-anchor="middle">5V pin</text>
+<polyline class="w r arrow" points="645,94 645,148" marker-end="url(#mk-b-r)"/>
+<text class="rail" x="653" y="126" text-anchor="start">3V3 GPS</text>
+<polyline class="w r arrow" points="730,67 798,67" marker-end="url(#mk-b-r)"/>
+<polyline class="w r arrow" points="885,94 885,120 700,120 700,148" marker-end="url(#mk-b-r)"/>
+<text class="rail" x="790" y="114" text-anchor="middle">V_BCKP</text>
+<polyline class="w arrow" points="400,94 400,177 558,177" marker-start="url(#mk-b)" marker-end="url(#mk-b)"/>
+<text class="net" x="479" y="171" text-anchor="middle">UART · PPS, 1k each</text>
+<polyline class="w arrow" points="730,177 798,177" marker-start="url(#mk-b)" marker-end="url(#mk-b)"/>
+<text class="net" x="764" y="171" text-anchor="middle">RF</text>
+<polyline class="w arrow" points="885,204 885,253" marker-start="url(#mk-b)" marker-end="url(#mk-b)"/>
+<polyline class="w arrow" points="330,94 330,177 182,177" marker-end="url(#mk-b)"/>
+<text class="net" x="256" y="171" text-anchor="middle">Bluetooth LE</text>
+<polyline class="w arrow" points="360,94 360,253" marker-start="url(#mk-b)" marker-end="url(#mk-b)"/>
+<text class="net" x="368" y="230" text-anchor="start">TX · RX</text>
+<polyline class="w arrow" points="278,282 182,282" marker-start="url(#mk-b)" marker-end="url(#mk-b)"/>
+<text class="net" x="230" y="276" text-anchor="middle">H · L</text>
+<rect class="b ic" x="20" y="40" width="160" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="63">USB PD hub</text><text class="val" x="30" y="81">phone and camera too</text>
+<a href="#m9n-atom" class="ovlink"><rect class="b ic ovbox" x="280" y="40" width="180" height="54" rx="4"/><text class="ovt" x="290" y="63">AtomS3R</text><text class="val" x="290" y="81">J2 · ESP32-S3 · BMI270</text></a>
+<a href="#m9n-supply" class="ovlink"><rect class="b ic ovbox" x="560" y="40" width="170" height="54" rx="4"/><text class="ovt" x="570" y="63">GNSS regulator</text><text class="val" x="570" y="81">U3 LP5907, 3V3 GPS</text></a>
+<a href="#m9n-gnss" class="ovlink"><rect class="b ic ovbox" x="560" y="150" width="170" height="54" rx="4"/><text class="ovt" x="570" y="173">NEO-M9N</text><text class="val" x="570" y="191">U2 · 25 Hz, 4 systems</text></a>
+<a href="#m9n-supply" class="ovlink"><rect class="b ic ovbox" x="800" y="40" width="170" height="54" rx="4"/><text class="ovt" x="810" y="63">Backup cell</text><text class="val" x="810" y="81">BT1 MS621FE · D3 · R6</text></a>
+<a href="#m9n-ant" class="ovlink"><rect class="b ic ovbox" x="800" y="150" width="170" height="54" rx="4"/><text class="ovt" x="810" y="173">Antenna feed</text><text class="val" x="810" y="191">R5 · C3 · L1 · D2</text></a>
+<a href="#m9n-ant" class="ovlink"><rect class="b ic ovbox" x="800" y="255" width="170" height="54" rx="4"/><text class="ovt" x="810" y="278">SMA jack</text><text class="val" x="810" y="296">J3 · active antenna</text></a>
+<a href="#m9n-can" class="ovlink"><rect class="b ic ovbox" x="280" y="255" width="180" height="54" rx="4"/><text class="ovt" x="290" y="278">CAN transceiver</text><text class="val" x="290" y="296">U1 · J1 terminal</text></a>
+<rect class="b ic" x="20" y="150" width="160" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="173">Phone</text><text class="val" x="30" y="191">TrackEncoder app</text>
+<rect class="b ic" x="20" y="255" width="160" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="278">Car CAN</text><text class="val" x="30" y="296"></text>
+</svg></div><figcaption>Board 2 keeps the plug-in AtomS3R and the CAN block of board 1, and solders a u-blox NEO-M9N to the board in place of the GPS breakout. The receiver gets its own regulator from the Atom's 5V pin, its own backup cell, and an SMA jack for the antenna.</figcaption></figure></section>
+<nav class="jump" aria-label="Board 2 · AtomS3R and NEO-M9N sheets"><a href="#m9n-atom">B1 · AtomS3R and probe pads</a><a href="#m9n-supply">B2 · Receiver supply and backup cell</a><a href="#m9n-gnss">B3 · NEO-M9N receiver</a><a href="#m9n-ant">B4 · Antenna feed</a><a href="#m9n-can">B5 · CAN</a></nav>
+<section class="sheet" id="m9n-atom"><div class="tb"><span class="no">B1</span><h3>AtomS3R and probe pads</h3><span class="refs">J2 · TP1–TP3 · TP6–TP9</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="The AtomS3R header J2 with each pin to a tag for its sheet and the drilled probe pads on 3V3, 5V, GND, G39, PPS, TXD and RXD" style="min-width:820px">
+<polyline class="w r" points="468,75 560,75"/>
+<polyline class="w r" points="560,75 700,75"/>
+<polyline class="w" points="468,100 488,100"/>
+<polyline class="w" points="468,125 488,125"/>
+<polyline class="w" points="468,150 620,150"/>
+<polyline class="w" points="620,150 760,150"/>
+<polyline class="w" points="468,175 660,175"/>
+<polyline class="w" points="660,175 760,175"/>
+<polyline class="w" points="468,225 700,225"/>
+<polyline class="w" points="700,225 760,225"/>
+<polyline class="w" points="468,200 560,200"/>
+<polyline class="w r" points="468,250 560,250"/>
+<polyline class="w r" points="560,250 760,250"/>
+<polyline class="w" points="468,275 500,275"/>
+<polyline class="w" points="500,275 560,275"/>
+<rect class="b ic" x="300" y="50" width="150" height="250" rx="3"/>
+<path class="s" d="M468 75L450 75"/>
+<path class="s" d="M468 100L450 100"/>
+<path class="s" d="M468 125L450 125"/>
+<path class="s" d="M468 150L450 150"/>
+<path class="s" d="M468 175L450 175"/>
+<path class="s" d="M468 200L450 200"/>
+<path class="s" d="M468 225L450 225"/>
+<path class="s" d="M468 250L450 250"/>
+<path class="s" d="M468 275L450 275"/>
+<circle class="b" cx="560" cy="75" r="4.5"/>
+<polygon class="tag r" points="700,75 707,67 775.3,67 775.3,83 707,83"/>
+<polygon class="tag" points="488,100 495,92 549.9,92 549.9,108 495,108"/>
+<polygon class="tag" points="488,125 495,117 549.9,117 549.9,133 495,133"/>
+<circle class="b" cx="620" cy="150" r="4.5"/>
+<polygon class="tag" points="760,150 767,142 821.9,142 821.9,158 767,158"/>
+<circle class="b" cx="660" cy="175" r="4.5"/>
+<polygon class="tag" points="760,175 767,167 821.9,167 821.9,183 767,183"/>
+<circle class="b" cx="700" cy="225" r="4.5"/>
+<polygon class="tag" points="760,225 767,217 821.9,217 821.9,233 767,233"/>
+<circle class="b" cx="560" cy="200" r="4.5"/>
+<circle class="b" cx="560" cy="250" r="4.5"/>
+<polygon class="tag r" points="760,250 767,242 828.6,242 828.6,258 767,258"/>
+<path class="s" d="M500 275V283M492 283H508M495 287H505M498 291H502"/>
+<circle class="dot" cx="500" cy="275" r="3"/>
+<circle class="b" cx="560" cy="275" r="4.5"/>
+<text class="pn" x="459" y="71" text-anchor="middle">1</text>
+<text class="pnm" x="445" y="79" text-anchor="end">3V3</text>
+<text class="pn" x="459" y="96" text-anchor="middle">2</text>
+<text class="pnm" x="445" y="104" text-anchor="end">G5</text>
+<text class="pn" x="459" y="121" text-anchor="middle">3</text>
+<text class="pnm" x="445" y="129" text-anchor="end">G6</text>
+<text class="pn" x="459" y="146" text-anchor="middle">4</text>
+<text class="pnm" x="445" y="154" text-anchor="end">G7</text>
+<text class="pn" x="459" y="171" text-anchor="middle">5</text>
+<text class="pnm" x="445" y="179" text-anchor="end">G8</text>
+<text class="pn" x="459" y="196" text-anchor="middle">6</text>
+<text class="pnm" x="445" y="204" text-anchor="end">G39</text>
+<text class="pn" x="459" y="221" text-anchor="middle">7</text>
+<text class="pnm" x="445" y="229" text-anchor="end">G38</text>
+<text class="pn" x="459" y="246" text-anchor="middle">8</text>
+<text class="pnm" x="445" y="254" text-anchor="end">5V</text>
+<text class="pn" x="459" y="271" text-anchor="middle">9</text>
+<text class="pnm" x="445" y="279" text-anchor="end">GND</text>
+<text class="icref" x="375" y="167" text-anchor="middle">J2</text>
+<text class="icname" x="375" y="182" text-anchor="middle">AtomS3R</text>
+<text class="val" x="375" y="197" text-anchor="middle">plugs in on its</text>
+<text class="val" x="375" y="210" text-anchor="middle">header pins</text>
+<text class="ref" x="560" y="66" text-anchor="middle">TP1 3V3</text>
+<text class="tagt r" x="711" y="79" text-anchor="start">3V3 to U1</text>
+<text class="tagt" x="499" y="104" text-anchor="start">CAN_RXD</text>
+<text class="tagt" x="499" y="129" text-anchor="start">CAN_TXD</text>
+<text class="ref" x="620" y="141" text-anchor="middle">TP7 PPS</text>
+<text class="tagt" x="771" y="154" text-anchor="start">GPS_PPS</text>
+<text class="ref" x="660" y="166" text-anchor="middle">TP8 TXD</text>
+<text class="tagt" x="771" y="179" text-anchor="start">GPS_TXD</text>
+<text class="ref" x="700" y="216" text-anchor="middle">TP9 RXD</text>
+<text class="tagt" x="771" y="229" text-anchor="start">GPS_RXD</text>
+<text class="ref" x="569" y="204" text-anchor="start">TP6 G39</text>
+<text class="ref" x="560" y="241" text-anchor="middle">TP2 5V</text>
+<text class="tagt r" x="771" y="254" text-anchor="start">5V to U3</text>
+<text class="ref" x="569" y="279" text-anchor="start">TP3 GND</text>
+</svg></div><figcaption>The Atom's 3V3 output now runs only the CAN transceiver. Its 5V pin, which is USB VBUS passed through the Atom, feeds the receiver's regulator on sheet B2. The probe pads on the GPS lines are on the Atom's side of the 1k resistors.</figcaption></figure></section>
+<section class="sheet" id="m9n-supply"><div class="tb"><span class="no">B2</span><h3>Receiver supply and backup cell</h3><span class="refs">U3 · C4 · C5 · TP12 · D3 · R6 · BT1</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="LP5907 U3 from the 5V pin with C4 at its input and C5 at its output makes 3V3 GPS, with probe pad TP12; BAT54 D3 and R6 1k charge the MS621FE backup cell BT1 on V_BCKP" style="min-width:820px">
+<polyline class="w r" points="100,115 170,115"/>
+<polyline class="w r" points="170,115 230,115"/>
+<polyline class="w r" points="230,115 282,115"/>
+<polyline class="w r" points="230,115 230,165 282,165"/>
+<polyline class="w r" points="468,115 520,115"/>
+<polyline class="w r" points="520,115 640,115"/>
+<polyline class="w r" points="640,115 760,115"/>
+<polyline class="w r" points="520,115 520,115"/>
+<polyline class="w r" points="640,115 640,140"/>
+<polyline class="w" points="640,180 640,200"/>
+<polyline class="w" points="640,240 640,260 740,260 740,260"/>
+<polyline class="w" points="740,260 800,260"/>
+<rect class="b ic" x="300" y="80" width="150" height="130" rx="3"/>
+<path class="s" d="M282 115L300 115"/>
+<path class="s" d="M282 165L300 165"/>
+<path class="s" d="M375 228L375 210"/>
+<path class="s" d="M468 115L450 115"/>
+<path class="s" d="M468 165L450 165"/>
+<path class="s thin" d="M464 161l8 8m0 -8l-8 8"/>
+<g transform="translate(170 135) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<polygon class="tag r" points="100,115 93,107 44.8,107 44.8,123 93,123"/>
+<circle class="dot r" cx="170" cy="115" r="3"/>
+<circle class="dot r" cx="230" cy="115" r="3"/>
+<path class="s" d="M170 155V163M162 163H178M165 167H175M168 171H172"/>
+<path class="s" d="M375 228V236M367 236H383M370 240H380M373 244H377"/>
+<g transform="translate(520 135) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="520" cy="115" r="3"/>
+<path class="s" d="M520 155V163M512 163H528M515 167H525M518 171H522"/>
+<circle class="b" cx="580" cy="115" r="4.5"/>
+<polygon class="tag r" points="760,115 767,107 862.1,107 862.1,123 767,123"/>
+<g transform="translate(640 160) rotate(90)"><path class="s" d="M-20 0H-7M5 0H20"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s" d="M8 -5V-7H5V7H2V5"/></g>
+<circle class="dot r" cx="640" cy="115" r="3"/>
+<g transform="translate(640 220) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(740 280) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -12V12M3 -6V6"/><path class="s thin" d="M-12 12h5M-9.5 9.5v5"/></g>
+<circle class="dot" cx="740" cy="260" r="3"/>
+<polygon class="tag" points="800,260 807,252 895.4,252 895.4,268 807,268"/>
+<path class="s" d="M740 300V308M732 308H748M735 312H745M738 316H742"/>
+<text class="pn" x="291" y="111" text-anchor="middle">1</text>
+<text class="pnm" x="305" y="119" text-anchor="start">IN</text>
+<text class="pn" x="291" y="161" text-anchor="middle">3</text>
+<text class="pnm" x="305" y="169" text-anchor="start">EN</text>
+<text class="pn" x="379" y="223" text-anchor="start">2</text>
+<text class="pnm" x="375" y="204" text-anchor="middle">GND</text>
+<text class="pn" x="459" y="111" text-anchor="middle">5</text>
+<text class="pnm" x="445" y="119" text-anchor="end">OUT</text>
+<text class="pn" x="459" y="161" text-anchor="middle">4</text>
+<text class="pnm" x="445" y="169" text-anchor="end">NC</text>
+<text class="icref" x="375" y="137" text-anchor="middle">U3</text>
+<text class="icname" x="375" y="152" text-anchor="middle">LP5907</text>
+<text class="val" x="375" y="167" text-anchor="middle">SOT-23-5</text>
+<text class="ref" x="182" y="131" text-anchor="start">C4</text>
+<text class="val" x="182" y="144" text-anchor="start">1uF</text>
+<text class="tagt r" x="89" y="119" text-anchor="end">5V pin</text>
+<text class="ref" x="532" y="131" text-anchor="start">C5</text>
+<text class="val" x="532" y="144" text-anchor="start">1uF</text>
+<text class="ref" x="580" y="106" text-anchor="middle">TP12 3V3G</text>
+<text class="tagt r" x="771" y="119" text-anchor="start">3V3 GPS to U2</text>
+<text class="ref" x="652" y="156" text-anchor="start">D3</text>
+<text class="val" x="652" y="169" text-anchor="start">BAT54</text>
+<text class="ref" x="652" y="216" text-anchor="start">R6</text>
+<text class="val" x="652" y="229" text-anchor="start">1k</text>
+<text class="ref" x="752" y="276" text-anchor="start">BT1</text>
+<text class="val" x="752" y="289" text-anchor="start">MS621FE</text>
+<text class="val" x="752" y="302" text-anchor="start">3 V, 5.5 mAh</text>
+<text class="tagt" x="811" y="264" text-anchor="start">V_BCKP to U2</text>
+</svg></div><figcaption>U3 is a 250 mA LDO and the receiver's own rail; EN is tied to IN, so it runs whenever USB is in. D3 and R6 trickle-charge BT1 at about 1 mA from 3V3 GPS, and D3 stops the cell feeding the rail. With USB out, BT1 holds the receiver's time, position and orbit data for about five days at the data sheet's 45 µA, so the next start is a hot start. BT1 is soldered by hand.</figcaption></figure></section>
+<section class="sheet" id="m9n-gnss"><div class="tb"><span class="no">B3</span><h3>NEO-M9N receiver</h3><span class="refs">U2 · C2 · R2–R4 · TP10 · TP11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="u-blox NEO-M9N U2 with all 24 pins: SAFEBOOT_N and RESET_N to probe pads, TIMEPULSE, TXD and RXD to the AtomS3R through 1k resistors R4, R2 and R3, VCC on 3V3 GPS with C2, V_BCKP from the cell, VCC_RF and RF_IN to the antenna sheet, V_USB grounded and the unused pins open" style="min-width:820px">
+<polyline class="w" points="382,65 330,65"/>
+<polyline class="w" points="382,117 340,117"/>
+<polyline class="w" points="300,117 250,117"/>
+<polyline class="w" points="382,247 330,247"/>
+<polyline class="w" points="382,273 250,273"/>
+<polyline class="w" points="382,325 250,325"/>
+<polyline class="w r" points="618,91 650,91"/>
+<polyline class="w r" points="650,91 650,40"/>
+<polyline class="w r" points="650,40 720,40"/>
+<polyline class="w r" points="720,40 720,40"/>
+<polyline class="w r" points="720,40 800,40"/>
+<polyline class="w" points="618,117 800,117"/>
+<polyline class="w" points="618,143 660,143"/>
+<polyline class="w" points="700,143 800,143"/>
+<polyline class="w" points="618,169 660,169"/>
+<polyline class="w" points="700,169 800,169"/>
+<rect class="b ic" x="400" y="40" width="200" height="335" rx="3"/>
+<path class="s" d="M382 65L400 65"/>
+<path class="s" d="M382 91L400 91"/>
+<path class="s thin" d="M378 87l8 8m0 -8l-8 8"/>
+<path class="s" d="M382 117L400 117"/>
+<path class="s" d="M382 143L400 143"/>
+<path class="s thin" d="M378 139l8 8m0 -8l-8 8"/>
+<path class="s" d="M382 169L400 169"/>
+<path class="s thin" d="M378 165l8 8m0 -8l-8 8"/>
+<path class="s" d="M382 195L400 195"/>
+<path class="s thin" d="M378 191l8 8m0 -8l-8 8"/>
+<path class="s" d="M382 221L400 221"/>
+<path class="s" d="M382 247L400 247"/>
+<path class="s" d="M382 273L400 273"/>
+<path class="s" d="M382 299L400 299"/>
+<path class="s" d="M382 325L400 325"/>
+<path class="s" d="M382 351L400 351"/>
+<path class="s" d="M618 65L600 65"/>
+<path class="s" d="M618 91L600 91"/>
+<path class="s" d="M618 117L600 117"/>
+<path class="s" d="M618 143L600 143"/>
+<path class="s" d="M618 169L600 169"/>
+<path class="s" d="M618 195L600 195"/>
+<path class="s thin" d="M614 191l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 221L600 221"/>
+<path class="s thin" d="M614 217l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 247L600 247"/>
+<path class="s thin" d="M614 243l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 273L600 273"/>
+<path class="s thin" d="M614 269l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 299L600 299"/>
+<path class="s thin" d="M614 295l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 325L600 325"/>
+<path class="s thin" d="M614 321l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 351L600 351"/>
+<circle class="b" cx="330" cy="65" r="4.5"/>
+<g transform="translate(320 117) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="250,117 243,109 168,109 168,125 243,125"/>
+<path class="s" d="M382 221V229M374 229H390M377 233H387M380 237H384"/>
+<path class="s" d="M382 299V307M374 307H390M377 311H387M380 315H384"/>
+<path class="s" d="M382 351V359M374 359H390M377 363H387M380 367H384"/>
+<path class="s" d="M618 65V73M610 73H626M613 77H623M616 81H620"/>
+<path class="s" d="M618 351V359M610 359H626M613 363H623M616 367H620"/>
+<circle class="b" cx="330" cy="247" r="4.5"/>
+<polygon class="tag" points="250,273 243,265 154.6,265 154.6,281 243,281"/>
+<polygon class="tag" points="250,325 243,317 161.3,317 161.3,333 243,333"/>
+<g transform="translate(720 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="720" cy="40" r="3"/>
+<path class="s" d="M720 80V88M712 88H728M715 92H725M718 96H722"/>
+<polygon class="tag r" points="800,40 807,32 861.9,32 861.9,48 807,48"/>
+<polygon class="tag" points="800,117 807,109 855.2,109 855.2,125 807,125"/>
+<g transform="translate(680 143) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="800,143 807,135 888.7,135 888.7,151 807,151"/>
+<g transform="translate(680 169) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="800,169 807,161 882,161 882,177 807,177"/>
+<text class="pn" x="391" y="61" text-anchor="middle">1</text>
+<text class="pnm" x="405" y="69" text-anchor="start">SAFEBOOT_N</text>
+<text class="pn" x="391" y="87" text-anchor="middle">2</text>
+<text class="pnm" x="405" y="95" text-anchor="start">D_SEL</text>
+<text class="pn" x="391" y="113" text-anchor="middle">3</text>
+<text class="pnm" x="405" y="121" text-anchor="start">TIMEPULSE</text>
+<text class="pn" x="391" y="139" text-anchor="middle">4</text>
+<text class="pnm" x="405" y="147" text-anchor="start">EXTINT</text>
+<text class="pn" x="391" y="165" text-anchor="middle">5</text>
+<text class="pnm" x="405" y="173" text-anchor="start">USB_DM</text>
+<text class="pn" x="391" y="191" text-anchor="middle">6</text>
+<text class="pnm" x="405" y="199" text-anchor="start">USB_DP</text>
+<text class="pn" x="391" y="217" text-anchor="middle">7</text>
+<text class="pnm" x="405" y="225" text-anchor="start">V_USB</text>
+<text class="pn" x="391" y="243" text-anchor="middle">8</text>
+<text class="pnm" x="405" y="251" text-anchor="start">RESET_N</text>
+<text class="pn" x="391" y="269" text-anchor="middle">9</text>
+<text class="pnm" x="405" y="277" text-anchor="start">VCC_RF</text>
+<text class="pn" x="391" y="295" text-anchor="middle">10</text>
+<text class="pnm" x="405" y="303" text-anchor="start">GND</text>
+<text class="pn" x="391" y="321" text-anchor="middle">11</text>
+<text class="pnm" x="405" y="329" text-anchor="start">RF_IN</text>
+<text class="pn" x="391" y="347" text-anchor="middle">12</text>
+<text class="pnm" x="405" y="355" text-anchor="start">GND</text>
+<text class="pn" x="609" y="61" text-anchor="middle">24</text>
+<text class="pnm" x="595" y="69" text-anchor="end">GND</text>
+<text class="pn" x="609" y="87" text-anchor="middle">23</text>
+<text class="pnm" x="595" y="95" text-anchor="end">VCC</text>
+<text class="pn" x="609" y="113" text-anchor="middle">22</text>
+<text class="pnm" x="595" y="121" text-anchor="end">V_BCKP</text>
+<text class="pn" x="609" y="139" text-anchor="middle">21</text>
+<text class="pnm" x="595" y="147" text-anchor="end">RXD</text>
+<text class="pn" x="609" y="165" text-anchor="middle">20</text>
+<text class="pnm" x="595" y="173" text-anchor="end">TXD</text>
+<text class="pn" x="609" y="191" text-anchor="middle">19</text>
+<text class="pnm" x="595" y="199" text-anchor="end">SCL</text>
+<text class="pn" x="609" y="217" text-anchor="middle">18</text>
+<text class="pnm" x="595" y="225" text-anchor="end">SDA</text>
+<text class="pn" x="609" y="243" text-anchor="middle">17</text>
+<text class="pnm" x="595" y="251" text-anchor="end">RSV</text>
+<text class="pn" x="609" y="269" text-anchor="middle">16</text>
+<text class="pnm" x="595" y="277" text-anchor="end">RSV</text>
+<text class="pn" x="609" y="295" text-anchor="middle">15</text>
+<text class="pnm" x="595" y="303" text-anchor="end">RSV</text>
+<text class="pn" x="609" y="321" text-anchor="middle">14</text>
+<text class="pnm" x="595" y="329" text-anchor="end">LNA_EN</text>
+<text class="pn" x="609" y="347" text-anchor="middle">13</text>
+<text class="pnm" x="595" y="355" text-anchor="end">GND</text>
+<text class="icref" x="500" y="199.5" text-anchor="middle">U2</text>
+<text class="icname" x="500" y="214.5" text-anchor="middle">NEO-M9N</text>
+<text class="val" x="500" y="229.5" text-anchor="middle">LCC-24</text>
+<text class="val" x="500" y="242.5" text-anchor="middle">12.2 x 16 mm</text>
+<text class="ref" x="330" y="56" text-anchor="middle">TP11 SAFE</text>
+<text class="ref" x="320" y="102" text-anchor="middle">R4  1k</text>
+<text class="tagt" x="239" y="121" text-anchor="end">G7 GPS_PPS</text>
+<text class="ref" x="330" y="238" text-anchor="middle">TP10 RST</text>
+<text class="tagt" x="239" y="277" text-anchor="end">VCC_RF to R5</text>
+<text class="tagt" x="239" y="329" text-anchor="end">RF_IN to J3</text>
+<text class="ref" x="732" y="56" text-anchor="start">C2</text>
+<text class="val" x="732" y="69" text-anchor="start">1uF</text>
+<text class="tagt r" x="811" y="44" text-anchor="start">3V3 GPS</text>
+<text class="tagt" x="811" y="121" text-anchor="start">V_BCKP</text>
+<text class="ref" x="680" y="128" text-anchor="middle">R3  1k</text>
+<text class="tagt" x="811" y="147" text-anchor="start">G38 GPS_RXD</text>
+<text class="ref" x="680" y="191" text-anchor="middle">R2</text>
+<text class="val" x="680" y="204" text-anchor="middle">1k</text>
+<text class="tagt" x="811" y="173" text-anchor="start">G8 GPS_TXD</text>
+</svg></div><figcaption>The receiver talks UART at 3.3 V. The 1k in each line limits the current to about 3 mA if one side is powered while the other is still starting up, and is nothing at 115200 baud. V_USB is grounded with USB unused, as u-blox asks; D_SEL open selects UART and I²C. SAFEBOOT_N and RESET_N are only on drilled pads, for recovery.</figcaption></figure></section>
+<section class="sheet" id="m9n-ant"><div class="tb"><span class="no">B4</span><h3>Antenna feed</h3><span class="refs">R5 · C3 · L1 · D2 · J3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 310" role="img" aria-label="The receiver&#x27;s VCC_RF through R5 22 ohm to the bias node with C3 100nF to ground, L1 27nH onto the RF line from RF_IN to the SMA jack J3, and ESD diode D2 from the RF line to ground" style="min-width:820px">
+<polyline class="w" points="220,80 280,80"/>
+<polyline class="w" points="320,80 400,80"/>
+<polyline class="w" points="400,80 500,80"/>
+<polyline class="w" points="400,80 400,80"/>
+<polyline class="w" points="500,80 500,130"/>
+<polyline class="w" points="220,220 500,220"/>
+<polyline class="w" points="500,170 500,220"/>
+<polyline class="w" points="500,220 640,220"/>
+<polyline class="w" points="640,220 640,230"/>
+<polyline class="w" points="640,220 782,220"/>
+<polygon class="tag" points="220,80 213,72 97.8,72 97.8,88 213,88"/>
+<g transform="translate(300 80) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(400 100) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot" cx="400" cy="80" r="3"/>
+<path class="s" d="M400 120V128M392 128H408M395 132H405M398 136H402"/>
+<g transform="translate(500 150) rotate(90)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<polygon class="tag" points="220,220 213,212 97.8,212 97.8,228 213,228"/>
+<circle class="dot" cx="500" cy="220" r="3"/>
+<g transform="translate(640 250) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<circle class="dot" cx="640" cy="220" r="3"/>
+<path class="s" d="M640 270V278M632 278H648M635 282H645M638 286H642"/>
+<rect class="b ic" x="800" y="190" width="110" height="70" rx="3"/>
+<path class="s" d="M782 220L800 220"/>
+<path class="s" d="M820 278L820 260"/>
+<path class="s" d="M845 278L845 260"/>
+<path class="s" d="M870 278L870 260"/>
+<path class="s" d="M895 278L895 260"/>
+<path class="s" d="M820 278V286M812 286H828M815 290H825M818 294H822"/>
+<path class="s" d="M845 278V286M837 286H853M840 290H850M843 294H847"/>
+<path class="s" d="M870 278V286M862 286H878M865 290H875M868 294H872"/>
+<path class="s" d="M895 278V286M887 286H903M890 290H900M893 294H897"/>
+<text class="tagt" x="209" y="84" text-anchor="end">VCC_RF from U2.9</text>
+<text class="ref" x="300" y="65" text-anchor="middle">R5  22R</text>
+<text class="val" x="300" y="109" text-anchor="middle">1210, 0.5 W</text>
+<text class="ref" x="412" y="96" text-anchor="start">C3</text>
+<text class="val" x="412" y="109" text-anchor="start">100nF</text>
+<text class="ref" x="512" y="146" text-anchor="start">L1</text>
+<text class="val" x="512" y="159" text-anchor="start">27nH</text>
+<text class="val" x="512" y="172" text-anchor="start">LQW18AN27NJ00D</text>
+<text class="tagt" x="209" y="224" text-anchor="end">RF_IN from U2.11</text>
+<text class="ref" x="652" y="246" text-anchor="start">D2</text>
+<text class="val" x="652" y="259" text-anchor="start">GBLC05C</text>
+<text class="pn" x="791" y="216" text-anchor="middle">5</text>
+<text class="pnm" x="805" y="224" text-anchor="start">RF</text>
+<text class="pn" x="824" y="273" text-anchor="start">1</text>
+<text class="pnm" x="820" y="254" text-anchor="middle"></text>
+<text class="pn" x="849" y="273" text-anchor="start">2</text>
+<text class="pnm" x="845" y="254" text-anchor="middle"></text>
+<text class="pn" x="874" y="273" text-anchor="start">3</text>
+<text class="pnm" x="870" y="254" text-anchor="middle"></text>
+<text class="pn" x="899" y="273" text-anchor="start">4</text>
+<text class="pnm" x="895" y="254" text-anchor="middle"></text>
+<text class="icref" x="855" y="212" text-anchor="middle">J3</text>
+<text class="icname" x="855" y="227" text-anchor="middle">SMA</text>
+<text class="val" x="855" y="242" text-anchor="middle">edge launch</text>
+<text class="note" x="800" y="178" text-anchor="start">legs 3 and 4 on the back</text>
+</svg></div><figcaption>An active antenna is powered up its own coax: VCC_RF through R5 to C3, then L1 onto the RF line, which passes the DC and blocks the 1.575 GHz signal. R5 holds a shorted cable to about 140 mA, which is why it is a 0.5 W 1210 part. RF_IN is DC-blocked and matched inside the module. D2 is a 1 pF ESD diode, required where the antenna connector can be touched. On the board the RF track is 5 mm long, straight, with ground vias either side.</figcaption></figure></section>
+<section class="sheet" id="m9n-can"><div class="tb"><span class="no">B5</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<polyline class="w" points="312,130 130,130"/>
+<polyline class="w" points="312,180 130,180"/>
+<polyline class="w" points="312,240 250,240"/>
+<polyline class="w r" points="380,72 380,50"/>
+<path class="w r" d="M380 50V40M372 40H388"/>
+<polyline class="w r" points="380,50 270,50 270,50"/>
+<polyline class="w" points="498,130 590,130"/>
+<polyline class="w" points="590,130 730,130"/>
+<polyline class="w" points="498,240 630,240"/>
+<polyline class="w" points="630,240 750,240"/>
+<path class="w" d="M590 130V235A5 5 0 0 1 590 245V272"/>
+<polyline class="w" points="630,240 630,272"/>
+<polyline class="w" points="730,130 730,100"/>
+<polyline class="w" points="750,240 750,275"/>
+<polyline class="w" points="730,130 852,130"/>
+<polyline class="w" points="750,240 852,240"/>
+<polyline class="w" points="852,260 835,260 835,272"/>
+<rect class="b ic" x="330" y="90" width="150" height="200" rx="3"/>
+<path class="s" d="M312 130L330 130"/>
+<path class="s" d="M312 180L330 180"/>
+<path class="s" d="M312 240L330 240"/>
+<path class="s" d="M380 72L380 90"/>
+<path class="s" d="M405 308L405 290"/>
+<path class="s" d="M498 130L480 130"/>
+<path class="s" d="M498 190L480 190"/>
+<path class="s thin" d="M494 186l8 8m0 -8l-8 8"/>
+<path class="s" d="M498 240L480 240"/>
+<polygon class="tag" points="130,130 123,122 48,122 48,138 123,138"/>
+<polygon class="tag" points="130,180 123,172 48,172 48,188 123,188"/>
+<g transform="translate(250 260) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M250 280V288M242 288H258M245 292H255M248 296H252"/>
+<g transform="translate(270 70) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="380" cy="50" r="3"/>
+<path class="s" d="M270 90V98M262 98H278M265 102H275M268 106H272"/>
+<path class="s" d="M405 308V316M397 316H413M400 320H410M403 324H407"/>
+<rect class="b ic" x="570" y="290" width="80" height="40" rx="3"/>
+<path class="s" d="M590 272L590 290"/>
+<path class="s" d="M630 272L630 290"/>
+<path class="s" d="M610 348L610 330"/>
+<circle class="dot" cx="590" cy="130" r="3"/>
+<circle class="dot" cx="630" cy="240" r="3"/>
+<path class="s" d="M610 348V356M602 356H618M605 360H615M608 364H612"/>
+<circle class="b" cx="730" cy="100" r="4.5"/>
+<circle class="dot" cx="730" cy="130" r="3"/>
+<circle class="b" cx="750" cy="275" r="4.5"/>
+<circle class="dot" cx="750" cy="240" r="3"/>
+<rect class="b ic" x="870" y="110" width="60" height="170" rx="3"/>
+<path class="s" d="M852 130L870 130"/>
+<path class="s" d="M852 240L870 240"/>
+<path class="s" d="M852 260L870 260"/>
+<path class="s" d="M835 272V280M827 280H843M830 284H840M833 288H837"/>
+<text class="pn" x="321" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="335" y="134" text-anchor="start">D</text>
+<text class="pn" x="321" y="176" text-anchor="middle">4</text>
+<text class="pnm" x="335" y="184" text-anchor="start">R</text>
+<text class="pn" x="321" y="236" text-anchor="middle">8</text>
+<text class="pnm" x="335" y="244" text-anchor="start">Rs</text>
+<text class="pn" x="384" y="84" text-anchor="start">3</text>
+<text class="pnm" x="380" y="104" text-anchor="middle">VCC</text>
+<text class="pn" x="409" y="303" text-anchor="start">2</text>
+<text class="pnm" x="405" y="284" text-anchor="middle">GND</text>
+<text class="pn" x="489" y="126" text-anchor="middle">7</text>
+<text class="pnm" x="475" y="134" text-anchor="end">CANH</text>
+<text class="pn" x="489" y="186" text-anchor="middle">5</text>
+<text class="pnm" x="475" y="194" text-anchor="end">Vref</text>
+<text class="pn" x="489" y="236" text-anchor="middle">6</text>
+<text class="pnm" x="475" y="244" text-anchor="end">CANL</text>
+<text class="icref" x="405" y="182" text-anchor="middle">U1</text>
+<text class="icname" x="405" y="197" text-anchor="middle">SN65HVD230</text>
+<text class="val" x="405" y="212" text-anchor="middle">SOIC-8</text>
+<text class="tagt" x="119" y="134" text-anchor="end">G6 CAN_TXD</text>
+<text class="tagt" x="119" y="184" text-anchor="end">G5 CAN_RXD</text>
+<text class="ref" x="262" y="256" text-anchor="start">R1</text>
+<text class="val" x="262" y="269" text-anchor="start">0R</text>
+<text class="rail" x="380" y="35" text-anchor="middle">3V3</text>
+<text class="ref" x="282" y="66" text-anchor="start">C1</text>
+<text class="val" x="282" y="79" text-anchor="start">100nF</text>
+<text class="pn" x="594" y="284" text-anchor="start">1</text>
+<text class="pnm" x="590" y="304" text-anchor="middle"></text>
+<text class="pn" x="634" y="284" text-anchor="start">2</text>
+<text class="pnm" x="630" y="304" text-anchor="middle"></text>
+<text class="pn" x="614" y="343" text-anchor="start">3</text>
+<text class="pnm" x="610" y="324" text-anchor="middle"></text>
+<text class="icref" x="610" y="305" text-anchor="middle">D1</text>
+<text class="icname" x="610" y="320" text-anchor="middle">PESD1CAN</text>
+<text class="ref" x="739" y="104" text-anchor="start">TP4 CANH</text>
+<text class="ref" x="759" y="279" text-anchor="start">TP5 CANL</text>
+<text class="pn" x="861" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="875" y="134" text-anchor="start">H</text>
+<text class="pn" x="861" y="236" text-anchor="middle">2</text>
+<text class="pnm" x="875" y="244" text-anchor="start">L</text>
+<text class="pn" x="861" y="256" text-anchor="middle">3</text>
+<text class="pnm" x="875" y="264" text-anchor="start">G</text>
+<text class="icref" x="900" y="300" text-anchor="middle">J1</text>
+<text class="val" x="900" y="315" text-anchor="middle">screw terminal</text>
+<text class="note" x="520" y="44" text-anchor="start">C1 100nF at VCC. No terminator: the car terminates its own bus.</text>
+</svg></div><figcaption>The same CAN block as board 1, part for part. On this board the terminal sits on the Atom's left, the far side from the antenna input.</figcaption></figure></section>
+<h3 class="board" id="sch-smt"><span class="boardno">3</span>All surface mount</h3>
+<section class="sheet" id="smt-overview"><div class="tb"><span class="no">C0</span><h3>Surface-mount board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 340" role="img" aria-label="Block diagram: USB-C from the PD hub through a 0.5 A fuse to 5V, a 1 A LDO to 3V3; USB data through an ESD part to the ESP32-S3; the ESP32-S3 reads the BMI270 over I2C, the MAX-M10S over UART with PPS, the CAN transceiver, drives the LCD over SPI and the status LED, and talks to the phone over Bluetooth; the GPS antenna feed goes to an SMA jack" style="min-width:820px">
+<defs><marker id="mk-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-c-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
+<polyline class="w r arrow" points="170,67 228,67" marker-end="url(#mk-c-r)"/>
+<polyline class="w r arrow" points="390,67 448,67" marker-end="url(#mk-c-r)"/>
+<text class="rail" x="419" y="61" text-anchor="middle">5V</text>
+<polyline class="w r arrow" points="610,67 678,67" marker-end="url(#mk-c-r)"/>
+<text class="rail" x="644" y="61" text-anchor="middle">3V3</text>
+<polyline class="w r arrow" points="530,94 530,148" marker-end="url(#mk-c-r)"/>
+<text class="rail" x="538" y="126" text-anchor="start">3V3</text>
+<polyline class="w arrow" points="310,94 310,120 480,120 480,148" marker-start="url(#mk-c)" marker-end="url(#mk-c)"/>
+<text class="net" x="395" y="114" text-anchor="middle">USB D+ D−</text>
+<polyline class="w arrow" points="448,177 362,177" marker-start="url(#mk-c)" marker-end="url(#mk-c)"/>
+<text class="net" x="405" y="171" text-anchor="middle">I²C</text>
+<polyline class="w arrow" points="610,177 708,177" marker-start="url(#mk-c)" marker-end="url(#mk-c)"/>
+<text class="net" x="659" y="171" text-anchor="middle">UART · PPS</text>
+<polyline class="w arrow" points="860,177 888,177" marker-end="url(#mk-c)"/>
+<text class="net" x="874" y="171" text-anchor="middle">RF</text>
+<polyline class="w arrow" points="590,148 590,120 755,120 755,96" marker-end="url(#mk-c)"/>
+<text class="net" x="672" y="114" text-anchor="middle">SPI · BL · LED</text>
+<polyline class="w arrow" points="530,204 530,263" marker-start="url(#mk-c)" marker-end="url(#mk-c)"/>
+<text class="net" x="538" y="238" text-anchor="start">TX · RX</text>
+<polyline class="w arrow" points="610,292 678,292" marker-start="url(#mk-c)" marker-end="url(#mk-c)"/>
+<text class="net" x="644" y="286" text-anchor="middle">H · L</text>
+<polyline class="w arrow" points="470,204 470,230 95,230 95,206" marker-end="url(#mk-c)"/>
+<text class="net" x="280" y="224" text-anchor="middle">Bluetooth LE</text>
+<rect class="b ic" x="20" y="40" width="150" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="63">USB PD hub</text><text class="val" x="30" y="81">phone and camera too</text>
+<a href="#smt-power" class="ovlink"><rect class="b ic ovbox" x="230" y="40" width="160" height="54" rx="4"/><text class="ovt" x="240" y="63">USB-C, fuse</text><text class="val" x="240" y="81">J2 · F1 0.5 A · U5</text></a>
+<a href="#smt-power" class="ovlink"><rect class="b ic ovbox" x="450" y="40" width="160" height="54" rx="4"/><text class="ovt" x="460" y="63">3.3 V LDO</text><text class="val" x="460" y="81">U3 TLV76733</text></a>
+<a href="#smt-mcu" class="ovlink"><rect class="b ic ovbox" x="450" y="150" width="160" height="54" rx="4"/><text class="ovt" x="460" y="173">ESP32-S3</text><text class="val" x="460" y="191">U1 WROOM-1-N8R8</text></a>
+<a href="#smt-imu" class="ovlink"><rect class="b ic ovbox" x="200" y="150" width="160" height="54" rx="4"/><text class="ovt" x="210" y="173">Motion sensor</text><text class="val" x="210" y="191">U6 BMI270</text></a>
+<a href="#smt-gps" class="ovlink"><rect class="b ic ovbox" x="710" y="150" width="150" height="54" rx="4"/><text class="ovt" x="720" y="173">GPS receiver</text><text class="val" x="720" y="191">U4 MAX-M10S</text></a>
+<a href="#smt-gps" class="ovlink"><rect class="b ic ovbox" x="890" y="150" width="100" height="54" rx="4"/><text class="ovt" x="900" y="173">SMA jack</text><text class="val" x="900" y="191">J3</text></a>
+<a href="#smt-lcd" class="ovlink"><rect class="b ic ovbox" x="680" y="40" width="150" height="54" rx="4"/><text class="ovt" x="690" y="63">Screen</text><text class="val" x="690" y="81">LCD1 · Q1 · D2 LED</text></a>
+<a href="#smt-can" class="ovlink"><rect class="b ic ovbox" x="450" y="265" width="160" height="54" rx="4"/><text class="ovt" x="460" y="288">CAN transceiver</text><text class="val" x="460" y="306">U2 SN65HVD230</text></a>
+<a href="#smt-can" class="ovlink"><rect class="b ic ovbox" x="680" y="265" width="150" height="54" rx="4"/><text class="ovt" x="690" y="288">Terminals</text><text class="val" x="690" y="306">J1 CAN · J4 spare</text></a>
+<rect class="b ic" x="20" y="150" width="150" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="173">Phone</text><text class="val" x="30" y="191">TrackEncoder app</text>
+</svg></div><figcaption>Board 3 is the AtomS3R and the GPS breakout taken apart and laid out on one board: the same ESP32-S3, BMI270, MAX-M10S and GC9107 screen controller, plus its own USB-C and power. The firmware carries over with a new pin map.</figcaption></figure></section>
+<nav class="jump" aria-label="Board 3 · All surface mount sheets"><a href="#smt-power">C1 · USB-C, fuse and 3.3 V</a><a href="#smt-mcu">C2 · ESP32-S3 module, reset and buttons</a><a href="#smt-imu">C3 · Motion sensor</a><a href="#smt-gps">C4 · GPS receiver and antenna</a><a href="#smt-can">C5 · CAN</a><a href="#smt-lcd">C6 · Screen and status LED</a><a href="#smt-pins">C7 · ESP32 pin map and probe pads</a></nav>
+<section class="sheet" id="smt-power"><div class="tb"><span class="no">C1</span><h3>USB-C, fuse and 3.3 V</h3><span class="refs">J2 · R2 · R3 · U5 · F1 · C4 · U3 · C5 · TP1–TP3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="USB-C receptacle J2 with 5.1k on CC1 and CC2; VBUS through the resettable fuse F1 to 5V; USBLC6 U5 clamping the data lines and VBUS; the TLV76733 U3 with C4 at its input and C5 at its output makes 3V3; probe pads on 5V, 3V3 and GND" style="min-width:820px">
+<polyline class="w" points="208,180 282,180"/>
+<polyline class="w" points="208,210 282,210"/>
+<polyline class="w" points="458,180 488,180"/>
+<polyline class="w" points="458,210 488,210"/>
+<polyline class="w r" points="208,90 370,90"/>
+<polyline class="w r" points="370,90 370,132"/>
+<polyline class="w r" points="370,90 440,90"/>
+<polyline class="w" points="208,245 230,245"/>
+<polyline class="w" points="208,275 230,275"/>
+<polyline class="w" points="208,315 225,315"/>
+<polyline class="w" points="225,315 300,315"/>
+<polyline class="w r" points="480,90 520,90"/>
+<polyline class="w r" points="520,90 560,90"/>
+<polyline class="w r" points="560,90 615,90"/>
+<polyline class="w r" points="615,90 632,90"/>
+<polyline class="w r" points="615,90 615,120 632,120"/>
+<polyline class="w r" points="520,90 520,125"/>
+<polyline class="w r" points="560,90 560,90"/>
+<polyline class="w r" points="520,90 520,60"/>
+<path class="w r" d="M520 60V52M512 52H528"/>
+<polyline class="w r" points="808,90 830,90"/>
+<polyline class="w r" points="808,120 830,120 830,90"/>
+<polyline class="w r" points="830,90 880,90"/>
+<polyline class="w r" points="880,90 940,90"/>
+<polyline class="w r" points="880,90 880,90"/>
+<path class="w r" d="M830 90V78M822 78H838"/>
+<polyline class="w r" points="940,90 940,125"/>
+<rect class="b ic" x="60" y="60" width="130" height="270" rx="3"/>
+<path class="s" d="M208 90L190 90"/>
+<path class="s" d="M208 180L190 180"/>
+<path class="s" d="M208 210L190 210"/>
+<path class="s" d="M208 245L190 245"/>
+<path class="s" d="M208 275L190 275"/>
+<path class="s" d="M208 315L190 315"/>
+<rect class="b ic" x="300" y="150" width="140" height="90" rx="3"/>
+<path class="s" d="M282 180L300 180"/>
+<path class="s" d="M282 210L300 210"/>
+<path class="s" d="M370 132L370 150"/>
+<path class="s" d="M370 258L370 240"/>
+<path class="s" d="M458 180L440 180"/>
+<path class="s" d="M458 210L440 210"/>
+<polygon class="tag" points="488,180 495,172 576.7,172 576.7,188 495,188"/>
+<polygon class="tag" points="488,210 495,202 576.7,202 576.7,218 495,218"/>
+<path class="s" d="M370 258V266M362 266H378M365 270H375M368 274H372"/>
+<circle class="dot r" cx="370" cy="90" r="3"/>
+<g transform="translate(460 90) rotate(0)"><rect class="b" x="-12" y="-5" width="24" height="10"/><path class="s" d="M-20 0H20"/></g>
+<g transform="translate(250 245) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M270 245V253M262 253H278M265 257H275M268 261H272"/>
+<g transform="translate(250 275) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M270 275V283M262 283H278M265 287H275M268 291H272"/>
+<path class="s" d="M225 315V321M217 321H233M220 325H230M223 329H227"/>
+<circle class="dot" cx="225" cy="315" r="3"/>
+<circle class="b" cx="300" cy="315" r="4.5"/>
+<rect class="b ic" x="650" y="60" width="140" height="110" rx="3"/>
+<path class="s" d="M632 90L650 90"/>
+<path class="s" d="M632 120L650 120"/>
+<path class="s" d="M808 90L790 90"/>
+<path class="s" d="M808 120L790 120"/>
+<path class="s" d="M690 188L690 170"/>
+<path class="s" d="M720 188L720 170"/>
+<path class="s" d="M750 188L750 170"/>
+<circle class="dot r" cx="615" cy="90" r="3"/>
+<circle class="b" cx="520" cy="125" r="4.5"/>
+<circle class="dot r" cx="520" cy="90" r="3"/>
+<g transform="translate(560 110) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="560" cy="90" r="3"/>
+<path class="s" d="M560 130V138M552 138H568M555 142H565M558 146H562"/>
+<path class="s" d="M690 188V196M682 196H698M685 200H695M688 204H692"/>
+<path class="s" d="M720 188V196M712 196H728M715 200H725M718 204H722"/>
+<path class="s" d="M750 188V196M742 196H758M745 200H755M748 204H752"/>
+<circle class="dot r" cx="830" cy="90" r="3"/>
+<g transform="translate(880 110) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="880" cy="90" r="3"/>
+<path class="s" d="M880 130V138M872 138H888M875 142H885M878 146H882"/>
+<circle class="b" cx="940" cy="125" r="4.5"/>
+<text class="pn" x="193" y="86" text-anchor="start">A4 A9 B4 B9</text>
+<text class="pnm" x="185" y="94" text-anchor="end">VBUS</text>
+<text class="pn" x="193" y="176" text-anchor="start">A6 B6</text>
+<text class="pnm" x="185" y="184" text-anchor="end">D+</text>
+<text class="pn" x="193" y="206" text-anchor="start">A7 B7</text>
+<text class="pnm" x="185" y="214" text-anchor="end">D−</text>
+<text class="pn" x="199" y="241" text-anchor="middle">A5</text>
+<text class="pnm" x="185" y="249" text-anchor="end">CC1</text>
+<text class="pn" x="199" y="271" text-anchor="middle">B5</text>
+<text class="pnm" x="185" y="279" text-anchor="end">CC2</text>
+<text class="pn" x="193" y="311" text-anchor="start">A1 A12 B1 B12 SH</text>
+<text class="pnm" x="185" y="319" text-anchor="end">GND</text>
+<text class="icref" x="110" y="140" text-anchor="middle">J2</text>
+<text class="icname" x="110" y="155" text-anchor="middle">USB-C</text>
+<text class="val" x="110" y="170" text-anchor="middle">HRO</text>
+<text class="val" x="110" y="183" text-anchor="middle">TYPE-C-31-M-12</text>
+<text class="pn" x="291" y="176" text-anchor="middle">6</text>
+<text class="pnm" x="305" y="184" text-anchor="start">IO1</text>
+<text class="pn" x="291" y="206" text-anchor="middle">4</text>
+<text class="pnm" x="305" y="214" text-anchor="start">IO2</text>
+<text class="pn" x="374" y="144" text-anchor="start">5</text>
+<text class="pnm" x="370" y="164" text-anchor="middle">VBUS</text>
+<text class="pn" x="374" y="253" text-anchor="start">2</text>
+<text class="pnm" x="370" y="234" text-anchor="middle">GND</text>
+<text class="pn" x="449" y="176" text-anchor="middle">1</text>
+<text class="pnm" x="435" y="184" text-anchor="end">IO1</text>
+<text class="pn" x="449" y="206" text-anchor="middle">3</text>
+<text class="pnm" x="435" y="214" text-anchor="end">IO2</text>
+<text class="icref" x="370" y="187" text-anchor="middle">U5</text>
+<text class="icname" x="370" y="202" text-anchor="middle">USBLC6-2SC6</text>
+<text class="val" x="370" y="217" text-anchor="middle">SOT-23-6</text>
+<text class="tagt" x="499" y="184" text-anchor="start">IO20 USB_DP</text>
+<text class="tagt" x="499" y="214" text-anchor="start">IO19 USB_DM</text>
+<text class="ref" x="460" y="75" text-anchor="middle">F1  0.5 A</text>
+<text class="ref" x="250" y="230" text-anchor="middle">R2  5.1k</text>
+<text class="ref" x="286" y="279" text-anchor="start">R3</text>
+<text class="val" x="307" y="279" text-anchor="start">5.1k</text>
+<text class="ref" x="309" y="319" text-anchor="start">TP3 GND</text>
+<text class="pn" x="641" y="86" text-anchor="middle">6</text>
+<text class="pnm" x="655" y="94" text-anchor="start">IN</text>
+<text class="pn" x="641" y="116" text-anchor="middle">4</text>
+<text class="pnm" x="655" y="124" text-anchor="start">EN</text>
+<text class="pn" x="799" y="86" text-anchor="middle">1</text>
+<text class="pnm" x="785" y="94" text-anchor="end">OUT</text>
+<text class="pn" x="799" y="116" text-anchor="middle">2</text>
+<text class="pnm" x="785" y="124" text-anchor="end">SNS</text>
+<text class="pn" x="694" y="183" text-anchor="start">3</text>
+<text class="pnm" x="690" y="164" text-anchor="middle">GND</text>
+<text class="pn" x="724" y="183" text-anchor="start">5</text>
+<text class="pnm" x="720" y="164" text-anchor="middle">GND</text>
+<text class="pn" x="754" y="183" text-anchor="start">7</text>
+<text class="pnm" x="750" y="164" text-anchor="middle">EP</text>
+<text class="icref" x="720" y="107" text-anchor="middle">U3</text>
+<text class="icname" x="720" y="122" text-anchor="middle">TLV76733</text>
+<text class="val" x="720" y="137" text-anchor="middle">WSON-6, 1 A</text>
+<text class="ref" x="511" y="129" text-anchor="end">5V TP1</text>
+<text class="ref" x="572" y="106" text-anchor="start">C4</text>
+<text class="val" x="572" y="119" text-anchor="start">10uF</text>
+<text class="rail" x="520" y="47" text-anchor="middle">5V</text>
+<text class="ref" x="892" y="106" text-anchor="start">C5</text>
+<text class="val" x="892" y="119" text-anchor="start">22uF</text>
+<text class="rail" x="830" y="73" text-anchor="middle">3V3</text>
+<text class="ref" x="940" y="142" text-anchor="middle">TP2 3V3</text>
+</svg></div><figcaption>R2 and R3 tell a USB-C source to give 5 V with no negotiation, which a PD hub does on any port. F1 holds 0.5 A and trips at 1 A. U5 is flow-through: D+ and D− pass straight through it and it clamps them, and VBUS, against ESD. U3 is a 1 A LDO with EN tied to its input; at the board's roughly 0.2 A it dissipates about a third of a watt into the ground pour.</figcaption></figure></section>
+<section class="sheet" id="smt-mcu"><div class="tb"><span class="no">C2</span><h3>ESP32-S3 module, reset and buttons</h3><span class="refs">U1 · C1 · C2 · R1 · C3 · SW1–SW3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 540" role="img" aria-label="ESP32-S3-WROOM-1 module U1 with C1 and C2 on 3V3, R1 and C3 on EN with the RESET button SW1, BOOT button SW3 on IO0, USER button SW2 on IO41, USB on IO19 and IO20, and its sixteen signal pins to tags for the other sheets" style="min-width:820px">
+<polyline class="w r" points="402,70 380,70"/>
+<polyline class="w r" points="380,70 340,70"/>
+<polyline class="w r" points="340,70 280,70"/>
+<polyline class="w r" points="280,70 210,70"/>
+<polyline class="w r" points="340,70 340,70"/>
+<polyline class="w r" points="280,70 280,70"/>
+<path class="w r" d="M380 70V56M372 56H388"/>
+<polyline class="w r" points="210,70 210,80"/>
+<polyline class="w" points="210,120 210,190"/>
+<polyline class="w" points="210,190 402,190"/>
+<polyline class="w" points="210,190 140,190 140,190"/>
+<polyline class="w" points="360,280 402,280"/>
+<polyline class="w" points="360,330 402,330"/>
+<polyline class="w" points="402,390 362,390"/>
+<polyline class="w" points="402,420 362,420"/>
+<polyline class="w" points="638,70 658,70"/>
+<polyline class="w" points="638,94 658,94"/>
+<polyline class="w" points="638,118 658,118"/>
+<polyline class="w" points="638,142 658,142"/>
+<polyline class="w" points="638,166 658,166"/>
+<polyline class="w" points="638,190 658,190"/>
+<polyline class="w" points="638,214 658,214"/>
+<polyline class="w" points="638,238 658,238"/>
+<polyline class="w" points="638,262 658,262"/>
+<polyline class="w" points="638,286 658,286"/>
+<polyline class="w" points="638,310 658,310"/>
+<polyline class="w" points="638,334 658,334"/>
+<polyline class="w" points="638,358 658,358"/>
+<polyline class="w" points="638,382 658,382"/>
+<polyline class="w" points="638,406 658,406"/>
+<polyline class="w" points="638,430 658,430"/>
+<rect class="b ic" x="420" y="40" width="200" height="440" rx="3"/>
+<path class="s" d="M402 70L420 70"/>
+<path class="s" d="M402 190L420 190"/>
+<path class="s" d="M402 280L420 280"/>
+<path class="s" d="M402 330L420 330"/>
+<path class="s" d="M402 390L420 390"/>
+<path class="s" d="M402 420L420 420"/>
+<path class="s" d="M520 498L520 480"/>
+<path class="s" d="M638 70L620 70"/>
+<path class="s" d="M638 94L620 94"/>
+<path class="s" d="M638 118L620 118"/>
+<path class="s" d="M638 142L620 142"/>
+<path class="s" d="M638 166L620 166"/>
+<path class="s" d="M638 190L620 190"/>
+<path class="s" d="M638 214L620 214"/>
+<path class="s" d="M638 238L620 238"/>
+<path class="s" d="M638 262L620 262"/>
+<path class="s" d="M638 286L620 286"/>
+<path class="s" d="M638 310L620 310"/>
+<path class="s" d="M638 334L620 334"/>
+<path class="s" d="M638 358L620 358"/>
+<path class="s" d="M638 382L620 382"/>
+<path class="s" d="M638 406L620 406"/>
+<path class="s" d="M638 430L620 430"/>
+<g transform="translate(340 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M340 110V118M332 118H348M335 122H345M338 126H342"/>
+<g transform="translate(280 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="280" cy="70" r="3"/>
+<path class="s" d="M280 110V118M272 118H288M275 122H285M278 126H282"/>
+<circle class="dot r" cx="340" cy="70" r="3"/>
+<circle class="dot r" cx="380" cy="70" r="3"/>
+<g transform="translate(210 100) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<circle class="dot" cx="210" cy="190" r="3"/>
+<g transform="translate(290 210) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot" cx="290" cy="190" r="3"/>
+<path class="s" d="M290 230V238M282 238H298M285 242H295M288 246H292"/>
+<g transform="translate(140 210) rotate(90)"><path class="s" d="M-20 0H-10M10 0H20M-12 -8H12M0 -8V-15"/><circle class="b" cx="-10" cy="0" r="2.4"/><circle class="b" cx="10" cy="0" r="2.4"/></g>
+<path class="s" d="M140 230V238M132 238H148M135 242H145M138 246H142"/>
+<g transform="translate(340 280) rotate(0)"><path class="s" d="M-20 0H-10M10 0H20M-12 -8H12M0 -8V-15"/><circle class="b" cx="-10" cy="0" r="2.4"/><circle class="b" cx="10" cy="0" r="2.4"/></g>
+<path class="s" d="M320 280V288M312 288H328M315 292H325M318 296H322"/>
+<g transform="translate(340 330) rotate(0)"><path class="s" d="M-20 0H-10M10 0H20M-12 -8H12M0 -8V-15"/><circle class="b" cx="-10" cy="0" r="2.4"/><circle class="b" cx="10" cy="0" r="2.4"/></g>
+<path class="s" d="M320 330V338M312 338H328M315 342H325M318 346H322"/>
+<polygon class="tag" points="362,390 355,382 253.2,382 253.2,398 355,398"/>
+<polygon class="tag" points="362,420 355,412 253.2,412 253.2,428 355,428"/>
+<path class="s" d="M520 498V506M512 506H528M515 510H525M518 514H522"/>
+<polygon class="tag" points="658,70 665,62 719.9,62 719.9,78 665,78"/>
+<polygon class="tag" points="658,94 665,86 719.9,86 719.9,102 665,102"/>
+<polygon class="tag" points="658,118 665,110 726.6,110 726.6,126 665,126"/>
+<polygon class="tag" points="658,142 665,134 719.9,134 719.9,150 665,150"/>
+<polygon class="tag" points="658,166 665,158 719.9,158 719.9,174 665,174"/>
+<polygon class="tag" points="658,190 665,182 719.9,182 719.9,198 665,198"/>
+<polygon class="tag" points="658,214 665,206 713.2,206 713.2,222 665,222"/>
+<polygon class="tag" points="658,238 665,230 713.2,230 713.2,246 665,246"/>
+<polygon class="tag" points="658,262 665,254 719.9,254 719.9,270 665,270"/>
+<polygon class="tag" points="658,286 665,278 726.6,278 726.6,294 665,294"/>
+<polygon class="tag" points="658,310 665,302 713.2,302 713.2,318 665,318"/>
+<polygon class="tag" points="658,334 665,326 713.2,326 713.2,342 665,342"/>
+<polygon class="tag" points="658,358 665,350 719.9,350 719.9,366 665,366"/>
+<polygon class="tag" points="658,382 665,374 713.2,374 713.2,390 665,390"/>
+<polygon class="tag" points="658,406 665,398 726.6,398 726.6,414 665,414"/>
+<polygon class="tag" points="658,430 665,422 733.3,422 733.3,438 665,438"/>
+<text class="pn" x="411" y="66" text-anchor="middle">2</text>
+<text class="pnm" x="425" y="74" text-anchor="start">3V3</text>
+<text class="pn" x="411" y="186" text-anchor="middle">3</text>
+<text class="pnm" x="425" y="194" text-anchor="start">EN</text>
+<text class="pn" x="411" y="276" text-anchor="middle">27</text>
+<text class="pnm" x="425" y="284" text-anchor="start">IO0</text>
+<text class="pn" x="411" y="326" text-anchor="middle">34</text>
+<text class="pnm" x="425" y="334" text-anchor="start">IO41</text>
+<text class="pn" x="411" y="386" text-anchor="middle">13</text>
+<text class="pnm" x="425" y="394" text-anchor="start">IO19</text>
+<text class="pn" x="411" y="416" text-anchor="middle">14</text>
+<text class="pnm" x="425" y="424" text-anchor="start">IO20</text>
+<text class="pn" x="524" y="493" text-anchor="start">1 40 41</text>
+<text class="pnm" x="520" y="474" text-anchor="middle">GND</text>
+<text class="pn" x="629" y="66" text-anchor="middle">39</text>
+<text class="pnm" x="615" y="74" text-anchor="end">IO1</text>
+<text class="pn" x="629" y="90" text-anchor="middle">38</text>
+<text class="pnm" x="615" y="98" text-anchor="end">IO2</text>
+<text class="pn" x="629" y="114" text-anchor="middle">4</text>
+<text class="pnm" x="615" y="122" text-anchor="end">IO4</text>
+<text class="pn" x="629" y="138" text-anchor="middle">12</text>
+<text class="pnm" x="615" y="146" text-anchor="end">IO8</text>
+<text class="pn" x="629" y="162" text-anchor="middle">31</text>
+<text class="pnm" x="615" y="170" text-anchor="end">IO38</text>
+<text class="pn" x="629" y="186" text-anchor="middle">7</text>
+<text class="pnm" x="615" y="194" text-anchor="end">IO7</text>
+<text class="pn" x="629" y="210" text-anchor="middle">5</text>
+<text class="pnm" x="615" y="218" text-anchor="end">IO5</text>
+<text class="pn" x="629" y="234" text-anchor="middle">6</text>
+<text class="pnm" x="615" y="242" text-anchor="end">IO6</text>
+<text class="pn" x="629" y="258" text-anchor="middle">8</text>
+<text class="pnm" x="615" y="266" text-anchor="end">IO15</text>
+<text class="pn" x="629" y="282" text-anchor="middle">23</text>
+<text class="pnm" x="615" y="290" text-anchor="end">IO21</text>
+<text class="pn" x="629" y="306" text-anchor="middle">22</text>
+<text class="pnm" x="615" y="314" text-anchor="end">IO14</text>
+<text class="pn" x="629" y="330" text-anchor="middle">35</text>
+<text class="pnm" x="615" y="338" text-anchor="end">IO42</text>
+<text class="pn" x="629" y="354" text-anchor="middle">25</text>
+<text class="pnm" x="615" y="362" text-anchor="end">IO48</text>
+<text class="pn" x="629" y="378" text-anchor="middle">9</text>
+<text class="pnm" x="615" y="386" text-anchor="end">IO16</text>
+<text class="pn" x="629" y="402" text-anchor="middle">24</text>
+<text class="pnm" x="615" y="410" text-anchor="end">IO47</text>
+<text class="pn" x="629" y="426" text-anchor="middle">32</text>
+<text class="pnm" x="615" y="434" text-anchor="end">IO39</text>
+<text class="icref" x="520" y="252" text-anchor="middle">U1</text>
+<text class="icname" x="520" y="267" text-anchor="middle">ESP32-S3</text>
+<text class="val" x="520" y="282" text-anchor="middle">WROOM-1-N8R8</text>
+<text class="val" x="520" y="295" text-anchor="middle">8 MB flash</text>
+<text class="val" x="520" y="308" text-anchor="middle">8 MB PSRAM</text>
+<text class="ref" x="352" y="86" text-anchor="start">C2</text>
+<text class="val" x="352" y="99" text-anchor="start">22uF</text>
+<text class="ref" x="292" y="86" text-anchor="start">C1</text>
+<text class="val" x="292" y="99" text-anchor="start">100nF</text>
+<text class="rail" x="380" y="51" text-anchor="middle">3V3</text>
+<text class="ref" x="198" y="96" text-anchor="end">R1</text>
+<text class="val" x="198" y="109" text-anchor="end">10k</text>
+<text class="ref" x="302" y="206" text-anchor="start">C3</text>
+<text class="val" x="302" y="219" text-anchor="start">1uF</text>
+<text class="ref" x="128" y="206" text-anchor="end">SW1</text>
+<text class="val" x="128" y="219" text-anchor="end">RESET</text>
+<text class="ref" x="340" y="260" text-anchor="middle">SW3  BOOT</text>
+<text class="ref" x="340" y="310" text-anchor="middle">SW2  USER</text>
+<text class="tagt" x="351" y="394" text-anchor="end">USB_DM from U5</text>
+<text class="tagt" x="351" y="424" text-anchor="end">USB_DP from U5</text>
+<text class="tagt" x="669" y="74" text-anchor="start">I2C_SDA</text>
+<text class="tagt" x="669" y="98" text-anchor="start">I2C_SCL</text>
+<text class="tagt" x="669" y="122" text-anchor="start">IMU_INT1</text>
+<text class="tagt" x="669" y="146" text-anchor="start">GPS_TXD</text>
+<text class="tagt" x="669" y="170" text-anchor="start">GPS_RXD</text>
+<text class="tagt" x="669" y="194" text-anchor="start">GPS_PPS</text>
+<text class="tagt" x="669" y="218" text-anchor="start">CAN_RX</text>
+<text class="tagt" x="669" y="242" text-anchor="start">CAN_TX</text>
+<text class="tagt" x="669" y="266" text-anchor="start">LCD_SCK</text>
+<text class="tagt" x="669" y="290" text-anchor="start">LCD_MOSI</text>
+<text class="tagt" x="669" y="314" text-anchor="start">LCD_CS</text>
+<text class="tagt" x="669" y="338" text-anchor="start">LCD_DC</text>
+<text class="tagt" x="669" y="362" text-anchor="start">LCD_RST</text>
+<text class="tagt" x="669" y="386" text-anchor="start">LCD_BL</text>
+<text class="tagt" x="669" y="410" text-anchor="start">LED_DATA</text>
+<text class="tagt" x="669" y="434" text-anchor="start">SPARE_G39</text>
+</svg></div><figcaption>The module carries the ESP32-S3, 8 MB of flash, 8 MB of octal PSRAM and the antenna, which overhangs the board's top edge with no copper under it. R1 and C3 hold EN low for about 10 ms at power-up. BOOT and RESET give a way in that the Atom hides; USER is the button the Atom's screen used to be. Pin numbers are the module's. Open: IO3, IO9–IO13, IO17, IO18, IO35–IO37 (the PSRAM's), IO40, IO45, IO46 and UART0.</figcaption></figure></section>
+<section class="sheet" id="smt-imu"><div class="tb"><span class="no">C3</span><h3>Motion sensor</h3><span class="refs">U6 · R6 · R7 · C10 · C11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 370" role="img" aria-label="BMI270 U6: SDx and SCx to the ESP32 with 4.7k pull-ups R6 and R7, INT1 to IO4, SDO to ground for address 0x68, CSB to 3V3 for I2C, VDD and VDDIO on 3V3 with C11 and C10, the auxiliary and second interrupt pins open" style="min-width:820px">
+<polyline class="w r" points="300,40 340,40"/>
+<polyline class="w r" points="340,40 470,40"/>
+<polyline class="w r" points="470,40 550,40"/>
+<polyline class="w r" points="550,40 650,40"/>
+<polyline class="w r" points="650,40 740,40"/>
+<polyline class="w r" points="470,40 470,72"/>
+<polyline class="w r" points="550,40 550,72"/>
+<polyline class="w r" points="650,40 650,40"/>
+<polyline class="w r" points="740,40 740,40"/>
+<polyline class="w r" points="740,40 820,40"/>
+<polyline class="w" points="402,120 340,120"/>
+<polyline class="w" points="340,80 340,120"/>
+<polyline class="w" points="402,150 300,150"/>
+<path class="w" d="M300 80V115A5 5 0 0 1 300 125V150"/>
+<polyline class="w" points="340,120 240,120"/>
+<polyline class="w" points="300,150 240,150"/>
+<polyline class="w" points="402,180 242,180"/>
+<polyline class="w" points="402,230 370,230"/>
+<polyline class="w r" points="402,280 370,280"/>
+<path class="w r" d="M370 280V270M362 270H378"/>
+<rect class="b ic" x="420" y="90" width="180" height="220" rx="3"/>
+<path class="s" d="M402 120L420 120"/>
+<path class="s" d="M402 150L420 150"/>
+<path class="s" d="M402 180L420 180"/>
+<path class="s" d="M402 230L420 230"/>
+<path class="s" d="M402 280L420 280"/>
+<path class="s" d="M470 72L470 90"/>
+<path class="s" d="M550 72L550 90"/>
+<path class="s" d="M480 328L480 310"/>
+<path class="s" d="M540 328L540 310"/>
+<path class="s" d="M618 120L600 120"/>
+<path class="s thin" d="M614 116l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 150L600 150"/>
+<path class="s thin" d="M614 146l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 180L600 180"/>
+<path class="s thin" d="M614 176l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 210L600 210"/>
+<path class="s thin" d="M614 206l8 8m0 -8l-8 8"/>
+<path class="s" d="M618 240L600 240"/>
+<path class="s thin" d="M614 236l8 8m0 -8l-8 8"/>
+<g transform="translate(300 60) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(340 60) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<circle class="dot r" cx="470" cy="40" r="3"/>
+<circle class="dot r" cx="550" cy="40" r="3"/>
+<circle class="dot r" cx="340" cy="40" r="3"/>
+<g transform="translate(650 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="650" cy="40" r="3"/>
+<path class="s" d="M650 80V88M642 88H658M645 92H655M648 96H652"/>
+<g transform="translate(740 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M740 80V88M732 88H748M735 92H745M738 96H742"/>
+<circle class="dot r" cx="740" cy="40" r="3"/>
+<polygon class="tag r" points="820,40 827,32 855.1,32 855.1,48 827,48"/>
+<circle class="dot" cx="340" cy="120" r="3"/>
+<circle class="dot" cx="300" cy="150" r="3"/>
+<polygon class="tag" points="240,120 233,112 151.3,112 151.3,128 233,128"/>
+<polygon class="tag" points="240,150 233,142 151.3,142 151.3,158 233,158"/>
+<polygon class="tag" points="242,180 235,172 146.6,172 146.6,188 235,188"/>
+<path class="s" d="M370 230V238M362 238H378M365 242H375M368 246H372"/>
+<path class="s" d="M480 328V336M472 336H488M475 340H485M478 344H482"/>
+<path class="s" d="M540 328V336M532 336H548M535 340H545M538 344H542"/>
+<text class="pn" x="411" y="116" text-anchor="middle">14</text>
+<text class="pnm" x="425" y="124" text-anchor="start">SDx</text>
+<text class="pn" x="411" y="146" text-anchor="middle">13</text>
+<text class="pnm" x="425" y="154" text-anchor="start">SCx</text>
+<text class="pn" x="411" y="176" text-anchor="middle">4</text>
+<text class="pnm" x="425" y="184" text-anchor="start">INT1</text>
+<text class="pn" x="411" y="226" text-anchor="middle">1</text>
+<text class="pnm" x="425" y="234" text-anchor="start">SDO</text>
+<text class="pn" x="411" y="276" text-anchor="middle">12</text>
+<text class="pnm" x="425" y="284" text-anchor="start">CSB</text>
+<text class="pn" x="474" y="84" text-anchor="start">8</text>
+<text class="pnm" x="470" y="104" text-anchor="middle">VDD</text>
+<text class="pn" x="554" y="84" text-anchor="start">5</text>
+<text class="pnm" x="550" y="104" text-anchor="middle">VDDIO</text>
+<text class="pn" x="484" y="323" text-anchor="start">6</text>
+<text class="pnm" x="480" y="304" text-anchor="middle">GNDIO</text>
+<text class="pn" x="544" y="323" text-anchor="start">7</text>
+<text class="pnm" x="540" y="304" text-anchor="middle">GND</text>
+<text class="pn" x="609" y="116" text-anchor="middle">2</text>
+<text class="pnm" x="595" y="124" text-anchor="end">ASDx</text>
+<text class="pn" x="609" y="146" text-anchor="middle">3</text>
+<text class="pnm" x="595" y="154" text-anchor="end">ASCx</text>
+<text class="pn" x="609" y="176" text-anchor="middle">9</text>
+<text class="pnm" x="595" y="184" text-anchor="end">INT2</text>
+<text class="pn" x="609" y="206" text-anchor="middle">10</text>
+<text class="pnm" x="595" y="214" text-anchor="end">OCSB</text>
+<text class="pn" x="609" y="236" text-anchor="middle">11</text>
+<text class="pnm" x="595" y="244" text-anchor="end">OSDO</text>
+<text class="icref" x="510" y="192" text-anchor="middle">U6</text>
+<text class="icname" x="510" y="207" text-anchor="middle">BMI270</text>
+<text class="val" x="510" y="222" text-anchor="middle">LGA-14</text>
+<text class="ref" x="288" y="56" text-anchor="end">R7</text>
+<text class="val" x="288" y="69" text-anchor="end">4.7k</text>
+<text class="ref" x="352" y="56" text-anchor="start">R6</text>
+<text class="val" x="352" y="69" text-anchor="start">4.7k</text>
+<text class="ref" x="662" y="56" text-anchor="start">C11</text>
+<text class="val" x="662" y="69" text-anchor="start">100nF</text>
+<text class="val" x="662" y="82" text-anchor="start">at VDD</text>
+<text class="ref" x="752" y="56" text-anchor="start">C10</text>
+<text class="val" x="752" y="69" text-anchor="start">100nF</text>
+<text class="val" x="752" y="82" text-anchor="start">at VDDIO</text>
+<text class="tagt r" x="831" y="44" text-anchor="start">3V3</text>
+<text class="tagt" x="229" y="124" text-anchor="end">IO1 I2C_SDA</text>
+<text class="tagt" x="229" y="154" text-anchor="end">IO2 I2C_SCL</text>
+<text class="tagt" x="231" y="184" text-anchor="end">IO4 IMU_INT1</text>
+<text class="rail" x="370" y="265" text-anchor="middle">3V3</text>
+</svg></div><figcaption>The gyro and accelerometer are the same BMI270 the AtomS3R carries, so the firmware's 400 Hz FIFO reading carries over; only its bus moves to IO1 and IO2, with INT1 on IO4. SDO to ground sets I²C address 0x68 and CSB high keeps the part in I²C mode. It sits near the middle of the board, axes square to the edges: +X toward the antenna edge, +Y toward the buttons, +Z up.</figcaption></figure></section>
+<section class="sheet" id="smt-gps"><div class="tb"><span class="no">C4</span><h3>GPS receiver and antenna</h3><span class="refs">U4 · C7 · C8 · R5 · C9 · L1 · J3 · TP6 · TP8–TP12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="MAX-M10S U4: TXD, RXD and TIMEPULSE to the ESP32 with probe pads, V_IO and VCC on 3V3 with C7 and C8, V_BCKP, RESET_N and SAFEBOOT_N on probe pads only, VCC_RF through R5 10 ohm with C9 10nF and L1 27nH onto the RF line from RF_IN to the SMA jack J3" style="min-width:820px">
+<polyline class="w" points="312,101 250,101"/>
+<polyline class="w" points="250,101 200,101"/>
+<polyline class="w" points="312,127 250,127"/>
+<polyline class="w" points="250,127 200,127"/>
+<polyline class="w" points="312,153 250,153"/>
+<polyline class="w" points="250,153 200,153"/>
+<polyline class="w" points="312,205 260,205"/>
+<polyline class="w r" points="312,231 290,231"/>
+<polyline class="w r" points="290,231 290,257"/>
+<polyline class="w r" points="312,257 290,257"/>
+<polyline class="w r" points="290,257 230,257"/>
+<polyline class="w r" points="230,257 170,257"/>
+<polyline class="w r" points="170,257 120,257"/>
+<polyline class="w r" points="230,257 230,257"/>
+<polyline class="w r" points="170,257 170,257"/>
+<path class="w r" d="M120 257V245M112 245H128"/>
+<polyline class="w" points="312,283 295,283"/>
+<polyline class="w" points="538,75 590,75"/>
+<polyline class="w" points="538,179 580,179"/>
+<polyline class="w" points="620,179 680,179"/>
+<polyline class="w" points="680,179 740,179"/>
+<polyline class="w" points="740,179 740,179"/>
+<polyline class="w" points="680,179 680,193"/>
+<polyline class="w" points="538,257 680,257"/>
+<polyline class="w" points="680,233 680,257"/>
+<polyline class="w" points="680,257 802,257"/>
+<rect class="b ic" x="330" y="50" width="190" height="260" rx="3"/>
+<path class="s" d="M312 75L330 75"/>
+<path class="s" d="M312 101L330 101"/>
+<path class="s" d="M312 127L330 127"/>
+<path class="s" d="M312 153L330 153"/>
+<path class="s" d="M312 179L330 179"/>
+<path class="s thin" d="M308 175l8 8m0 -8l-8 8"/>
+<path class="s" d="M312 205L330 205"/>
+<path class="s" d="M312 231L330 231"/>
+<path class="s" d="M312 257L330 257"/>
+<path class="s" d="M312 283L330 283"/>
+<path class="s" d="M538 75L520 75"/>
+<path class="s" d="M538 101L520 101"/>
+<path class="s thin" d="M534 97l8 8m0 -8l-8 8"/>
+<path class="s" d="M538 127L520 127"/>
+<path class="s thin" d="M534 123l8 8m0 -8l-8 8"/>
+<path class="s" d="M538 153L520 153"/>
+<path class="s thin" d="M534 149l8 8m0 -8l-8 8"/>
+<path class="s" d="M538 179L520 179"/>
+<path class="s" d="M538 205L520 205"/>
+<path class="s thin" d="M534 201l8 8m0 -8l-8 8"/>
+<path class="s" d="M538 231L520 231"/>
+<path class="s" d="M538 257L520 257"/>
+<path class="s" d="M538 283L520 283"/>
+<path class="s" d="M312 75V83M304 83H320M307 87H317M310 91H314"/>
+<circle class="b" cx="250" cy="101" r="4.5"/>
+<polygon class="tag" points="200,101 193,93 111.3,93 111.3,109 193,109"/>
+<circle class="b" cx="250" cy="127" r="4.5"/>
+<polygon class="tag" points="200,127 193,119 104.6,119 104.6,135 193,135"/>
+<circle class="b" cx="250" cy="153" r="4.5"/>
+<polygon class="tag" points="200,153 193,145 111.3,145 111.3,161 193,161"/>
+<circle class="b" cx="260" cy="205" r="4.5"/>
+<circle class="dot r" cx="290" cy="257" r="3"/>
+<g transform="translate(230 277) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="230" cy="257" r="3"/>
+<path class="s" d="M230 297V305M222 305H238M225 309H235M228 313H232"/>
+<g transform="translate(170 277) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="170" cy="257" r="3"/>
+<path class="s" d="M170 297V305M162 305H178M165 309H175M168 313H172"/>
+<circle class="b" cx="295" cy="283" r="4.5"/>
+<circle class="b" cx="590" cy="75" r="4.5"/>
+<g transform="translate(600 179) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<circle class="dot" cx="680" cy="179" r="3"/>
+<g transform="translate(740 199) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M740 219V227M732 227H748M735 231H745M738 235H742"/>
+<g transform="translate(680 213) rotate(90)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<circle class="dot" cx="680" cy="257" r="3"/>
+<path class="s" d="M538 231V239M530 239H546M533 243H543M536 247H540"/>
+<path class="s" d="M538 283V291M530 291H546M533 295H543M536 299H540"/>
+<rect class="b ic" x="820" y="227" width="110" height="70" rx="3"/>
+<path class="s" d="M802 257L820 257"/>
+<path class="s" d="M840 315L840 297"/>
+<path class="s" d="M865 315L865 297"/>
+<path class="s" d="M890 315L890 297"/>
+<path class="s" d="M915 315L915 297"/>
+<path class="s" d="M840 315V323M832 323H848M835 327H845M838 331H842"/>
+<path class="s" d="M865 315V323M857 323H873M860 327H870M863 331H867"/>
+<path class="s" d="M890 315V323M882 323H898M885 327H895M888 331H892"/>
+<path class="s" d="M915 315V323M907 323H923M910 327H920M913 331H917"/>
+<text class="pn" x="321" y="71" text-anchor="middle">1</text>
+<text class="pnm" x="335" y="79" text-anchor="start">GND</text>
+<text class="pn" x="321" y="97" text-anchor="middle">2</text>
+<text class="pnm" x="335" y="105" text-anchor="start">TXD</text>
+<text class="pn" x="321" y="123" text-anchor="middle">3</text>
+<text class="pnm" x="335" y="131" text-anchor="start">RXD</text>
+<text class="pn" x="321" y="149" text-anchor="middle">4</text>
+<text class="pnm" x="335" y="157" text-anchor="start">TIMEPULSE</text>
+<text class="pn" x="321" y="175" text-anchor="middle">5</text>
+<text class="pnm" x="335" y="183" text-anchor="start">EXTINT</text>
+<text class="pn" x="321" y="201" text-anchor="middle">6</text>
+<text class="pnm" x="335" y="209" text-anchor="start">V_BCKP</text>
+<text class="pn" x="321" y="227" text-anchor="middle">7</text>
+<text class="pnm" x="335" y="235" text-anchor="start">V_IO</text>
+<text class="pn" x="321" y="253" text-anchor="middle">8</text>
+<text class="pnm" x="335" y="261" text-anchor="start">VCC</text>
+<text class="pn" x="321" y="279" text-anchor="middle">9</text>
+<text class="pnm" x="335" y="287" text-anchor="start">RESET_N</text>
+<text class="pn" x="529" y="71" text-anchor="middle">18</text>
+<text class="pnm" x="515" y="79" text-anchor="end">SAFEBOOT_N</text>
+<text class="pn" x="529" y="97" text-anchor="middle">17</text>
+<text class="pnm" x="515" y="105" text-anchor="end">SCL</text>
+<text class="pn" x="529" y="123" text-anchor="middle">16</text>
+<text class="pnm" x="515" y="131" text-anchor="end">SDA</text>
+<text class="pn" x="529" y="149" text-anchor="middle">15</text>
+<text class="pnm" x="515" y="157" text-anchor="end">VIO_SEL</text>
+<text class="pn" x="529" y="175" text-anchor="middle">14</text>
+<text class="pnm" x="515" y="183" text-anchor="end">VCC_RF</text>
+<text class="pn" x="529" y="201" text-anchor="middle">13</text>
+<text class="pnm" x="515" y="209" text-anchor="end">LNA_EN</text>
+<text class="pn" x="529" y="227" text-anchor="middle">12</text>
+<text class="pnm" x="515" y="235" text-anchor="end">GND</text>
+<text class="pn" x="529" y="253" text-anchor="middle">11</text>
+<text class="pnm" x="515" y="261" text-anchor="end">RF_IN</text>
+<text class="pn" x="529" y="279" text-anchor="middle">10</text>
+<text class="pnm" x="515" y="287" text-anchor="end">GND</text>
+<text class="icref" x="425" y="172" text-anchor="middle">U4</text>
+<text class="icname" x="425" y="187" text-anchor="middle">MAX-M10S</text>
+<text class="val" x="425" y="202" text-anchor="middle">LCC-18</text>
+<text class="val" x="425" y="215" text-anchor="middle">10.1 x 9.7 mm</text>
+<text class="ref" x="250" y="92" text-anchor="middle">TP8 GTX</text>
+<text class="tagt" x="189" y="105" text-anchor="end">IO8 GPS_TXD</text>
+<text class="ref" x="250" y="118" text-anchor="middle">TP9 GRX</text>
+<text class="tagt" x="189" y="131" text-anchor="end">IO38 GPS_RXD</text>
+<text class="ref" x="250" y="144" text-anchor="middle">TP6 PPS</text>
+<text class="tagt" x="189" y="157" text-anchor="end">IO7 GPS_PPS</text>
+<text class="ref" x="251" y="209" text-anchor="end">VBCK TP12</text>
+<text class="ref" x="242" y="273" text-anchor="start">C7</text>
+<text class="val" x="242" y="286" text-anchor="start">100nF</text>
+<text class="ref" x="158" y="273" text-anchor="end">C8</text>
+<text class="val" x="158" y="286" text-anchor="end">10uF</text>
+<text class="rail" x="120" y="240" text-anchor="middle">3V3</text>
+<text class="ref" x="295" y="300" text-anchor="middle">TP10 GRST</text>
+<text class="ref" x="599" y="79" text-anchor="start">TP11 SAFE</text>
+<text class="ref" x="600" y="164" text-anchor="middle">R5  10R</text>
+<text class="ref" x="752" y="195" text-anchor="start">C9</text>
+<text class="val" x="752" y="208" text-anchor="start">10nF</text>
+<text class="ref" x="668" y="209" text-anchor="end">L1</text>
+<text class="val" x="668" y="222" text-anchor="end">27nH</text>
+<text class="pn" x="811" y="253" text-anchor="middle">5</text>
+<text class="pnm" x="825" y="261" text-anchor="start">RF</text>
+<text class="pn" x="844" y="310" text-anchor="start">1</text>
+<text class="pnm" x="840" y="291" text-anchor="middle"></text>
+<text class="pn" x="869" y="310" text-anchor="start">2</text>
+<text class="pnm" x="865" y="291" text-anchor="middle"></text>
+<text class="pn" x="894" y="310" text-anchor="start">3</text>
+<text class="pnm" x="890" y="291" text-anchor="middle"></text>
+<text class="pn" x="919" y="310" text-anchor="start">4</text>
+<text class="pnm" x="915" y="291" text-anchor="middle"></text>
+<text class="icref" x="875" y="249" text-anchor="middle">J3</text>
+<text class="icname" x="875" y="264" text-anchor="middle">SMA</text>
+<text class="val" x="875" y="279" text-anchor="middle">edge launch</text>
+</svg></div><figcaption>The same MAX-M10S chip the breakout carries, without the breakout's regulator and backup cell. VIO_SEL open selects 3.3 V I/O. With nothing on V_BCKP every power-up is a cold start, so a fix takes longer after the car has been off. The antenna feed is u-blox's: R5, C9 and L1 put VCC_RF onto the coax for an active antenna. The RF track is 3.75 mm, straight, with ground on both sides and nothing under it.</figcaption></figure></section>
+<section class="sheet" id="smt-can"><div class="tb"><span class="no">C5</span><h3>CAN</h3><span class="refs">U2 · R4 · C6 · D1 · J1 · TP4 · TP5 · J4 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 490" role="img" aria-label="CAN transceiver SN65HVD230 U2 with its supply capacitor C6, Rs to ground through R4, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<polyline class="w" points="312,130 130,130"/>
+<polyline class="w" points="312,180 130,180"/>
+<polyline class="w" points="312,240 250,240"/>
+<polyline class="w r" points="380,72 380,50"/>
+<path class="w r" d="M380 50V40M372 40H388"/>
+<polyline class="w r" points="380,50 270,50 270,50"/>
+<polyline class="w" points="498,130 590,130"/>
+<polyline class="w" points="590,130 730,130"/>
+<polyline class="w" points="498,240 630,240"/>
+<polyline class="w" points="630,240 750,240"/>
+<path class="w" d="M590 130V235A5 5 0 0 1 590 245V272"/>
+<polyline class="w" points="630,240 630,272"/>
+<polyline class="w" points="730,130 730,100"/>
+<polyline class="w" points="750,240 750,275"/>
+<polyline class="w" points="730,130 852,130"/>
+<polyline class="w" points="750,240 852,240"/>
+<polyline class="w" points="852,260 835,260 835,272"/>
+<polyline class="w r" points="852,360 820,360"/>
+<path class="w r" d="M820 360V350M812 350H828"/>
+<polyline class="w" points="852,390 700,390"/>
+<polyline class="w" points="700,390 620,390"/>
+<polyline class="w" points="852,420 835,420 835,432"/>
+<rect class="b ic" x="330" y="90" width="150" height="200" rx="3"/>
+<path class="s" d="M312 130L330 130"/>
+<path class="s" d="M312 180L330 180"/>
+<path class="s" d="M312 240L330 240"/>
+<path class="s" d="M380 72L380 90"/>
+<path class="s" d="M405 308L405 290"/>
+<path class="s" d="M498 130L480 130"/>
+<path class="s" d="M498 190L480 190"/>
+<path class="s thin" d="M494 186l8 8m0 -8l-8 8"/>
+<path class="s" d="M498 240L480 240"/>
+<polygon class="tag" points="130,130 123,122 48,122 48,138 123,138"/>
+<polygon class="tag" points="130,180 123,172 48,172 48,188 123,188"/>
+<g transform="translate(250 260) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M250 280V288M242 288H258M245 292H255M248 296H252"/>
+<g transform="translate(270 70) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<circle class="dot r" cx="380" cy="50" r="3"/>
+<path class="s" d="M270 90V98M262 98H278M265 102H275M268 106H272"/>
+<path class="s" d="M405 308V316M397 316H413M400 320H410M403 324H407"/>
+<rect class="b ic" x="570" y="290" width="80" height="40" rx="3"/>
+<path class="s" d="M590 272L590 290"/>
+<path class="s" d="M630 272L630 290"/>
+<path class="s" d="M610 348L610 330"/>
+<circle class="dot" cx="590" cy="130" r="3"/>
+<circle class="dot" cx="630" cy="240" r="3"/>
+<path class="s" d="M610 348V356M602 356H618M605 360H615M608 364H612"/>
+<circle class="b" cx="730" cy="100" r="4.5"/>
+<circle class="dot" cx="730" cy="130" r="3"/>
+<circle class="b" cx="750" cy="275" r="4.5"/>
+<circle class="dot" cx="750" cy="240" r="3"/>
+<rect class="b ic" x="870" y="110" width="60" height="170" rx="3"/>
+<path class="s" d="M852 130L870 130"/>
+<path class="s" d="M852 240L870 240"/>
+<path class="s" d="M852 260L870 260"/>
+<path class="s" d="M835 272V280M827 280H843M830 284H840M833 288H837"/>
+<rect class="b ic" x="870" y="340" width="60" height="100" rx="3"/>
+<path class="s" d="M852 360L870 360"/>
+<path class="s" d="M852 390L870 390"/>
+<path class="s" d="M852 420L870 420"/>
+<circle class="b" cx="700" cy="390" r="4.5"/>
+<polygon class="tag" points="620,390 613,382 551.4,382 551.4,398 613,398"/>
+<path class="s" d="M835 432V440M827 440H843M830 444H840M833 448H837"/>
+<text class="pn" x="321" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="335" y="134" text-anchor="start">D</text>
+<text class="pn" x="321" y="176" text-anchor="middle">4</text>
+<text class="pnm" x="335" y="184" text-anchor="start">R</text>
+<text class="pn" x="321" y="236" text-anchor="middle">8</text>
+<text class="pnm" x="335" y="244" text-anchor="start">Rs</text>
+<text class="pn" x="384" y="84" text-anchor="start">3</text>
+<text class="pnm" x="380" y="104" text-anchor="middle">VCC</text>
+<text class="pn" x="409" y="303" text-anchor="start">2</text>
+<text class="pnm" x="405" y="284" text-anchor="middle">GND</text>
+<text class="pn" x="489" y="126" text-anchor="middle">7</text>
+<text class="pnm" x="475" y="134" text-anchor="end">CANH</text>
+<text class="pn" x="489" y="186" text-anchor="middle">5</text>
+<text class="pnm" x="475" y="194" text-anchor="end">Vref</text>
+<text class="pn" x="489" y="236" text-anchor="middle">6</text>
+<text class="pnm" x="475" y="244" text-anchor="end">CANL</text>
+<text class="icref" x="405" y="182" text-anchor="middle">U2</text>
+<text class="icname" x="405" y="197" text-anchor="middle">SN65HVD230</text>
+<text class="val" x="405" y="212" text-anchor="middle">SOIC-8</text>
+<text class="tagt" x="119" y="134" text-anchor="end">IO6 CAN_TX</text>
+<text class="tagt" x="119" y="184" text-anchor="end">IO5 CAN_RX</text>
+<text class="ref" x="262" y="256" text-anchor="start">R4</text>
+<text class="val" x="262" y="269" text-anchor="start">0R</text>
+<text class="rail" x="380" y="35" text-anchor="middle">3V3</text>
+<text class="ref" x="282" y="66" text-anchor="start">C6</text>
+<text class="val" x="282" y="79" text-anchor="start">100nF</text>
+<text class="pn" x="594" y="284" text-anchor="start">1</text>
+<text class="pnm" x="590" y="304" text-anchor="middle"></text>
+<text class="pn" x="634" y="284" text-anchor="start">2</text>
+<text class="pnm" x="630" y="304" text-anchor="middle"></text>
+<text class="pn" x="614" y="343" text-anchor="start">3</text>
+<text class="pnm" x="610" y="324" text-anchor="middle"></text>
+<text class="icref" x="610" y="305" text-anchor="middle">D1</text>
+<text class="icname" x="610" y="320" text-anchor="middle">PESD1CAN</text>
+<text class="ref" x="739" y="104" text-anchor="start">TP4 CANH</text>
+<text class="ref" x="759" y="279" text-anchor="start">TP5 CANL</text>
+<text class="pn" x="861" y="126" text-anchor="middle">1</text>
+<text class="pnm" x="875" y="134" text-anchor="start">H</text>
+<text class="pn" x="861" y="236" text-anchor="middle">2</text>
+<text class="pnm" x="875" y="244" text-anchor="start">L</text>
+<text class="pn" x="861" y="256" text-anchor="middle">3</text>
+<text class="pnm" x="875" y="264" text-anchor="start">G</text>
+<text class="icref" x="900" y="300" text-anchor="middle">J1</text>
+<text class="val" x="900" y="315" text-anchor="middle">screw terminal</text>
+<text class="note" x="520" y="44" text-anchor="start">C6 100nF at VCC. No terminator: the car terminates its own bus.</text>
+<text class="pn" x="861" y="356" text-anchor="middle">1</text>
+<text class="pnm" x="875" y="364" text-anchor="start">3V3</text>
+<text class="pn" x="861" y="386" text-anchor="middle">2</text>
+<text class="pnm" x="875" y="394" text-anchor="start">G39</text>
+<text class="pn" x="861" y="416" text-anchor="middle">3</text>
+<text class="pnm" x="875" y="424" text-anchor="start">G</text>
+<text class="icref" x="900" y="458" text-anchor="middle">J4</text>
+<text class="val" x="900" y="473" text-anchor="middle">spare terminal</text>
+<text class="rail" x="820" y="345" text-anchor="middle">3V3</text>
+<text class="ref" x="700" y="381" text-anchor="middle">TP7 G39</text>
+<text class="tagt" x="609" y="394" text-anchor="end">IO39 G39</text>
+</svg></div><figcaption>The CAN block of the other two boards on the board's own 3V3, listen-only in firmware. J4 is a second screw terminal with 3V3, ground and the spare 3.3 V GPIO, IO39, for a switch or a sensor later. Both terminals are through-hole parts soldered on JLC's hand line, with their ground pins joined solid to both pours.</figcaption></figure></section>
+<section class="sheet" id="smt-lcd"><div class="tb"><span class="no">C6</span><h3>Screen and status LED</h3><span class="refs">LCD1 · C13 · R9 · Q1 · R10 · D2 · R8 · C12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 545" role="img" aria-label="LCD panel LCD1 on its 12-way tail: SPI from the ESP32, VDD on 3V3 with C13, backlight anode from 5V through R9 100 ohm and cathode switched by MOSFET Q1 from IO16 with R10 holding it off; WS2812B status LED D2 on 5V with C12 and its data from IO47 through R8 330 ohm" style="min-width:820px">
+<polyline class="w" points="542,91 300,91 300,147"/>
+<polyline class="w" points="542,117 500,117"/>
+<polyline class="w r" points="460,117 440,117"/>
+<polyline class="w r" points="542,143 510,143"/>
+<polyline class="w r" points="510,143 510,143"/>
+<polyline class="w r" points="510,143 470,143"/>
+<polyline class="w" points="232,205 200,205"/>
+<polyline class="w" points="200,205 200,205"/>
+<polyline class="w" points="200,205 150,205"/>
+<polyline class="w" points="542,221 462,221"/>
+<polyline class="w" points="542,247 462,247"/>
+<polyline class="w" points="542,273 462,273"/>
+<polyline class="w" points="542,299 462,299"/>
+<polyline class="w" points="542,325 462,325"/>
+<polyline class="w" points="260,450 282,450"/>
+<polyline class="w" points="200,450 220,450"/>
+<polyline class="w r" points="375,382 375,372"/>
+<polyline class="w r" points="375,372 450,372"/>
+<path class="w r" d="M375 372V362M367 362H383"/>
+<polyline class="w r" points="450,372 450,372"/>
+<rect class="b ic" x="560" y="40" width="170" height="330" rx="3"/>
+<path class="s" d="M542 65L560 65"/>
+<path class="s" d="M542 91L560 91"/>
+<path class="s" d="M542 117L560 117"/>
+<path class="s" d="M542 143L560 143"/>
+<path class="s" d="M542 169L560 169"/>
+<path class="s" d="M542 195L560 195"/>
+<path class="s" d="M542 221L560 221"/>
+<path class="s" d="M542 247L560 247"/>
+<path class="s" d="M542 273L560 273"/>
+<path class="s" d="M542 299L560 299"/>
+<path class="s" d="M542 325L560 325"/>
+<path class="s" d="M542 351L560 351"/>
+<path class="s" d="M542 65V73M534 73H550M537 77H547M540 81H544"/>
+<path class="s" d="M542 169V177M534 177H550M537 181H547M540 185H544"/>
+<path class="s" d="M542 195V203M534 203H550M537 207H547M540 211H544"/>
+<path class="s" d="M542 351V359M534 359H550M537 363H547M540 367H544"/>
+<rect class="b ic" x="250" y="165" width="110" height="80" rx="3"/>
+<path class="s" d="M300 147L300 165"/>
+<path class="s" d="M232 205L250 205"/>
+<path class="s" d="M300 263L300 245"/>
+<path class="s" d="M300 263V271M292 271H308M295 275H305M298 279H302"/>
+<g transform="translate(480 117) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag r" points="440,117 433,109 411.6,109 411.6,125 433,125"/>
+<g transform="translate(510 163) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M510 183V191M502 191H518M505 195H515M508 199H512"/>
+<circle class="dot r" cx="510" cy="143" r="3"/>
+<polygon class="tag r" points="470,143 463,135 434.9,135 434.9,151 463,151"/>
+<g transform="translate(200 225) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<circle class="dot" cx="200" cy="205" r="3"/>
+<path class="s" d="M200 245V253M192 253H208M195 257H205M198 261H202"/>
+<polygon class="tag" points="150,205 143,197 61.3,197 61.3,213 143,213"/>
+<polygon class="tag" points="462,221 455,213 373.3,213 373.3,229 455,229"/>
+<polygon class="tag" points="462,247 455,239 373.3,239 373.3,255 455,255"/>
+<polygon class="tag" points="462,273 455,265 366.6,265 366.6,281 455,281"/>
+<polygon class="tag" points="462,299 455,291 359.9,291 359.9,307 455,307"/>
+<polygon class="tag" points="462,325 455,317 366.6,317 366.6,333 455,333"/>
+<rect class="b ic" x="300" y="400" width="150" height="100" rx="3"/>
+<path class="s" d="M282 450L300 450"/>
+<path class="s" d="M375 382L375 400"/>
+<path class="s" d="M375 518L375 500"/>
+<path class="s" d="M468 450L450 450"/>
+<path class="s thin" d="M464 446l8 8m0 -8l-8 8"/>
+<g transform="translate(240 450) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="200,450 193,442 97.9,442 97.9,458 193,458"/>
+<circle class="dot r" cx="375" cy="372" r="3"/>
+<g transform="translate(450 392) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M450 412V420M442 420H458M445 424H455M448 428H452"/>
+<path class="s" d="M375 518V526M367 526H383M370 530H380M373 534H377"/>
+<text class="pn" x="551" y="61" text-anchor="middle">1</text>
+<text class="pnm" x="565" y="69" text-anchor="start">GND</text>
+<text class="pn" x="551" y="87" text-anchor="middle">2</text>
+<text class="pnm" x="565" y="95" text-anchor="start">LEDK</text>
+<text class="pn" x="551" y="113" text-anchor="middle">3</text>
+<text class="pnm" x="565" y="121" text-anchor="start">LEDA</text>
+<text class="pn" x="551" y="139" text-anchor="middle">4</text>
+<text class="pnm" x="565" y="147" text-anchor="start">VDD</text>
+<text class="pn" x="551" y="165" text-anchor="middle">5</text>
+<text class="pnm" x="565" y="173" text-anchor="start">GND</text>
+<text class="pn" x="551" y="191" text-anchor="middle">6</text>
+<text class="pnm" x="565" y="199" text-anchor="start">GND</text>
+<text class="pn" x="551" y="217" text-anchor="middle">7</text>
+<text class="pnm" x="565" y="225" text-anchor="start">D/C</text>
+<text class="pn" x="551" y="243" text-anchor="middle">8</text>
+<text class="pnm" x="565" y="251" text-anchor="start">CS</text>
+<text class="pn" x="551" y="269" text-anchor="middle">9</text>
+<text class="pnm" x="565" y="277" text-anchor="start">SCL</text>
+<text class="pn" x="551" y="295" text-anchor="middle">10</text>
+<text class="pnm" x="565" y="303" text-anchor="start">SDA</text>
+<text class="pn" x="551" y="321" text-anchor="middle">11</text>
+<text class="pnm" x="565" y="329" text-anchor="start">RESET</text>
+<text class="pn" x="551" y="347" text-anchor="middle">12</text>
+<text class="pnm" x="565" y="355" text-anchor="start">GND</text>
+<text class="icref" x="667" y="190" text-anchor="middle">LCD1</text>
+<text class="icname" x="667" y="205" text-anchor="middle">GC9107 panel</text>
+<text class="val" x="667" y="220" text-anchor="middle">0.85 in, 128 x 128</text>
+<text class="val" x="667" y="233" text-anchor="middle">12-way tail</text>
+<text class="pn" x="304" y="159" text-anchor="start">3</text>
+<text class="pnm" x="300" y="179" text-anchor="middle">D</text>
+<text class="pn" x="241" y="201" text-anchor="middle">1</text>
+<text class="pnm" x="255" y="209" text-anchor="start">G</text>
+<text class="pn" x="304" y="258" text-anchor="start">2</text>
+<text class="pnm" x="300" y="239" text-anchor="middle">S</text>
+<text class="icref" x="310" y="200" text-anchor="middle">Q1</text>
+<text class="icname" x="310" y="215" text-anchor="middle">AO3400A</text>
+<text class="ref" x="480" y="102" text-anchor="middle">R9  100R</text>
+<text class="tagt r" x="429" y="121" text-anchor="end">5V</text>
+<text class="ref" x="498" y="159" text-anchor="end">C13</text>
+<text class="val" x="498" y="172" text-anchor="end">100nF</text>
+<text class="tagt r" x="459" y="147" text-anchor="end">3V3</text>
+<text class="ref" x="188" y="221" text-anchor="end">R10</text>
+<text class="val" x="188" y="234" text-anchor="end">10k</text>
+<text class="tagt" x="139" y="209" text-anchor="end">IO16 LCD_BL</text>
+<text class="tagt" x="451" y="225" text-anchor="end">IO42 LCD_DC</text>
+<text class="tagt" x="451" y="251" text-anchor="end">IO14 LCD_CS</text>
+<text class="tagt" x="451" y="277" text-anchor="end">IO15 LCD_SCK</text>
+<text class="tagt" x="451" y="303" text-anchor="end">IO21 LCD_MOSI</text>
+<text class="tagt" x="451" y="329" text-anchor="end">IO48 LCD_RST</text>
+<text class="pn" x="291" y="446" text-anchor="middle">3</text>
+<text class="pnm" x="305" y="454" text-anchor="start">DIN</text>
+<text class="pn" x="379" y="394" text-anchor="start">4</text>
+<text class="pnm" x="375" y="414" text-anchor="middle">VDD</text>
+<text class="pn" x="379" y="513" text-anchor="start">2</text>
+<text class="pnm" x="375" y="494" text-anchor="middle">GND</text>
+<text class="pn" x="459" y="446" text-anchor="middle">1</text>
+<text class="pnm" x="445" y="454" text-anchor="end">DOUT</text>
+<text class="icref" x="375" y="442" text-anchor="middle">D2</text>
+<text class="icname" x="375" y="457" text-anchor="middle">WS2812B</text>
+<text class="val" x="375" y="472" text-anchor="middle">2020</text>
+<text class="ref" x="240" y="435" text-anchor="middle">R8  330R</text>
+<text class="tagt" x="189" y="454" text-anchor="end">IO47 LED_DATA</text>
+<text class="rail" x="375" y="357" text-anchor="middle">5V</text>
+<text class="ref" x="462" y="388" text-anchor="start">C12</text>
+<text class="val" x="462" y="401" text-anchor="start">100nF</text>
+</svg></div><figcaption>The panel is a 0.85 in, 128 × 128 IPS with the GC9107 controller, the Atom's controller and size, on the Atom's SPI pins. It is the one part soldered by hand: its 0.7 mm tail is soldered to twelve pads and the panel folds over onto foam tape. The backlight runs at about 20 mA from 5V through R9 and Q1; R10 keeps it dark through reset, and PWM on IO16 dims it. D2 is a colour status LED.</figcaption></figure></section>
+<section class="sheet" id="smt-pins"><div class="tb"><span class="no">C7</span><h3>ESP32 pin map and probe pads</h3><span class="refs">U1 · TP1–TP12</span></div><div class="tablewrap"><table><thead><tr><th>GPIO</th><th>Pin</th><th>Net</th><th>Goes to</th></tr></thead><tbody><tr><td>IO0</td><td>27</td><td>BOOT</td><td>SW3 to ground; hold at reset to flash</td></tr><tr><td>IO1 / IO2</td><td>39 / 38</td><td>I2C_SDA / I2C_SCL</td><td>U6 BMI270, 4.7k pull-ups</td></tr><tr><td>IO4</td><td>4</td><td>IMU_INT1</td><td>U6 INT1</td></tr><tr><td>IO5 / IO6</td><td>5 / 6</td><td>CAN_RX / CAN_TX</td><td>U2 R / D</td></tr><tr><td>IO7</td><td>7</td><td>GPS_PPS</td><td>U4 TIMEPULSE, TP6</td></tr><tr><td>IO8</td><td>12</td><td>GPS_TXD</td><td>U4 TXD (the ESP32 receives), TP8</td></tr><tr><td>IO38</td><td>31</td><td>GPS_RXD</td><td>U4 RXD (the ESP32 transmits), TP9</td></tr><tr><td>IO14 / IO15 / IO21</td><td>22 / 8 / 23</td><td>LCD_CS / LCD_SCK / LCD_MOSI</td><td>LCD1 CS / SCL / SDA</td></tr><tr><td>IO42 / IO48</td><td>35 / 25</td><td>LCD_DC / LCD_RST</td><td>LCD1 D/C / RESET</td></tr><tr><td>IO16</td><td>9</td><td>LCD_BL</td><td>Q1 gate, 10k to ground; high = backlight on, PWM dims</td></tr><tr><td>IO47</td><td>24</td><td>LED_DATA</td><td>D2 DIN through R8</td></tr><tr><td>IO39</td><td>32</td><td>SPARE_G39</td><td>J4 pin 2, TP7</td></tr><tr><td>IO41</td><td>34</td><td>BTN</td><td>SW2 USER to ground</td></tr><tr><td>IO19 / IO20</td><td>13 / 14</td><td>USB_DM / USB_DP</td><td>J2 through U5</td></tr><tr><td>EN</td><td>3</td><td>EN</td><td>SW1 RESET, R1 10k to 3V3, C3 1 µF</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Pad</th><th>Silk</th><th>Carries</th></tr></thead><tbody><tr><td>TP1 / TP2 / TP3</td><td>5V / 3V3 / GND</td><td>The supplies</td></tr><tr><td>TP4 / TP5</td><td>CANH / CANL</td><td>The bus</td></tr><tr><td>TP6</td><td>PPS</td><td>GPS time pulse</td></tr><tr><td>TP7</td><td>G39</td><td>Spare GPIO</td></tr><tr><td>TP8 / TP9</td><td>GTX / GRX</td><td>GPS UART</td></tr><tr><td>TP10</td><td>GRST</td><td>GPS RESET_N</td></tr><tr><td>TP11</td><td>SAFE</td><td>GPS SAFEBOOT_N</td></tr><tr><td>TP12</td><td>VBCK</td><td>GPS V_BCKP, open</td></tr></tbody></table></div></section>
+
+<p class="last">These are renders and drawings from the board files. None of the three boards has been made or powered, so nothing here has been on a car yet.</p>
+</div>
