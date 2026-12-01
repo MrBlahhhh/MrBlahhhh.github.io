@@ -79,8 +79,9 @@ This post is long, so here is where things are.
 ## Setting it up, step by step
 
 This is the manual for getting a car onto the overlay: the car itself, the
-logger, and the car's CAN bus. Every picture is the app's own screen. Do the
-steps in order. Steps 1 to 4 are on the phone, steps 5 to 10 are in a web
+logger, and the car's CAN bus. The pictures are the app's own screens (the
+one in step 7 that shows messages is filled with example messages). Tap a
+picture to enlarge it. Do the steps in order. Steps 1 to 4 are on the phone, steps 5 to 10 are in a web
 browser on any phone or laptop.
 
 **What you need**
