@@ -1,0 +1,59 @@
+VERSION ""
+
+
+NS_ :
+
+BS_:
+
+BU_: R53_DME
+
+
+BO_ 1760 R53_DME_Broadcast: 8 R53_DME
+ SG_ Sequence : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Page M : 8|8@1+ (1,0) [0|6] "" Vector__XXX
+ SG_ Tick m0 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Valid m0 : 32|32@1+ (1,0) [0|8388607] "" Vector__XXX
+ SG_ Spark1 m1 : 16|8@1+ (-0.375,72) [-23.625|72] "deg" Vector__XXX
+ SG_ Spark2 m1 : 24|8@1+ (-0.375,72) [-23.625|72] "deg" Vector__XXX
+ SG_ Spark3 m1 : 32|8@1+ (-0.375,72) [-23.625|72] "deg" Vector__XXX
+ SG_ Spark4 m1 : 40|8@1+ (-0.375,72) [-23.625|72] "deg" Vector__XXX
+ SG_ KnockLevel m1 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ KnockEnergy_Hi m1 : 56|8@1+ (256,0) [0|65280] "" Vector__XXX
+ SG_ KnockEnergy_Lo m2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ KnockRetard0 m2 : 31|16@0- (0.00145914396887,0) [-47.813229572|47.811770428] "deg" Vector__XXX
+ SG_ KnockFloor m2 : 47|16@0+ (0.00489,0) [0|320.46615] "V" Vector__XXX
+ SG_ MAF_Hi m2 : 56|8@1+ (64,0) [0|16320] "kg/h" Vector__XXX
+ SG_ MAF_Lo m3 : 16|8@1+ (0.25,0) [0|63.75] "kg/h" Vector__XXX
+ SG_ MAPTarget m3 : 31|16@0+ (0.00366216,0) [0|239.9996556] "kPa" Vector__XXX
+ SG_ ThrottleTarget m3 : 47|16@0+ (0.001823,0) [0|119.470305] "%" Vector__XXX
+ SG_ STFT_Hi m3 : 56|8@1- (0.3906304,0) [-50.0006912|49.6100608] "%" Vector__XXX
+ SG_ STFT_Lo m4 : 16|8@1+ (0.0015259,0) [0|0.3891045] "%" Vector__XXX
+ SG_ LTFT m4 : 31|16@0- (0.0015259,0) [-50.0006912|49.9991653] "%" Vector__XXX
+ SG_ RPM m4 : 47|16@0+ (1,0) [0|65535] "rpm" Vector__XXX
+ SG_ Throttle m4 : 56|8@1+ (0.46863,0) [0|119.50065] "%" Vector__XXX
+ SG_ Coolant m5 : 16|8@1+ (0.75,-48) [-48|143.25] "degC" Vector__XXX
+ SG_ MAP m5 : 31|16@0+ (0.00366216,0) [0|239.9996556] "kPa" Vector__XXX
+ SG_ BlowerInlet m5 : 47|16@0+ (0.00366216,0) [0|239.9996556] "kPa" Vector__XXX
+ SG_ IAT m5 : 56|8@1+ (0.75,-48) [-48|143.25] "degC" Vector__XXX
+ SG_ Load m6 : 16|8@1+ (0.392156862745,0) [0|100] "%" Vector__XXX
+ SG_ KnockRetard1 m6 : 24|8@1- (0.373540856031,0) [-47.813229572|47.439688716] "deg" Vector__XXX
+ SG_ KnockRetard2 m6 : 32|8@1- (0.373540856031,0) [-47.813229572|47.439688716] "deg" Vector__XXX
+ SG_ KnockRetard3 m6 : 40|8@1- (0.373540856031,0) [-47.813229572|47.439688716] "deg" Vector__XXX
+
+
+CM_ BO_ 1760 "MINI R53 DME tuning broadcast, version 2. 25 snapshots a second, each in seven pages. Byte 0 changes once per snapshot; byte 1 is the page.";
+CM_ SG_ 1760 Valid "One bit per field, in this order from bit 0: Spark1-4, KnockLevel, KnockEnergy, KnockRetard0, KnockFloor, MAF, MAPTarget, ThrottleTarget, STFT, LTFT, RPM, Throttle, Coolant, MAP, BlowerInlet, IAT, Load, KnockRetard1-3. A clear bit means the field is not valid yet.";
+CM_ SG_ 1760 KnockLevel "Knock sensor level: raw.";
+CM_ SG_ 1760 KnockEnergy_Hi "Knock energy: add KnockEnergy_Hi + KnockEnergy_Lo.";
+CM_ SG_ 1760 KnockEnergy_Lo "Knock energy: add KnockEnergy_Hi + KnockEnergy_Lo.";
+CM_ SG_ 1760 KnockRetard0 "Knock retard, index 0: negative = timing pulled.";
+CM_ SG_ 1760 MAF_Hi "Mass air flow: add MAF_Hi + MAF_Lo.";
+CM_ SG_ 1760 MAF_Lo "Mass air flow: add MAF_Hi + MAF_Lo.";
+CM_ SG_ 1760 MAPTarget "Boost target (MAP setpoint): absolute.";
+CM_ SG_ 1760 STFT_Hi "Short-term fuel trim: add STFT_Hi + STFT_Lo.";
+CM_ SG_ 1760 STFT_Lo "Short-term fuel trim: add STFT_Hi + STFT_Lo.";
+CM_ SG_ 1760 MAP "Manifold pressure (MAP): absolute; boost = MAP - 101.3 kPa.";
+CM_ SG_ 1760 BlowerInlet "Blower inlet pressure: absolute.";
+CM_ SG_ 1760 KnockRetard1 "Knock retard, index 1: version 2; whole 0.375 deg steps.";
+CM_ SG_ 1760 KnockRetard2 "Knock retard, index 2: version 2; whole 0.375 deg steps.";
+CM_ SG_ 1760 KnockRetard3 "Knock retard, index 3: version 2; whole 0.375 deg steps.";

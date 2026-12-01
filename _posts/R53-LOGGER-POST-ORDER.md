@@ -41,6 +41,13 @@ can't do. The logging screens and dashboards come after. (Reordered
      the backup check and Program recovery. Released for `740P10` only
      (`CanBroadcastPorts`, `released = 1`); don't name other families until
      their ports are released.
+   - **Log it on AiM or RaceCapture** (h3 `#broadcast-on-your-logger`, then
+     `#broadcast-aim` and `#broadcast-racecapture`, added 2026-12-01): where to
+     tap CAN (links to the shift light's install section), bus settings, the
+     frame layout, the field table and the three downloads in
+     `assets/downloads/r53-logger/`. The table rows and the files come from the
+     same field list; regenerate both together when the broadcast changes. Say
+     it's untested on AiM and RaceCapture hardware until someone reports a run.
 3. **What it costs**: the three unlocks, then what each job costs in total
    ($25 log, $75 Stage 1, $75 options, $125 both) and the free backup read.
    A write needs `appunlock` plus either add-on (`WriteGate.allowsFlashWrite`).
