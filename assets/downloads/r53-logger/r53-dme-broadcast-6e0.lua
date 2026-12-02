@@ -6,12 +6,12 @@ local BUS = 0
 setTickRate(50)
 local c = {}
 c.Spark1 = addChannel("SparkAdv1", 25, 2, -30, 72, "deg")
-c.Spark2 = addChannel("SparkAdv2", 25, 2, -30, 72, "deg")
 c.Spark3 = addChannel("SparkAdv3", 25, 2, -30, 72, "deg")
 c.Spark4 = addChannel("SparkAdv4", 25, 2, -30, 72, "deg")
+c.Spark2 = addChannel("SparkAdv2", 25, 2, -30, 72, "deg")
 c.KnockLevel = addChannel("KnockLvl", 25, 0, 0, 65535, "")
 c.KnockEnergy = addChannel("KnockEgy", 25, 0, 0, 65535, "")
-c.KnockRetard0 = addChannel("KnockRet0", 25, 2, -30, 72, "deg")
+c.KnockRetard1 = addChannel("KnockRet1", 25, 2, -30, 72, "deg")
 c.KnockFloor = addChannel("KnockFloor", 25, 2, 0, 5, "V")
 c.MAF = addChannel("MAF", 25, 1, 0, 1000, "kg/h")
 c.MAPTarget = addChannel("MAPTarget", 25, 2, 0, 240, "kPa")
@@ -25,9 +25,9 @@ c.MAP = addChannel("MAP", 25, 2, 0, 240, "kPa")
 c.BlowerInlet = addChannel("BlowerIn", 25, 2, 0, 240, "kPa")
 c.IAT = addChannel("IAT", 25, 1, -48, 143, "C")
 c.Load = addChannel("Load", 25, 2, 0, 100, "%")
-c.KnockRetard1 = addChannel("KnockRet1", 25, 2, -30, 72, "deg")
-c.KnockRetard2 = addChannel("KnockRet2", 25, 2, -30, 72, "deg")
 c.KnockRetard3 = addChannel("KnockRet3", 25, 2, -30, 72, "deg")
+c.KnockRetard4 = addChannel("KnockRet4", 25, 2, -30, 72, "deg")
+c.KnockRetard2 = addChannel("KnockRet2", 25, 2, -30, 72, "deg")
 c.Valid = addChannel("R53Valid", 25, 0, 0, 8388607, "")
 local valid = 0
 local hi, hiSeq = {}, {}
@@ -43,14 +43,14 @@ local function page(d)
     setChannel(c.Valid, valid)
   elseif p == 1 then
     put('Spark1', 0, d[3] * -0.375 + 72)
-    put('Spark2', 1, d[4] * -0.375 + 72)
-    put('Spark3', 2, d[5] * -0.375 + 72)
-    put('Spark4', 3, d[6] * -0.375 + 72)
+    put('Spark3', 1, d[4] * -0.375 + 72)
+    put('Spark4', 2, d[5] * -0.375 + 72)
+    put('Spark2', 3, d[6] * -0.375 + 72)
     put('KnockLevel', 4, d[7])
     hi.KnockEnergy = d[8]; hiSeq.KnockEnergy = d[1]
   elseif p == 2 then
     if hiSeq.KnockEnergy == d[1] then put('KnockEnergy', 5, hi.KnockEnergy * 256 + d[3]) end
-    put('KnockRetard0', 6, s16(u16(d, 4)) * 0.00145914396887)
+    put('KnockRetard1', 6, s16(u16(d, 4)) * 0.00145914396887)
     put('KnockFloor', 7, u16(d, 6) * 0.00489)
     hi.MAF = d[8]; hiSeq.MAF = d[1]
   elseif p == 3 then
@@ -70,9 +70,9 @@ local function page(d)
     put('IAT', 18, d[8] * 0.75 + -48)
   elseif p == 6 then
     put('Load', 19, d[3] * 0.392156862745)
-    put('KnockRetard1', 20, s8(d[4]) * 0.373540856031)
-    put('KnockRetard2', 21, s8(d[5]) * 0.373540856031)
-    put('KnockRetard3', 22, s8(d[6]) * 0.373540856031)
+    put('KnockRetard3', 20, s8(d[4]) * 0.373540856031)
+    put('KnockRetard4', 21, s8(d[5]) * 0.373540856031)
+    put('KnockRetard2', 22, s8(d[6]) * 0.373540856031)
   end
 end
 function onTick()

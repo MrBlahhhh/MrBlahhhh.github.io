@@ -1,7 +1,7 @@
 ---
 title: "R53 Logger - Flasher"
 date: 2026-08-18 00:00:00 -0400
-last_modified_at: 2026-12-01 14:35:00 -0500
+last_modified_at: 2026-12-02 15:30:00 -0500
 categories: car tech
 tags: [mini, r53, android, datalogger, flasher, stage-1, jcw, gp1, wideband, esp32, obdlink, tuning, ecu-flash, afr, knock, dashboard, tablet, stage-0, play-store, can-bus, aim, racecapture]
 cover: /assets/images/r53-logger/v2/afr-3d.jpg
