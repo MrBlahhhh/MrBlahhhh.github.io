@@ -53,11 +53,10 @@
   </div>
 </div>
 
-<h2 id="pressure">Surface pressure at 100 mph</h2>
-<figure>
-  <img src="/assets/images/135i-canards/splitter/pressure-100mph.jpg" width="1680" height="880" alt="Rear three-quarter view of the 135i CFD model, with surface pressure colors on the body, splitter, canards and wing">
-  <figcaption>Pressure from iteration 800. Blue is lower pressure and red is higher pressure, relative to the simulation’s outlet. The image reflects the solved driver’s side across the centerline.</figcaption>
-</figure>
+<h2 id="viewer">Explore the airflow in 3D</h2>
+<iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
+<p>The moving lines follow the saved 100 mph velocity field from ahead of the splitter to the rear wake. Use the close-up views to follow air around the wing, through the ducts or beneath the splitter. The passenger side reflects the solved driver’s half.</p>
 
 <h2 id="splitter-ride-height">Splitter and underbody</h2>
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
@@ -81,9 +80,6 @@
 <p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
 <p>On the modeled front corner, about <strong>81 CFM</strong> flowed in through the opening beside the rotor hat and about <strong>83 CFM net</strong> flowed out at the rim. The rotor can draw air from the wheel well as well as the duct. Brake temperatures and the cooling change from the new duct or rotor need separate measurements.</p>
 
-<h2 id="viewer">Interactive airflow at 165 mph</h2>
-<p>This earlier simulation shows airflow around the splitter, canard and brake ducts. The 100 mph configuration is shown in the pressure image above.</p>
-<iframe class="flow-viewer" src="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" title="Earlier 135i whole-car airflow at 165 mph" loading="lazy" allowfullscreen></iframe>
-<p><a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" target="_blank" rel="noopener">Open the 165 mph viewer</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#canard" target="_blank" rel="noopener">Canard close-up</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
+<p><a href="/assets/images/135i-canards/splitter/pressure-100mph.jpg">View the 100 mph surface-pressure map</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current">Earlier 165 mph airflow viewer</a></p>
 
 </div>
