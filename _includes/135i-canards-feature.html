@@ -1,6 +1,4 @@
-<!-- LS-swapped 135i front canards: two shapes compared in CFD, neither printed. Rendered by _posts/2026-11-30-135i-front-canards-cfd.md.
-     Edit here, not in the post. Running order and how every picture was made: _posts/135I-CANARDS-POST-ORDER.md.
-     Images in assets/images/135i-canards. -->
+<!-- LS-swapped 135i CFD results. Rendered by the November 30 135i canards post. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rajdhani:wght@600;700&display=swap">
 <style>
 .cn{--ink:#EAF2F7;--mute:#A9B9C4;--accent:#FF4D42;--accent-hi:#FF8F86;--line:rgba(255,77,66,.16);--line2:rgba(255,77,66,.36);--card:rgba(20,26,34,.85);
@@ -45,34 +43,47 @@
 <div class="cn">
 
 <div class="hero">
-  <span class="k">BMW E82 135i · LS swap · CFD</span>
-  <h1>Airflow around my 135i at 165 mph</h1>
-  <p class="sub">The current model shows my plywood splitter with its fitted ramps, the high-downforce front canards, and the front and rear brake ducts. The viewer follows air from ahead of the nose through the underbody and out into the wake.</p>
+  <span class="k">BMW E82 135i · LS swap · December 3 CFD update</span>
+  <h1>Airflow around my 135i at 100 mph</h1>
+  <p class="sub">This is the first run with my scanned rear wing, fitted splitter ramps, high-downforce canards, revised front bumper duct, and spinning vented front rotors together in one model.</p>
   <div class="stats">
-    <div class="stat"><b>291 lb</b><span>splitter and attached parts downforce per side</span></div>
-    <div class="stat"><b>18.2 lb</b><span>canard downforce per side</span></div>
-    <div class="stat"><b>9.7 lb</b><span>canard drag per side</span></div>
+    <div class="stat"><b>131 lb</b><span>downforce on the modeled half</span></div>
+    <div class="stat"><b>128 lb</b><span>drag on the modeled half</span></div>
+    <div class="stat"><b>74%</b><span>of net downforce on the front axle</span></div>
   </div>
 </div>
 
-<h2 id="viewer">Explore the airflow in 3D</h2>
-<iframe class="flow-viewer" src="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" title="Current 135i whole-car airflow at 165 mph" loading="lazy" allowfullscreen></iframe>
-<p><a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" target="_blank" rel="noopener">Open the whole-car viewer</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#canard" target="_blank" rel="noopener">Canard close-up</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#all-brakes" target="_blank" rel="noopener">All brake ducts</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#arm-duct" target="_blank" rel="noopener">Control-arm duct</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#rear-duct" target="_blank" rel="noopener">Rear duct approach</a></p>
-<p><strong>Under the splitter</strong> follows air beneath the full width of the board, including the center and the two ramps. <strong>All brake ducts</strong> shows the front bumper, lower control-arm and rear brake ducts together. The rear view looks into the inboard approach to the scoop. At the first closed section, the third nearest the center of the car carries about 80 CFM of the 182 CFM through the duct in this snapshot.</p>
+<h2 id="pressure">Surface pressure at 100 mph</h2>
+<figure>
+  <img src="/assets/images/135i-canards/splitter/pressure-100mph.jpg" width="1680" height="880" alt="Rear three-quarter view of the 135i CFD model, with surface pressure colors on the body, splitter, canards and wing">
+  <figcaption>Pressure from iteration 800. Blue is lower pressure and red is higher pressure, relative to the simulation’s outlet. The image reflects the solved driver’s side across the centerline.</figcaption>
+</figure>
 
 <h2 id="splitter-ride-height">Splitter and underbody</h2>
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
 
-<h2 id="numbers">Current-model loads at 165 mph</h2>
+<h2 id="numbers">Combined-model loads at 100 mph</h2>
 <p>Forces are per modeled side, averaged over eleven solver readings from iterations 700–800. Splitter load includes the plywood, ramp and end plate.</p>
 <div class="tbl"><table>
   <thead><tr><th>Surface</th><th>Downforce</th><th>Drag</th></tr></thead>
   <tbody>
-    <tr><td>Modeled half of the car</td><td>154.7 lb (688 N)</td><td>312.9 lb (1,392 N)</td></tr>
-    <tr><td>Splitter and attached parts</td><td>290.7 lb (1,293 N)</td><td>7.1 lb (32 N)</td></tr>
-    <tr><td>Canard</td><td>18.2 lb (81 N)</td><td>9.7 lb (43 N)</td></tr>
+    <tr><td>Modeled half of the car</td><td>130.9 lb (583 N)</td><td>128.4 lb (571 N)</td></tr>
+    <tr><td>Front axle</td><td>96.5 lb (429 N)</td><td>—</td></tr>
+    <tr><td>Rear axle</td><td>34.4 lb (153 N)</td><td>—</td></tr>
+    <tr><td>Rear wing blade</td><td>59.5 lb (265 N)</td><td>6.8 lb (30 N)</td></tr>
+    <tr><td>Splitter and attached parts</td><td>105.2 lb (468 N)</td><td>2.6 lb (12 N)</td></tr>
+    <tr><td>Canard</td><td>6.7 lb (30 N)</td><td>3.6 lb (16 N)</td></tr>
   </tbody>
 </table></div>
-<p class="note">Some surfaces generate lift, so the total downforce is lower than the splitter load. The viewer animates streamlines from one steady-flow solution at fixed ride height. The passenger side is a reflection of the solved driver’s side. Brake-duct readings are cross-section flows from that snapshot. The mesh check flagged highly skewed faces, which limit confidence in local details near walls.</p>
+<p class="note">Downforce on the modeled half ranged from 120 to 145 lb across the averaging window. The simulation uses steady flow at fixed ride height. The floor behind the splitter is simplified, and the wing mount details are estimated.</p>
+
+<h2 id="brake-flow">Air through the brake ducts</h2>
+<p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
+<p>On the modeled front corner, about <strong>81 CFM</strong> flowed in through the opening beside the rotor hat and about <strong>83 CFM net</strong> flowed out at the rim. The rotor can draw air from the wheel well as well as the duct. Brake temperatures and the cooling change from the new duct or rotor need separate measurements.</p>
+
+<h2 id="viewer">Interactive airflow at 165 mph</h2>
+<p>This earlier simulation shows airflow around the splitter, canard and brake ducts. The 100 mph configuration is shown in the pressure image above.</p>
+<iframe class="flow-viewer" src="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" title="Earlier 135i whole-car airflow at 165 mph" loading="lazy" allowfullscreen></iframe>
+<p><a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current" target="_blank" rel="noopener">Open the 165 mph viewer</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#canard" target="_blank" rel="noopener">Canard close-up</a> · <a href="/assets/images/135i-canards/splitter/whole-car-airflow.html?v=current#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
 
 </div>
