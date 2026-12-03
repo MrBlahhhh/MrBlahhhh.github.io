@@ -23,8 +23,8 @@ canvas{display:block;height:100%;width:100%;touch-action:none}.legend,.badge{poi
 </style></head><body><main>
 <header><h1>135i whole-car airflow at 100 mph</h1><div class="cases" role="group" aria-label="Case configuration"><button data-case="track100">100 mph combined model</button></div></header>
 <div class="stage" id="stage"><span class="marker" id="intakeTag" hidden>Air in</span><span class="marker" id="dischargeTag" hidden>Toward brake</span><button class="marker" id="armTag" hidden>Control arm</button><button class="marker" id="bumperTag" hidden>Bumper duct</button><button class="marker" id="rearTag" hidden title="Follow the rear brake duct">Rear duct</button><button class="marker" id="bladeTag" hidden title="Follow air at the blade">Canard</button><button class="marker" id="plateTag" hidden title="Follow air at the splitter end plate">End plate</button><div class="badge" id="status" role="status">Loading airflow…</div><div class="legend">Air speed (mph)<div class="bar"></div><div class="ticks"><span>0</span><span>55</span><span>110</span><span>165</span><span>220</span></div></div></div>
-<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="ramp">Under the splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="wing">Rear wing</option><option value="arm">Control-arm duct intake</option><option value="brakes">All brake ducts</option><option value="rear">Rear brake duct</option><option value="ducts">Front ducts · cutaway</option></select></label>
-<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="underfloor">Full splitter width</option><option value="ramp">Splitter ramp</option><option value="wing">Rear wing</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option><option value="rear">Rear brake duct</option><option value="brakes">All brake ducts</option></select></label>
+<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="ramp">Under the splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct intake</option><option value="brakes">All brake ducts</option><option value="rear">Rear brake duct</option><option value="ducts">Front ducts · cutaway</option></select></label>
+<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="underfloor">Full splitter width</option><option value="ramp">Splitter ramp</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option><option value="rear">Rear brake duct</option><option value="brakes">All brake ducts</option></select></label>
 <label>Density <select id="density"><option value=".08">Light</option><option value=".35">Medium</option><option value="1" selected>Dense</option></select></label>
 <button id="play">Pause flow</button><label><input type="checkbox" id="mirror" checked> Mirror solved half</label><label><input type="checkbox" id="arrows" checked> Arrows</label><button id="reset">Reset camera</button></div>
 <p id="ductReadout" class="hint" aria-live="polite" hidden></p>
@@ -1196,7 +1196,7 @@ function profileIndices(n,samples,xyz,clock,speed,scale){
 }
 onmessage = async ({data: {directory, key, perCase=false, expectedSamples=64, scale=8192}}) => {
   try {
-    const manifest = await fetch(new URL(perCase ? key+'.json' : 'manifest.json', directory));
+    const manifest = await fetch(new URL(perCase ? key+'.json' : 'manifest.json', directory), {cache:'no-cache'});
     if (!manifest.ok) throw Error('Missing flow manifest');
     const metadata = await manifest.json();
     const chunks = perCase ? metadata.chunks : metadata[key];
@@ -1414,6 +1414,7 @@ const views={
   ramp:[[-.441,-.065,.31],[.22,-.69,.84],1.12,2.16],
   roof:[[-.36,.73,-1.93],[.65,.85,-.78],3.20,5.95],
   wing:[[-.441,1.04,-3.57],[.72,.49,-.72],1.25,2.50],
+  glass:[[-.441,1.00,-3.15],[1,.17,-.28],1.45,3.3],
   arm:[[.067,-.030,-.026],[-1,.30,.76],.255,.39],
   rear:[[.02,.022,-2.44],[-.80,.42,.93],.74,1.06],
   brakes:[[-.43,.23,-1.41],[.8,-.62,.12],1.55,4.62],
@@ -1430,7 +1431,7 @@ const ductParts=new Set(['duct','overlay','plug','deflector','rotor','hat','cali
 const rearParts=new Set(['ductR','rotorR','caliperR','shieldR','uprightR']);
 const format=(n,sign=false)=>(sign&&n>0?'+':'')+(n/4.44822).toFixed(1)+' lb ('+(sign&&n>0?'+':'')+n.toFixed(0)+' N)';
 async function getData(file,gz=false){
-  const response=await fetch(directory+file);
+  const response=await fetch(directory+file,gz?{}:{cache:'no-cache'});
   if(!response.ok)throw Error('Unavailable airflow asset '+file);
   return gz?new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json():response.json();
 }
@@ -1708,7 +1709,7 @@ async function start(){
   }
   function changeView(){
     const v=$('view').value;
-    $('region').value=v==='side' && meta?.blade?'wake':['arm','rear','brakes','endplate','wing'].includes(v)?v:
+    $('region').value=v==='side' && meta?.blade?'wake':['arm','rear','brakes','endplate','wing','glass'].includes(v)?v:
       v==='ramp'&&hasUnderfloor()?'underfloor':(v==='blade'&&meta?.blade)||(v==='ramp'&&meta?.ramp)?v:'all';
     cameraToView();
   }
@@ -1769,6 +1770,10 @@ async function start(){
     for(const id of ['view','region'])$(id).querySelector('[value="wing"]').disabled=!hasWing;
     if(!hasWing && view==='wing'){$('view').value='roof';changeView()}
     if(!hasWing && $('region').value==='wing')$('region').value='all';
+    const hasGlass=stats.chunks.some(chunk=>chunk.family==='glass');
+    for(const id of ['view','region'])$(id).querySelector('[value="glass"]').disabled=!hasGlass;
+    if(!hasGlass && view==='glass'){$('view').value='roof';changeView()}
+    if(!hasGlass && $('region').value==='glass')$('region').value='all';
     if(view==='blade' && stats.blade)$('region').value='blade';
     if(view==='ramp' && stats.ramp)$('region').value='ramp';
     const windows=Object.fromEntries(Object.entries(ductWindows[id]).map(([f,value])=>[f,Uint8Array.from(atob(value),c=>c.charCodeAt(0))]));
@@ -1821,6 +1826,7 @@ async function start(){
   if(deep==='arm-duct'){$('view').value='arm';$('region').value='arm'}
   if(deep==='rear-duct'){$('view').value='rear';$('region').value='rear'}
   if(deep==='wing'){$('view').value='wing';$('region').value='wing'}
+  if(deep==='rear-glass'){$('view').value='glass';$('region').value='glass'}
   if(deep==='all-brakes'){$('view').value='brakes';$('region').value='brakes'}
   if(deep==='splitter'){$('view').value='ramp';$('region').value='ramp'}
   resize();cameraToView();await select(ids.has(deep)?deep:ids.has('high') && deep==='side-high'?'high':choices[0].dataset.case);
