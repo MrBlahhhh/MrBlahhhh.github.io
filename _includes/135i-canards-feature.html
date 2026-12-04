@@ -56,7 +56,7 @@
 <h2 id="viewer">Explore the airflow in 3D</h2>
 <iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
 <p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
-<p>The moving lines follow the saved 100 mph velocity field. In <strong>Rear glass to wing</strong>, the lines start just above the back of the roof so you can see the air descend toward the wing. The close-ups also show flow through the ducts and beneath the splitter. The passenger side reflects the solved driver’s half.</p>
+<p>The moving lines follow the saved 100 mph velocity field. In <strong>Rear glass to wing</strong>, the lines start just above the back of the roof so you can see the air descend toward the wing. The close-ups also show flow through the ducts and beneath the splitter. The passenger side reflects the solved driver’s half. The buttons at the top switch between the wing as installed and the wing pitched 2° flatter, and the <strong>Car body</strong> slider sets how see-through the body is.</p>
 
 <h2 id="splitter-ride-height">Splitter and underbody</h2>
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
@@ -75,6 +75,19 @@
   </tbody>
 </table></div>
 <p class="note">Downforce on the modeled half ranged from 120 to 145 lb across the averaging window. The simulation uses steady flow at fixed ride height. The floor behind the splitter is simplified, and the wing mount details are estimated.</p>
+
+<h2 id="wing-angle">Rear wing pitched 2° flatter</h2>
+<p>Same model and speed, with the wing tilted 2° flatter about its mounts. Flatter cut the rear axle’s downforce by about a third for 3% less drag, so it goes the wrong way for this car.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Modeled half</th><th>As installed</th><th>2° flatter</th></tr></thead>
+  <tbody>
+    <tr><td>Rear axle downforce</td><td>34.4 lb (153 N)</td><td>23.3 lb (104 N)</td></tr>
+    <tr><td>Wing blade downforce</td><td>59.5 lb (265 N)</td><td>55.8 lb (248 N)</td></tr>
+    <tr><td>Total downforce</td><td>130.9 lb (583 N)</td><td>117.7 lb (523 N)</td></tr>
+    <tr><td>Total drag</td><td>128.4 lb (571 N)</td><td>124.9 lb (555 N)</td></tr>
+  </tbody>
+</table></div>
+<p class="note">The rear axle figure moves a lot between solver readings: 18 to 30 lb at 2° flatter and 25 to 44 lb as installed. Read it as a trend.</p>
 
 <h2 id="brake-flow">Air through the brake ducts</h2>
 <p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
