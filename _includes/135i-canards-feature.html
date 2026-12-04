@@ -45,23 +45,37 @@
 <div class="hero">
   <span class="k">BMW E82 135i · LS swap · December 3 CFD update</span>
   <h1>Airflow around my 135i at 100 mph</h1>
-  <p class="sub">This is the first run with my scanned rear wing, fitted splitter ramps, high-downforce canards, revised front bumper duct, and spinning vented front rotors together in one model.</p>
+  <p class="sub">Compare my original splitter end plate and installed rear wing with the front Infinity Wing and a steeper rear wing. All three solved setups include the fitted splitter ramps, high-downforce canards, revised front bumper duct and spinning vented front rotors.</p>
   <div class="stats">
-    <div class="stat"><b>131 lb</b><span>downforce on the modeled half</span></div>
-    <div class="stat"><b>128 lb</b><span>drag on the modeled half</span></div>
-    <div class="stat"><b>74%</b><span>of net downforce on the front axle</span></div>
+    <div class="stat"><b>131 lb</b><span>baseline downforce on the modeled half</span></div>
+    <div class="stat"><b>128 lb</b><span>baseline drag on the modeled half</span></div>
+    <div class="stat"><b>74%</b><span>of baseline downforce on the front axle</span></div>
   </div>
 </div>
 
 <h2 id="viewer">Explore the airflow in 3D</h2>
-<iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=glass#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
-<p>The moving lines follow the saved 100 mph velocity field. In <strong>Rear glass to wing</strong>, the lines start just above the back of the roof so you can see the air descend toward the wing. The close-ups also show flow through the ducts and beneath the splitter. The passenger side reflects the solved driver’s half. The buttons at the top switch between the wing as installed and the wing pitched 2° flatter, and the <strong>Car body</strong> slider sets how see-through the body is.</p>
+<iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
+<p>The moving lines follow the saved 100 mph velocity field. In <strong>Rear glass to wing</strong>, the lines start just above the back of the roof so you can see the air descend toward the wing. The close-ups also show flow through the ducts and beneath the splitter. The passenger side reflects the solved driver’s half. Choose the front splitter end plate and rear wing angle independently. <strong>Show combined run</strong> switches both parts and keeps your camera in place. Three pairings have solved airflow. The other three show the parts in position with a geometry-only label.</p>
+
+<h2 id="infinity-wing">Infinity Wing and 2° steeper rear wing</h2>
+<p>At 100 mph, the two changes together added an estimated <strong>13.3 lb of whole-car downforce</strong> and <strong>3.3 lb of drag</strong>. The front axle gained 21.0 lb of downforce and the rear lost 7.6 lb. These estimates mirror the solved half and average iterations 601–800. The force ranges overlap, and changing both parts together leaves each part’s contribution uncertain.</p>
+<div class="tbl"><table>
+  <thead><tr><th>100 mph</th><th>Original end plate<br>Installed rear wing</th><th>Infinity Wing<br>2° steeper rear wing</th></tr></thead>
+  <tbody>
+    <tr><td>Whole-car downforce</td><td>256.3 lb</td><td>269.6 lb</td></tr>
+    <tr><td>Whole-car drag</td><td>256.8 lb</td><td>260.0 lb</td></tr>
+    <tr><td>Outward flow at splitter height, per side</td><td>1,439 CFM</td><td>1,577 CFM</td></tr>
+    <tr><td>Rearward flow ahead of one front tire</td><td>2,188 CFM</td><td>2,400 CFM</td></tr>
+  </tbody>
+</table></div>
+<p>More air turned outward at splitter height, but more also passed the plane ahead of the front tire. The iteration-800 snapshot gives no clear evidence of better tire shielding. Some of that air can still turn before reaching the tread.</p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2&amp;case=cup2#endplate">Inspect the Infinity Wing at the front tire</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=cup2&amp;case=cup2#wing">Inspect the steeper rear wing</a></p>
 
 <h2 id="splitter-ride-height">Splitter and underbody</h2>
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
 
-<h2 id="numbers">Combined-model loads at 100 mph</h2>
+<h2 id="numbers">Installed baseline loads at 100 mph</h2>
 <p>Forces are per modeled side, averaged over eleven solver readings from iterations 700–800. Splitter load includes the plywood, ramp and end plate.</p>
 <div class="tbl"><table>
   <thead><tr><th>Surface</th><th>Downforce</th><th>Drag</th></tr></thead>
