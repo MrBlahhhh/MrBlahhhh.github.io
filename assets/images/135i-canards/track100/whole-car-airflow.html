@@ -1420,7 +1420,7 @@ const views={
   brakes:[[-.43,.23,-1.41],[.8,-.62,.12],1.55,4.62],
   ducts:[[.095,.049,.20],[-1,-.25,.35],.64,1.1]
 };
-const styles={body:[0x9ab7c8,.26],wheel:[0x475666,1],wheelR:[0x475666,1],
+const styles={body:[0x9ab7c8,.26],closure:[0x9ab7c8,.07],wheel:[0x475666,1],wheelR:[0x475666,1],
   splitter:[0x647f90,1],ramp:[0xf58375,1],endplate:[0xf0b568,1],blade:[0xc5a8f0,1],
   flare:[0x92a9b6,.4],duct:[0x69d7bc,.38],overlay:[0x84c6eb,.30],plug:[0xb59bdd,1],
   ductR:[0xf5b768,.32],rotorR:[0x8e9fad,.44],caliperR:[0x708597,.7],shieldR:[0x87a3ac,.24],uprightR:[0x7993a0,.14],
@@ -1631,7 +1631,10 @@ async function start(){
         const faintContext=view==='brakes' && !ductParts.has(obj.name) && !rearParts.has(obj.name) && obj.name!=='blade';
         const clearWall=(view==='arm' && obj.name==='duct')||(view==='rear' && obj.name==='ductR');
         const boardCutaway=view==='ramp' && obj.name==='splitter';
-        obj.material.opacity=obj.name==='body'?bodyOpacity:faintContext?Math.min(opacity,.10):clearWall?.12:boardCutaway?.28:opacity;
+        // The closure (floor, wheel-well seals, engine-bay partition) seals the shell in the solve. It follows
+        // the slider squared: faint at the default so its inner walls don't clutter the car, solid at 1.
+        obj.material.opacity=obj.name==='body'?bodyOpacity:obj.name==='closure'?bodyOpacity*bodyOpacity:
+          faintContext?Math.min(opacity,.10):clearWall?.12:boardCutaway?.28:opacity;
         obj.material.transparent=obj.material.opacity<1;
         obj.material.depthWrite=obj.material.opacity>=.8;
       }else if(obj.isLineSegments && obj.name==='body'){
