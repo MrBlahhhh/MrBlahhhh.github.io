@@ -97,18 +97,65 @@
 </table></div>
 <p class="note">Downforce on the modeled half ranged from 120 to 145 lb across the averaging window. The simulation uses steady flow at fixed ride height. The floor behind the splitter is simplified, and the wing mount details are estimated.</p>
 
-<h2 id="wing-angle">Rear wing pitched 2° flatter</h2>
-<p>Same model and speed, with the wing tilted 2° flatter about its mounts. Flatter cut the rear axle’s downforce by about a third for 3% less drag, so it goes the wrong way for this car.</p>
+<h2 id="wing-angle">Rear wing pitched flatter</h2>
+<p>Same model and speed, with the wing tilted 2° and then 4° flatter about its mounts. Flatter cut the rear axle’s downforce by a third or more for 3% less drag, so it goes the wrong way for this car.</p>
 <div class="tbl"><table>
-  <thead><tr><th>Modeled half</th><th>As installed</th><th>2° flatter</th></tr></thead>
+  <thead><tr><th>Modeled half</th><th>As installed</th><th>2° flatter</th><th>4° flatter</th></tr></thead>
   <tbody>
-    <tr><td>Rear axle downforce</td><td>34.4 lb (153 N)</td><td>23.3 lb (104 N)</td></tr>
-    <tr><td>Wing blade downforce</td><td>59.5 lb (265 N)</td><td>55.8 lb (248 N)</td></tr>
-    <tr><td>Total downforce</td><td>130.9 lb (583 N)</td><td>117.7 lb (523 N)</td></tr>
-    <tr><td>Total drag</td><td>128.4 lb (571 N)</td><td>124.9 lb (555 N)</td></tr>
+    <tr><td>Rear axle downforce</td><td>34.4 lb (153 N)</td><td>23.3 lb (104 N)</td><td>20.1 lb (89 N)</td></tr>
+    <tr><td>Wing blade downforce</td><td>59.5 lb (265 N)</td><td>55.8 lb (248 N)</td><td>53.8 lb (239 N)</td></tr>
+    <tr><td>Total downforce</td><td>130.9 lb (583 N)</td><td>117.7 lb (523 N)</td><td>115.4 lb (513 N)</td></tr>
+    <tr><td>Total drag</td><td>128.4 lb (571 N)</td><td>124.9 lb (555 N)</td><td>124.9 lb (555 N)</td></tr>
   </tbody>
 </table></div>
 <p class="note">The rear axle figure moves a lot between solver readings: 18 to 30 lb at 2° flatter and 25 to 44 lb as installed. Read it as a trend.</p>
+
+<h2 id="gurney">Gurney on the rear wing</h2>
+<p>A stick-on rubber gurney with a 14 mm lip along the wing’s trailing edge, on the wing at its installed pitch. It added about <strong>23 lb to the rear axle</strong> on the modeled half for 8 lb more drag, and took 9 lb off the front axle. That’s the rear load I was after, so the gurney is going on the car.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Modeled half</th><th>As installed</th><th>With gurney</th></tr></thead>
+  <tbody>
+    <tr><td>Rear axle downforce</td><td>34.4 lb (153 N)</td><td>57.2 lb (254 N)</td></tr>
+    <tr><td>Front axle downforce</td><td>96.5 lb (429 N)</td><td>87.2 lb (388 N)</td></tr>
+    <tr><td>Wing blade downforce</td><td>59.5 lb (265 N)</td><td>69.2 lb (308 N)</td></tr>
+    <tr><td>Wing blade drag</td><td>6.8 lb (30 N)</td><td>12.6 lb (56 N)</td></tr>
+    <tr><td>Total downforce</td><td>130.9 lb (583 N)</td><td>144.4 lb (642 N)</td></tr>
+    <tr><td>Total drag</td><td>128.4 lb (571 N)</td><td>136.7 lb (608 N)</td></tr>
+  </tbody>
+</table></div>
+<p class="note">The wing blade and drag figures are clear of each other between the two runs. The axle figures swing about 9 lb either way within a run. The model has the lip standing rigid; a rubber strip that lays back at speed will do less.</p>
+
+<h2 id="front-corner">Front corner changes that were tried</h2>
+<p>These runs model the front of the car only, at 100 mph, on a lighter mesh, so the corner can be rerun in about two hours. Loads are for one side. Running the identical case on two computers moved the splitter board’s load by 2 lb (8 N) and the bumper’s by 3 lb (15 N), so smaller changes than that don’t count.</p>
+
+<h3 id="cup-size">Infinity Wing size and lip gap</h3>
+<p>The Infinity Wing scaled up 1.35 times was run with its inner lip touching the splitter and with gaps of ½, 1 and 2 inches under it. The gap’s only steady effect was drag on the part itself. The board and bumper loads stayed inside the repeat-run difference. Lip touching is the one to print.</p>
+<div class="tbl"><table>
+  <thead><tr><th>One side, 100 mph</th><th>Touching</th><th>½ in gap</th><th>1 in gap</th><th>2 in gap</th></tr></thead>
+  <tbody>
+    <tr><td>Infinity Wing downforce</td><td>3.2 lb (14.2 N)</td><td>3.6 lb (16.1 N)</td><td>3.6 lb (16.1 N)</td><td>3.7 lb (16.6 N)</td></tr>
+    <tr><td>Infinity Wing drag</td><td>3.3 lb (14.5 N)</td><td>3.8 lb (17.0 N)</td><td>4.3 lb (19.1 N)</td><td>5.1 lb (22.8 N)</td></tr>
+  </tbody>
+</table></div>
+<p>Fairing the blunt forward end into a low nose, and closing the pocket under the outer half, each changed the part’s loads by under half a pound and nothing else measurably.</p>
+
+<h3 id="spats">A vane under the splitter ahead of the tire</h3>
+<p>A flat strake hung 75 mm under the board ahead of the tire dammed the air and cost the board about a quarter of its load. A curved vane 50 mm deep, shaped to steer the air outboard of the tire, cost much less. With the 1.35× Infinity Wing it halved the air arriving at the tire under the board, turned the tire’s drag into a small forward push, and raised bumper brake duct flow from 78 to 96 CFM.</p>
+<div class="tbl"><table>
+  <thead><tr><th>One side, 100 mph</th><th>No vane</th><th>50 mm curved vane</th></tr></thead>
+  <tbody>
+    <tr><td>Splitter board downforce</td><td>106.1 lb (472 N)</td><td>100.9 lb (449 N)</td></tr>
+    <tr><td>Tire drag</td><td>1.8 lb (8 N)</td><td>−2.2 lb (−10 N)</td></tr>
+    <tr><td>Fender flare drag</td><td>3.6 lb (16 N)</td><td>1.3 lb (6 N)</td></tr>
+    <tr><td>Vane’s own drag</td><td>—</td><td>3.6 lb (16 N)</td></tr>
+    <tr><td>Air under the board onto the tire</td><td>2,282 CFM</td><td>1,074 CFM</td></tr>
+    <tr><td>Bumper brake duct</td><td>78 CFM</td><td>96 CFM</td></tr>
+  </tbody>
+</table></div>
+<p>The corner ends up with about 3 lb less drag and 5 lb less splitter load per side. The car needs front grip more than it needs that drag back, so the vane stays off unless the brakes run hot.</p>
+
+<h3 id="second-canard">A second canard</h3>
+<p>The headlight leaves no room above the present canard, so the second one went below it, between the bumper duct and the fender flare. It made 1.5 lb (6.8 N) itself and took 0.9 lb (3.9 N) off the canard above. The pair gained 0.7 lb of downforce for 0.5 lb of drag per side, and the splitter and bumper loads didn’t move. Not worth a second part.</p>
 
 <h2 id="brake-flow">Air through the brake ducts</h2>
 <p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
