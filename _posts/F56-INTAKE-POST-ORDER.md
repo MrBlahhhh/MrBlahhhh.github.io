@@ -11,23 +11,26 @@ appending to the end.
    (cults3d.com/en/3d-model/tool/f56-mini-cold-air-intake-cone-filter-housing),
    printed to order through ryan3ddesigns@gmail.com (Matt's wife prints them; no
    printed price given, so the page asks for a quote).
-2. **What it is** (`#parts`): the printed parts (snorkel in two pieces that bolt together across the arm;
+2. **All six runs in 3D** (`#viewer`): the 3D flow viewer, iframe of `/f56-intake-3d/`, opens on the wider spout
+   at 355 CFM. Moved up from The flow to straight under the hero on 2026-12-06 (Matt: "move the CFD tool up to the
+   top").
+3. **What it is** (`#parts`): the printed parts (snorkel in two pieces that bolt together across the arm;
    airbox as drum, cap and MAF neck) and the mounts, two CAD renders
    side by side, then the top view, the wider housing and its inlet cutaway, then **The filter** (`#filter`): spec table
    for the KYOSTAR KD2045 the housing is sized to, linked to the Amazon listing
    Matt ordered (plain /dp/ address, no share tags). KD2045RD is the red one.
-3. **How it was modelled** (`#model`): one model, real flows, mesh and solver,
+4. **How it was modelled** (`#model`): one model, real flows, mesh and solver,
    the filter assumption.
-4. **The flow** (`#flow`): the 3D flow viewer (`#viewer`, iframe of `/f56-intake-3d/`, opens on the wider spout at
-   355 CFM), then top and side videos of the wider spout at 355 and 563 CFM, then the older runs in a disclosure.
-5. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
+5. **The flow** (`#flow`): top and side videos of the wider spout at 355 and 563 CFM, then the older runs in a
+   disclosure.
+6. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
    the housing section, the two housing slices, the snorkel slice and the MAF
    plane.
-6. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves, then **How the housing prints**
+7. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves, then **How the housing prints**
    (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
    2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
    snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
-7. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
+8. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
    coupler and filter vacuum (added 2026-11-17, Matt's request). Say it isn't built; no sales wording.
 
 ## Standing rules
