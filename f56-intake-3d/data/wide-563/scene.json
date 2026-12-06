@@ -1,0 +1,87 @@
+{
+ "title": "Wider spout at 563 CFM",
+ "note": "Estimated flow at 350 whp, not measured.",
+ "partsDir": "wide",
+ "lines": 1000,
+ "posScale": 0.0005,
+ "tScale": 5e-05,
+ "sScale": 0.5,
+ "arrow": 0.01,
+ "spacing": 0.006,
+ "target": [
+  0.1187,
+  -0.0814,
+  -0.3632
+ ],
+ "extent": 0.5390754345215479,
+ "view": [
+  -0.55,
+  0.75,
+  -0.65
+ ],
+ "labels": [
+  [
+   "Port 1",
+   [
+    0.0469,
+    -0.0217,
+    -0.548
+   ]
+  ],
+  [
+   "Port 2",
+   [
+    0.3187,
+    -0.0964,
+    -0.6322
+   ]
+  ],
+  [
+   "Filter",
+   [
+    -0.006,
+    -0.0754,
+    -0.172
+   ]
+  ],
+  [
+   "MAF",
+   [
+    0.1326,
+    -0.0095,
+    -0.111
+   ]
+  ],
+  [
+   "Flange joint",
+   [
+    0.0374,
+    0.0152,
+    -0.365
+   ]
+  ]
+ ],
+ "vmax": 90.0,
+ "stats": [
+  [
+   "Airflow",
+   "563 CFM"
+  ],
+  [
+   "Total loss",
+   "5,844 Pa"
+  ],
+  [
+   "Coupler vacuum",
+   "8,714 Pa (1.26 psi)"
+  ],
+  [
+   "Port 1 / port 2",
+   "67 / 33 %"
+  ],
+  [
+   "MAF uniformity",
+   "0.848"
+  ]
+ ]
+}

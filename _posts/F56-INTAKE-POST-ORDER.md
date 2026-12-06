@@ -6,14 +6,19 @@ appending to the end.
 
 1. **Hero**: what it is (printed snorkel and airbox, modelled port to coupler
    before printing), stats (355 CFM logged peak, coupler vacuum, loss change
-   against the first design, cells per run).
+   against the first design, cells per run), then the buy box (`#buy`, added
+   2026-12-06): files on Cults3D for $50
+   (cults3d.com/en/3d-model/tool/f56-mini-cold-air-intake-cone-filter-housing),
+   printed to order through ryan3ddesigns@gmail.com (Matt's wife prints them; no
+   printed price given, so the page asks for a quote).
 2. **What it is** (`#parts`): the three parts and the mounts, two CAD renders
    side by side, then the top view, the wider housing and its inlet cutaway, then **The filter** (`#filter`): spec table
    for the KYOSTAR KD2045 the housing is sized to, linked to the Amazon listing
    Matt ordered (plain /dp/ address, no share tags). KD2045RD is the red one.
 3. **How it was modelled** (`#model`): one model, real flows, mesh and solver,
    the filter assumption.
-4. **The flow** (`#flow`): top and side videos of the wider spout at 355 and 563 CFM, then the older runs in a disclosure.
+4. **The flow** (`#flow`): the 3D flow viewer (`#viewer`, iframe of `/f56-intake-3d/`, opens on the wider spout at
+   355 CFM), then top and side videos of the wider spout at 355 and 563 CFM, then the older runs in a disclosure.
 5. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
    the housing section, the two housing slices, the snorkel slice and the MAF
    plane.
@@ -40,6 +45,11 @@ appending to the end.
 - `flow-*.mp4` and their posters: arrows traced through the solved velocity
   field from both ports, every arrow moving at the local air speed (slowed
   down), parts drawn see-through. Poster = a frame from each video.
+- `/f56-intake-3d/` (3D flow viewer, 2026-12-06): built output, copied in from the intake project; don't edit it
+  here. Six runs: first design, earlier spout and wider spout, each at 355 and 563 CFM. Arrows are traced through
+  each run's solved velocity field from both ports, seeded in proportion to the inflow so the count per port follows
+  the solved split. The panel numbers are the same totals as the results table. Parts are the CFD walls split at the
+  flange joint, plus the filter's porous zone.
 - `stud-bosses.jpg`: section through each front boss over the snorkel-off bay
   scan of the studs and support.
 - `rear-bracket.jpg`: Fusion 360 capture of the rear bracket under the drum.

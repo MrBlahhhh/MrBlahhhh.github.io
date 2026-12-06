@@ -41,7 +41,15 @@
 .fi table.spec td{white-space:normal}
 .fi .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
 .fi details{margin:12px 0 20px}.fi summary{cursor:pointer;color:var(--accent-hi);margin-bottom:12px}
-@media (max-width:640px){.fi .shots,.fi .shots3{grid-template-columns:1fr}}
+.fi .viewer{position:relative;width:100%;height:min(78vh,720px);min-height:460px;border-radius:14px;overflow:hidden;background:#06090d;border:1px solid var(--line2);margin:8px 0 8px}
+.fi .viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fi .buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.fi .buy > div{background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--accent);border-radius:14px;padding:16px 18px 18px;display:grid;gap:10px;align-content:start}
+.fi .buy h2{font-size:24px;margin:0;line-height:1.1}
+.fi .buy p{margin:0;color:var(--mute);font-size:15px}
+.fi .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fi a.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;font-weight:700;font-size:18px;letter-spacing:.03em;text-decoration:none;line-height:1.1;text-align:center;background:var(--accent);color:#1a0f07;border:1px solid var(--accent)}
+@media (max-width:640px){.fi .shots,.fi .shots3,.fi .buy{grid-template-columns:1fr}.fi a.btn{flex:1 1 100%}}
 </style>
 
 <div class="fi">
@@ -55,6 +63,18 @@
     <div class="stat"><b>0.55</b><span>psi at the coupler, 355 CFM</span></div>
     <div class="stat"><b>&minus;19%</b><span>total loss vs first design, 355 CFM</span></div>
     <div class="stat"><b>2.2 M</b><span>cells per run</span></div>
+  </div>
+  <div class="buy" id="buy">
+    <div>
+      <h2>Print it yourself</h2>
+      <p>The files are on Cults3D for <b>$50</b>.</p>
+      <div class="btns"><a class="btn" href="https://cults3d.com/en/3d-model/tool/f56-mini-cold-air-intake-cone-filter-housing">Buy the files on Cults3D</a></div>
+    </div>
+    <div>
+      <h2>Get one printed</h2>
+      <p>No printer? My wife prints them to order. Email <a href="mailto:ryan3ddesigns@gmail.com?subject=F56%20intake%20print">ryan3ddesigns@gmail.com</a> with the colour you want and your zip code, and you'll get a price back with shipping.</p>
+      <div class="btns"><a class="btn" href="mailto:ryan3ddesigns@gmail.com?subject=F56%20intake%20print">Email to order</a></div>
+    </div>
   </div>
 </div>
 
@@ -107,6 +127,9 @@
 
 <h2 id="flow">The flow</h2>
 <p class="lead">Arrows ride the air from both ports, through the trunk and the joint, round the drum, through the filter and out the neck, coloured by speed. They are slowed down so you can follow them.</p>
+<h3 id="viewer">All six runs in 3D</h3>
+<div class="viewer"><iframe src="/f56-intake-3d/#wide-355" title="F56 intake airflow in 3D" loading="lazy" allowfullscreen></iframe></div>
+<p class="note">Drag to orbit, scroll or pinch to zoom. Pick the design and the airflow in the panel: the first design, the earlier spout and the wider spout, each at 355 and 563 CFM. Each run's loss, coupler vacuum, port split and MAF uniformity come up with it. <a href="/f56-intake-3d/">Open the 3D view full screen</a>.</p>
 <h3>355 CFM at my logged peak</h3>
 <div class="shots">
 <figure><video src="/assets/images/f56-intake/flow-wide-355-top.mp4" poster="/assets/images/f56-intake/flow-wide-355-top.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Wider spout at 355 CFM, viewed from above."><a href="/assets/images/f56-intake/flow-wide-355-top.mp4">Watch the 355 CFM top view.</a></video><figcaption>Wider spout at 355 CFM, viewed from above.</figcaption></figure>

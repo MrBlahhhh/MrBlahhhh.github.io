@@ -1,0 +1,87 @@
+{
+ "title": "First design at 355 CFM",
+ "note": "My logged peak flow. Smaller ports, flat cap 9 mm off the filter.",
+ "partsDir": "first",
+ "lines": 1000,
+ "posScale": 0.0005,
+ "tScale": 5e-05,
+ "sScale": 0.5,
+ "arrow": 0.01,
+ "spacing": 0.006,
+ "target": [
+  0.1232,
+  -0.0864,
+  -0.3575
+ ],
+ "extent": 0.5349116547051191,
+ "view": [
+  -0.55,
+  0.75,
+  -0.65
+ ],
+ "labels": [
+  [
+   "Port 1",
+   [
+    0.0469,
+    -0.0216,
+    -0.548
+   ]
+  ],
+  [
+   "Port 2",
+   [
+    0.3187,
+    -0.0964,
+    -0.6323
+   ]
+  ],
+  [
+   "Filter",
+   [
+    -0.0214,
+    -0.0801,
+    -0.1773
+   ]
+  ],
+  [
+   "MAF",
+   [
+    0.1326,
+    -0.0095,
+    -0.111
+   ]
+  ],
+  [
+   "Flange joint",
+   [
+    0.036,
+    0.017,
+    -0.365
+   ]
+  ]
+ ],
+ "vmax": 60.0,
+ "stats": [
+  [
+   "Airflow",
+   "355 CFM"
+  ],
+  [
+   "Total loss",
+   "3,274 Pa"
+  ],
+  [
+   "Coupler vacuum",
+   "4,416 Pa (0.64 psi)"
+  ],
+  [
+   "Port 1 / port 2",
+   "65 / 35 %"
+  ],
+  [
+   "MAF uniformity",
+   "0.831"
+  ]
+ ]
+}

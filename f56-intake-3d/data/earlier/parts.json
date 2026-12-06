@@ -1,0 +1,35 @@
+{
+ "parts": [
+  {
+   "name": "Snorkel",
+   "color": "#cfe3f5",
+   "opacity": 0.16,
+   "wall": true,
+   "vOff": 0,
+   "nV": 15298,
+   "iOff": 91788,
+   "nI": 90000
+  },
+  {
+   "name": "Airbox and MAF neck",
+   "color": "#cfe3f5",
+   "opacity": 0.16,
+   "wall": true,
+   "vOff": 451788,
+   "nV": 22705,
+   "iOff": 588018,
+   "nI": 135000
+  },
+  {
+   "name": "Filter (porous zone)",
+   "color": "#d08a3c",
+   "opacity": 0.32,
+   "wall": false,
+   "vOff": 1128018,
+   "nV": 768,
+   "iOff": 1132626,
+   "nI": 4608
+  }
+ ],
+ "posScale": 0.0005
+}
