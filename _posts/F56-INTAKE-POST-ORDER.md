@@ -11,7 +11,8 @@ appending to the end.
    (cults3d.com/en/3d-model/tool/f56-mini-cold-air-intake-cone-filter-housing),
    printed to order through ryan3ddesigns@gmail.com (Matt's wife prints them; no
    printed price given, so the page asks for a quote).
-2. **What it is** (`#parts`): the three parts and the mounts, two CAD renders
+2. **What it is** (`#parts`): the printed parts (snorkel in two pieces that bolt together across the arm;
+   airbox as drum, cap and MAF neck) and the mounts, two CAD renders
    side by side, then the top view, the wider housing and its inlet cutaway, then **The filter** (`#filter`): spec table
    for the KYOSTAR KD2045 the housing is sized to, linked to the Amazon listing
    Matt ordered (plain /dp/ address, no share tags). KD2045RD is the red one.
@@ -22,7 +23,10 @@ appending to the end.
 5. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
    the housing section, the two housing slices, the snorkel slice and the MAF
    plane.
-6. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves.
+6. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves, then **How the housing prints**
+   (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
+   2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
+   snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
 7. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
    coupler and filter vacuum (added 2026-11-17, Matt's request). Say it isn't built; no sales wording.
 
@@ -53,3 +57,5 @@ appending to the end.
 - `stud-bosses.jpg`: section through each front boss over the snorkel-off bay
   scan of the studs and support.
 - `rear-bracket.jpg`: Fusion 360 capture of the rear bracket under the drum.
+- `print-h2s-*.jpg`: renders of the current drum, neck and cap print files exactly as saved for the H2S, on a
+  340 × 320 mm plate with a 20 mm grid, same camera for all three so the sizes compare.
