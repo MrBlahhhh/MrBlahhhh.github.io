@@ -12,6 +12,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .cases[hidden]{display:none}.cases,.tools{display:flex;gap:5px 9px;align-items:center;flex-wrap:wrap}.stage{height:clamp(310px,62vh,840px);overflow:hidden;position:relative;background:radial-gradient(ellipse at 47% 36%,#25394a,#101d2a 82%);border-block:1px solid #385366}
 canvas{display:block;height:100%;width:100%;touch-action:none}.legend,.badge{pointer-events:none;position:absolute;z-index:1;background:#101d2ae6;border:1px solid #385366;border-radius:5px;padding:6px 9px;font-size:12px}.badge{top:9px;left:12px}.legend{bottom:10px;left:12px;width:183px}.bar{height:5px;background:linear-gradient(90deg,#4861b7,#3bc5e5,#54cd81,#f6db54,#fa577e);margin:4px 0}.ticks{display:flex;justify-content:space-between}
 .controls{border-bottom:1px solid #2d4352;justify-content:flex-start}label{display:inline-flex;align-items:center;gap:5px}
+.follow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;border:0;margin:0;padding:0;min-width:0}
+.follow legend{float:left;padding:0;margin-right:3px}
+.follow label{gap:4px;background:#192e3e;border:1px solid #476074;border-radius:13px;padding:2px 9px 2px 6px;font-size:12.5px;cursor:pointer}
+.follow label:has(input:checked){background:#20434b;border-color:#7bd4ba;color:#e2fbf4}
+.follow label:has(input:disabled){opacity:.38;cursor:default}
+.follow input{margin:0;accent-color:#7bd4ba}.follow button{font-size:12.5px;padding:2px 10px;border-radius:13px}
 .marker{position:absolute;z-index:1;font:11px system-ui,sans-serif;padding:2px 5px;background:#101d2ae0}.marker:before{content:"";position:absolute;height:1px;width:11px;background:currentColor;top:50%}
 #armTag,#bumperTag{color:#b9f7e7;transform:translate(9px,-105%)}#armTag:before,#bumperTag:before{right:100%}#bumperTag{transform:translate(calc(-100% - 9px),3px)}#bumperTag:before{right:auto;left:100%}
 #rearTag{color:#ffd69f;transform:translate(10px,-100%)}#rearTag:before{right:100%}
@@ -45,9 +51,9 @@ header:has(.run-browser) h1{margin-bottom:12px}.cases:has(.run-browser){display:
 <header><h1>135i whole-car airflow at 100 mph</h1><div class="cases" role="group" aria-label="Case configuration"><script type="application/json" id="solvedRuns">{"track100": {"label": "Installed baseline", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "track100"}, "finding": "At iteration 800, 2,188 CFM crossed the plane ahead of one front tire. Some air can turn before reaching the tread.", "studies": ["Splitter and wing angles", "Gurney and roof fins"], "loads": {"drag": 571.11, "downforce": 582.45}}, "flat2": {"label": "Original plate \u00b7 V2 \u00b7 2\u00b0 flatter", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "flat2"}, "studies": ["Splitter and wing angles"], "loads": {"drag": 555.38, "downforce": 523.43}}, "cup2": {"label": "Infinity Wing v1 \u00b7 V2 \u00b7 2\u00b0 steeper", "parts": {"hood": "original", "front": "cup", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Both changes together added 13.3 lb downforce and 3.3 lb drag across the mirrored car (iterations 601\u2013800). At iteration 800, 2,400 CFM passed the plane ahead of one front tire, up 212 CFM. Tire shielding did not improve on this measure.", "studies": ["Splitter and wing angles"], "loads": {"drag": 575.24, "downforce": 596.95}}, "centerVent": {"label": "Center hood vent \u00b7 corrected bay", "parts": {"hood": "center", "front": "cup135-touch", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Center vent only, corrected wheelhouse clearance, rear wing without Gurney. Driver-side means over iterations 700\u2013800: radiator 1,202 CFM, oil cooler 310 CFM, center vent 631 CFM out and transmission tunnel 918 CFM out.", "studies": ["Hood vent placement"], "cooling": {"radiator": 1202, "oil": 310, "center": 631, "side": null, "tunnel": 918, "fan": 1516}, "loads": {"drag": 589.93, "downforce": 618.79}}, "gurney": {"label": "Gurney on the rear wing", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurney", "pitch": "track100"}, "finding": "14 mm gurney on the wing at its installed angle. Driver-side means over iterations 700\u2013800 against the same car without it: rear axle 34.4 to 57.2 lb, front axle 96.5 to 87.2 lb, drag 128.4 to 136.7 lb.", "studies": ["Gurney and roof fins"], "loads": {"drag": 607.99, "downforce": 642.32}}, "gurneyFins": {"label": "Gurney \u00b7 wedge roof fins", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurneyFins", "pitch": "track100"}, "finding": "Four wedge fins per side on the roof\u2019s rear edge, with the gurney. Driver-side means over iterations 700\u2013800 against the gurney alone: wing blade 69.2 to 69.6 lb, rear axle 57.2 to 52.3 lb, drag 136.7 to 137.2 lb. All inside the run-to-run range.", "studies": ["Gurney and roof fins"], "loads": {"drag": 610.43, "downforce": 632.25}}, "gurneyDarts": {"label": "Gurney \u00b7 dart roof fins", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurneyDarts", "pitch": "track100"}, "finding": "Six dart fins per side on the roof\u2019s rear edge, with the gurney. Driver-side means over iterations 700\u2013800 against the gurney alone: wing blade 69.2 to 70.9 lb, rear axle 57.2 to 61.0 lb, drag 136.7 to 137.6 lb. All inside the run-to-run range.", "studies": ["Gurney and roof fins"], "loads": {"drag": 611.88, "downforce": 642.16}}, "side300": {"label": "Side vents \u00b7 300 mm aft", "parts": {"hood": "side300", "front": "cup135-touch", "canard": "high", "rear": "nrgGurney", "pitch": "cup2"}, "finding": "Driver-side averages over iterations 700\u2013800 with the fan off. Side vent 950 CFM out, center vent 403 CFM out, tunnel 734 CFM out. Radiator 1,527 CFM and oil cooler 380 CFM. The three exits total 176 CFM more than the fan outlet. The center-only run also used a different rear-wing setup.", "studies": ["Hood vent placement"], "cooling": {"radiator": 1527, "oil": 380, "center": 403, "side": 950, "tunnel": 734, "fan": 1911}, "loads": {"drag": 663.63, "downforce": 755.92}}}</script><details class="run-picker" open><summary>Choose simulation <span id="pickedRun"></span></summary><div class="run-browser"><div class="study-list"><table aria-label="Simulation groups"><thead><tr><th><select id="groupBy" aria-label="Group simulations by"><option value="study">Study</option><option value="front">Splitter tip</option><option value="canard">Canard</option><option value="rear">Rear wing</option><option value="pitch">Rear pitch</option><option value="hood">Hood and bay</option></select></th><th>Runs</th></tr></thead><tbody id="studyRows"></tbody></table></div><div class="setup-list"><table aria-label="Solved simulation combinations"><caption>Means for the simulated driver’s half</caption><thead><tr><th id="setupHead">Solved setup</th><th id="measureOne"></th><th id="measureTwo"></th></tr></thead><tbody id="setupRows"></tbody></table></div></div></details><details class="preview"><summary>Build a hardware preview</summary><div class="parts-menus"><label>Splitter tip <select id="frontPart"><option value="original">Original end plate</option><option value="cup">Infinity Wing v1</option><option value="none">No splitter end plate</option><option value="cup117">Infinity Wing 1.17×</option><option value="cup135">Infinity Wing 1.35× · standard gap</option><option value="cup135-touch">Infinity Wing 1.35× · lip touching board</option><option value="cup135-1in">Infinity Wing 1.35× · 1 in gap</option><option value="cup135-2in">Infinity Wing 1.35× · 2 in gap</option><option value="cup135-1in-guide">Infinity Wing 1.35× · 1 in gap, taller rear guide</option><option value="cup135-half">Infinity Wing 135 half</option><option value="cup135-touch-closed">Infinity Wing 135 touch closed</option><option value="cup135-touch-heel">Infinity Wing 135 touch heel</option><option value="gurney">Cup · 5 mm Gurney</option><option value="turned">Cup · turned 10°</option><option value="raised">Cup · raised lip</option><option value="guide">Cup · taller guide</option><option value="spat">Infinity Wing v1 · 35 mm tire spat</option><option value="spat-deep">Infinity Wing v1 · 75 mm angled spat</option><option value="spat-wall">Infinity Wing v1 · 75 mm straight spat</option></select></label><label>Canard <select id="canardPart"><option value="high">V2 · high downforce / high drag</option><option value="low">V3 · low drag</option><option value="none">No canard</option><option value="first">V1 · original pair</option><option value="stub">V2 with upper stub</option><option value="v5">V5 · shortened top blade</option><option value="v5pair">V5 and low blade</option><option value="main">Revised main blade</option><option value="pair">Revised main and lower blades</option></select></label><label>Rear wing <select id="rearPart"><option value="nrg">NRG · original endplates</option><option value="square">NRG · 205 mm square endplates</option><option value="nrgGurney">NRG · 14 mm gurney</option><option value="nrgGurneyFins">NRG · gurney · wedge roof fins</option><option value="nrgGurneyDarts">NRG · gurney · dart roof fins</option><option value="none">No rear wing</option></select></label><label>Rear pitch <select id="rearPitch"><option value="track100">Installed angle</option><option value="cup2">2° steeper</option><option value="flat2">2° flatter</option><option value="flat4">4° flatter</option></select></label><label>Hood and bay <select id="hoodPart"><option value="original">Earlier hood and bay</option><option value="center">Installed center vent · corrected bay</option><option value="side300">Center + side vents · 300 mm aft</option></select></label></div></details></div></header>
 <div class="stage" id="stage"><span class="marker" id="intakeTag" hidden>Air in</span><span class="marker" id="dischargeTag" hidden>Toward brake</span><button class="marker" id="armTag" hidden>Control arm</button><button class="marker" id="bumperTag" hidden>Bumper duct</button><button class="marker" id="rearTag" hidden title="Follow the rear brake duct">Rear duct</button><button class="marker" id="bladeTag" hidden title="Follow air at the blade">Canard</button><button class="marker" id="plateTag" hidden title="Follow air at the splitter end plate">End plate</button><div id="pressureLegend" hidden>Hood pressure (Pa)<div class="bar"></div><div class="ticks"><span>−1,200</span><span>0</span><span>+1,200</span></div></div><div class="badge" id="status" role="status">Loading airflow…</div><div class="legend">Air speed (mph)<div class="bar"></div><div class="ticks"><span>0</span><span>55</span><span>110</span><span>165</span><span>220</span></div></div></div>
 <div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="ramp">Under the splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="sideVent">Outer hood vent area</option><option value="hood">Center hood vent area</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct intake</option><option value="brakes">All brake ducts</option><option value="rear">Rear brake duct</option><option value="ducts">Front ducts · cutaway</option></select></label>
-<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="underfloor">Full splitter width</option><option value="ramp">Splitter ramp</option><option value="sideVent">Outer hood vent</option><option value="hood">Center hood vent</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option><option value="rear">Rear brake duct</option><option value="brakes">All brake ducts</option></select></label>
 <label>Density <select id="density"><option value=".08">Light</option><option value=".35">Medium</option><option value="1" selected>Dense</option></select></label>
-<button id="play">Pause flow</button><label><input type="checkbox" id="mirror" checked> Mirror solved half</label><label><input type="checkbox" id="arrows" checked> Arrows</label><label>Car body <input type="range" id="bodyOpacity" min="0" max="1" step="0.02" value="0.26" aria-label="Car body opacity, 0 is invisible, 1 is solid"></label><label id="pressureControl" hidden><input type="checkbox" id="hoodPressure"> Hood surface pressure</label><button id="reset">Reset camera</button></div>
+<button id="play">Pause flow</button><label><input type="checkbox" id="mirror" checked> Mirror solved half</label><label><input type="checkbox" id="arrows" checked> Arrows</label><label>Car body <input type="range" id="bodyOpacity" min="0" max="1" step="0.02" value="0.26" aria-label="Car body opacity, 0 is invisible, 1 is solid"></label><label id="pressureControl" hidden><input type="checkbox" id="hoodPressure"> Hood surface pressure</label><button id="reset">Reset camera</button>
+<fieldset class="follow" id="follow"><legend>Follow</legend><label><input type="checkbox" value="profile"><span>Full inlet profile</span></label><label><input type="checkbox" value="blade"><span>Canard</span></label><label><input type="checkbox" value="wake"><span>Canard to rear bumper</span></label><label><input type="checkbox" value="endplate"><span>Splitter end plate</span></label><label><input type="checkbox" value="ramp"><span>Splitter ramp</span></label><label><input type="checkbox" value="underfloor"><span>Full splitter width</span></label><label><input type="checkbox" value="sideVent"><span>Outer hood vent</span></label><label><input type="checkbox" value="hood"><span>Center hood vent</span></label><label><input type="checkbox" value="wing"><span>Rear wing</span></label><label><input type="checkbox" value="glass"><span>Rear glass to wing</span></label><label><input type="checkbox" value="arm"><span>Control-arm duct</span></label><label><input type="checkbox" value="bumper"><span>Bumper duct</span></label><label><input type="checkbox" value="rear"><span>Rear brake duct</span></label><button type="button" id="followAll">All</button><button type="button" id="followNone">None</button></fieldset></div>
 <p id="caseFinding" class="hint" aria-live="polite" hidden></p>
 <div id="caseCooling" hidden class="cooling"><table><caption>Cooling flow · driver’s half · mean CFM, iterations 700–800</caption><thead><tr><th>Radiator</th><th>Oil cooler</th><th>Fan outlet</th><th>Center vent</th><th>Side vent</th><th>Tunnel</th></tr></thead><tbody><tr><td id="cfm-radiator"></td><td id="cfm-oil"></td><td id="cfm-fan"></td><td id="cfm-center"></td><td id="cfm-side"></td><td id="cfm-tunnel"></td></tr></tbody></table></div>
 <p id="ductReadout" class="hint" aria-live="polite" hidden></p>
@@ -1506,7 +1512,7 @@ class DirectionArrows{
     for(let k=0;k<this.rows.length;k++){
       const {xyz,ts,mph,family,phase,window,reachesWake}=this.rows[k];
       if(!enabled(family) || ((k*.61803399)%1)>Math.sqrt(fraction))continue;
-      if((throughDuct && !window) || (wake && !reachesWake))continue;
+      if((throughDuct && !window) || (wake(family) && !reachesWake))continue;
       const t0=throughDuct?window[0]:ts[0],duration=(throughDuct?window[1]:ts[ts.length-1])-t0;
       const age=t0+(time/.005+phase*duration)%duration;
       let a=0,b=ts.length-1;
@@ -1584,15 +1590,17 @@ class WholeStrands {
       intakeIndex:intake.length?new THREE.Uint32BufferAttribute(intake,1):null,
       wakeIndex:wake.length?new THREE.Uint32BufferAttribute(wake,1):null,wakeEnds});
   }
+  // wake(family) is true where only the canard paths that reach the rear bumper should show.
   setView(enabled,reflected,fraction,throughDuct,wake){
     this.material.uniforms.opacity.value=enabled('profile')?.40:.85;
-    this.shown=0;
+    this.shown=this.wakeShown=0;
     for(const {line,mirror,ends,family,fullIndex,intakeIndex,intakeEnds,wakeIndex,wakeEnds} of this.layers){
       line.visible=enabled(family);mirror.visible=line.visible && reflected;
       if(!line.visible)continue;
-      const index=throughDuct?intakeIndex:wake?wakeIndex:fullIndex,range=throughDuct?intakeEnds:wake?wakeEnds:ends;
+      const w=!throughDuct && wake(family);
+      const index=throughDuct?intakeIndex:w?wakeIndex:fullIndex,range=throughDuct?intakeEnds:w?wakeEnds:ends;
       const n=Math.ceil(range.length*fraction);
-      this.shown+=n;
+      this.shown+=n;if(w)this.wakeShown+=n;
       if(line.geometry.index!==index)line.geometry.setIndex(index);
       line.geometry.setDrawRange(0,range[n-1]||0);
     }
@@ -1625,16 +1633,42 @@ async function start(){
   let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function hasUnderfloor(){return meta?.chunks.some(chunk=>chunk.family==='underfloor')}
   function intakeView(){return ['arm','rear','brakes'].includes($('view').value)}
+  // Air paths to follow: any mix of the tick-boxes, or all of them. Until the reader picks paths themselves
+  // (custom), each camera view brings its own paths, as the single menu used to; after that a view only adds
+  // its paths to the picks. The duct close-ups always show their own duct.
+  let followAll=true,follow=new Set(),custom=false;
+  const followBoxes=[...document.querySelectorAll('#follow input')];
+  const followBox=name=>followBoxes.find(b=>b.value===name);
+  function showFollow(){for(const b of followBoxes)b.checked=followAll?b.value!=='wake' && !b.disabled:follow.has(b.value)}
+  function setFollow(names){followAll=names==='all';follow=new Set(followAll?[]:names);showFollow()}
+  function viewFollow(v){
+    if(['hood','sideVent'].includes(v))return meta?.chunks.some(chunk=>chunk.family===v)?[v]:['profile'];
+    if(v==='side')return meta?.blade?['wake']:'all';
+    if(['endplate','wing','glass'].includes(v))return [v];
+    if(v==='ramp')return hasUnderfloor()?['underfloor']:meta?.ramp?['ramp']:'all';
+    if(v==='blade')return meta?.blade?['blade']:'all';
+    if(v==='ducts')return ['arm','bumper'];
+    return 'all';
+  }
+  function followView(v){
+    if(['arm','rear','brakes'].includes(v))return;
+    const own=viewFollow(v);
+    if(!custom)setFollow(own);
+    else if(own!=='all' && !followAll){for(const name of own)follow.add(name);showFollow()}
+  }
+  // Canard paths cut down to those that reach the rear bumper, unless the whole canard group is picked too.
+  function wakeOnly(family){return family==='blade' && !followAll && follow.has('wake') && !follow.has('blade')}
   function enabled(family){
-    const region=$('region').value;
     const view=$('view').value;
     if(view==='arm' || view==='rear')return family===view;
-    if(view==='brakes' || region==='brakes')return family in ductNames;
-    if(region==='underfloor')return family==='underfloor'||family==='ramp';
-    if(region==='wake')return family==='blade';
-    if(region!=='all')return region===family;
-    if($('view').value==='ducts')return family==='arm'||family==='bumper';
-    return true;
+    if(view==='brakes')return family in ductNames;
+    if(followAll)return true;
+    return follow.has(family) || (family==='blade' && follow.has('wake')) || (family==='ramp' && follow.has('underfloor'));
+  }
+  function followURL(){
+    const url=new URL(location.href);
+    if(followAll)url.searchParams.delete('follow');else url.searchParams.set('follow',[...follow].join(',')||'none');
+    history.replaceState(null,'',url);
   }
   function localView(){return ['blade','endplate','ducts','arm','rear'].includes($('view').value)}
   function mirror(){return $('mirror').checked && !localView()}
@@ -1642,13 +1676,13 @@ async function start(){
     $('mirror').disabled=localView();
     const view=$('view').value;
     $('ductReadout').hidden=!intakeView() || !meta;
-    $('region').disabled=intakeView() || !meta;
+    $('follow').disabled=intakeView() || !meta;
     if(meta && intakeView()){
       const families=view==='brakes'?Object.keys(ductNames):[view];
       const readings=families.map(f=>ductNames[f]+' '+meta.sections[f].join(' → ')+' CFM');
       $('ductReadout').textContent=readings.join('  ·  ')+'  ·  internal sections in flow order, iteration '+meta.step;
     }
-    strands?.setView(enabled,mirror(),Number($('density').value),intakeView(),$('region').value==='wake');
+    strands?.setView(enabled,mirror(),Number($('density').value),intakeView(),wakeOnly);
     $('pressureLegend').hidden=$('pressureControl').hidden || !$('hoodPressure').checked;
     if(!shell)return;
     // The car body's see-through level comes from the slider, which starts at the old fixed .26.
@@ -1699,14 +1733,17 @@ async function start(){
   }
   for(const [id,,view] of labels)$(id).onclick=()=>{
     $('view').value=view;changeView();
-    if(id==='bumperTag'){$('region').value='bumper';updateParts();capture();draw()}
+    if(id==='bumperTag'){
+      if(custom && !followAll){follow.add('bumper');showFollow()}else if(!custom)setFollow(['bumper']);
+      updateParts();capture();draw();
+    }
   };
   function draw(){
     locateParts();
     if(strands)strands.material.uniforms.now.value=clock/.005;
     if(arrows){
       arrows.obj.visible=$('arrows').checked;
-      if(arrows.obj.visible)arrows.advance(clock,enabled,mirror(),Number($('density').value),intakeView(),$('region').value==='wake');
+      if(arrows.obj.visible)arrows.advance(clock,enabled,mirror(),Number($('density').value),intakeView(),wakeOnly);
     }
     renderer.render(scene,camera);
     if(projection?.ready)projection.paint(clock);
@@ -1717,12 +1754,13 @@ async function start(){
     projection.ready=false;
     timer=setTimeout(()=>{
       if(!projection?.count)return;
-      const directOnly=intakeView() || $('region').value==='wake';
+      // The dense layer can't cut the canard down to its wake paths, so those come from the drawn lines alone.
+      const directOnly=intakeView() || (!followAll && follow.size>0 && [...follow].every(name=>name==='wake'));
       if(!directOnly){
         projection.composite.uniforms.opacity.value=enabled('profile')?.15:.28;
-        projection.capture(camera,Number($('density').value),enabled,mirror());
+        projection.capture(camera,Number($('density').value),family=>enabled(family) && !wakeOnly(family),mirror());
       }
-      const count=(directOnly?strands.shown:projection.visibleTracks).toLocaleString('en-US');
+      const count=(directOnly?strands.shown:projection.visibleTracks+strands.wakeShown).toLocaleString('en-US');
       $('count').textContent=count+' solved paths'+(mirror()?' + reflection':'')+(projection.complete?'':' · loading…');
       draw();
     },100);
@@ -1748,10 +1786,8 @@ async function start(){
     controls.update();updateParts();capture();draw();
   }
   function changeView(){
-    const v=$('view').value;
-    $('region').value=['hood','sideVent'].includes(v)?(meta?.chunks.some(chunk=>chunk.family===v)?v:'profile'):
-      v==='side' && meta?.blade?'wake':['arm','rear','brakes','endplate','wing','glass'].includes(v)?v:
-      v==='ramp'&&hasUnderfloor()?'underfloor':(v==='blade'&&meta?.blade)||(v==='ramp'&&meta?.ramp)?v:'all';
+    followView($('view').value);
+    if(custom)followURL();
     cameraToView();
   }
   function loop(now){
@@ -1835,15 +1871,14 @@ async function start(){
     for(const box of document.querySelectorAll('.readout,.legend'))box.style.display=id?'':'none';
     for(const name of ['density','arrows','play'])$(name).disabled=!id;
     $('pressureControl').hidden=$('pressureLegend').hidden=true;
-    for(const name of ['hood','sideVent'])$('region').querySelector('[value="'+name+'"]').disabled=true;
+    for(const name of ['hood','sideVent'])followBox(name).disabled=true;
     $('caseFinding').hidden=true;
     $('ductReadout').hidden=true;
     const cup=matrix && !['original','none'].includes(parts.front);
     $('plateTag').textContent=cup?'Infinity Wing':'End plate';
     if(matrix){
-      for(const menu of ['view','region']){
-        $(menu).querySelector('[value="endplate"]').textContent=cup?'Infinity Wing':'Splitter end plate';
-      }
+      $('view').querySelector('[value="endplate"]').textContent=cup?'Infinity Wing':'Splitter end plate';
+      followBox('endplate').nextElementSibling.textContent=cup?'Infinity Wing':'Splitter end plate';
     }
     draw();
     if(!id){
@@ -1867,35 +1902,23 @@ async function start(){
       $('caseFinding').textContent=runs[id].finding;
     }
     $('status').textContent=(stats.mph??165)+' mph · '+stats.setup+' · iteration '+stats.step;
-    for(const name of ['blade','wake','ramp']){
-      const show=name==='ramp'?stats.ramp:stats.blade;
-      $('region').querySelector('[value="'+name+'"]').disabled=!show;
-      if(!show && $('region').value===name)$('region').value='profile';
-    }
-    const view=$('view').value;
+    for(const name of ['blade','wake','ramp'])followBox(name).disabled=!(name==='ramp'?stats.ramp:stats.blade);
     $('pressureControl').hidden=!geometry.some(p=>p.name==='hoodPressure');
     // The same camera position is meaningful on a car without that aperture.
-    for(const name of ['hood','sideVent']){
-      const present=stats.chunks.some(chunk=>chunk.family===name);
-      $('region').querySelector('[value="'+name+'"]').disabled=!present;
-      if(view===name)$('region').value=present?name:'profile';
-      else if(!present && $('region').value===name)$('region').value='profile';
-    }
-    const hasWing=stats.wingDownforce!=null;
-    for(const id of ['view','region'])$(id).querySelector('[value="wing"]').disabled=!hasWing;
-    if(!hasWing && view==='wing'){$('view').value='roof';changeView()}
-    if(!hasWing && $('region').value==='wing')$('region').value='all';
-    const hasGlass=stats.chunks.some(chunk=>chunk.family==='glass');
-    for(const id of ['view','region'])$(id).querySelector('[value="glass"]').disabled=!hasGlass;
-    if(!hasGlass && view==='glass'){$('view').value='roof';changeView()}
-    if(!hasGlass && $('region').value==='glass')$('region').value='all';
-    if(view==='blade' && stats.blade)$('region').value='blade';
-    if(view==='ramp' && stats.ramp)$('region').value='ramp';
+    for(const name of ['hood','sideVent'])followBox(name).disabled=!stats.chunks.some(chunk=>chunk.family===name);
+    const hasWing=stats.wingDownforce!=null,hasGlass=stats.chunks.some(chunk=>chunk.family==='glass');
+    $('view').querySelector('[value="wing"]').disabled=followBox('wing').disabled=!hasWing;
+    $('view').querySelector('[value="glass"]').disabled=followBox('glass').disabled=!hasGlass;
+    const lostView=(!hasWing && $('view').value==='wing') || (!hasGlass && $('view').value==='glass');
+    if(lostView)$('view').value='roof';
     const windows=Object.fromEntries(Object.entries(ducts.windows).map(([f,value])=>[f,Uint8Array.from(atob(value),c=>c.charCodeAt(0))]));
     meta={...stats,sections:ducts.sections};strands=new WholeStrands();scene.add(strands.group);
-    $('region').querySelector('[value="underfloor"]').disabled=!hasUnderfloor();
-    if(view==='ramp' && hasUnderfloor())$('region').value='underfloor';
-    if($('region').value==='underfloor' && !hasUnderfloor())$('region').value='profile';
+    followBox('underfloor').disabled=!hasUnderfloor();
+    // With this run's paths known, a view's own paths are settled; picks this run can't show fall back to all.
+    if(!custom)setFollow(viewFollow($('view').value));
+    else if(!followAll && follow.size && ![...follow].some(name=>!followBox(name).disabled))setFollow('all');
+    else showFollow();
+    if(lostView)cameraToView();
     shell=new THREE.Group();scene.add(shell);geometry.forEach(addMesh);
     arrows=new DirectionArrows();arrows.material.uniforms.aspect.value=camera.aspect;
     arrows.material.uniforms.pixels.value=2.8*renderer.getPixelRatio();scene.add(arrows.obj);
@@ -1924,7 +1947,7 @@ async function start(){
       directory,perCase:true,scale:4096,samples:128,mirrorX:-.441,progressive:true,
       onBatch:data=>{
         strands.add(data,projection.lines[projection.lines.length-1].geometry,windows[data.family]);
-        strands.setView(enabled,mirror(),Number($('density').value),intakeView(),$('region').value==='wake');
+        strands.setView(enabled,mirror(),Number($('density').value),intakeView(),wakeOnly);
         arrows.append(data,windows[data.family]);
         if(projection.lines.length===1 || projection.lines.length%5===0)capture();
       }});
@@ -2058,21 +2081,30 @@ async function start(){
   }
   for(const b of choices)b.onclick=()=>select(b.dataset.case).catch(fail);
   $('play').onclick=()=>{playing=!playing;schedule()};
-  for(const id of ['density','region','mirror','arrows','hoodPressure'])$(id).onchange=()=>{updateParts();capture();draw()};
+  for(const id of ['density','mirror','arrows','hoodPressure'])$(id).onchange=()=>{updateParts();capture();draw()};
+  function pickedFollow(){custom=true;followURL();updateParts();capture();draw()}
+  // The boxes always show the picks ("all" ticks everything but the canard-wake cut), so after a click the
+  // ticked boxes are the new picks: leaving "all" keeps everything that was showing, less what was unticked.
+  for(const b of followBoxes)b.onchange=()=>{
+    follow=new Set(followBoxes.filter(x=>x.checked).map(x=>x.value));
+    followAll=false;showFollow();pickedFollow();
+  };
+  $('followAll').onclick=()=>{setFollow('all');pickedFollow()};
+  $('followNone').onclick=()=>{setFollow([]);pickedFollow()};
   $('bodyOpacity').oninput=()=>{updateParts();capture();draw()};
   $('view').onchange=changeView;$('reset').onclick=cameraToView;
   const deep=location.hash.slice(1);
   $('archived').hidden=matrix || choices.length===1 || !['side-low','canard-low'].includes(deep);
-  if(deep==='canard'){$('view').value='blade';$('region').value='blade'}
-  if(deep==='side-high'){$('view').value='side';$('region').value='wake'}
-  if(deep==='arm-duct'){$('view').value='arm';$('region').value='arm'}
-  if(deep==='rear-duct'){$('view').value='rear';$('region').value='rear'}
-  if(deep==='side-vent'){$('view').value='sideVent';$('region').value='sideVent'}
-  if(deep==='hood'){$('view').value='hood';$('region').value='hood'}
-  if(deep==='wing'){$('view').value='wing';$('region').value='wing'}
-  if(deep==='rear-glass'){$('view').value='glass';$('region').value='glass'}
-  if(deep==='all-brakes'){$('view').value='brakes';$('region').value='brakes'}
-  if(deep==='splitter'){$('view').value='ramp';$('region').value='ramp'}
+  const deepViews={canard:'blade','side-high':'side','arm-duct':'arm','rear-duct':'rear','side-vent':'sideVent',hood:'hood',
+    wing:'wing','rear-glass':'glass','all-brakes':'brakes',splitter:'ramp'};
+  if(deepViews[deep]){$('view').value=deepViews[deep];followView(deepViews[deep])}
+  // follow=glass,wing (or all / none) opens with those paths ticked, whatever the view.
+  const sharedFollow=new URLSearchParams(location.search).get('follow');
+  if(sharedFollow){
+    const names=sharedFollow.split(',').filter(name=>followBox(name));
+    setFollow(sharedFollow==='all'?'all':sharedFollow==='none'?[]:names);custom=true;
+  }
+  showFollow();
   resize();cameraToView();
   if(matrix){
     const query=new URLSearchParams(location.search);
