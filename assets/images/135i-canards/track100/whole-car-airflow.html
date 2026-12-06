@@ -22,14 +22,34 @@ canvas{display:block;height:100%;width:100%;touch-action:none}.legend,.badge{poi
 .readout{display:flex;flex-wrap:wrap;gap:6px 26px;margin:9px 16px}.readout b{font-size:16px;font-variant-numeric:tabular-nums}.readout small{display:block;color:#b9cbd5}.hint{font-size:13px;color:#bfd0da;margin:5px 16px 10px}#count{float:right;margin-left:12px}
 @media(max-width:680px){header,.controls{padding:7px 8px;gap:5px 8px}body{font-size:13px}.stage{height:52vh;min-height:265px}.legend{width:139px}.badge{left:6px;top:6px;font-size:11px}.hint,.readout{margin-left:8px;margin-right:8px}button,select{font-size:12px;padding:5px}#count{float:none;display:block;margin:0}}
 [hidden]{display:none!important}#pressureLegend{position:absolute;right:12px;bottom:10px;width:165px;background:#101d2ae6;border:1px solid #385366;border-radius:5px;padding:6px 9px;font-size:12px}#pressureLegend .bar{background:linear-gradient(90deg,#302280,#2359b0 15%,#1d91c4 30%,#89d5df 43%,#eef0e8 50%,#f5c37b 65%,#e58245 83%,#ad3425)}
+
+header:has(.run-browser){display:block;padding:14px clamp(10px,2vw,24px) 8px}
+header:has(.run-browser) h1{margin-bottom:12px}.cases:has(.run-browser){display:block}
+.run-picker summary{cursor:pointer;color:#c6e1de;font-weight:600;width:fit-content;margin-bottom:7px}.run-picker summary span{margin-left:8px;color:#aabfc9;font-size:12px;font-weight:400}.run-browser{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(280px,2.4fr);gap:10px;align-items:start}
+#groupBy{font-size:12px;font-weight:600;padding:2px 6px;color:#d4e7e6;background:#182e3b;border-color:#476071;max-width:100%}.run-browser table,.cooling table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+.study-list,.setup-list{border:1px solid #354f62;border-radius:7px;overflow:auto;max-height:250px;scrollbar-width:thin}
+.run-browser th,.cooling th{font-size:11px;font-weight:600;color:#bbcfda;letter-spacing:.02em;background:#182b3a}
+.run-browser th{position:sticky;top:0;z-index:1}.run-browser th,.run-browser td,.cooling th,.cooling td{padding:5px 10px}
+.run-browser td{border-top:1px solid #2c4050}.run-browser tr:has(button){cursor:pointer}
+.run-browser td:not(:first-child),.run-browser th:not(:first-child){text-align:right;white-space:nowrap}
+.run-browser button{display:block;width:100%;text-align:left;padding:2px 0;color:inherit;background:none;border:0;border-radius:0;font-weight:600}
+.run-browser tr.chosen{background:#1a3c44;color:#befff0;box-shadow:inset 3px 0 #7bd4ba}.run-browser tr:hover:has(button){background:#203a49}
+.run-browser small{display:block;color:#b6c9d3;font-size:11px;line-height:1.35;margin:0 0 2px}
+.setup-list table{table-layout:fixed}.setup-list th:first-child{width:64%}.run-browser caption{caption-side:bottom;color:#a5bdc8;text-align:right;font-size:11px;padding:4px 9px}
+.preview{margin-top:6px;color:#b8cdd6}.preview summary{cursor:pointer;width:fit-content;padding:3px 0}
+.parts-menus{display:flex;flex-wrap:wrap;gap:8px 12px;margin:6px 0}
+.cooling{margin:10px 16px;max-width:630px;overflow-x:auto}.cooling caption{text-align:left;color:#bdd1dc;margin-bottom:4px}
+.cooling td{border-bottom:1px solid #354b5b}
+@media(max-width:620px){.run-browser{grid-template-columns:minmax(0,1fr);gap:7px}.study-list{max-height:180px}.setup-list{max-height:220px}.setup-list th:first-child{width:58%}.study-list button{min-height:28px}.run-browser td,.run-browser th{padding:4px 7px}.study-list td{padding-block:1px}.run-browser small{font-size:10px}.run-browser th{white-space:normal!important}.cooling{margin:8px}.cooling th,.cooling td{padding:4px;font-size:11px}}
 </style></head><body><main>
-<header><h1>135i whole-car airflow at 100 mph</h1><div class="cases" role="group" aria-label="Case configuration"><script type="application/json" id="solvedRuns">{"track100": {"label": "Installed baseline", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "track100"}, "finding": "At iteration 800, 2,188 CFM crossed the plane ahead of one front tire. Some air can turn before reaching the tread."}, "flat2": {"label": "Original plate \u00b7 V2 \u00b7 2\u00b0 flatter", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "flat2"}}, "cup2": {"label": "Infinity Wing v1 \u00b7 V2 \u00b7 2\u00b0 steeper", "parts": {"hood": "original", "front": "cup", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Both changes together added 13.3 lb downforce and 3.3 lb drag across the mirrored car (iterations 601\u2013800). At iteration 800, 2,400 CFM passed the plane ahead of one front tire, up 212 CFM. Tire shielding did not improve on this measure."}, "centerVent": {"label": "Center hood vent \u00b7 corrected bay", "parts": {"hood": "center", "front": "cup135-touch", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Center vent only, corrected wheelhouse clearance, rear wing without Gurney. Driver-side means over iterations 700\u2013800: radiator 1,202 CFM, oil cooler 310 CFM, center vent 631 CFM out and transmission tunnel 918 CFM out."}, "gurney": {"label": "Gurney on the rear wing", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurney", "pitch": "track100"}, "finding": "14 mm gurney on the wing at its installed angle. Driver-side means over iterations 700\u2013800 against the same car without it: rear axle 34.4 to 57.2 lb, front axle 96.5 to 87.2 lb, drag 128.4 to 136.7 lb."}, "gurneyFins": {"label": "Gurney \u00b7 wedge roof fins", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurneyFins", "pitch": "track100"}, "finding": "Four wedge fins per side on the roof\u2019s rear edge, with the gurney. Driver-side means over iterations 700\u2013800 against the gurney alone: wing blade 69.2 to 69.6 lb, rear axle 57.2 to 52.3 lb, drag 136.7 to 137.2 lb. All inside the run-to-run range."}}</script><label>Splitter tip <select id="frontPart"><option value="original">Original end plate</option><option value="cup">Infinity Wing v1</option><option value="none">No splitter end plate</option><option value="cup117">Infinity Wing 1.17×</option><option value="cup135">Infinity Wing 1.35× · standard gap</option><option value="cup135-touch">Infinity Wing 1.35× · lip touching board</option><option value="cup135-1in">Infinity Wing 1.35× · 1 in gap</option><option value="cup135-2in">Infinity Wing 1.35× · 2 in gap</option><option value="cup135-1in-guide">Infinity Wing 1.35× · 1 in gap, taller rear guide</option><option value="cup135-half">Infinity Wing 135 half</option><option value="cup135-touch-closed">Infinity Wing 135 touch closed</option><option value="cup135-touch-heel">Infinity Wing 135 touch heel</option><option value="gurney">Cup · 5 mm Gurney</option><option value="turned">Cup · turned 10°</option><option value="raised">Cup · raised lip</option><option value="guide">Cup · taller guide</option><option value="spat">Infinity Wing v1 · 35 mm tire spat</option><option value="spat-deep">Infinity Wing v1 · 75 mm angled spat</option><option value="spat-wall">Infinity Wing v1 · 75 mm straight spat</option></select></label><label>Canard <select id="canardPart"><option value="high">V2 · high downforce / high drag</option><option value="low">V3 · low drag</option><option value="none">No canard</option><option value="first">V1 · original pair</option><option value="stub">V2 with upper stub</option><option value="v5">V5 · shortened top blade</option><option value="v5pair">V5 and low blade</option><option value="main">Revised main blade</option><option value="pair">Revised main and lower blades</option></select></label><label>Rear wing <select id="rearPart"><option value="nrg">NRG · original endplates</option><option value="square">NRG · 205 mm square endplates</option><option value="nrgGurney">NRG · 14 mm gurney</option><option value="nrgGurneyFins">NRG · gurney · wedge roof fins</option><option value="none">No rear wing</option></select></label><label>Rear pitch <select id="rearPitch"><option value="track100">Installed angle</option><option value="cup2">2° steeper</option><option value="flat2">2° flatter</option><option value="flat4">4° flatter</option></select></label><label>Hood and bay <select id="hoodPart"><option value="original">Earlier hood and bay</option><option value="center">Installed center vent · corrected bay</option></select></label><label>Solved setups <select id="solvedPreset"><option value="">Choose a run</option><option value="track100">Installed baseline</option><option value="flat2">Original plate · V2 · 2° flatter</option><option value="cup2">Infinity Wing v1 · V2 · 2° steeper</option><option value="centerVent">Center hood vent · corrected bay</option><option value="gurney">Gurney on the rear wing</option><option value="gurneyFins">Gurney · wedge roof fins</option></select></label><button id="comparePair">Show combined run</button></div></header>
+<header><h1>135i whole-car airflow at 100 mph</h1><div class="cases" role="group" aria-label="Case configuration"><script type="application/json" id="solvedRuns">{"track100": {"label": "Installed baseline", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "track100"}, "finding": "At iteration 800, 2,188 CFM crossed the plane ahead of one front tire. Some air can turn before reaching the tread.", "studies": ["Splitter and wing angles", "Gurney and roof fins"], "loads": {"drag": 571.11, "downforce": 582.45}}, "flat2": {"label": "Original plate \u00b7 V2 \u00b7 2\u00b0 flatter", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrg", "pitch": "flat2"}, "studies": ["Splitter and wing angles"], "loads": {"drag": 555.38, "downforce": 523.43}}, "cup2": {"label": "Infinity Wing v1 \u00b7 V2 \u00b7 2\u00b0 steeper", "parts": {"hood": "original", "front": "cup", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Both changes together added 13.3 lb downforce and 3.3 lb drag across the mirrored car (iterations 601\u2013800). At iteration 800, 2,400 CFM passed the plane ahead of one front tire, up 212 CFM. Tire shielding did not improve on this measure.", "studies": ["Splitter and wing angles"], "loads": {"drag": 575.24, "downforce": 596.95}}, "centerVent": {"label": "Center hood vent \u00b7 corrected bay", "parts": {"hood": "center", "front": "cup135-touch", "canard": "high", "rear": "nrg", "pitch": "cup2"}, "finding": "Center vent only, corrected wheelhouse clearance, rear wing without Gurney. Driver-side means over iterations 700\u2013800: radiator 1,202 CFM, oil cooler 310 CFM, center vent 631 CFM out and transmission tunnel 918 CFM out.", "studies": ["Hood vent placement"], "cooling": {"radiator": 1202, "oil": 310, "center": 631, "side": null, "tunnel": 918, "fan": 1516}, "loads": {"drag": 589.93, "downforce": 618.79}}, "gurney": {"label": "Gurney on the rear wing", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurney", "pitch": "track100"}, "finding": "14 mm gurney on the wing at its installed angle. Driver-side means over iterations 700\u2013800 against the same car without it: rear axle 34.4 to 57.2 lb, front axle 96.5 to 87.2 lb, drag 128.4 to 136.7 lb.", "studies": ["Gurney and roof fins"], "loads": {"drag": 607.99, "downforce": 642.32}}, "gurneyFins": {"label": "Gurney \u00b7 wedge roof fins", "parts": {"hood": "original", "front": "original", "canard": "high", "rear": "nrgGurneyFins", "pitch": "track100"}, "finding": "Four wedge fins per side on the roof\u2019s rear edge, with the gurney. Driver-side means over iterations 700\u2013800 against the gurney alone: wing blade 69.2 to 69.6 lb, rear axle 57.2 to 52.3 lb, drag 136.7 to 137.2 lb. All inside the run-to-run range.", "studies": ["Gurney and roof fins"], "loads": {"drag": 610.43, "downforce": 632.25}}, "side300": {"label": "Side vents \u00b7 300 mm aft", "parts": {"hood": "side300", "front": "cup135-touch", "canard": "high", "rear": "nrgGurney", "pitch": "cup2"}, "finding": "Driver-side averages over iterations 700\u2013800 with the fan off. Side vent 950 CFM out, center vent 403 CFM out, tunnel 734 CFM out. Radiator 1,527 CFM and oil cooler 380 CFM. The three exits total 176 CFM more than the fan outlet. The center-only run also used a different rear-wing setup.", "studies": ["Hood vent placement"], "cooling": {"radiator": 1527, "oil": 380, "center": 403, "side": 950, "tunnel": 734, "fan": 1911}, "loads": {"drag": 663.63, "downforce": 755.92}}}</script><details class="run-picker" open><summary>Choose simulation <span id="pickedRun"></span></summary><div class="run-browser"><div class="study-list"><table aria-label="Simulation groups"><thead><tr><th><select id="groupBy" aria-label="Group simulations by"><option value="study">Study</option><option value="front">Splitter tip</option><option value="canard">Canard</option><option value="rear">Rear wing</option><option value="pitch">Rear pitch</option><option value="hood">Hood and bay</option></select></th><th>Runs</th></tr></thead><tbody id="studyRows"></tbody></table></div><div class="setup-list"><table aria-label="Solved simulation combinations"><caption>Means for the simulated driver’s half</caption><thead><tr><th id="setupHead">Solved setup</th><th id="measureOne"></th><th id="measureTwo"></th></tr></thead><tbody id="setupRows"></tbody></table></div></div></details><details class="preview"><summary>Build a hardware preview</summary><div class="parts-menus"><label>Splitter tip <select id="frontPart"><option value="original">Original end plate</option><option value="cup">Infinity Wing v1</option><option value="none">No splitter end plate</option><option value="cup117">Infinity Wing 1.17×</option><option value="cup135">Infinity Wing 1.35× · standard gap</option><option value="cup135-touch">Infinity Wing 1.35× · lip touching board</option><option value="cup135-1in">Infinity Wing 1.35× · 1 in gap</option><option value="cup135-2in">Infinity Wing 1.35× · 2 in gap</option><option value="cup135-1in-guide">Infinity Wing 1.35× · 1 in gap, taller rear guide</option><option value="cup135-half">Infinity Wing 135 half</option><option value="cup135-touch-closed">Infinity Wing 135 touch closed</option><option value="cup135-touch-heel">Infinity Wing 135 touch heel</option><option value="gurney">Cup · 5 mm Gurney</option><option value="turned">Cup · turned 10°</option><option value="raised">Cup · raised lip</option><option value="guide">Cup · taller guide</option><option value="spat">Infinity Wing v1 · 35 mm tire spat</option><option value="spat-deep">Infinity Wing v1 · 75 mm angled spat</option><option value="spat-wall">Infinity Wing v1 · 75 mm straight spat</option></select></label><label>Canard <select id="canardPart"><option value="high">V2 · high downforce / high drag</option><option value="low">V3 · low drag</option><option value="none">No canard</option><option value="first">V1 · original pair</option><option value="stub">V2 with upper stub</option><option value="v5">V5 · shortened top blade</option><option value="v5pair">V5 and low blade</option><option value="main">Revised main blade</option><option value="pair">Revised main and lower blades</option></select></label><label>Rear wing <select id="rearPart"><option value="nrg">NRG · original endplates</option><option value="square">NRG · 205 mm square endplates</option><option value="nrgGurney">NRG · 14 mm gurney</option><option value="nrgGurneyFins">NRG · gurney · wedge roof fins</option><option value="none">No rear wing</option></select></label><label>Rear pitch <select id="rearPitch"><option value="track100">Installed angle</option><option value="cup2">2° steeper</option><option value="flat2">2° flatter</option><option value="flat4">4° flatter</option></select></label><label>Hood and bay <select id="hoodPart"><option value="original">Earlier hood and bay</option><option value="center">Installed center vent · corrected bay</option><option value="side300">Center + side vents · 300 mm aft</option></select></label></div></details></div></header>
 <div class="stage" id="stage"><span class="marker" id="intakeTag" hidden>Air in</span><span class="marker" id="dischargeTag" hidden>Toward brake</span><button class="marker" id="armTag" hidden>Control arm</button><button class="marker" id="bumperTag" hidden>Bumper duct</button><button class="marker" id="rearTag" hidden title="Follow the rear brake duct">Rear duct</button><button class="marker" id="bladeTag" hidden title="Follow air at the blade">Canard</button><button class="marker" id="plateTag" hidden title="Follow air at the splitter end plate">End plate</button><div id="pressureLegend" hidden>Hood pressure (Pa)<div class="bar"></div><div class="ticks"><span>−1,200</span><span>0</span><span>+1,200</span></div></div><div class="badge" id="status" role="status">Loading airflow…</div><div class="legend">Air speed (mph)<div class="bar"></div><div class="ticks"><span>0</span><span>55</span><span>110</span><span>165</span><span>220</span></div></div></div>
-<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="ramp">Under the splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="hood">Center hood vent</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct intake</option><option value="brakes">All brake ducts</option><option value="rear">Rear brake duct</option><option value="ducts">Front ducts · cutaway</option></select></label>
-<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="underfloor">Full splitter width</option><option value="ramp">Splitter ramp</option><option value="hood">Center hood vent</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option><option value="rear">Rear brake duct</option><option value="brakes">All brake ducts</option></select></label>
+<div class="controls"><label>View <select id="view"><option value="whole">Whole car</option><option value="side">Along the driver’s side</option><option value="front">Inlet and splitter</option><option value="ramp">Under the splitter</option><option value="blade">Canard close-up</option><option value="endplate">Splitter end plate</option><option value="roof">Roof and rear wake</option><option value="sideVent">Outer hood vent area</option><option value="hood">Center hood vent area</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct intake</option><option value="brakes">All brake ducts</option><option value="rear">Rear brake duct</option><option value="ducts">Front ducts · cutaway</option></select></label>
+<label>Follow <select id="region"><option value="all">All airflow</option><option value="profile">Full inlet profile</option><option value="wake">Canard to rear bumper</option><option value="blade">Canard</option><option value="endplate">Splitter end plate</option><option value="underfloor">Full splitter width</option><option value="ramp">Splitter ramp</option><option value="sideVent">Outer hood vent</option><option value="hood">Center hood vent</option><option value="wing">Rear wing</option><option value="glass">Rear glass to wing</option><option value="arm">Control-arm duct</option><option value="bumper">Bumper duct</option><option value="rear">Rear brake duct</option><option value="brakes">All brake ducts</option></select></label>
 <label>Density <select id="density"><option value=".08">Light</option><option value=".35">Medium</option><option value="1" selected>Dense</option></select></label>
 <button id="play">Pause flow</button><label><input type="checkbox" id="mirror" checked> Mirror solved half</label><label><input type="checkbox" id="arrows" checked> Arrows</label><label>Car body <input type="range" id="bodyOpacity" min="0" max="1" step="0.02" value="0.26" aria-label="Car body opacity, 0 is invisible, 1 is solid"></label><label id="pressureControl" hidden><input type="checkbox" id="hoodPressure"> Hood surface pressure</label><button id="reset">Reset camera</button></div>
 <p id="caseFinding" class="hint" aria-live="polite" hidden></p>
+<div id="caseCooling" hidden class="cooling"><table><caption>Cooling flow · driver’s half · mean CFM, iterations 700–800</caption><thead><tr><th>Radiator</th><th>Oil cooler</th><th>Fan outlet</th><th>Center vent</th><th>Side vent</th><th>Tunnel</th></tr></thead><tbody><tr><td id="cfm-radiator"></td><td id="cfm-oil"></td><td id="cfm-fan"></td><td id="cfm-center"></td><td id="cfm-side"></td><td id="cfm-tunnel"></td></tr></tbody></table></div>
 <p id="ductReadout" class="hint" aria-live="polite" hidden></p>
 <p class="hint" id="archived" hidden>The low-drag case is archived. This viewer opens on the selected high-downforce canard.</p><div class="readout" aria-live="polite"><div><small>Modeled half · mean drag</small><b id="drag">…</b></div><div id="deltaBox" hidden><small id="deltaLabel"></small><b id="delta">…</b></div><div><small>Modeled half · mean downforce</small><b id="downforce">…</b></div><div id="splitterDownforceBox"><small>Splitter and attached parts · downforce</small><b id="splitterDownforce">…</b></div><div><small>Canard alone · drag</small><b id="bladeDrag">…</b></div></div>
 <div class="readout"><div id="wingLoadBox" hidden><small>Wing blade · downforce per side</small><b id="wingDownforce">…</b></div><div id="frontShareBox" hidden><small>Front axle share of net downforce</small><b id="frontShare">…</b></div><div id="rearAxleBox" hidden><small>Rear axle · downforce, modeled half</small><b id="rearAxle">…</b></div></div>
@@ -1415,6 +1435,7 @@ const views={
   blade:[[.35,.268,.417],[1,.23,.32],.43,.64],
   endplate:[[.35,-.005,.47],[1,.16,.36],.45,.70],
   ramp:[[-.441,-.065,.31],[.22,-.69,.84],1.12,2.16],
+  sideVent:[[.15,.63,.02],[.40,.95,.58],.85,1.12],
   hood:[[-.441,.58,-.05],[.16,1,.55],1.65,1.9],
   roof:[[-.36,.73,-1.93],[.65,.85,-.78],3.20,5.95],
   wing:[[-.441,1.04,-3.57],[.72,.49,-.72],1.25,2.50],
@@ -1424,7 +1445,7 @@ const views={
   brakes:[[-.43,.23,-1.41],[.8,-.62,.12],1.55,4.62],
   ducts:[[.095,.049,.20],[-1,-.25,.35],.64,1.1]
 };
-const styles={hoodPressure:[0xffffff,1],hoodRestored:[0x9ab7c8,.26],hoodLouvers:[0x82969c,.70],packShroud:[0x6092aa,.16],powertrain:[0x617683,.24],body:[0x9ab7c8,.26],closure:[0x9ab7c8,.07],wheel:[0x475666,1],wheelR:[0x475666,1],
+const styles={sideLouvers:[0x9cb9bd,.75],hoodPressure:[0xffffff,1],hoodRestored:[0x9ab7c8,.26],hoodLouvers:[0x82969c,.70],packShroud:[0x6092aa,.16],powertrain:[0x617683,.24],body:[0x9ab7c8,.26],closure:[0x9ab7c8,.07],wheel:[0x475666,1],wheelR:[0x475666,1],
   splitter:[0x647f90,1],ramp:[0xf58375,1],endplate:[0xf0b568,1],blade:[0xc5a8f0,1],
   flare:[0x92a9b6,.4],duct:[0x69d7bc,.38],overlay:[0x84c6eb,.30],plug:[0xb59bdd,1],
   ductR:[0xf5b768,.32],rotorR:[0x8e9fad,.44],caliperR:[0x708597,.7],shieldR:[0x87a3ac,.24],uprightR:[0x7993a0,.14],
@@ -1728,7 +1749,8 @@ async function start(){
   }
   function changeView(){
     const v=$('view').value;
-    $('region').value=v==='side' && meta?.blade?'wake':['arm','rear','brakes','endplate','wing','glass','hood'].includes(v)?v:
+    $('region').value=['hood','sideVent'].includes(v)?(meta?.chunks.some(chunk=>chunk.family===v)?v:'profile'):
+      v==='side' && meta?.blade?'wake':['arm','rear','brakes','endplate','wing','glass'].includes(v)?v:
       v==='ramp'&&hasUnderfloor()?'underfloor':(v==='blade'&&meta?.blade)||(v==='ramp'&&meta?.ramp)?v:'all';
     cameraToView();
   }
@@ -1782,17 +1804,20 @@ async function start(){
     return meshes.get(file);
   }
   async function assemble({front,canard,rear,pitch,hood}){
-    const base=await geometryFor(hood==='center'?'centerVent':'track100');
+    const base=await geometryFor(hood==='side300'?'side300':hood==='center'?'centerVent':'track100');
     const fromCase=async(id,name)=>(await geometryFor(id)).filter(p=>p.name===name);
     const isWing=p=>p.name.startsWith('wing');
     const chassis=base.filter(p=>!isWing(p) && !['endplate','blade','hoodPressure'].includes(p.name));
-    const [tip,blades,wing,plates]=await Promise.all([
+    const gurney=rear==='nrgGurney'||rear==='nrgGurneyFins';
+    const [tip,blades,wing,plates,lipBlade,fins]=await Promise.all([
       front==='none'?[]:front==='original' || front==='cup' ? fromCase(front==='cup'?'cup2':'track100','endplate') : geometryFor(front,true),
       canard==='high'?fromCase('track100','blade'):canard==='none'?[]:geometryFor(canard,true),
       rear==='none'?[]:geometryFor(pitch,!['track100','flat2','cup2'].includes(pitch)),
-      rear==='square'?geometryFor('square-'+pitch,true):[]
+      rear==='square'?geometryFor('square-'+pitch,true):[],
+      gurney?(pitch==='track100'?fromCase('gurney','wingBlade'):geometryFor('gurney-'+pitch,true)):[],
+      rear==='nrgGurneyFins'?fromCase('gurneyFins','roofVG'):[]
     ]);
-    return [...chassis,...tip,...blades,...wing.filter(p=>isWing(p) && !(rear==='square' && p.name==='wingEndplate')),...plates];
+    return [...chassis,...tip,...blades,...wing.filter(p=>isWing(p) && !(rear==='square' && p.name==='wingEndplate') && !(gurney && p.name==='wingBlade')),...plates,...lipBlade,...fins];
   }
   async function select(id,parts){
     const request=++token;key=id;
@@ -1810,14 +1835,12 @@ async function start(){
     for(const box of document.querySelectorAll('.readout,.legend'))box.style.display=id?'':'none';
     for(const name of ['density','arrows','play'])$(name).disabled=!id;
     $('pressureControl').hidden=$('pressureLegend').hidden=true;
-    for(const name of ['region','view'])$(name).querySelector('[value="hood"]').disabled=true;
-    if(!id && $('view').value==='hood'){$('view').value='whole';changeView()}
+    for(const name of ['hood','sideVent'])$('region').querySelector('[value="'+name+'"]').disabled=true;
     $('caseFinding').hidden=true;
     $('ductReadout').hidden=true;
     const cup=matrix && !['original','none'].includes(parts.front);
     $('plateTag').textContent=cup?'Infinity Wing':'End plate';
     if(matrix){
-      $('comparePair').textContent=id==='cup2'?'Show installed baseline':'Show combined run';
       for(const menu of ['view','region']){
         $(menu).querySelector('[value="endplate"]').textContent=cup?'Infinity Wing':'Splitter end plate';
       }
@@ -1850,11 +1873,14 @@ async function start(){
       if(!show && $('region').value===name)$('region').value='profile';
     }
     const view=$('view').value;
-    const hasHood=stats.chunks.some(chunk=>chunk.family==='hood');
     $('pressureControl').hidden=!geometry.some(p=>p.name==='hoodPressure');
-    for(const name of ['view','region'])$(name).querySelector('[value="hood"]').disabled=!hasHood;
-    if(!hasHood && view==='hood'){$('view').value='whole';changeView()}
-    if(!hasHood && $('region').value==='hood')$('region').value='all';
+    // The same camera position is meaningful on a car without that aperture.
+    for(const name of ['hood','sideVent']){
+      const present=stats.chunks.some(chunk=>chunk.family===name);
+      $('region').querySelector('[value="'+name+'"]').disabled=!present;
+      if(view===name)$('region').value=present?name:'profile';
+      else if(!present && $('region').value===name)$('region').value='profile';
+    }
     const hasWing=stats.wingDownforce!=null;
     for(const id of ['view','region'])$(id).querySelector('[value="wing"]').disabled=!hasWing;
     if(!hasWing && view==='wing'){$('view').value='roof';changeView()}
@@ -1912,6 +1938,75 @@ async function start(){
   }
   const menus={front:'frontPart',canard:'canardPart',rear:'rearPart',pitch:'rearPitch'};
   if($('hoodPart'))menus.hood='hoodPart';
+  // A study filters the setup table without loading another field. Opening a row
+  // updates the parts menus, shared URL, geometry, measurements and streamlines together.
+  const groupsByName=new Map();
+  let study;
+  function partLabel(run,slot){
+    const value=run.parts[slot];
+    const option=Array.from($(menus[slot]).options).find(o=>o.value===value);
+    return option?.textContent || 'No pitch';
+  }
+  function groupNames(run){
+    if(!run)return [];
+    const slot=$('groupBy').value;
+    return slot==='study'?(run.studies || []):[partLabel(run,slot)];
+  }
+  function indexGroups(){
+    groupsByName.clear();
+    for(const [id,run] of Object.entries(runs)){
+      for(const name of groupNames(run)){
+        if(!groupsByName.has(name))groupsByName.set(name,[]);
+        groupsByName.get(name).push(id);
+      }
+    }
+    groupsByName.set('All simulations',Object.keys(runs));
+  }
+  function choiceRow(container,label,values,selected,action,detail){
+    const row=container.insertRow();
+    const main=row.insertCell(),button=document.createElement('button');
+    button.type='button';button.textContent=label;
+    button.setAttribute('aria-pressed',String(selected));main.append(button);
+    if(detail){
+      const small=document.createElement('small');small.textContent=detail;main.append(small);
+    }
+    for(const value of values)row.insertCell().textContent=value;
+    row.classList.toggle('chosen',selected);
+    button.onclick=action;
+    row.onclick=e=>{if(!button.contains(e.target))button.click()};
+    return button;
+  }
+  function renderBrowser(selected,group=study){
+    const runsInGroup=groupsByName.get(group);
+    study=runsInGroup?group:'All simulations';
+    const groups=$('studyRows'),setups=$('setupRows');
+    groups.replaceChildren();setups.replaceChildren();
+    for(const [name,members] of groupsByName){
+      const button=choiceRow(groups,name,[members.length],name===study,()=>{
+        renderBrowser(key,name);
+        groups.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      });
+      button.setAttribute('aria-controls','setupRows');
+    }
+    const members=groupsByName.get(study);
+    const cooling=members.length>0 && members.every(id=>runs[id].cooling);
+    $('setupHead').textContent='Solved setup';
+    $('measureOne').textContent=cooling?'Radiator CFM':'Downforce lb';
+    $('measureTwo').textContent=cooling?'Side vent CFM':'Drag lb';
+    for(const id of members){
+      const run=runs[id];
+      const values=cooling?[run.cooling.radiator.toLocaleString('en-US'),run.cooling.side??'—']:
+        [(run.loads.downforce/4.44822).toFixed(1),(run.loads.drag/4.44822).toFixed(1)];
+      const hardware=['front','canard','rear','pitch'].map(k=>partLabel(run,k)).join(' · ');
+      const button=choiceRow(setups,run.label,values,id===selected,()=>{
+        if(id===key && meta)return;
+        setParts(run.parts);
+        selectParts(true,id).catch(fail);
+        setups.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      },hardware);
+      button.dataset.run=id;
+    }
+  }
   function fieldFor(parts,preferred){
     const matches=id=>runs[id] && Object.keys(menus).every(k=>parts[k]===runs[id].parts[k]);
     return matches(preferred)?preferred:Object.keys(runs).reverse().find(matches);
@@ -1927,25 +2022,39 @@ async function start(){
     $('rearPitch').disabled=parts.rear==='none';
     if(parts.rear==='none')parts.pitch='none';
     const field=fieldFor(parts,preferred);
-    $('solvedPreset').value=field || '';
+    if(!study || (field && !groupsByName.get(study)?.includes(field)))study=groupNames(runs[field])[0] || 'All simulations';
+    renderBrowser(field);
+    $('pickedRun').textContent=runs[field]?.label || 'Hardware preview';
+    $('caseCooling').hidden=!runs[field]?.cooling;
+    if(runs[field]?.cooling){
+      const flow=runs[field].cooling;
+      for(const name of Object.keys(flow))$('cfm-'+name).textContent=flow[name]?.toLocaleString('en-US')??'—';
+    }
+    if(!field)$('frontPart').closest('details').open=true;
     if(updateURL){
       const url=new URL(location.href);
       if(field)url.searchParams.set('case',field);else url.searchParams.delete('case');
-      for(const [k,value] of Object.entries(parts))url.searchParams.set(k,value);
+      for(const [k,value] of Object.entries(parts)){
+        if(field)url.searchParams.delete(k);else url.searchParams.set(k,value);
+      }
       history.replaceState(null,'',url);
     }
     return select(field,parts);
   }
   if(matrix){
+    if(!menus.hood)$('groupBy').querySelector('[value="hood"]').remove();
+    const sharedGroup=new URLSearchParams(location.search).get('by');
+    if([...$('groupBy').options].some(o=>o.value===sharedGroup))$('groupBy').value=sharedGroup;
+    indexGroups();
+    $('groupBy').onchange=()=>{
+      indexGroups();
+      const url=new URL(location.href);
+      if($('groupBy').value==='study')url.searchParams.delete('by');else url.searchParams.set('by',$('groupBy').value);
+      history.replaceState(null,'',url);
+      renderBrowser(key,groupNames(runs[key])[0] || 'All simulations');
+    };
     for(const id of Object.values(menus))$(id).onchange=()=>selectParts().catch(fail);
-    function openRun(id){
-      if(!runs[id])return;
-      setParts(runs[id].parts);
-      selectParts(true,id).catch(fail);
-    }
-    $('solvedPreset').querySelector('[value=""]').disabled=true;
-    $('solvedPreset').onchange=()=>openRun($('solvedPreset').value);
-    $('comparePair').onclick=()=>openRun(key==='cup2'?'track100':'cup2');
+
   }
   for(const b of choices)b.onclick=()=>select(b.dataset.case).catch(fail);
   $('play').onclick=()=>{playing=!playing;schedule()};
@@ -1958,6 +2067,7 @@ async function start(){
   if(deep==='side-high'){$('view').value='side';$('region').value='wake'}
   if(deep==='arm-duct'){$('view').value='arm';$('region').value='arm'}
   if(deep==='rear-duct'){$('view').value='rear';$('region').value='rear'}
+  if(deep==='side-vent'){$('view').value='sideVent';$('region').value='sideVent'}
   if(deep==='hood'){$('view').value='hood';$('region').value='hood'}
   if(deep==='wing'){$('view').value='wing';$('region').value='wing'}
   if(deep==='rear-glass'){$('view').value='glass';$('region').value='glass'}
@@ -1968,7 +2078,8 @@ async function start(){
     const query=new URLSearchParams(location.search);
     const explicitParts=Object.keys(menus).some(k=>query.has(k));
     const useCenter=ids.has('centerVent') && !explicitParts && (!deep || deep==='hood');
-    const requested=query.get('case') || (useCenter?'centerVent':deep);
+    const latest=[...ids].at(-1);
+    const requested=query.get('case') || (deep==='side-vent'?'side300':!deep && !explicitParts?latest:useCenter?'centerVent':deep);
     if(ids.has(requested))setParts(runs[requested].parts);
     setParts(Object.fromEntries(Object.keys(menus).filter(k=>query.has(k)).map(k=>[k,query.get(k)])));
     if(deep==='endplate'){$('view').value='endplate';changeView()}

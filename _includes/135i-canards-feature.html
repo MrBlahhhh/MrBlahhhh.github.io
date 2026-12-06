@@ -43,9 +43,9 @@
 <div class="cn">
 
 <div class="hero">
-  <span class="k">BMW E82 135i · LS swap · December 3 CFD update</span>
+  <span class="k">BMW E82 135i · LS swap · December 6 CFD update</span>
   <h1>Airflow around my 135i at 100 mph</h1>
-  <p class="sub">Compare my original splitter end plate and installed rear wing with the front Infinity Wing and a steeper rear wing. The installed baseline includes the fitted splitter ramps, high-downforce canards, revised front bumper duct and spinning vented front rotors.</p>
+  <p class="sub">See where air goes when I change the hood vents, splitter end plates or rear wing. The latest run follows air from the radiator through the center and side hood vents.</p>
   <div class="stats">
     <div class="stat"><b>131 lb</b><span>baseline downforce on the modeled half</span></div>
     <div class="stat"><b>128 lb</b><span>baseline drag on the modeled half</span></div>
@@ -54,12 +54,12 @@
 </div>
 
 <h2 id="viewer">Explore the airflow in 3D</h2>
-<iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
-<p>The moving lines follow the saved 100 mph velocity field. In <strong>Rear glass to wing</strong>, the lines start just above the back of the roof so you can see the air descend toward the wing. The close-ups also show flow through the ducts and beneath the splitter. The passenger side reflects the solved driver’s half. The viewer opens on the installed center vent and corrected cooling bay. Choose the hood, splitter tip, canard, rear wing and pitch independently. To see the tested combination, open <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=cup2#endplate">Infinity Wing v1 with the high-drag V2 canard and 2° steeper rear wing</a>. Switch parts from the same camera or pick a run from <strong>Solved setups</strong>. A geometry-only selection lets you inspect the fit until a matching whole-car field is available.</p>
+<iframe class="flow-viewer" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#side-vent" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#canard" target="_blank" rel="noopener">Canard</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
+<p>Choose a study or group the first table by a part, then select a setup in the second to see its solved airflow, pressure where available, and loads. The camera stays in place when both setups support the view. <strong>Build a hardware preview</strong> lets you inspect other part combinations. The passenger side mirrors the solved driver’s half.</p>
 
 <h2 id="hood-pressure">Where the hood sees low pressure</h2>
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=centerVent#hood">Follow air through the center vent in 3D</a>. Switch on <strong>Hood surface pressure</strong> to see the pressure on the hood around the opening.</p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=centerVent#hood">Follow air through the center vent in 3D</a>. Switch on <strong>Hood surface pressure</strong> to see the pressure on the hood around the opening.</p>
 <p>At 100 mph, the lowest exterior pressure lies along the front corners of the hood, just behind the headlights. That makes the forward outer edges promising places to test side vents. How much radiator air they can draw also depends on the pressure underneath and the path from the fan to each opening.</p>
 <figure>
   <a href="/assets/images/135i-canards/track100/full-hood-pressure-center-100mph.png"><img src="/assets/images/135i-canards/track100/full-hood-pressure-center-100mph.png" width="1360" height="1344" loading="lazy" alt="Top view of the 135i hood with the windshield at the top. Dark blue marks the lowest pressure at the two front corners. Pressure rises toward the windshield."></a>
@@ -67,7 +67,8 @@
 </figure>
 
 <p>With the fan off, the model averaged <strong>631 CFM out of the center hood vent</strong> and 918 CFM through the transmission tunnel. On the inlet side, 1,202 CFM passed through the radiator and 310 CFM through the oil cooler. These are driver-side half-car flows averaged over iterations 700–800. The two exits together read about 34 CFM higher than the shared fan outlet, so the exit split is approximate. Core resistance and underhood clearances are estimates.</p>
-<p>The side-vent study tests leading edges 11.8 and 14.8 inches behind the badge. Both positions use the same rear-wing Gurney flap. The center-only baseline shown here ran without it, so the direct test of vent position is between the two side-vent runs.</p>
+<p>The completed 300 mm (11.8 in) position averaged <strong>950 CFM out of the driver-side vent</strong> at 100 mph. Radiator flow rose from 1,202 to 1,527 CFM and oil-cooler flow from 310 to 380 CFM. The three measured exits totaled 176 CFM more than the fan outlet, so the side-vent reading includes uncertainty about where that air entered. <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=side300#side-vent">Inspect the 300 mm side vent in 3D</a>.</p>
+<p>The 300 mm setup also adds a 14 mm rear-wing Gurney flap to the center-only reference. The 375 mm (14.8 in) position uses the same flap as the 300 mm setup. That matched comparison will inform the cut location once both runs are complete.</p>
 
 <h2 id="infinity-wing">Infinity Wing and 2° steeper rear wing</h2>
 <p>At 100 mph, the two changes together added an estimated <strong>13.3 lb of whole-car downforce</strong> and <strong>3.3 lb of drag</strong>. The front axle gained 21.0 lb of downforce and the rear lost 7.6 lb. These estimates mirror the solved half and average iterations 601–800. The force ranges overlap, and changing both parts together leaves each part’s contribution uncertain.</p>
@@ -81,7 +82,7 @@
   </tbody>
 </table></div>
 <p>More air turned outward at splitter height, but more also passed the plane ahead of the front tire. The iteration-800 snapshot gives no clear evidence of better tire shielding. Some of that air can still turn before reaching the tread.</p>
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=cup2#endplate">Inspect the Infinity Wing at the front tire</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=hood1&amp;case=cup2#wing">Inspect the steeper rear wing</a></p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=cup2#endplate">Inspect the Infinity Wing at the front tire</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=cup2#wing">Inspect the steeper rear wing</a></p>
 
 <h2 id="splitter-ride-height">Splitter and underbody</h2>
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
@@ -129,7 +130,7 @@
 </table></div>
 <p class="note">The wing blade and drag figures are clear of each other between the two runs. The axle figures swing about 9 lb either way within a run. The model has the lip standing rigid; a rubber strip that lays back at speed will do less.</p>
 
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=fins1&amp;case=gurney#rear-glass" target="_blank" rel="noopener">See the air come off the roof onto the wing with the gurney, in 3D</a>.</p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=gurney#rear-glass" target="_blank" rel="noopener">See the air come off the roof onto the wing with the gurney, in 3D</a>.</p>
 
 <h2 id="roof-fins">Roof fins ahead of the wing</h2>
 <p>Four wedge-shaped fins per side along the rear edge of the roof, each 121 mm long and 32 mm tall, on the car with the gurney. The idea is to stir the air coming down the rear glass so the wing gets cleaner flow. In this run they changed nothing I can measure: the wing blade moved <strong>0.4 lb</strong>.</p>
@@ -144,7 +145,7 @@
   </tbody>
 </table></div>
 <p class="note">Both runs were on the same computer. The rear axle figure swings about 12 lb within each run and the two ranges overlap, so the 5 lb drop is not a real change. The fins themselves carry half a pound of lift and a fifth of a pound of drag.</p>
-<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=fins1&amp;case=gurneyFins#rear-glass" target="_blank" rel="noopener">Follow the air over the fins to the wing in 3D</a>, then pick <strong>Gurney on the rear wing</strong> under Solved setups to compare it with the same car without them. In both, the lines in <strong>Rear glass to wing</strong> start 4 mm above the roof, just ahead of the fins.</p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=studies1&amp;case=gurneyFins#rear-glass" target="_blank" rel="noopener">Follow the air over the fins to the wing in 3D</a>, then pick <strong>Gurney on the rear wing</strong> in the <strong>Gurney and roof fins</strong> study to compare it with the same car without them. In both, the lines in <strong>Rear glass to wing</strong> start 4 mm above the roof, just ahead of the fins.</p>
 
 <h2 id="front-corner">Front corner changes that were tried</h2>
 <p>These runs model the front of the car only, at 100 mph, on a lighter mesh, so the corner can be rerun in about two hours. Loads are for one side. Running the identical case on two computers moved the splitter board’s load by 2 lb (8 N) and the bumper’s by 3 lb (15 N), so smaller changes than that don’t count.</p>
