@@ -34,7 +34,10 @@ appending to the end.
    (`#material-temps`, 2026-12-07, Matt's request): softening (HDT, ISO 75 at 0.45 MPa) and melting temperature
    for PLA, ABS, ASA, TPU 95A, PAHT-CF and PPA-CF, °F with °C, all from Bambu's own data sheets (linked PDFs under
    the table) so every material went through the same tests. The factory plastic around the intake is ABS (Matt's
-   statement). Then **How the housing prints**
+   statement). Under the table: the engine and transmission computers sit right by the intake and protect
+   themselves from heat, so the car shuts down long before the MAF neck materials soften (Matt, 2026-12-07). Kept
+   to the neck materials: engine-bay computers are commonly rated to run above ABS's 189 °F softening point. Then
+   **How the housing prints**
    (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
    2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
    snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
