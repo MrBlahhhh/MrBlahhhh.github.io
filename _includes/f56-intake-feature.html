@@ -40,6 +40,8 @@
 .fi table.spec th{width:34%;white-space:normal}
 .fi table.spec td{white-space:normal}
 .fi .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
+.fi .warn{background:rgba(255,80,60,.10);border:1px solid rgba(255,90,70,.5);border-left:4px solid #FF5A46;border-radius:12px;padding:12px 16px;margin:10px 0 16px;color:var(--ink)}
+.fi .warn b{color:#FF9A8A}
 .fi details{margin:12px 0 20px}.fi summary{cursor:pointer;color:var(--accent-hi);margin-bottom:12px}
 .fi .viewer{position:relative;width:100%;height:min(78vh,720px);min-height:460px;border-radius:14px;overflow:hidden;background:#06090d;border:1px solid var(--line2);margin:8px 0 8px}
 .fi .viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -67,7 +69,7 @@
   <div class="buy" id="buy">
     <div>
       <h2>Print it yourself</h2>
-      <p>The files are on Cults3D for <b>$50</b>.</p>
+      <p>The files are on Cults3D for <b>$50</b>. Don't print any of it in PLA. See <a href="#materials">what to print it in</a>.</p>
       <div class="btns"><a class="btn" href="https://cults3d.com/en/3d-model/tool/f56-mini-cold-air-intake-cone-filter-housing">Buy the files on Cults3D</a></div>
     </div>
     <div>
@@ -194,6 +196,15 @@
   <figure><img src="/assets/images/f56-intake/stud-bosses.jpg" alt="Section through the two stud bosses on the scanned studs" loading="lazy"><figcaption>The front stud bosses in section on the scanned studs and support.</figcaption></figure>
   <figure><img src="/assets/images/f56-intake/rear-bracket.jpg" alt="Rear bracket under the drum" loading="lazy"><figcaption>The rear bracket under the cap end of the drum, pins down.</figcaption></figure>
 </div>
+
+<h2 id="materials">What to print it in</h2>
+<div class="warn"><b>Don't print any of it in PLA.</b> PLA starts to soften around 140&nbsp;&deg;F, and an engine bay runs far hotter than that once the car heat-soaks after a drive. A PLA part sags and creeps under its own screws and clamps.</div>
+<p class="lead">The airbox is split into separate prints so the one part that has to survive the heat can be printed in an expensive high-temperature material, and everything else in something cheap.</p>
+<ul class="tight">
+  <li><b>MAF neck: PPA-CF or a high-temperature nylon CF.</b> It's the only printed part after the filter and the closest one to the turbo. The factory MAF bolts to it and the coupler clamps onto it. If it softens, the clamp loosens and lets in air the MAF never measured, and the bore the sensor reads across changes shape. Anything that breaks off it goes straight into the turbo.</li>
+  <li><b>Snorkel, drum, cap and rear bracket: ABS or ASA.</b> None of these is mission critical. They all sit ahead of the filter, so if one sags or cracks a little, the worst it does is fit badly or pull in warmer air. The filter still stands between them and the turbo.</li>
+</ul>
+<p class="note">PPA-CF and nylon CF need a hardened nozzle and filament dried right before printing. All of these print best in an enclosed printer.</p>
 
 <h3 id="print-orientation">How the housing prints</h3>
 <p>The housing is three prints. Each file is saved in its bed orientation for a Bambu H2S, so keep the orientation it imports with. All three take tree supports.</p>

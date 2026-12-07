@@ -26,11 +26,15 @@ appending to the end.
 6. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
    the housing section, the two housing slices, the snorkel slice and the MAF
    plane.
-7. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves, then **How the housing prints**
+7. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves.
+8. **What to print it in** (`#materials`, added 2026-12-07, Matt's request): a no-PLA warning box, then why the
+   airbox is split into separate prints. The MAF neck is the only printed part after the filter, so it gets PPA-CF
+   or a high-temperature nylon CF; the snorkel, drum, cap and rear bracket sit ahead of the filter and aren't
+   mission critical, so ABS or ASA. The buy box's Cults3D card links here. Then **How the housing prints**
    (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
    2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
    snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
-8. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
+9. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
    coupler and filter vacuum (added 2026-11-17, Matt's request). Say it isn't built; no sales wording.
 
 ## Standing rules
