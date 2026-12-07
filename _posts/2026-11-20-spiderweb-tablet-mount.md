@@ -56,7 +56,7 @@ The 1 inch measurement is the ball diameter. RAM’s aluminum diamond base has a
 
 I also checked each jaw against the RAM diamond plate, a 48.6 × 33.4 mm diamond 19.6 mm below the ball center. The 95, 120 and 150 mm jaws clear it by at least 4.4 mm at any angle, however the diamond is turned. The 62 mm jaw is 42.9 mm wide, so its outer web sets the limit before the stem does. If the diamond’s long point runs along the arm, the web touches the plate at about 87°. If it runs across the arm, the jaw reaches 90° with 0.9 mm to spare.
 
-**For the 90° version, print two identical jaws of the length you need** with the flat washer face on the bed and the cups up. Reuse the spiderweb arm’s M6 × 40 mm hex-head bolt, plain M6 nut, 18 mm washer and knob. Each ZIP includes the revised jaw STL, editable SolidCraft model, original knob STL and print instructions. [62 mm 90° pack](/assets/downloads/spiderweb-tablet-mount/Spiderweb-62mm-pivot90.zip) · [95 mm 90° pack](/assets/downloads/spiderweb-tablet-mount/Spiderweb-95mm-pivot90.zip) · [120 mm 90° pack](/assets/downloads/spiderweb-tablet-mount/Spiderweb-120mm-pivot90.zip) · [150 mm 90° pack](/assets/downloads/spiderweb-tablet-mount/Spiderweb-150mm-pivot90.zip)
+**For the 90° version, print two identical jaws of the length you need** with the flat washer face on the bed and the cups up. Reuse the spiderweb arm’s M6 × 40 mm hex-head bolt, plain M6 nut, 18 mm washer and knob. Each ZIP includes the revised jaw STL, editable SolidCraft model, original knob STL and print instructions. [62 mm 90° pack](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-62mm-pivot90.zip) · [95 mm 90° pack](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-95mm-pivot90.zip) · [120 mm 90° pack](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-120mm-pivot90.zip) · [150 mm 90° pack](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-150mm-pivot90.zip)
 
 ### Did opening the sockets weaken the jaws?
 {: #bend-test-150mm}
@@ -103,7 +103,7 @@ The open knob saves **2.07 g per print (42.5%)** in the same slice. The original
 
 The video shows the wider-window trial first and the selected knob second, with movement enlarged 28×. Print either knob **washer face down, hex pocket up**. I used a 0.4 mm nozzle, 0.20 mm layers, five walls and 40% gyroid. The open fingers reach 0.61 mm farther from the screw axis, so check clearance through a full turn.
 
-Starting from scratch? The 62 mm open-fork pack includes the reinforced jaw, the three-finger knob, editable SolidCraft files and both print guides. Print the jaw twice and the knob once. [Download the 62 mm open-fork arm and knob ZIP](/assets/downloads/spiderweb-tablet-mount/Open-fork-62mm-with-light-knob.zip)
+Starting from scratch? The 62 mm open-fork pack includes the reinforced jaw, the three-finger knob, editable SolidCraft files and both print guides. Print the jaw twice and the knob once. [Download the 62 mm open-fork arm and knob ZIP](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Open-fork-62mm-with-light-knob.zip)
 
 ## From spiderweb to organic wrap
 
@@ -126,7 +126,7 @@ The first open jaw flexed at the shoulders where the sockets meet the arm. Widen
 | 0:08 | The thinner wrap passes whole-jaw bending, but one socket rib moves 0.061 mm under 20 N. Its limit was 0.043 mm. |
 | 0:20 | The reinforced rib moves 0.039 mm under the same force. The complete jaw passes all three flex checks. |
 
-The film magnifies movement 45×. The readouts give actual predicted displacement. The limits allow each jaw to flex up to 25% more than the solid-cup reference. This film follows elastic movement under load. The [original spiderweb bend-to-fracture film](#original-spiderweb-bend-test) shows what happens as the simulated load keeps rising. [Download the 32-second comparison](/assets/images/spiderweb-tablet-mount/organic/Load-test-highlights.mp4) · [Download all 13 individual load-test videos](/assets/downloads/spiderweb-tablet-mount/organic/Load-test-videos.zip)
+The film magnifies movement 45×. The readouts give actual predicted displacement. The limits allow each jaw to flex up to 25% more than the solid-cup reference. This film follows elastic movement under load. The [original spiderweb bend-to-fracture film](#original-spiderweb-bend-test) shows what happens as the simulated load keeps rising. [Download the 32-second comparison](/assets/images/spiderweb-tablet-mount/organic/Load-test-highlights.mp4) · [Download all 13 individual load-test videos](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/organic-wrap-v1/Load-test-videos.zip)
 
 ### Spiderweb and organic jaws compared
 
@@ -145,7 +145,7 @@ At 62 mm, the organic wrap costs an extra 4.59 g per jaw for about 39% less pred
 
 Print two identical jaws and one thumb knob. The organic jaws take an **M6 × 1.0 × 45 mm, 90° countersunk socket screw**, measured including the head. Both versions use the same knob, plain M6 nut and 6.4 × 18 × 1.6 mm washer. The download includes the PAHT-CF print settings and assembly guide.
 
-[62 mm organic starter pack](/assets/downloads/spiderweb-tablet-mount/organic/Organic-wrap-62mm.zip) · [Organic print files for all four lengths](/assets/downloads/spiderweb-tablet-mount/organic/Organic-wrap-print-pack.zip) · [Editable SolidCraft models for all four organic arms](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/organic-wrap-v1/Organic-wrap-SolidCraft.zip)
+[62 mm organic starter pack](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/organic-wrap-v1/Organic-wrap-62mm.zip) · [Organic print files for all four lengths](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/organic-wrap-v1/Organic-wrap-print-pack.zip) · [Editable SolidCraft models for all four organic arms](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/organic-wrap-v1/Organic-wrap-SolidCraft.zip)
 
 ## Original spiderweb bend test
 
@@ -169,10 +169,10 @@ Each ZIP contains the jaw STL, its editable SolidCraft model, the shared hand-kn
 
 | Length | Ball-center spacing | 90° pivot (print this) | Original |
 | --- | --- | --- | --- |
-| 62 mm | 46 mm | [Download the 62 mm 90° arm](/assets/downloads/spiderweb-tablet-mount/Spiderweb-62mm-pivot90.zip) | [Original](/assets/downloads/spiderweb-tablet-mount/Spiderweb-62mm.zip) |
-| 95 mm | 79 mm | [Download the 95 mm 90° arm](/assets/downloads/spiderweb-tablet-mount/Spiderweb-95mm-pivot90.zip) | [Original](/assets/downloads/spiderweb-tablet-mount/Spiderweb-95mm.zip) |
-| 120 mm | 104 mm | [Download the 120 mm 90° arm](/assets/downloads/spiderweb-tablet-mount/Spiderweb-120mm-pivot90.zip) | [Original](/assets/downloads/spiderweb-tablet-mount/Spiderweb-120mm.zip) |
-| 150 mm | 134 mm | [Download the 150 mm 90° arm](/assets/downloads/spiderweb-tablet-mount/Spiderweb-150mm-pivot90.zip) | [Original](/assets/downloads/spiderweb-tablet-mount/Spiderweb-150mm.zip) |
+| 62 mm | 46 mm | [Download the 62 mm 90° arm](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-62mm-pivot90.zip) | [Original](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-62mm.zip) |
+| 95 mm | 79 mm | [Download the 95 mm 90° arm](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-95mm-pivot90.zip) | [Original](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-95mm.zip) |
+| 120 mm | 104 mm | [Download the 120 mm 90° arm](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-120mm-pivot90.zip) | [Original](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-120mm.zip) |
+| 150 mm | 134 mm | [Download the 150 mm 90° arm](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-150mm-pivot90.zip) | [Original](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-150mm.zip) |
 
 [All four original sizes in one ZIP (105 MB)](https://github.com/MrBlahhhh/MrBlahhhh.github.io/releases/download/spiderweb-arms-v1/Spiderweb-tablet-arms.zip) · [Read the print and assembly guide](/assets/downloads/spiderweb-tablet-mount/Print-guide.txt)
 
