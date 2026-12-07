@@ -6,10 +6,10 @@ Not a post. The running order for `2026-11-29-135i-air-oil-separator-cfd.md`, wh
 1. **Hero**: what it is and that it isn't printed. Stats: 200 of 250 L/min up the old can's drain, 2.4 kPa across the
    new can (13.3 for the version before), 15 m/s through the gate's gap at part throttle (about 4 with no gate).
 2. **The 3D viewer**: the new can at full throttle with oil flight paths, embedded from
-   `/135i-aos-v32-3d/v33-oil-streamlines.html`. The caption says how to turn the oil paths on and links the
+   `https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-oil-streamlines.html`. The caption says how to turn the oil paths on and links the
    full-screen view, the part throttle view (`v33-closed-streamlines.html`) and the film (`v33-oil-streamlines.mp4`).
 3. **Why the old one passed oil** (`#old`): tight inlet, open drain, the gas takes the drain. Links the old can's
-   viewer, `/135i-aos-v32-3d/original-cap-streamlines.html`.
+   viewer, `https://logs.geekopolis.com/blog/135i-aos-v32-3d/original-cap-streamlines.html`.
 4. **What's different in the new one** (`#new`): the cutaway, then the flap, the jet and pad, the gate, the filter
    and vanes, the bigger clean side. Then the gate and pad close-up and the lid-off view.
 5. **What the runs show** (`#results`), in this order:
@@ -38,8 +38,9 @@ Not a post. The running order for `2026-11-29-135i-air-oil-separator-cfd.md`, wh
 - "The version before" is the same layout without the pad, the gate or the bigger clean side. The page doesn't use
   version numbers; the viewer's own heading does.
 - The half quart in 20 minutes is Matt's own figure for the old can.
-- The 3D viewers and the film in `/135i-aos-v32-3d/` are published separately and are not edited here. Link the
-  viewers, not their results pages.
+- The 3D viewers and the film in `https://logs.geekopolis.com/blog/135i-aos-v32-3d/` are published separately and are not edited here. Link the
+  viewers, not their results pages. They moved off the site on 2026-12-06 (GitHub Pages' 1 GB limit): new builds go
+  to `/var/www/blog/135i-aos-v32-3d/` on the VPS, and `/135i-aos-v32-3d/` on the blog keeps only redirect pages.
 - Published research gets linked in Sources with what it supports.
 
 ## Images
@@ -47,8 +48,8 @@ Not a post. The running order for `2026-11-29-135i-air-oil-separator-cfd.md`, wh
 All in `assets/images/135i-aos/`.
 
 - `airflow-v33.jpg`: the viewer's 3D canvas, cropped from a 1400 x 1000 headless Chrome capture of
-  `/135i-aos-v32-3d/v33-first-streamlines.html` on its "Whole separator" tab. The post's cover and header background.
-- `oil-mist-1um.jpg`: the canvas of `/135i-aos-v32-3d/v33-oil-streamlines.html`, same capture size, with Oil release
+  `https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-first-streamlines.html` on its "Whole separator" tab. The post's cover and header background.
+- `oil-mist-1um.jpg`: the canvas of `https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-oil-streamlines.html`, same capture size, with Oil release
   set to Front inlet, Drop diameter 1 µm and Play oil flight paths ticked.
 - `cutaway.jpg`: Fusion 360 capture of the new can cut through its middle along the clean-side port. Body grey,
   insert red, lid green, retainer blue. The light grey ring is a stand-in for the filter, drawn for the picture.

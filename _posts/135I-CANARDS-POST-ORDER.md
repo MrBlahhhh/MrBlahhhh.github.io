@@ -26,6 +26,11 @@ Not a post. The running order for `2026-11-30-135i-front-canards-cfd.md`, whose 
   drop that limit.
 - Mounting margins are a hand estimate with an assumed tape strength. Don't quote the multiples.
 - No sources named.
+- The 3D viewers live off the site, at `https://logs.geekopolis.com/blog/135i-canards/` (since 2026-12-06, to keep the
+  site under GitHub Pages' 1 GB limit): the 100 mph viewer in `track100/`, the splitter viewer in `splitter/`, their
+  `whole-flow/` data, the older `whole-flow/`, `dense-flow/` and `blade-flow/` data and the three canard videos.
+  Link and embed them by that address. Their old addresses on the blog are redirect pages. New viewer builds go to
+  `/var/www/blog/135i-canards/` on the VPS, not into this repo; the post's own pictures stay here.
 
 ## How the pictures were made
 
