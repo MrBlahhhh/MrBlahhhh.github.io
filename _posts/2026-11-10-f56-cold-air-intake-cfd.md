@@ -1,7 +1,7 @@
 ---
 title: "F56 cold air intake: the whole tract in CFD"
 date: 2026-11-10 00:00:00 -0500
-last_modified_at: 2026-12-07 05:00:00 -0500
+last_modified_at: 2026-12-07 07:00:00 -0500
 categories: car tech
 tags: [mini, f56, b48, intake, cold-air-intake, airbox, cfd, openfoam, 3d-printing, fusion-360, cults3d]
 cover: /assets/images/f56-intake/flow-wide-355-top.jpg

@@ -37,6 +37,8 @@
 .fi td b{color:var(--ink)}
 .fi tr:last-child td{border-bottom:0}
 .fi table.spec{min-width:0}
+.fi table.mat{min-width:660px}
+.fi table.mat td:last-child{min-width:220px}
 .fi table.spec th{width:34%;white-space:normal}
 .fi table.spec td{white-space:normal}
 .fi .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
@@ -198,13 +200,27 @@
 </div>
 
 <h2 id="materials">What to print it in</h2>
-<div class="warn"><b>Don't print any of it in PLA.</b> PLA starts to soften around 140&nbsp;&deg;F, and an engine bay runs far hotter than that once the car heat-soaks after a drive. A PLA part sags and creeps under its own screws and clamps.</div>
+<div class="warn"><b>Don't print any of it in PLA.</b> PLA starts to soften around 135&nbsp;&deg;F, and an engine bay runs far hotter than that once the car heat-soaks after a drive. A PLA part sags and creeps under its own screws and clamps.</div>
 <p class="lead">The airbox is split into separate prints so the one part that has to survive the heat can be printed in an expensive high-temperature material, and everything else in something cheap.</p>
 <ul class="tight">
   <li><b>MAF neck: PPA-CF or a high-temperature nylon CF.</b> It's the only printed part after the filter and the closest one to the turbo. The factory MAF bolts to it and the coupler clamps onto it. If it softens, the clamp loosens and lets in air the MAF never measured, and the bore the sensor reads across changes shape. Anything that breaks off it goes straight into the turbo.</li>
   <li><b>Snorkel, drum, cap and rear bracket: ABS or ASA.</b> None of these is mission critical. They all sit ahead of the filter, so if one sags or cracks a little, the worst it does is fit badly or pull in warmer air. The filter still stands between them and the turbo.</li>
 </ul>
-<p class="note">PPA-CF and nylon CF need a hardened nozzle and filament dried right before printing. All of these print best in an enclosed printer.</p>
+<h3 id="material-temps">How hot each material can get</h3>
+<p>The factory plastic parts around the intake are ABS, so an ABS or ASA print takes about the same heat as what came on the car. "Softens" is the heat deflection temperature: the point where a loaded test bar starts to bend, and the number that matters here, since a part is useless long before it melts. All figures are from Bambu's data sheets, so every material went through the same tests.</p>
+<div class="tbl"><table class="mat">
+  <thead><tr><th>Material</th><th>Softens</th><th>Melts</th><th>On this intake</th></tr></thead>
+  <tbody>
+    <tr><td><b>PLA</b></td><td>135&nbsp;&deg;F (57&nbsp;&deg;C)</td><td>320&nbsp;&deg;F (160&nbsp;&deg;C)</td><td>Nothing. Don't use it.</td></tr>
+    <tr><td><b>ABS</b></td><td>189&nbsp;&deg;F (87&nbsp;&deg;C)</td><td>392&nbsp;&deg;F (200&nbsp;&deg;C)</td><td>Snorkel, drum, cap, rear bracket. Also the factory plastic parts around the intake.</td></tr>
+    <tr><td><b>ASA</b></td><td>212&nbsp;&deg;F (100&nbsp;&deg;C)</td><td>410&nbsp;&deg;F (210&nbsp;&deg;C)</td><td>Snorkel, drum, cap, rear bracket.</td></tr>
+    <tr><td><b>TPU 95A</b></td><td>Not rated (flexible)</td><td>361&nbsp;&deg;F (183&nbsp;&deg;C)</td><td>Sleeves on the rear mount pins.</td></tr>
+    <tr><td><b>PAHT-CF</b> (high-temperature nylon CF)</td><td>381&nbsp;&deg;F (194&nbsp;&deg;C)</td><td>437&nbsp;&deg;F (225&nbsp;&deg;C)</td><td>MAF neck.</td></tr>
+    <tr><td><b>PPA-CF</b></td><td>441&nbsp;&deg;F (227&nbsp;&deg;C)</td><td>496&nbsp;&deg;F (258&nbsp;&deg;C)</td><td>MAF neck.</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Softens: heat deflection temperature, ISO 75 at 0.45 MPa. Melts: melting temperature by DSC. PPA-CF and nylon CF need a hardened nozzle and filament dried right before printing. All of these print best in an enclosed printer.</p>
+<p class="note">Sources, Bambu Lab technical data sheets (PDF): <a href="https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf">PLA Basic</a>, <a href="https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf">ABS</a>, <a href="https://store.bblcdn.com/ad7b08230c164e72856cffbe06bb7dc9.pdf">ASA</a>, <a href="https://store.bblcdn.com/58df32731eab4c90a7dac9b12e13ba88.pdf">TPU 95A HF</a>, <a href="https://store.bblcdn.com/7166b20bc68f4c87b32c972b856eeb4b.pdf">PAHT-CF</a>, <a href="https://store.bblcdn.com/05b0e4ca5ee14a4cb378cfa48df24f91.pdf">PPA-CF</a>. Each gives every temperature in the table.</p>
 
 <h3 id="print-orientation">How the housing prints</h3>
 <p>The housing is three prints. Each file is saved in its bed orientation for a Bambu H2S, so keep the orientation it imports with. All three take tree supports.</p>
