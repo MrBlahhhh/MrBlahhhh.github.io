@@ -43,9 +43,9 @@
 <div class="cn">
 
 <div class="hero">
-  <span class="k">BMW E82 135i · LS swap · December 6 CFD update</span>
+  <span class="k">BMW E82 135i · LS swap · December 7 CFD update</span>
   <h1>Airflow around my 135i at 100 mph</h1>
-  <p class="sub">See where air goes when I change the hood vents, splitter end plates or rear wing. The latest run follows air from the radiator through the center and side hood vents.</p>
+  <p class="sub">See where air goes when I change the hood vents, splitter end plates or rear wing. With the rear wing held at the same angle, I compared the existing center vent against two positions for a pair of side vents.</p>
   <div class="stats">
     <div class="stat"><b>131 lb</b><span>baseline downforce on the modeled half</span></div>
     <div class="stat"><b>128 lb</b><span>baseline drag on the modeled half</span></div>
@@ -67,8 +67,18 @@
 </figure>
 
 <p>With the fan off, the model averaged <strong>631 CFM out of the center hood vent</strong> and 918 CFM through the transmission tunnel. On the inlet side, 1,202 CFM passed through the radiator and 310 CFM through the oil cooler. These are driver-side half-car flows averaged over iterations 700–800. The two exits together read about 34 CFM higher than the shared fan outlet, so the exit split is approximate. Core resistance and underhood clearances are estimates.</p>
-<p>The completed 300 mm (11.8 in) position averaged <strong>950 CFM out of the driver-side vent</strong> at 100 mph. Radiator flow rose from 1,202 to 1,527 CFM and oil-cooler flow from 310 to 380 CFM. The three measured exits totaled 176 CFM more than the fan outlet, so the side-vent reading includes uncertainty about where that air entered. <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=studies3&amp;case=side300#side-vent">Inspect the 300 mm side vent in 3D</a>.</p>
-<p>The 300 mm setup also adds a 14 mm rear-wing Gurney flap to the center-only reference. The 375 mm (14.8 in) position uses the same flap as the 300 mm setup. That matched comparison will inform the cut location once both runs are complete.</p>
+<h3 id="hood-comparison">How much downforce can I keep without cutting the hood?</h3>
+<p>The <strong>375 mm side vents</strong> produced the highest mean in this 100 mph hood study at <strong>355.7 lb of estimated full-car downforce</strong>. All three cars below have the 1.35× Infinity Wing touching the splitter, high-downforce V2 canards, and the NRG rear wing 2° steeper than my installed angle with a 14 mm Gurney flap and the original rear endplates. The center vent stays open in each case.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Hood setup</th><th scope="col">Full-car downforce</th><th scope="col">Full-car drag</th><th scope="col">Radiator flow, driver half</th><th scope="col">Side vent out, driver half</th></tr></thead>
+<tbody>
+<tr><th scope="row">Center vent only, sides uncut</th><td>301.7 lb</td><td>285.0 lb</td><td>1,209 CFM</td><td>—</td></tr>
+<tr><th scope="row"><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=studies3&amp;case=side300#side-vent">Side vents 300 mm (11.8 in) aft</a></th><td>339.9 lb</td><td>298.4 lb</td><td>1,527 CFM</td><td>950 CFM</td></tr>
+<tr><th scope="row">Side vents 375 mm (14.8 in) aft</th><td>355.7 lb</td><td>298.2 lb</td><td>1,530 CFM</td><td>973 CFM</td></tr>
+</tbody></table></div>
+<p>Keeping the sides uncut retained <strong>84.8% of the 375 mm setup’s downforce</strong> and <strong>88.8% of the 300 mm setup’s</strong>. The 375 mm setup averaged 54.0 lb more downforce and 13.3 lb more drag than the uncut hood. Moving the same side vents from 300 to 375 mm added 15.8 lb of mean downforce at nearly identical drag. The force ranges for the two vent positions overlap.</p>
+<p>My car is open to the road behind the splitter. All three hood comparisons above used the same closed floor between the splitter and the firewall. In a separate center-vent-only run with that section open, full-car downforce averaged about 273 lb. The 375 mm result still needs a side-vent comparison with that opening to tell me what I would gain on my car.</p>
+<p>Forces average iterations 700–800 and mirror the solved driver half. The two vent positions differed by only 3.4 CFM in combined radiator and oil-cooler flow on that half. At both positions the three measured exits carried about 175 CFM more than the shared fan outlet, so some side-vent flow may come from elsewhere in the bay.</p>
 
 <h2 id="infinity-wing">Infinity Wing and 2° steeper rear wing</h2>
 <p>At 100 mph, the two changes together added an estimated <strong>13.3 lb of whole-car downforce</strong> and <strong>3.3 lb of drag</strong>. The front axle gained 21.0 lb of downforce and the rear lost 7.6 lb. These estimates mirror the solved half and average iterations 601–800. The force ranges overlap, and changing both parts together leaves each part’s contribution uncertain.</p>
