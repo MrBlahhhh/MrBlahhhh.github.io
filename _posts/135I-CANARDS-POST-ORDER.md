@@ -3,17 +3,40 @@
 Not a post. The running order for `2026-11-30-135i-front-canards-cfd.md`, whose page is
 `_includes/135i-canards-feature.html`. Add to this structure instead of appending to the end.
 
-1. **Hero**: two canards compared in CFD, neither printed. Stats: 17.2 and 12.9 lb of downforce per side, 9.1 and
-   5.7 lb of drag, nothing printed.
-2. **The airflow, side by side** (`#videos`): `canards-side-by-side.mp4`.
-3. **Why the first try didn't work** (`#why`): the stacked cups, 2.7 lb per side at 125 mph, the air at the corner
-   (83% of road speed, 33 degrees out, 15 up), the two rules (flares, end plates).
-4. **The high-downforce canard** (`#v2`): shape, video, loads.
-5. **The low-drag canard** (`#v3`): shape, video, loads.
-6. **The numbers** (`#numbers`): the per-side table, the pair totals, the note that the drag is the canard's own.
-7. **Mounting** (`#mounting`): tape, rivets on the high-downforce one, not drawn yet.
-8. **What these runs don't show** (`#limits`).
-9. **What's next** (`#next`).
+The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here are gone):
+
+1. **Hero**: the 100 mph whole car. Stats: 131 lb baseline downforce and 128 lb drag on the modeled half, 74% on
+   the front axle.
+2. **Explore the airflow in 3D** (`#viewer`): the embedded 100 mph viewer and its quick links.
+3. **Every run at a glance** (`#every-run`): one row per run, or per set of runs that tested one idea. Change in
+   front axle, rear axle and drag, in lb per side at 100 mph, against the setup named in the row, plus a verdict and a
+   link to the section with the detail. Grouped: rear wing and roof; hood and engine bay; splitter and front corner
+   (whole car); front corner only.
+4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
+   still running, not decided. Then three notes: the repeat-run spread, the floor under the bay that every run but
+   the open-bay one had, and the splitter sitting about an inch lower in the 12-07 corner scan.
+5. **Where the hood sees low pressure** (`#hood-pressure`), with **How much downforce can I keep without cutting
+   the hood?** (`#hood-comparison`): center vent against 300 and 375 mm side vents, whole-car figures, and the
+   open-bay paragraph.
+6. **Infinity Wing and 2° steeper rear wing** (`#infinity-wing`): whole-car figures, iterations 601 to 800.
+7. **Splitter and underbody** (`#splitter-ride-height`).
+8. **Installed baseline loads at 100 mph** (`#numbers`).
+9. **Rear wing pitched flatter** (`#wing-angle`).
+10. **Gurney on the rear wing** (`#gurney`).
+11. **Roof fins ahead of the wing** (`#roof-fins`).
+12. **Front corner changes that were tried** (`#front-corner`): `#cup-size`, `#spats`, `#second-canard`.
+13. **Air through the brake ducts** (`#brake-flow`).
+
+## Run table and on-the-car list
+
+- They summarize the sections below them. When a section's numbers change, or a running case finishes, update its
+  row and the list in the same commit so the page never disagrees with itself.
+- Whole-car rows are per side (the modeled half). Rows for the hood and Infinity Wing sections, which quote whole-car
+  figures, are half of those figures.
+- Front corner rows model the front only: no rear axle; front = splitter board + bumper + the part; drag = the
+  part's own, plus tire and flare only where they moved more than the repeat-run spread.
+- Verdicts are Matt's: on the car, keeping, planned, not worth it, not decided, still running, queued.
+- Name runs by what changed, never by an internal identifier, and say "computers", not which ones.
 
 ## Standing rules
 

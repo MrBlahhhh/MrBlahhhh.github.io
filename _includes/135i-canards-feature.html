@@ -38,6 +38,11 @@
 .cn tr:last-child td{border-bottom:0}
 .cn .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
 .cn .flow-viewer{display:block;width:100%;height:clamp(540px,74vh,780px);border:1px solid var(--line2);border-radius:14px;background:#101d2a}
+.cn table.runs{min-width:820px}
+.cn table.runs td{white-space:normal}
+.cn table.runs td:nth-child(n+3):nth-child(-n+5){white-space:nowrap}
+.cn table.runs tr.grp th{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:16px}
+.cn table.runs td.on{color:var(--ink);font-weight:700}
 </style>
 
 <div class="cn">
@@ -57,6 +62,53 @@
 <iframe class="flow-viewer" src="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#side-vent" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
 <p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#canard" target="_blank" rel="noopener">Canard</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
 <p>Choose a study or group the first table by a part, then select a setup in the second to see its solved airflow, pressure where available, and loads. The camera stays in place when both setups support the view. <strong>Build a hardware preview</strong> lets you inspect other part combinations. The passenger side mirrors the solved driver’s half.</p>
+
+<h2 id="every-run">Every run at a glance</h2>
+<p>Each row is one run, or a few runs that tested the same idea. The numbers are the change in pounds at 100 mph for one side of the car, the modeled half, against the setup in the second column. Double them for the whole car. The hood and Infinity Wing sections quote whole-car figures, so their rows here are half of those. Follow a link for the detail.</p>
+<div class="tbl"><table class="runs">
+  <thead><tr><th scope="col">What changed</th><th scope="col">Compared with</th><th scope="col">Front axle</th><th scope="col">Rear axle</th><th scope="col">Drag</th><th scope="col">Verdict</th></tr></thead>
+  <tbody>
+    <tr class="grp"><th colspan="6" scope="colgroup">Rear wing and roof</th></tr>
+    <tr><td><a href="#gurney">14 mm stick-on gurney on the rear wing</a></td><td>Wing as installed</td><td>−9.3 lb</td><td>+22.8 lb</td><td>+8.3 lb</td><td class="on">On the car</td></tr>
+    <tr><td><a href="#wing-angle">Rear wing 2° flatter</a></td><td>Wing as installed</td><td>−2.1 lb</td><td>−11.1 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#wing-angle">Rear wing 4° flatter</a></td><td>Wing as installed</td><td>−1.2 lb</td><td>−14.3 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
+    <tr><td>Square rear wing end plates, 205 mm</td><td>Original end plates</td><td>—</td><td>—</td><td>—</td><td>Queued</td></tr>
+    <tr><td><a href="#roof-fins">Four wedge fins per side at the roof’s rear edge</a></td><td>Gurney car</td><td>+2.6 lb</td><td>−4.9 lb</td><td>+0.5 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#roof-fins">Six dart fins per side at the roof’s rear edge</a></td><td>Gurney car</td><td>−3.8 lb</td><td>+3.8 lb</td><td>+0.9 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#roof-fins">Wedges and darts 12 in further forward, the darts straight or angled 15° in opposing pairs; flat vanes in the same pairs, 12 in and 6 in forward</a></td><td>Gurney car</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Hood and engine bay, center vent open in every run</th></tr>
+    <tr><td><a href="#hood-comparison">Side vents 300 mm (11.8 in) aft</a></td><td>Center vent only</td><td>+2.9 lb</td><td>+16.1 lb</td><td>+6.7 lb</td><td>Not decided</td></tr>
+    <tr><td><a href="#hood-comparison">Side vents 375 mm (14.8 in) aft</a></td><td>Center vent only</td><td>+7.0 lb</td><td>+19.9 lb</td><td>+6.6 lb</td><td>Not decided</td></tr>
+    <tr><td>10 mm lip ahead of the center vent, with the 375 mm side vents</td><td>375 mm side vents</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
+    <tr><td><a href="#hood-comparison">Engine bay open to the road behind the splitter</a></td><td>Floor under the bay</td><td>−18.5 lb</td><td>+4.3 lb</td><td>+1.0 lb</td><td class="on">How my car is</td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Splitter and front corner, whole car</th></tr>
+    <tr><td><a href="#infinity-wing">Infinity Wing at its drawn size, with the rear wing 2° steeper</a></td><td>Original end plates, wing as installed</td><td>+10.5 lb</td><td>−3.8 lb</td><td>+1.6 lb</td><td>Infinity Wing kept at 1.35×; wing left as installed</td></tr>
+    <tr><td><a href="#splitter-ride-height">Splitter front edge lowered from 4 to 3.5 in</a></td><td>Gurney car</td><td>+6.4 lb</td><td>−6.6 lb</td><td>−2.3 lb</td><td>Planned</td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Front corner only, one side</th></tr>
+    <tr><td><a href="#cup-size">Infinity Wing scaled up 1.35×, lip touching the splitter</a></td><td>Drawn size</td><td>+13 to +18 lb</td><td>—</td><td>+1.2 lb</td><td class="on">Keeping</td></tr>
+    <tr><td><a href="#cup-size">Gap of ½, 1 or 2 in under the Infinity Wing’s lip</a></td><td>Lip touching</td><td>No real change</td><td>—</td><td>+0.5 to +1.8 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#cup-size">Blunt front end of the Infinity Wing faired into a low nose</a></td><td>Plain 1.35× part</td><td>+0.3 lb</td><td>—</td><td>+0.1 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#cup-size">Pocket under the Infinity Wing’s outer half closed</a></td><td>Plain 1.35× part</td><td>No real change</td><td>—</td><td>−0.1 lb</td><td>Not worth it</td></tr>
+    <tr><td>Smaller changes: a 5 mm lip, a 1.7× taller rear guide, the guide moved back, a 35 mm strake under the splitter</td><td>Same Infinity Wing without them</td><td>No real change</td><td>—</td><td>No real change</td><td>Not worth it</td></tr>
+    <tr><td><a href="#spats">75 mm strakes under the splitter ahead of the tire: angled, straight across and curved</a></td><td>Drawn-size Infinity Wing, no strake</td><td>−23 to −63 lb</td><td>—</td><td>No saving</td><td>Not worth it</td></tr>
+    <tr><td><a href="#spats">50 mm curved vane under the splitter ahead of the tire</a></td><td>1.35× Infinity Wing, no vane</td><td>−5 lb</td><td>—</td><td>−3 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#second-canard">Second canard below the high-downforce one</a></td><td>High-downforce canard alone</td><td>+0.7 lb</td><td>—</td><td>+0.5 lb</td><td>Not worth it</td></tr>
+  </tbody>
+</table></div>
+<p>The front corner runs model only the front of the car, so they have no rear axle figure. Their front figure is the change in downforce on the splitter board, the bumper and the part itself. Their drag is the part’s own, plus the tire and fender flare where those changed by more than the noise.</p>
+
+<h2 id="on-the-car">What’s on the car and what I’m keeping</h2>
+<ul class="tight">
+  <li><b>On the car:</b> the rear wing at its installed angle with the 14 mm stick-on gurney, the center hood vent, the high-downforce canard, and the splitter board with its ramps. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</li>
+  <li><b>Keeping:</b> the Infinity Wing at 1.35× with its lip touching the splitter, in place of the original end plates. On December 7 it was redrawn to fit a scan of the real corner, and it now bolts to the splitter at both ends.</li>
+  <li><b>Planned:</b> dropping the splitter’s front edge to 3.5 in.</li>
+  <li><b>Tested and not worth it:</b> a flatter rear wing, the wedge and dart fins at the roof’s rear edge, a second canard, strakes or the curved vane under the splitter, and a lip gap, faired nose or closed pocket on the Infinity Wing.</li>
+  <li><b>Still running:</b> the roof fins and flat vanes moved forward, 12 in and 6 in, and the 375 mm side hood vents with a 10 mm lip ahead of the center vent. Square rear wing end plates are next in line.</li>
+  <li><b>Not decided:</b> the side hood vents. The 375 mm position made the most downforce in the hood study, but those runs had a floor under the engine bay that my car doesn’t have.</li>
+</ul>
+<p class="note">Identical runs on different computers have differed by up to about 2 lb on the splitter board and 3 lb on the bumper, so smaller changes there aren’t real. The axle figures also swing 9 to 12 lb within a single run, so a smaller axle change is a lean, not a result.</p>
+<p class="note">Every run here except the open-bay one had a floor under the engine bay behind the splitter. My car is open to the road there. Opening it cost the splitter board about 22 lb and the front axle about 18.5 lb per side, so the older runs’ front-axle downforce reads high by roughly that much. A change measured between two runs that both had the floor still compares fairly.</p>
+<p class="note">A December 7 scan of the real front corner shows the splitter board sitting about an inch lower against the bumper than in every model so far. A scan with the ground in view will show which way that moves the numbers.</p>
 
 <h2 id="hood-pressure">Where the hood sees low pressure</h2>
 <p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=centerVent#hood">Follow air through the center vent in 3D</a>. Switch on <strong>Hood surface pressure</strong> to see the pressure on the hood around the opening.</p>
