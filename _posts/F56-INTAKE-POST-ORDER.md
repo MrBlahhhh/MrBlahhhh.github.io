@@ -41,6 +41,11 @@ appending to the end.
    (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
    2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
    snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
+   Then **Printing on a 256 mm bed** (`#small-printer`, added 2026-12-08, Matt's request): the second version for
+   256 × 256 mm beds (X1C, P1S, X2D). Drum split into canister + spout, the snorkel's big piece into trunk + arm,
+   each with a bolted M4 joint; every other part is the same file as the H2S set. Says it's not printed or fitted
+   yet. Set picture, a print table, the four new pieces on 256 mm plates, both joints pulled apart, extra hardware.
+   The buy box's Cults3D card has one line pointing here.
 9. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
    coupler and filter vacuum (added 2026-11-17, Matt's request). Say it isn't built; no sales wording.
 
@@ -73,3 +78,8 @@ appending to the end.
 - `rear-bracket.jpg`: Fusion 360 capture of the rear bracket under the drum.
 - `print-h2s-*.jpg`: renders of the current drum, neck and cap print files exactly as saved for the H2S, on a
   340 × 320 mm plate with a 20 mm grid, same camera for all three so the sizes compare.
+- `bed256-{canister,spout,trunk,arm}.jpg`: renders of the four new 256 mm bed print files exactly as saved, on a
+  256 × 256 mm plate with a 20 mm grid, same camera for all four.
+- `bed256-set.jpg`: render of the 256 mm set in its car position, one colour per print.
+- `bed256-drum-joint.jpg`, `bed256-arm-joint.jpg`: renders of each new joint with the two pieces pulled apart
+  along the joint.
