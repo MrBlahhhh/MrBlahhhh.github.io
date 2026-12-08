@@ -11,10 +11,13 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
 3. **Every run at a glance** (`#every-run`): one row per run, or per set of runs that tested one idea. Change in
    front axle, rear axle and drag, in lb per side at 100 mph, against the setup named in the row, plus a verdict and a
    link to the section with the detail. Grouped: rear wing and roof; hood and engine bay; splitter and front corner
-   (whole car); front corner only.
+   (whole car); front corner only. Under it: the hood runs can't separate 300 from 375 mm (cut position comes down
+   to fit), the lip run's rear-axle drop is the run's slow swing, and how the front corner rows are figured. The
+   forward roof fin and vane results (12-08) are only in the table so far, not in `#roof-fins`.
 4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
-   still running, not decided. Then three notes: the repeat-run spread, the floor under the bay that every run but
-   the open-bay one had, and the splitter sitting about an inch lower in the 12-07 corner scan.
+   still running, not decided. Then three notes: the repeat-run spread (including the no-fin car about 6 lb apart on
+   two computers), the floor under the bay that every run but the open-bay one had, and the splitter sitting about an
+   inch lower in the 12-07 corner scan.
 5. **Where the hood sees low pressure** (`#hood-pressure`), with **How much downforce can I keep without cutting
    the hood?** (`#hood-comparison`): center vent against 300 and 375 mm side vents, whole-car figures, and the
    open-bay paragraph.
