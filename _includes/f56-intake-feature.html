@@ -88,12 +88,12 @@
 <p class="note">Drag to orbit, scroll or pinch to zoom. Pick the design and the airflow in the panel: the first design, the earlier spout and the wider spout, each at 355 and 563 CFM. Each run's loss, coupler vacuum, port split and MAF uniformity come up with it. <a href="/f56-intake-3d/">Open the 3D view full screen</a>.</p>
 
 <h2 id="parts">What it is</h2>
-<p class="lead">Printed parts replace the factory snorkel and airbox. The snorkel prints in two pieces that bolt together across the arm, and the airbox in three: the drum, the domed cap and the MAF neck. I used scans of my engine bay to lay out the parts. The new housing clears the design height limit by 5.4 mm. Its left side and floor still need a fit check on the car.</p>
+<p class="lead">Printed parts replace the factory snorkel and airbox. On an H2S the snorkel prints in two pieces that bolt together across the arm, and the airbox in three: the drum, the domed cap and the MAF neck. The <a href="#small-printer">256 mm bed set</a> splits the drum into a canister and a spout, and the big snorkel piece into a trunk and an arm. I used scans of my engine bay to lay out the parts. The new housing clears the design height limit by 5.4 mm. Its left side and floor still need a fit check on the car.</p>
 <ul class="tight">
-  <li><b>Snorkel.</b> Two ports that sit in the radiator shroud's openings, lofted into one trunk. The ports are 131 × 34.5 mm, as big as the shroud allows, and the roof runs up to 3 mm over the factory lid line.</li>
+  <li><b>Snorkel.</b> Two ports that sit in the radiator shroud's openings, lofted into one trunk. Each port goes round the outside of its opening and sits down on the support around it. Inside the wall the mouths are 98 cm² on the driver side and 81 cm² on the passenger side, sized to openings cut to the GP3 shape. The roof runs up to 3 mm over the factory lid line.</li>
   <li><b>Flange joint.</b> The snorkel bolts to the airbox with six M4 screws into heat-set inserts, with a thin lip across the top where there is no room for a flange.</li>
   <li><b>Airbox.</b> A 187 mm drum with a domed end cap, an inverted-cone dry filter, a 74 mm radius elbow and a copy of the factory neck, so the factory MAF bolts on and the factory coupler clamps on.</li>
-  <li><b>Mounts.</b> Printed bosses drop over the two M8 studs at the front of the car. At the back, a bolt-on bracket puts two pins into the factory airbox mounts, with new TPU sleeves where the rubber had melted away.</li>
+  <li><b>Mounts.</b> Bosses on the snorkel drop over the two M8 studs at the front of the car. There's no rear bracket: the drum hangs off its joint to the snorkel, and the factory coupler clamps onto the MAF neck.</li>
 </ul>
 <h3>The earlier assembly</h3>
 <div class="shots">
@@ -193,19 +193,16 @@
 <h2 id="mounts">Mounting it</h2>
 <ul class="tight">
   <li><b>Front.</b> Two M8 studs come up out of the radiator support, square to it. Each gets a printed boss with an 8.8 mm hole, 13 mm tall, which leaves room on the stud for a washer and nut and a 13 mm socket.</li>
-  <li><b>Back.</b> A bolt-on rail cradles the drum and holds it up from below, with two M5 screws down through the drum floor into heat-set inserts. Its two 12 mm pins drop into the two mounts the factory airbox used. Those were rubber and had melted to nothing on my car, so they get printed TPU sleeves.</li>
+  <li><b>Back.</b> No bracket and nothing in the factory airbox mounts. The drum is held by its bolted joint to the snorkel, and the factory coupler clamps onto the MAF neck.</li>
 </ul>
-<div class="shots">
-  <figure><img src="/assets/images/f56-intake/stud-bosses.jpg" alt="Section through the two stud bosses on the scanned studs" loading="lazy"><figcaption>The front stud bosses in section on the scanned studs and support.</figcaption></figure>
-  <figure><img src="/assets/images/f56-intake/rear-bracket.jpg" alt="Rear bracket under the drum" loading="lazy"><figcaption>The rear bracket under the cap end of the drum, pins down.</figcaption></figure>
-</div>
+<figure><img src="/assets/images/f56-intake/stud-bosses.jpg" alt="Section through the two stud bosses on the scanned studs" loading="lazy"><figcaption>The front stud bosses in section on the scanned studs and support.</figcaption></figure>
 
 <h2 id="materials">What to print it in</h2>
 <div class="warn"><b>Don't print any of it in PLA.</b> PLA starts to soften around 135&nbsp;&deg;F, and an engine bay runs far hotter than that once the car heat-soaks after a drive. A PLA part sags and creeps under its own screws and clamps.</div>
 <p class="lead">The airbox is split into separate prints so the one part that has to survive the heat can be printed in an expensive high-temperature material, and everything else in something cheap.</p>
 <ul class="tight">
   <li><b>MAF neck: PPA-CF or a high-temperature nylon CF.</b> It's the only printed part after the filter and the closest one to the turbo. The factory MAF bolts to it and the coupler clamps onto it. If it softens, the clamp loosens and lets in air the MAF never measured, and the bore the sensor reads across changes shape. Anything that breaks off it goes straight into the turbo.</li>
-  <li><b>Snorkel, drum, cap and rear bracket: ABS or ASA.</b> None of these is mission critical. They all sit ahead of the filter, so if one sags or cracks a little, the worst it does is fit badly or pull in warmer air. The filter still stands between them and the turbo.</li>
+  <li><b>Snorkel, drum and cap: ABS or ASA.</b> None of these is mission critical. They all sit ahead of the filter, so if one sags or cracks a little, the worst it does is fit badly or pull in warmer air. The filter still stands between them and the turbo.</li>
 </ul>
 <h3 id="material-temps">How hot each material can get</h3>
 <p>The factory plastic parts around the intake are ABS, so an ABS or ASA print takes about the same heat as what came on the car. "Softens" is the heat deflection temperature: the point where a loaded test bar starts to bend, and the number that matters here, since a part is useless long before it melts. All figures are from Bambu's data sheets, so every material went through the same tests.</p>
@@ -213,19 +210,18 @@
   <thead><tr><th>Material</th><th>Softens</th><th>Melts</th><th>On this intake</th></tr></thead>
   <tbody>
     <tr><td><b>PLA</b></td><td>135&nbsp;&deg;F (57&nbsp;&deg;C)</td><td>320&nbsp;&deg;F (160&nbsp;&deg;C)</td><td>Nothing. Don't use it.</td></tr>
-    <tr><td><b>ABS</b></td><td>189&nbsp;&deg;F (87&nbsp;&deg;C)</td><td>392&nbsp;&deg;F (200&nbsp;&deg;C)</td><td>Snorkel, drum, cap, rear bracket. Also the factory plastic parts around the intake.</td></tr>
-    <tr><td><b>ASA</b></td><td>212&nbsp;&deg;F (100&nbsp;&deg;C)</td><td>410&nbsp;&deg;F (210&nbsp;&deg;C)</td><td>Snorkel, drum, cap, rear bracket.</td></tr>
-    <tr><td><b>TPU 95A</b></td><td>Not rated (flexible)</td><td>361&nbsp;&deg;F (183&nbsp;&deg;C)</td><td>Sleeves on the rear mount pins.</td></tr>
+    <tr><td><b>ABS</b></td><td>189&nbsp;&deg;F (87&nbsp;&deg;C)</td><td>392&nbsp;&deg;F (200&nbsp;&deg;C)</td><td>Snorkel, drum, cap. Also the factory plastic parts around the intake.</td></tr>
+    <tr><td><b>ASA</b></td><td>212&nbsp;&deg;F (100&nbsp;&deg;C)</td><td>410&nbsp;&deg;F (210&nbsp;&deg;C)</td><td>Snorkel, drum, cap.</td></tr>
     <tr><td><b>PAHT-CF</b> (high-temperature nylon CF)</td><td>381&nbsp;&deg;F (194&nbsp;&deg;C)</td><td>437&nbsp;&deg;F (225&nbsp;&deg;C)</td><td>MAF neck.</td></tr>
     <tr><td><b>PPA-CF</b></td><td>441&nbsp;&deg;F (227&nbsp;&deg;C)</td><td>496&nbsp;&deg;F (258&nbsp;&deg;C)</td><td>MAF neck.</td></tr>
   </tbody>
 </table></div>
 <p>The engine computer and the transmission computer sit right next to the intake, and both protect themselves from heat. Long before the bay got hot enough to soften the MAF neck (381&nbsp;&deg;F and up), the car would have shut down to protect them.</p>
 <p class="note">Softens: heat deflection temperature, ISO 75 at 0.45 MPa. Melts: melting temperature by DSC. PPA-CF and nylon CF need a hardened nozzle and filament dried right before printing. All of these print best in an enclosed printer.</p>
-<p class="note">Sources, Bambu Lab technical data sheets (PDF): <a href="https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf">PLA Basic</a>, <a href="https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf">ABS</a>, <a href="https://store.bblcdn.com/ad7b08230c164e72856cffbe06bb7dc9.pdf">ASA</a>, <a href="https://store.bblcdn.com/58df32731eab4c90a7dac9b12e13ba88.pdf">TPU 95A HF</a>, <a href="https://store.bblcdn.com/7166b20bc68f4c87b32c972b856eeb4b.pdf">PAHT-CF</a>, <a href="https://store.bblcdn.com/05b0e4ca5ee14a4cb378cfa48df24f91.pdf">PPA-CF</a>. Each gives every temperature in the table.</p>
+<p class="note">Sources, Bambu Lab technical data sheets (PDF): <a href="https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf">PLA Basic</a>, <a href="https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf">ABS</a>, <a href="https://store.bblcdn.com/ad7b08230c164e72856cffbe06bb7dc9.pdf">ASA</a>, <a href="https://store.bblcdn.com/7166b20bc68f4c87b32c972b856eeb4b.pdf">PAHT-CF</a>, <a href="https://store.bblcdn.com/05b0e4ca5ee14a4cb378cfa48df24f91.pdf">PPA-CF</a>. Each gives every temperature in the table.</p>
 
 <h3 id="print-orientation">How the housing prints</h3>
-<p>The housing is three prints. Each file is saved in its bed orientation for a Bambu H2S, so keep the orientation it imports with. All three take tree supports.</p>
+<p>The housing is three prints. Each file is saved in its bed orientation for a Bambu H2S, so keep the orientation it imports with. All three take tree supports. On a printer with a 256 mm bed, use the <a href="#small-printer">256 mm bed set</a> instead.</p>
 <div class="shots3">
   <figure><img src="/assets/images/f56-intake/print-h2s-drum.jpg" alt="The drum standing on its rear gasket flange on the build plate, open cap end at the top" loading="lazy"><figcaption><b>Drum</b>, rear gasket flange down. 289 × 269 × 190 mm.</figcaption></figure>
   <figure><img src="/assets/images/f56-intake/print-h2s-neck.jpg" alt="The MAF neck standing on its filter tube end on the build plate" loading="lazy"><figcaption><b>MAF neck</b>, filter tube end down. 164 × 143 × 170 mm.</figcaption></figure>

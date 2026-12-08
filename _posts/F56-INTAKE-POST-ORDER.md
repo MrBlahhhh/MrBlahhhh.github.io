@@ -15,7 +15,8 @@ appending to the end.
    at 355 CFM. Moved up from The flow to straight under the hero on 2026-12-06 (Matt: "move the CFD tool up to the
    top").
 3. **What it is** (`#parts`): the printed parts (snorkel in two pieces that bolt together across the arm;
-   airbox as drum, cap and MAF neck) and the mounts, two CAD renders
+   airbox as drum, cap and MAF neck on the H2S; the 256 mm bed set's extra splits, linked to `#small-printer`) and
+   the mounts, two CAD renders
    side by side, then the top view, the wider housing and its inlet cutaway, then **The filter** (`#filter`): spec table
    for the KYOSTAR KD2045 the housing is sized to, linked to the Amazon listing
    Matt ordered (plain /dp/ address, no share tags). KD2045RD is the red one.
@@ -26,13 +27,15 @@ appending to the end.
 6. **What the wider spout changed** (`#results`): three-design totals, reverse-flow maps, loss by stretch,
    the housing section, the two housing slices, the snorkel slice and the MAF
    plane.
-7. **Mounting it** (`#mounts`): front stud bosses, rear bracket and TPU sleeves.
+7. **Mounting it** (`#mounts`): front stud bosses only. No rear bracket and no TPU sleeves (Matt, 2026-12-08:
+   "I'm not printing any brackets or anything. It's fine without them."): the drum hangs off its snorkel joint and
+   the factory coupler on the MAF neck. Don't list a printed bracket or rear mount as part of the kit.
 8. **What to print it in** (`#materials`, added 2026-12-07, Matt's request): a no-PLA warning box, then why the
    airbox is split into separate prints. The MAF neck is the only printed part after the filter, so it gets PPA-CF
-   or a high-temperature nylon CF; the snorkel, drum, cap and rear bracket sit ahead of the filter and aren't
+   or a high-temperature nylon CF; the snorkel, drum and cap sit ahead of the filter and aren't
    mission critical, so ABS or ASA. The buy box's Cults3D card links here. Then **How hot each material can get**
    (`#material-temps`, 2026-12-07, Matt's request): softening (HDT, ISO 75 at 0.45 MPa) and melting temperature
-   for PLA, ABS, ASA, TPU 95A, PAHT-CF and PPA-CF, °F with °C, all from Bambu's own data sheets (linked PDFs under
+   for PLA, ABS, ASA, PAHT-CF and PPA-CF (TPU dropped 2026-12-08 with the rear mounts), °F with °C, all from Bambu's own data sheets (linked PDFs under
    the table) so every material went through the same tests. The factory plastic around the intake is ABS (Matt's
    statement). Under the table: the engine and transmission computers sit right by the intake and protect
    themselves from heat, so the car shuts down long before the MAF neck materials soften (Matt, 2026-12-07). Kept
@@ -40,7 +43,8 @@ appending to the end.
    **How the housing prints**
    (`#print-orientation`): drum, MAF neck and cap, each in the bed orientation its H2S file is saved in. Replaced
    2026-12-06: the old picture showed the earlier one-piece housing tipped 45°, which is not how it prints. The
-   snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece).
+   snorkel pieces' orientation isn't shown (no recorded orientation for the passenger piece). One line points
+   256 mm bed printers to `#small-printer`.
    Then **Printing on a 256 mm bed** (`#small-printer`, added 2026-12-08, Matt's request): the second version for
    256 × 256 mm beds (X1C, P1S, X2D). Drum split into canister + spout, the snorkel's big piece into trunk + arm,
    each with a bolted M4 joint; every other part is the same file as the H2S set. Says it's not printed or fitted
@@ -75,7 +79,6 @@ appending to the end.
   flange joint, plus the filter's porous zone.
 - `stud-bosses.jpg`: section through each front boss over the snorkel-off bay
   scan of the studs and support.
-- `rear-bracket.jpg`: Fusion 360 capture of the rear bracket under the drum.
 - `print-h2s-*.jpg`: renders of the current drum, neck and cap print files exactly as saved for the H2S, on a
   340 × 320 mm plate with a 20 mm grid, same camera for all three so the sizes compare.
 - `bed256-{canister,spout,trunk,arm}.jpg`: renders of the four new 256 mm bed print files exactly as saved, on a
