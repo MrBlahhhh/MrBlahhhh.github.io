@@ -16,8 +16,8 @@ Logger tab first and the flat tyre warning wizard.)
 
 1. **Hero**: what it is (the five cars, logging first, then the other jobs,
    ECU and TCU flashing in beta, the GP3 line, the connection), stats strip
-   (Free engine fault codes, $45 once, 19 presets plus your own, 11 modules,
-   14 service tools), Join the testers / $45 · what you need / ECU and TCU
+   (Free engine fault codes, $45 the app, $50 each ECU or TCU flashing, $25 steering; 19 presets plus your own, 11 modules,
+   14 service tools), Join the testers / Prices · what you need / ECU and TCU
    flashing (beta) / GP3 steering flash.
 2. **What it does**: five tiles (log, diagnose, code, service, and flashing
    with engine and transmission marked beta) and three screenshots under
