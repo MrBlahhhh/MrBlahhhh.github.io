@@ -72,6 +72,10 @@
 .f5x ol.flow li b{color:var(--ink)}
 .f5x .devband{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(251,191,36,.35);border-radius:14px;background:rgba(251,191,36,.07);color:var(--mute);font-size:15px}
 .f5x .devband b{color:var(--warn)}
+.f5x .spot{margin:16px 0 4px;padding:16px 18px;border:1px solid var(--acc);border-left:5px solid var(--acc-hi);border-radius:14px;background:var(--acc-soft)}
+.f5x .spot .k{margin:0 0 6px}
+.f5x .spot h4{margin:0 0 6px;font-size:20px;color:var(--ink)}
+.f5x .spot p{margin:0;color:var(--ink)}
 .f5x .result{margin:14px 0 22px;padding:16px 18px;border-radius:14px;background:#0B0C0E;border:1px solid var(--line2);font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9d6;white-space:pre-wrap;overflow-wrap:anywhere}
 .f5x .result + figcaption{margin:-14px 0 22px}
 .f5x .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0 20px}
@@ -114,7 +118,7 @@
     <div class="stat"><b>11</b><span>modules it codes</span></div>
     <div class="stat"><b>14</b><span>service tools</span></div>
   </div>
-  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">Prices · what you need</a><a class="btn ghost" href="#flashing">ECU and TCU flashing (beta)</a><a class="btn ghost" href="#gp3">GP3 steering flash</a></div>
+  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">Prices · what you need</a><a class="btn ghost" href="#flashing">ECU and TCU flashing (beta)</a><a class="btn ghost" href="#gp3">GP3 steering flash</a><a class="btn ghost" href="#rpa">TPMS to wheel speeds</a></div>
 </div>
 
 <h2 id="what-it-does">What it does</h2>
@@ -139,7 +143,7 @@
 
 <div class="grid3">
   <div class="tile"><span class="tag ok">free</span><b>Engine fault codes</b><p>The engine's fault codes in plain English: happening now or stored, whether it lights the dash, what it means and where to start looking. Clearing them is free too.</p></div>
-  <div class="tile price"><span class="tag">one-time unlock</span><b>$45</b><p>Everything else: every module's fault codes and Check all, oil level, live data, the logger and its graphs, reading, saving, comparing and restoring coding, quick codings and the service tools. Bought once in Google Play.</p></div>
+  <div class="tile price"><span class="tag">one-time unlock</span><b>$45</b><p>Everything except flashing: every module's fault codes and Check all, oil level, live data, the logger and its graphs, reading, saving, comparing and restoring coding, quick codings and the service tools. Bought once in Google Play.</p></div>
 </div>
 
 <p class="lead">Flashing add-ons, each a one-time purchase on top of the $45 unlock:</p>
@@ -372,6 +376,11 @@ Only EPS was programmed.</pre>
   <li><b>Head unit:</b> skip the legal notices, tyre pressures and temperatures.</li>
   <li><b>Flat tyre warning from wheel speeds (RPA):</b> one wizard switches stability control, the cluster, the head unit and the body module from tyre pressure sensors to the wheel-speed warning, each backed up, written and read back in turn. Switch back the same way.</li>
 </ul>
+<div class="spot" id="rpa">
+  <span class="k">Quick coding wizard</span>
+  <h4>Tyre pressure sensors to wheel speeds (RPA)</h4>
+  <p>Dead, missing or swapped-out tyre pressure sensors? One wizard moves the car to the flat tyre warning that works from wheel speeds, the way MINIs without sensors do it. One confirmation, then it works through stability control, the cluster, the head unit and the body module in turn: each one backed up, written and read back, and any module already set is skipped. At the end it takes you to the flat tyre reset. Switching back to sensors runs the same way. Part of the $45 app.</p>
+</div>
 <p>True speed takes the speedometer's built-in over-read out of the digital readout. The needle keeps its lead. Each quick coding is tied to the exact coding file it was built from, so on a module running other software the app says it doesn't apply and leaves it alone. Each one also says whether it's been tried on a car yet.</p>
 </div>
 <figure><img src="/assets/images/f5xcode/v3/quick-codings.jpg" alt="Quick codings for the cluster: True speed off with Turn on, Digital speed readout on with Turn off, Chime in reverse off, Auto start/stop status on" loading="lazy"><figcaption>Quick codings, each shown on or off from the last backup</figcaption></figure>

@@ -154,3 +154,7 @@ The guide's names map onto the F56's DSC as: e-diff 3000/0065, FLR 3000/0045,
 fade compensation 3000/0048, HBA = Dynamic Brake Control 3000/0042, brake
 standby 3000/0046, DPC = Performance Control 3000/0067; Maximum Brake Support
 has no switch.
+- Quick codings carries a callout box (`#rpa`) for the tyre pressure sensors to
+  wheel speeds (RPA) wizard (Matt, 2026-12-08: "blog needs a call out for the
+  tpms to wheel rotation wizard"). Build 281; not yet run on a car, so it makes
+  no claim that it has.
