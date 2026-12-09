@@ -24,8 +24,8 @@ Logger tab first and the flat tyre warning wizard.)
    them.
 3. **What it costs**: the engine's fault codes (read and clear) are free;
    everything else, service tools included, is the one-time $45 unlock
-   (`codingunlock`). Then the three $50 add-ons (engine, transmission, steering; $25 each
-   until Matt repriced them on 2026-12-08); Engine (ECU) and
+   (`codingunlock`). Then the three add-ons: engine $50, transmission $50, steering $25
+   (all $25 until Matt repriced them on 2026-12-08); Engine (ECU) and
    Transmission (TCU) are tagged beta.
 4. **What you need**: ENET cable plus USB-C Ethernet adapter, or the red MHD
    Universal adapter (both recommended, both ENET); Android 7+, and 11+ for
@@ -97,8 +97,8 @@ Logger tab first and the flat tyre warning wizard.)
 - No tool or data-source names in the page copy, tags or excerpt. The MHD
   name appears only as the adapter's label in the app's chooser.
 - The price is set in Play Console; the page says $45 (Matt, 2026-10-17).
-  Each flashing add-on is $50 (Matt, 2026-12-08: "flashing is 50 $ tcu is
-  50 $ steering is 50 $"). Change every mention together: the What it
+  Engine and transmission flashing are $50 each, steering $25 (Matt,
+  2026-12-08: "flashing is 50 $ tcu is 50 $", then "steering will be 25 $"). Change every mention together: the What it
   does Flash tile, the cost lead and three add-on tiles, the #flashing lead,
   the GP3 band and the excerpt.
 - Connection labels match the app's chooser: ENET cable / USB-C, MHD Wi-Fi /
