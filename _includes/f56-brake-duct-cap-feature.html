@@ -33,6 +33,10 @@
 .dc .buy p{margin:0;color:var(--mute);font-size:15px}
 .dc .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .dc a.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;font-weight:700;font-size:18px;letter-spacing:.03em;text-decoration:none;line-height:1.1;text-align:center;background:var(--accent);color:#1a0705;border:1px solid var(--accent)}
+.dc .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:14px 0 0}
+.dc .more a{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px 16px;text-decoration:none;color:var(--mute);font-size:15px;line-height:1.45}
+.dc .more a:hover{border-color:var(--accent)}
+.dc .more b{font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;font-size:21px;line-height:1.1;color:var(--ink)}
 @media (max-width:640px){.dc .shots,.dc .buy{grid-template-columns:1fr}.dc a.btn{flex:1 1 100%}}
 </style>
 
@@ -84,5 +88,12 @@
 <h2 id="print">What to print it in</h2>
 <p>I recommend PETG-GF, mostly because it comes in more colours.</p>
 <p>I print it face down, the visible face toward the plate, on PLA supports. The 3MF is saved in that position.</p>
+
+<h2 id="more-f56">More F56 projects</h2>
+<div class="more">
+  <a href="/car/tech/2026/11/10/f56-cold-air-intake-cfd.html"><b>Cold air intake</b>Printed snorkel and round airbox, modelled in CFD first. $50 files on Cults3D.</a>
+  <a href="/car/tech/2026/10/15/f5x-code.html"><b>F5X Code</b>Android app that logs the engine, gearbox and steering, reads fault codes, codes modules and flashes.</a>
+  <a href="/car/tech/2026/07/11/r53-esp32-shift-light.html#the-f56"><b>Shift light</b>Eight LEDs off PT-CAN in a housing printed to sit on the edge of the tach.</a>
+</div>
 
 </div>

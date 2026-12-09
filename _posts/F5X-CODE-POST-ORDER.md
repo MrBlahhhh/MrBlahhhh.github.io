@@ -49,7 +49,11 @@ service tools, eighteen presets and the GP3 steering flash.)
     (Tools → Service) in three group tiles beside the Tools → Service shot.
 12. **Get it**: closed testing, three steps (group, opt-in, install). Switch
     to one Play button when it goes to production.
-13. Screenshot note, privacy line and the independent-app note.
+13. **More F56 projects** (`#more-f56`, added 2026-12-08, Matt's request):
+    three tiles linking the cold air intake, the brake duct cap and the
+    shift light's F56 section (`#the-f56`). The same block is on each of
+    those pages, linking to the other three; keep the four in step.
+14. Screenshot note, privacy line and the independent-app note.
 
 ## Standing rules
 

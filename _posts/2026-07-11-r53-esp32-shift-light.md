@@ -1,7 +1,7 @@
 ---
 title: "CAN Bus Shift Light for the Toyota 86, Subaru BRZ, MINI R53 and F56"
 date: 2026-10-06 20:00:00 -0400
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-08
 # First published 2026-07-11 as the R53 build post. The date moved up when this became the
 # feature page; the permalink pins the original URL so every old link and QR code still lands.
 permalink: /car/tech/2026/07/11/r53-esp32-shift-light.html

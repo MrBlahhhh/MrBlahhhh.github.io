@@ -16,6 +16,9 @@ Not a post. The running order for `2026-12-08-f56-brake-duct-cap.md`, whose page
 4. **What to print it in** (`#print`): PETG-GF, Matt's pick "for more color options". Print orientation and
    support from Matt, 2026-12-08: "I print it face down on PLA supports." Don't add support placement, interface
    or Z gap detail beyond that.
+5. **More F56 projects** (`#more-f56`, added 2026-12-08, Matt's request): three link cards to the cold air intake,
+   F5X Code and the shift light's F56 section (`#the-f56`). The same block is on each of those pages, linking to
+   the other three; keep the four in step when one changes. Descriptions come from what each post says.
 
 ## Standing rules
 

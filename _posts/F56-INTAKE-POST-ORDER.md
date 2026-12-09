@@ -52,6 +52,9 @@ appending to the end.
    The buy box's Cults3D card has one line pointing here.
 9. **Next** (`#next`), ending with a link to the pressure CAN node post as the board for measuring
    coupler and filter vacuum (added 2026-11-17, Matt's request). Say it isn't built; no sales wording.
+10. **More F56 projects** (`#more-f56`, added 2026-12-08, Matt's request): three link cards to the brake duct cap,
+   F5X Code and the shift light's F56 section (`#the-f56`). The same block is on each of those pages, linking to
+   the other three; keep the four in step when one changes.
 
 ## Standing rules
 

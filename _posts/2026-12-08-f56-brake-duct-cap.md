@@ -1,6 +1,7 @@
 ---
 title: "F56 brake duct cap: printed, with square snap catches"
 date: 2026-12-08 00:00:00 -0500
+last_modified_at: 2026-12-08 20:50:00 -0500
 categories: car tech
 tags: [mini, f56, cooper-s, brake-duct, 3d-printing, petg-gf, cults3d]
 cover: /assets/images/f56-brake-duct-cap/duct-cap-face.jpg
