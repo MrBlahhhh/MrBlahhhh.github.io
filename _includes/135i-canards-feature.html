@@ -48,7 +48,7 @@
 <div class="cn">
 
 <div class="hero">
-  <span class="k">BMW E82 135i · LS swap · December 7 CFD update</span>
+  <span class="k">BMW E82 135i · LS swap · December 8 CFD update</span>
   <h1>Airflow around my 135i at 100 mph</h1>
   <p class="sub">See where air goes when I change the hood vents, splitter end plates or rear wing. With the rear wing held at the same angle, I compared the existing center vent against two positions for a pair of side vents.</p>
   <p><a href="#hood-pressure">Explore the 3D pressure map</a> · <a href="#cfd-method">Model, equations and validation</a></p>
@@ -73,19 +73,20 @@
     <tr><td><a href="#gurney">14 mm stick-on gurney on the rear wing</a></td><td>Wing as installed</td><td>−9.3 lb</td><td>+22.8 lb</td><td>+8.3 lb</td><td class="on">On the car</td></tr>
     <tr><td><a href="#wing-angle">Rear wing 2° flatter</a></td><td>Wing as installed</td><td>−2.1 lb</td><td>−11.1 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#wing-angle">Rear wing 4° flatter</a></td><td>Wing as installed</td><td>−1.2 lb</td><td>−14.3 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
-    <tr><td>Square rear wing end plates, 205 mm</td><td>Original end plates</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
+    <tr><td><a href="#square-plates">Square rear wing end plates, 205 mm</a></td><td>Gurney car, original end plates</td><td>+1.1 lb</td><td>+2.7 lb</td><td>+0.6 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#roof-fins">Four wedge fins per side at the roof’s rear edge</a></td><td>Gurney car</td><td>+2.6 lb</td><td>−4.9 lb</td><td>+0.5 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#roof-fins">Six dart fins per side at the roof’s rear edge</a></td><td>Gurney car</td><td>−3.8 lb</td><td>+3.8 lb</td><td>+0.9 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#roof-fins">Wedge fins 12 in further forward</a></td><td>Gurney car</td><td>+1.7 lb</td><td>−1.8 lb</td><td>−0.9 lb</td><td>Not worth it</td></tr>
+    <tr><td><a href="#roof-fins">Dart fins 12 in further forward, straight</a></td><td>Gurney car</td><td>+0.4 lb</td><td>−0.9 lb</td><td>−1.2 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#roof-fins">Dart fins 12 in further forward, angled 15° in opposing pairs</a></td><td>Gurney car</td><td>0.0 lb</td><td>+1.1 lb</td><td>+1.1 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#roof-fins">Flat vanes 12 in further forward, in the same 15° pairs</a></td><td>Gurney car</td><td>−3.0 lb</td><td>+1.9 lb</td><td>+1.4 lb</td><td>Not worth it</td></tr>
-    <tr><td><a href="#roof-fins">Flat vanes 6 in forward in 15° pairs; straight darts 12 in forward</a></td><td>Gurney car</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
+    <tr><td><a href="#roof-fins">Flat vanes 6 in further forward, in the same 15° pairs</a></td><td>Gurney car</td><td>−1.9 lb</td><td>+0.6 lb</td><td>+0.3 lb</td><td>Not worth it</td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Hood and engine bay, center vent open in every run</th></tr>
     <tr><td><a href="#hood-comparison">Side vents 300 mm (11.8 in) aft</a></td><td>Center vent only</td><td>+2.9 lb</td><td>+16.1 lb</td><td>+6.7 lb</td><td>Not decided</td></tr>
     <tr><td><a href="#hood-comparison">Side vents 375 mm (14.8 in) aft</a></td><td>Center vent only</td><td>+7.0 lb</td><td>+19.9 lb</td><td>+6.6 lb</td><td>Not decided</td></tr>
     <tr><td>10 mm lip ahead of the center vent, with the 375 mm side vents</td><td>375 mm side vents</td><td>−2.2 lb</td><td>No real change</td><td>−2.5 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#hood-comparison">Engine bay open to the road behind the splitter</a></td><td>Floor under the bay</td><td>−18.5 lb</td><td>+4.3 lb</td><td>+1.0 lb</td><td class="on">How my car is</td></tr>
-    <tr><td>Engine bay open, repeated with both runs on the same computer</td><td>Floor under the bay</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
+    <tr><td>Engine bay with its real exits: the transmission tunnel and the tight gaps beside the headers</td><td>Floor under the bay</td><td>—</td><td>—</td><td>—</td><td>Still running</td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Splitter and front corner, whole car</th></tr>
     <tr><td><a href="#infinity-wing">Infinity Wing at its drawn size, with the rear wing 2° steeper</a></td><td>Original end plates, wing as installed</td><td>+10.5 lb</td><td>−3.8 lb</td><td>+1.6 lb</td><td>Infinity Wing kept at 1.35×; wing left as installed</td></tr>
     <tr><td><a href="#splitter-ride-height">Splitter front edge lowered from 4 to 3.5 in</a></td><td>Gurney car</td><td>+6.4 lb</td><td>−6.6 lb</td><td>−2.3 lb</td><td>Planned</td></tr>
@@ -108,8 +109,8 @@
   <li><b>On the car:</b> the rear wing at its installed angle with the 14 mm stick-on gurney, the center hood vent, the high-downforce canard, and the splitter board with its ramps. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</li>
   <li><b>Keeping:</b> the Infinity Wing at 1.35× with its lip touching the splitter, in place of the original end plates. On December 7 it was redrawn to fit a scan of the real corner, and it now bolts to the splitter at both ends.</li>
   <li><b>Planned:</b> dropping the splitter’s front edge to 3.5 in.</li>
-  <li><b>Tested and not worth it:</b> a flatter rear wing; wedge fins, dart fins and flat vanes on the roof, at its rear edge or 12 in forward; a lip ahead of the center hood vent; a second canard; strakes or the curved vane under the splitter; and a lip gap, faired nose or closed pocket on the Infinity Wing.</li>
-  <li><b>Still running:</b> flat vanes 6 in forward and straight darts 12 in forward on the roof, square rear wing end plates, and the open-bay comparison repeated with both runs on the same computer.</li>
+  <li><b>Tested and not worth it:</b> a flatter rear wing; square rear wing end plates; wedge fins, dart fins and flat vanes on the roof, at its rear edge or 6 to 12 in forward, straight or angled; a lip ahead of the center hood vent; a second canard; strakes or the curved vane under the splitter; and a lip gap, faired nose or closed pocket on the Infinity Wing.</li>
+  <li><b>Still running:</b> the engine bay with its real exits through the transmission tunnel and beside the headers, against the same car with a floor under the bay, both on the same computer.</li>
   <li><b>Not decided:</b> the side hood vents. The runs can’t tell 300 mm from 375 mm apart, so where to cut comes down to fit, and those runs had a floor under the engine bay that my car doesn’t have.</li>
 </ul>
 <p class="note">Identical runs on different computers have differed by up to about 2 lb on the splitter board and 3 lb on the bumper, so smaller changes there aren’t real. The same car without fins, run on two computers, differed by about 6 lb in total downforce, more than any fin change. The axle figures also swing 9 to 12 lb within a single run, so a smaller axle change is a lean, not a result.</p>
@@ -243,6 +244,9 @@
 
 <p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurney&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">See the air come off the roof onto the wing with the gurney, in 3D</a>.</p>
 
+<h3 id="square-plates">Square end plates</h3>
+<p>Larger square end plates, 205 mm, on the same wing with the gurney. Against the gurney car with the original plates they added <strong>2.7 lb to the rear axle</strong> and 1.1 lb to the front for 0.6 lb more drag. The wing blade itself didn’t gain anything (−0.5 lb), so the plates aren’t making the wing work harder. The two runs were on different computers, and the same gurney car has read about 6 lb apart between computers, more than this change. Not worth making.</p>
+
 <h2 id="roof-fins">Roof fins ahead of the wing</h2>
 <p>Two fin styles along the rear edge of the roof, each tried on the car with the gurney: four wedges per side, 121 mm long and 32 mm tall, and six darts per side, 79 mm long and about 19 mm tall. The idea is to stir the air coming down the rear glass so the wing gets cleaner flow. Neither changed anything I can measure on the wing: the blade moved <strong>0.4 lb</strong> with the wedges and <strong>1.8 lb</strong> with the darts.</p>
 <div class="tbl"><table>
@@ -258,6 +262,7 @@
 <p class="note">All three runs were on the same computer. The rear axle figure swings about 12 lb within each run and the ranges overlap, so neither the wedges’ 5 lb drop nor the darts’ 4 lb gain is a real change. The darts’ gain does show up in every averaging window I tried, from 2 to 4 lb, so it leans toward helping, but it’s too small to call. The fins themselves carry less than half a pound of lift and almost no drag.</p>
 <p>The fins only touch the air within about 20 mm of the roof. With the darts, that air reaches the rear glass at the same speed with fewer slow streaks (3% of the paths under 20 mph, against 8% without fins) and crosses the trunk lid about 6 mph faster. The wedges did the opposite: it reached the glass 6 mph slower, with 12% of the paths under 20 mph. By the time it gets under the wing, both are within a mile an hour of the car without fins, which is why the wing doesn’t feel either of them. Air higher above the roof doesn’t change.</p>
 <p>Follow the air over the <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurneyFins&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">wedge fins</a> or the <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurneyDarts&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">dart fins</a> to the wing in 3D, then pick <strong>Gurney on the rear wing</strong> in the <strong>Gurney and roof fins</strong> study to compare it with the same car without them. Both open with <strong>Rear glass to wing</strong> and <strong>Rear wing</strong> ticked under <strong>Follow</strong>, so the air off the roof and the air at the wing show together; tick or untick any other group to add or drop it. In all three, the rear-glass lines start 4 mm above the roof, just ahead of the fins.</p>
+<p>Moving the rows 6 or 12 in further up the roof, where it slopes less, didn’t help either. Against the gurney car, no forward setup moved either axle by more than 3 lb or the drag by more than 1.4 lb, all inside how far the axle loads swing within a single run. Angling the darts 15° in opposing pairs, the way vortex generators sit on an airplane wing, didn’t separate them from the straight darts either. The fins and vanes themselves carry a fraction of a pound.</p>
 
 <h2 id="front-corner">Front corner changes that were tried</h2>
 <p>These runs model the front of the car only, at 100 mph, on a lighter mesh, so the corner can be rerun in about two hours. Loads are for one side. Running the identical case on two computers moved the splitter board’s load by 2 lb (8 N) and the bumper’s by 3 lb (15 N), so smaller changes than that don’t count.</p>

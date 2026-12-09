@@ -13,7 +13,10 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
    link to the section with the detail. Grouped: rear wing and roof; hood and engine bay; splitter and front corner
    (whole car); front corner only. Under it: the hood runs can't separate 300 from 375 mm (cut position comes down
    to fit), the lip run's rear-axle drop is the run's slow swing, and how the front corner rows are figured. The
-   forward roof fin and vane results (12-08) are only in the table so far, not in `#roof-fins`.
+   forward roof fin and vane rows (12-08) have one summary paragraph at the end of `#roof-fins`, no table. The square
+   end plates row links to `#square-plates`, a short subsection at the end of `#gurney`; that pair ran on two
+   computers, and the page says so. The engine bay row "with its real exits" replaced the cancelled same-computer
+   repeat of the open-bay run.
 4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
    still running, not decided. Then three notes: the repeat-run spread (including the no-fin car about 6 lb apart on
    two computers), the floor under the bay that every run but the open-bay one had, and the splitter sitting about an
