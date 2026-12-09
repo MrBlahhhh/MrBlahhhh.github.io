@@ -39,8 +39,11 @@ Not a post. The running order for `2026-11-16-pressure-can-node.md`, whose page 
     supply sense, 4 ESP32-S3 with USB and buttons, 5 sensor bus and barometer, 5a one sensor branch,
     6 one analog input with the AIN1–8 parts table under it, 7 CAN, 8 signal outputs with the
     per-output table under it, and 9 the ESP32 pin map with the test pads.
-11. **Last line**: these are renders, the fitting section is the plan, and the board hasn't been
-    built.
+11. **Firmware and case files** (`#source`): the public GitHub repo (firmware, screen firmware,
+    protocol and DBC, case as SolidCraft/STEP/STL), MIT for code, CC BY 4.0 for the case, no board
+    design, uncalibrated pressure scale in the public firmware. The hero links here too.
+12. **Last line**: renders plus photos of the first rev H boards; bench only, not on a car; the
+    fitting section is the plan.
 
 ## Latest revision
 
@@ -71,7 +74,11 @@ The Rev F review notes below describe the previous design.
   Matt reports a real board. He has bench-checked that the WF100DPZ reads below zero as well as
   above (2026-11-17); the counts-to-Pa scale still needs a manometer check. Datasheet figures are
   fine as datasheet figures.
-- The board's repository is private. Don't link it or name its scripts.
+- The board's development repository is private: don't link it or name its scripts. The public
+  repo https://github.com/MrBlahhhh/pressure-node (firmware and case only, since 2026-12-09) is the
+  one to link. Matt: "I'm not open sourcing our board design, only the firmware."
+- The first rev H boards arrived 2026-12-08 without the pressure sensors fitted. They run on the
+  bench (firmware, Bluetooth to the app, barometer). Nothing has been on a car.
 - The fitting section is published practice in our own words, and it ends with a linked Sources
   list (`#install-sources`): every article, paper and thread it draws on, what each supports, PDFs
   marked and linked directly. Matt, 2026-11-17: "If we use sources like that, I want a link to the
@@ -111,4 +118,8 @@ USB-C, BMP384, LM5164 buck converter and JST PH output power connector.
   1568 px wide. The labelled tour places its leader lines from part centres with this mapping.
 - `cover.jpg` (1568 × 882): the angled render fitted to 16:9.
 
-Replace the renders with photos of a built board when Matt has one.
+- `board-top.jpg`, `board-back.jpg` (1600 x 1205): Matt's photos of the first rev H boards, 2026-12-09,
+  resized from 4080 x 3072, phone metadata stripped. Shown at the top of `#board`.
+- `cover.jpg` (1568 x 882) is now cut from `board-top.jpg`.
+
+The labelled tour and the sensor close-up stay renders (the real boards have no sensors fitted yet).
