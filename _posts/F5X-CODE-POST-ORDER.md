@@ -24,12 +24,13 @@ Logger tab first and the flat tyre warning wizard.)
    them.
 3. **What it costs**: the engine's fault codes (read and clear) are free;
    everything else, service tools included, is the one-time $45 unlock
-   (`codingunlock`). Then the three $25 add-ons; Engine (ECU) and
+   (`codingunlock`). Then the three $50 add-ons (engine, transmission, steering; $25 each
+   until Matt repriced them on 2026-12-08); Engine (ECU) and
    Transmission (TCU) are tagged beta.
 4. **What you need**: ENET cable plus USB-C Ethernet adapter, or the red MHD
    Universal adapter (both recommended, both ENET); Android 7+, and 11+ for
-   the cable because it needs Ethernet tethering; OBDLink CX/MX+ and Wi-Fi
-   OBD2 optional. The MHD tile says it carries engine and transmission
+   the cable because it needs Ethernet tethering; OBDLink CX/MX+ optional. No
+   Wi-Fi OBD2 adapter (removed 2026-12-08). The MHD tile says it carries engine and transmission
    flashing too.
 5. **Hook up the ENET cable** (`#connect`): five steps, tethering called out,
    the chooser and ENET dialog screenshots, then the MHD adapter's three
@@ -96,9 +97,16 @@ Logger tab first and the flat tyre warning wizard.)
 - No tool or data-source names in the page copy, tags or excerpt. The MHD
   name appears only as the adapter's label in the app's chooser.
 - The price is set in Play Console; the page says $45 (Matt, 2026-10-17).
+  Each flashing add-on is $50 (Matt, 2026-12-08: "flashing is 50 $ tcu is
+  50 $ steering is 50 $"). Change every mention together: the What it
+  does Flash tile, the cost lead and three add-on tiles, the #flashing lead,
+  the GP3 band and the excerpt.
 - Connection labels match the app's chooser: ENET cable / USB-C, MHD Wi-Fi /
-  ENET, OBDLink CX / Bluetooth LE, Paired Bluetooth adapter, Wi-Fi OBD2
-  adapter.
+  ENET, OBDLink CX / Bluetooth LE, Paired Bluetooth adapter. The chooser also
+  lists Wi-Fi OBD2 adapter; the page leaves it out (rule below).
+- No Wi-Fi OBD-II adapters: Matt doesn't support them and won't (2026-12-08).
+  The enet-chooser.jpg screenshot still shows the option: re-shoot or crop
+  it when the screenshots are redone.
 - No protocol internals on the page (service IDs, routine numbers, coding
   block numbers). The result block has its internal codes taken out and
   says so.

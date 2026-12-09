@@ -1,7 +1,7 @@
 <!-- F5X Code feature page. Rendered by _posts/2026-10-15-f5x-code.md. Edit here, not in the post.
      Section order: _posts/F5X-CODE-POST-ORDER.md. Screenshots: assets/images/f5xcode/v3 (builds 248 and 249). Palette is the app's JCW one: jet black,
      chili red, cream. Presets, modules, quick codings and services must match the app; keep them in step. Flashing is
-     paid add-ons ($25 each: engine, transmission, steering). Engine (ECU) and transmission (TCU) flashing are beta:
+     paid add-ons ($50 each: engine, transmission, steering; Matt, 2026-12-08). Engine (ECU) and transmission (TCU) flashing are beta:
      say so wherever they appear. The engine flash and GP3 steering ran on Matt's F56; don't claim a transmission
      flash on a car. Updated 2026-12-08 for build 281. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -123,7 +123,7 @@
   <div class="tile"><span class="tag">Diagnose</span><b>Fault codes in plain English</b><p>Every module's faults, each with whether it's happening now or stored, whether it lights the dash, what it means, the usual causes and what to check first. Check all fault codes reads every module in one pass.</p></div>
   <div class="tile"><span class="tag">Code</span><b>Module coding</b><p>Back up and change the settings inside eleven modules, every one by name, with the usual changes like true speed as one tap and the track settings in stability control. Each save is read back to prove it landed. <a href="#coding">Coding and more</a>.</p></div>
   <div class="tile"><span class="tag">Service</span><b>Workshop jobs</b><p>Battery registration, service resets, guided ABS bleeding, parking brake service mode, steering and window relearns, engine and gearbox adaptation resets and more. <a href="#service">Service tools</a>.</p></div>
-  <div class="tile"><span class="tag">Flash</span><b>Flashing add-ons</b><p>Engine (ECU) and transmission (TCU) flashing in beta, BMW's steering updates and the JCW GP3 steering profile on a standard F56 rack. A one-time $25 unlock each, on top of the app. <a href="#flashing">Flashing</a>.</p></div>
+  <div class="tile"><span class="tag">Flash</span><b>Flashing add-ons</b><p>Engine (ECU) and transmission (TCU) flashing in beta, BMW's steering updates and the JCW GP3 steering profile on a standard F56 rack. A one-time $50 unlock each, on top of the app. <a href="#flashing">Flashing</a>.</p></div>
 </div>
 
 <div class="shots">
@@ -133,7 +133,7 @@
 </div>
 
 <h2 id="price">What it costs</h2>
-<p class="lead">The engine's fault codes are free. The app is one $45 purchase in Google Play, no subscription. Flashing is separate: a $25 unlock each for the engine, the transmission and the power steering, on top of the app. Engine and transmission flashing are in beta.</p>
+<p class="lead">The engine's fault codes are free. The app is one $45 purchase in Google Play, no subscription. Flashing is separate: a $50 unlock each for the engine, the transmission and the power steering, on top of the app. Engine and transmission flashing are in beta.</p>
 
 <div class="grid3">
   <div class="tile"><span class="tag ok">free</span><b>Engine fault codes</b><p>The engine's fault codes in plain English: happening now or stored, whether it lights the dash, what it means and where to start looking. Clearing them is free too.</p></div>
@@ -142,13 +142,13 @@
 
 <p class="lead">Flashing add-ons, each a one-time purchase on top of the $45 unlock:</p>
 <div class="grid3">
-  <div class="tile price"><span class="tag">add-on · beta</span><b>$25 · Engine (ECU)</b><p>Back up the engine's calibration and flash a calibration for the software your car already runs. My own F56's tunes go on this way. If the link drops partway through, Flash picks it back up and puts the coding back. It keeps your software; it isn't a version swap.</p></div>
-  <div class="tile price"><span class="tag">add-on · beta</span><b>$25 · Transmission (TCU)</b><p>Read, back up, patch and write the six-speed automatic's calibration. In beta, like the engine flash: it checks your exact module, software and file before it writes, and puts the gearbox's coding back after.</p></div>
-  <div class="tile price"><span class="tag">add-on</span><b>$25 · Steering</b><p>BMW's steering update, the JCW GP3 steering profile and the way back to stock. This is the GP3 flash below, the one that changed my own F56.</p></div>
+  <div class="tile price"><span class="tag">add-on · beta</span><b>$50 · Engine (ECU)</b><p>Back up the engine's calibration and flash a calibration for the software your car already runs. My own F56's tunes go on this way. If the link drops partway through, Flash picks it back up and puts the coding back. It keeps your software; it isn't a version swap.</p></div>
+  <div class="tile price"><span class="tag">add-on · beta</span><b>$50 · Transmission (TCU)</b><p>Read, back up, patch and write the six-speed automatic's calibration. In beta, like the engine flash: it checks your exact module, software and file before it writes, and puts the gearbox's coding back after.</p></div>
+  <div class="tile price"><span class="tag">add-on</span><b>$50 · Steering</b><p>BMW's steering update, the JCW GP3 steering profile and the way back to stock. This is the GP3 flash below, the one that changed my own F56.</p></div>
 </div>
 
 <h2 id="hardware">What you need</h2>
-<p class="lead">An Android phone and one of two ENET connections: an ENET cable with a USB-C Ethernet adapter, or the red MHD Universal Wi-Fi adapter. ENET is the fastest link and what the Tuning presets need for the engine's full channel set. Bluetooth and Wi-Fi OBD adapters work too, more slowly.</p>
+<p class="lead">An Android phone and one of two ENET connections: an ENET cable with a USB-C Ethernet adapter, or the red MHD Universal Wi-Fi adapter. ENET is the fastest link and what the Tuning presets need for the engine's full channel set. A Bluetooth OBDLink works too, more slowly.</p>
 
 <div class="grid3">
   <div class="tile"><span class="tag ok">recommended</span><b>ENET cable</b><p>The standard BMW OBD-to-Ethernet cable, usually $15 to $25. Get one that plugs straight into the car's OBD port. A splitter usually leaves out the Ethernet pins, and then the car won't answer. <a href="https://www.amazon.com/s?k=bmw+enet+cable" target="_blank" rel="noopener">Find one on Amazon</a>.</p></div>
@@ -156,7 +156,6 @@
   <div class="tile"><span class="tag ok">recommended</span><b>Red MHD Universal adapter</b><p>The wireless choice, or the one to use if you already own it for MHD. It's an ENET bridge over Wi-Fi, so it's as fast as the cable, reads the same engine channels and carries engine and transmission flashing too. It plugs into the OBD port and the phone joins its Wi-Fi. No USB adapter or tethering needed.</p></div>
   <div class="tile"><span class="tag ok">recommended</span><b>Android phone</b><p>Android 7 or newer. For the ENET cable, Android 11 or newer, because the cable needs Ethernet tethering, which arrived in Android 11. Look for it under Hotspot and tethering in your phone's settings.</p></div>
   <div class="tile"><span class="tag">optional</span><b>OBDLink CX or MX+</b><p>Bluetooth, no cable. The CX is Bluetooth LE and needs no pairing: choose OBDLink CX / Bluetooth LE. Pair the MX+ in Android's Bluetooth settings first, then choose Paired Bluetooth adapter.</p></div>
-  <div class="tile"><span class="tag">optional</span><b>Wi-Fi OBD2 adapter</b><p>A Wi-Fi ELM327-type adapter. Join its Wi-Fi, then choose Wi-Fi OBD2 adapter. The slowest link, fine for fault codes and the standard engine values.</p></div>
 </div>
 <p class="note">Over an OBDLink, fault codes, coding and the gearbox presets work, but every read is slower than over ENET, and the Tuning presets read the standard OBD channels instead of the engine's full set. Keep the car on a battery charger for coding and service jobs: a module that restarts partway through a write means low voltage.</p>
 
@@ -172,7 +171,7 @@
 </ol>
 
 <div class="shots two">
-  <figure><img src="/assets/images/f5xcode/v3/enet-chooser.jpg" alt="Connection type: MHD Wi-Fi / ENET, ENET cable / USB-C, shift light board / Bluetooth ENET, OBDLink CX / Bluetooth LE, Paired Bluetooth adapter and Wi-Fi OBD2 adapter" loading="lazy"><figcaption>Connect: pick ENET cable / USB-C</figcaption></figure>
+  <figure><img src="/assets/images/f5xcode/v3/enet-chooser.jpg" alt="Connection type: MHD Wi-Fi / ENET, ENET cable / USB-C, shift light board / Bluetooth ENET, OBDLink CX / Bluetooth LE and Paired Bluetooth adapter" loading="lazy"><figcaption>Connect: pick ENET cable / USB-C</figcaption></figure>
   <figure><img src="/assets/images/f5xcode/v3/enet-dialog.jpg" alt="The ENET cable / USB-C dialog with the tethering instructions, an Ethernet setup button, Advanced: car IP address, and Connect" loading="lazy"><figcaption>Ethernet setup opens Android's tethering page</figcaption></figure>
 </div>
 
@@ -226,7 +225,7 @@
 </div>
 
 <h2 id="flashing">Flashing: engine and transmission, in beta</h2>
-<p class="lead">Engine (ECU) and transmission (TCU) flashing are both in beta, each a $25 add-on on top of the $45 unlock. They're under Tools → Flashing, over the ENET cable or the red MHD adapter.</p>
+<p class="lead">Engine (ECU) and transmission (TCU) flashing are both in beta, each a $50 add-on on top of the $45 unlock. They're under Tools → Flashing, over the ENET cable or the red MHD adapter.</p>
 
 <div class="row flip">
 <figure><img src="/assets/images/f5xcode/v3/tools-flashing.jpg" alt="The Flashing section of the Tools tab: Engine ECU information, Back up the engine tune, Flash engine calibration, Transmission TCU, Power steering, and Radio files and status" loading="lazy"><figcaption>Tools → Flashing: engine, transmission and steering</figcaption></figure>
@@ -242,7 +241,7 @@
 <h2 id="gp3">Flashing: JCW GP3 steering on a standard F56</h2>
 <p class="lead">On 19 November the app flashed BMW's John Cooper Works GP3 power steering profile into the steering rack on my 2015 F56, from the phone, over the ENET cable.</p>
 
-<div class="devband"><span><b>A paid add-on.</b> Steering flashing is a one-time $25 unlock, separate from the $45 app. It changed my own 2015 F56; it checks your exact rack, software and file before it writes and keeps the way back to stock, but nothing on this page is a promise it suits your car.</span></div>
+<div class="devband"><span><b>A paid add-on.</b> Steering flashing is a one-time $50 unlock, separate from the $45 app. It changed my own 2015 F56; it checks your exact rack, software and file before it writes and keeps the way back to stock, but nothing on this page is a promise it suits your car.</span></div>
 
 <div class="row wide">
 <div>
