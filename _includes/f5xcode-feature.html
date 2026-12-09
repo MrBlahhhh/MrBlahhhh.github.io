@@ -1,10 +1,9 @@
 <!-- F5X Code feature page. Rendered by _posts/2026-10-15-f5x-code.md. Edit here, not in the post.
-     Section order: _posts/F5X-CODE-POST-ORDER.md. Screenshots: assets/images/f5xcode/v3 (build 248). Palette is the app's JCW one: jet black,
-     chili red, cream. Presets, modules and services come from the app's LogPresets.kt, ModuleSigningProfiles.kt
-     and MaintenancePlan.kt (F56coding repo); keep them in step. Flashing is paid add-ons ($25 each: engine,
-     transmission, steering), gated by purchase in a build made with -PF56_SELL_FLASHING=true. Keep each
-     feature's real maturity honest: the engine flash and GP3 steering ran on Matt's F56; the transmission
-     flash has not run on a car yet. -->
+     Section order: _posts/F5X-CODE-POST-ORDER.md. Screenshots: assets/images/f5xcode/v3 (builds 248 and 249). Palette is the app's JCW one: jet black,
+     chili red, cream. Presets, modules, quick codings and services must match the app; keep them in step. Flashing is
+     paid add-ons ($25 each: engine, transmission, steering). Engine (ECU) and transmission (TCU) flashing are beta:
+     say so wherever they appear. The engine flash and GP3 steering ran on Matt's F56; don't claim a transmission
+     flash on a car. Updated 2026-12-08 for build 281. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 .f5x{--ink:#F2EDE4;--mute:#B8B2A8;--acc:#A61E22;--acc-hi:#E0383E;--acc-soft:rgba(166,30,34,.18);--line:rgba(242,237,228,.1);--line2:rgba(242,237,228,.22);--card:rgba(32,34,38,.72);--ok:#4ade80;--warn:#fbbf24;--gp3:#38bdf8;
@@ -105,26 +104,26 @@
       <h1>F5X Code</h1>
     </div>
   </div>
-  <p class="sub">A diagnostics, logging, coding and service app for the third-generation MINI: the F54 Clubman, F55 five-door, F56 three-door, F57 convertible and F60 Countryman. It reads every module's fault codes in plain English, logs the engine, gearbox and steering while you drive, backs up and changes module coding, and runs the workshop jobs like battery registration and brake bleeding. It runs on an Android phone, connected with an ENET cable (the one E-Sys uses) or the red MHD Wi-Fi adapter. No laptop. It also flashes modules as paid add-ons — the engine, the transmission and the power steering — which is how my 2015 F56 got the JCW GP3's steering.</p>
+  <p class="sub">A logger, flasher and coding app for the third-generation MINI: the F54 Clubman, F55 five-door, F56 three-door, F57 convertible and F60 Countryman. It logs the engine, gearbox and steering while you drive, graphs the log on views built for each job, reads every module's fault codes in plain English, backs up and changes module coding, and runs the workshop jobs like battery registration and brake bleeding. Engine (ECU) and transmission (TCU) flashing are in beta, and the steering flash is how my 2015 F56 got the JCW GP3's steering. It runs on an Android phone with an ENET cable or the red MHD Wi-Fi adapter. No laptop.</p>
   <div class="stats">
     <div class="stat"><b>Free</b><span>engine fault codes</span></div>
     <div class="stat"><b>$45</b><span>once, for everything else</span></div>
+    <div class="stat"><b>19</b><span>log presets, plus your own</span></div>
     <div class="stat"><b>11</b><span>modules it codes</span></div>
-    <div class="stat"><b>18</b><span>log presets</span></div>
     <div class="stat"><b>14</b><span>service tools</span></div>
   </div>
-  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">$45 · what you need</a><a class="btn ghost" href="#gp3">GP3 steering flash</a></div>
+  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">$45 · what you need</a><a class="btn ghost" href="#flashing">ECU and TCU flashing (beta)</a><a class="btn ghost" href="#gp3">GP3 steering flash</a></div>
 </div>
 
 <h2 id="what-it-does">What it does</h2>
 <p class="lead">Four jobs on one connection to the car, and a fifth you can add: flashing.</p>
 
 <div class="grid3">
+  <div class="tile"><span class="tag">Log</span><b>Engine, gearbox and steering logging</b><p>Nineteen presets, from boost and knock to boost spikes mid-shift, converter lockup and steering return, or your own pick of channels. Tap Start logging, drive, and the log opens on graphs made for that job. Autolog keeps only the pulls. <a href="#logging">What it logs</a>.</p></div>
   <div class="tile"><span class="tag">Diagnose</span><b>Fault codes in plain English</b><p>Every module's faults, each with whether it's happening now or stored, whether it lights the dash, what it means, the usual causes and what to check first. Check all fault codes reads every module in one pass.</p></div>
-  <div class="tile"><span class="tag">Log</span><b>Engine, gearbox and steering logging</b><p>Eighteen presets, from boost and knock to converter lockup, downshift timing and steering return. Tap Start logging, drive, and the log opens on graphs made for that job. <a href="#logging">What it logs</a>.</p></div>
   <div class="tile"><span class="tag">Code</span><b>Module coding</b><p>Back up and change the settings inside eleven modules, every one by name, with the usual changes like true speed as one tap and the track settings in stability control. Each save is read back to prove it landed. <a href="#coding">Coding and more</a>.</p></div>
   <div class="tile"><span class="tag">Service</span><b>Workshop jobs</b><p>Battery registration, service resets, guided ABS bleeding, parking brake service mode, steering and window relearns, engine and gearbox adaptation resets and more. <a href="#service">Service tools</a>.</p></div>
-  <div class="tile"><span class="tag">Flash</span><b>Flashing add-ons</b><p>BMW's JCW GP3 steering profile on a standard F56 rack, BMW steering updates, engine calibration flashes with a full read-back, and the transmission. A one-time $25 unlock each, on top of the app. <a href="#gp3">GP3 steering</a>.</p></div>
+  <div class="tile"><span class="tag">Flash</span><b>Flashing add-ons</b><p>Engine (ECU) and transmission (TCU) flashing in beta, BMW's steering updates and the JCW GP3 steering profile on a standard F56 rack. A one-time $25 unlock each, on top of the app. <a href="#flashing">Flashing</a>.</p></div>
 </div>
 
 <div class="shots">
@@ -134,7 +133,7 @@
 </div>
 
 <h2 id="price">What it costs</h2>
-<p class="lead">The engine's fault codes are free. The app is one $45 purchase in Google Play, no subscription. Flashing is separate: a $25 unlock each for the engine, the transmission and the power steering, on top of the app.</p>
+<p class="lead">The engine's fault codes are free. The app is one $45 purchase in Google Play, no subscription. Flashing is separate: a $25 unlock each for the engine, the transmission and the power steering, on top of the app. Engine and transmission flashing are in beta.</p>
 
 <div class="grid3">
   <div class="tile"><span class="tag ok">free</span><b>Engine fault codes</b><p>The engine's fault codes in plain English: happening now or stored, whether it lights the dash, what it means and where to start looking. Clearing them is free too.</p></div>
@@ -143,8 +142,8 @@
 
 <p class="lead">Flashing add-ons, each a one-time purchase on top of the $45 unlock:</p>
 <div class="grid3">
-  <div class="tile price"><span class="tag">add-on</span><b>$25 · Engine</b><p>Back up the engine's calibration and flash a calibration for the software your car already runs, with a full byte-for-byte read-back. The tune on my F56 went on this way. It keeps your software; it isn't a version swap.</p></div>
-  <div class="tile price"><span class="tag">add-on</span><b>$25 · Transmission</b><p>Read, back up, patch and write the gearbox (TCU). This is the newest of the three and the one I haven't run on a customer car yet; it checks your exact module, software and file before it writes.</p></div>
+  <div class="tile price"><span class="tag">add-on · beta</span><b>$25 · Engine (ECU)</b><p>Back up the engine's calibration and flash a calibration for the software your car already runs. My own F56's tunes go on this way. If the link drops partway through, Flash picks it back up and puts the coding back. It keeps your software; it isn't a version swap.</p></div>
+  <div class="tile price"><span class="tag">add-on · beta</span><b>$25 · Transmission (TCU)</b><p>Read, back up, patch and write the six-speed automatic's calibration. In beta, like the engine flash: it checks your exact module, software and file before it writes, and puts the gearbox's coding back after.</p></div>
   <div class="tile price"><span class="tag">add-on</span><b>$25 · Steering</b><p>BMW's steering update, the JCW GP3 steering profile and the way back to stock. This is the GP3 flash below, the one that changed my own F56.</p></div>
 </div>
 
@@ -152,9 +151,9 @@
 <p class="lead">An Android phone and one of two ENET connections: an ENET cable with a USB-C Ethernet adapter, or the red MHD Universal Wi-Fi adapter. ENET is the fastest link and what the Tuning presets need for the engine's full channel set. Bluetooth and Wi-Fi OBD adapters work too, more slowly.</p>
 
 <div class="grid3">
-  <div class="tile"><span class="tag ok">recommended</span><b>ENET cable</b><p>The OBD-to-Ethernet cable E-Sys uses, usually $15 to $25. Get one that plugs straight into the car's OBD port. A splitter usually leaves out the Ethernet pins, and then the car won't answer. <a href="https://www.amazon.com/s?k=bmw+enet+cable+esys" target="_blank" rel="noopener">Find one on Amazon</a>.</p></div>
+  <div class="tile"><span class="tag ok">recommended</span><b>ENET cable</b><p>The standard BMW OBD-to-Ethernet cable, usually $15 to $25. Get one that plugs straight into the car's OBD port. A splitter usually leaves out the Ethernet pins, and then the car won't answer. <a href="https://www.amazon.com/s?k=bmw+enet+cable" target="_blank" rel="noopener">Find one on Amazon</a>.</p></div>
   <div class="tile"><span class="tag ok">recommended</span><b>USB-C Ethernet adapter</b><p>Plugs into the phone, and the ENET cable plugs into it. Any USB-C to Ethernet (RJ45) adapter works; 100 Mbit is plenty. Some ENET kits come with one. <a href="https://www.amazon.com/s?k=usb+c+to+ethernet+adapter" target="_blank" rel="noopener">Find one on Amazon</a>.</p></div>
-  <div class="tile"><span class="tag ok">recommended</span><b>Red MHD Universal adapter</b><p>The wireless choice, or the one to use if you already own it for MHD. It's an ENET bridge over Wi-Fi, so it's as fast as the cable and reads the same engine channels. It plugs into the OBD port and the phone joins its Wi-Fi. No USB adapter or tethering needed.</p></div>
+  <div class="tile"><span class="tag ok">recommended</span><b>Red MHD Universal adapter</b><p>The wireless choice, or the one to use if you already own it for MHD. It's an ENET bridge over Wi-Fi, so it's as fast as the cable, reads the same engine channels and carries engine and transmission flashing too. It plugs into the OBD port and the phone joins its Wi-Fi. No USB adapter or tethering needed.</p></div>
   <div class="tile"><span class="tag ok">recommended</span><b>Android phone</b><p>Android 7 or newer. For the ENET cable, Android 11 or newer, because the cable needs Ethernet tethering, which arrived in Android 11. Look for it under Hotspot and tethering in your phone's settings.</p></div>
   <div class="tile"><span class="tag">optional</span><b>OBDLink CX or MX+</b><p>Bluetooth, no cable. The CX is Bluetooth LE and needs no pairing: choose OBDLink CX / Bluetooth LE. Pair the MX+ in Android's Bluetooth settings first, then choose Paired Bluetooth adapter.</p></div>
   <div class="tile"><span class="tag">optional</span><b>Wi-Fi OBD2 adapter</b><p>A Wi-Fi ELM327-type adapter. Join its Wi-Fi, then choose Wi-Fi OBD2 adapter. The slowest link, fine for fault codes and the standard engine values.</p></div>
@@ -185,12 +184,12 @@
 </ol>
 
 <h2 id="tabs">Find your way around</h2>
-<p class="lead">Five tabs along the bottom, laid out like my R53 Code app. Connect and Settings stay at the top of every tab. A free install opens on Tools, where the engine's fault codes are; with the unlock it opens on Coding.</p>
+<p class="lead">Five tabs along the bottom: Logger, Tools, Coding, Backups and Reports. Connect and Settings stay at the top of every tab. A free install opens on Tools, where the engine's fault codes are; with the unlock it opens on the Logger.</p>
 
 <div class="grid3">
+  <div class="tile"><span class="tag">Logger</span><b>Record a drive</b><p>Pick a preset or your own channels, start logging, then open Graphs, share a log or send it to me.</p></div>
+  <div class="tile"><span class="tag">Tools</span><b>Everything else you do with the car</b><p>The selected module, fault codes, live data, module info, oil level and Find all modules under Diagnostics. Every service job under Service, the flashing tools under Flashing, and the LED headlight retrofit under Workshop.</p></div>
   <div class="tile"><span class="tag">Coding</span><b>Change settings</b><p>Quick codings, then every module by name: read its settings from the car, open a saved backup, change a setting and save it back.</p></div>
-  <div class="tile"><span class="tag">Tools</span><b>Everything else you do with the car</b><p>The selected module, fault codes, live data, module info, oil level and Find all modules under Diagnostics. Every service job under Service. The LED headlight retrofit under Workshop.</p></div>
-  <div class="tile"><span class="tag">Logger</span><b>Record a drive</b><p>Pick a preset, start logging, then open Graphs, share a log or send it to me.</p></div>
   <div class="tile"><span class="tag">Backups</span><b>Your module backups</b><p>Backups and restore for any module, coding history, body module recovery and importing coding catalogs.</p></div>
   <div class="tile"><span class="tag">Reports</span><b>What happened</b><p>Every fault check, coding save and service job, with Send report for any of them.</p></div>
 </div>
@@ -201,29 +200,43 @@
 </div>
 
 <h2 id="can-and-cant">What it can and can't do</h2>
-<p class="lead">It reads, logs, codes and runs service jobs on the $45 unlock, and flashes the engine, transmission and steering as paid add-ons.</p>
+<p class="lead">It logs, reads, codes and runs service jobs on the $45 unlock, and flashes the engine and transmission (both in beta) and the steering as paid add-ons.</p>
 
 <div class="cando">
   <div class="tile"><span class="tag ok">it can</span>
     <ul class="tight">
-      <li><b>Read and clear fault codes</b> on every module, in English.</li>
       <li><b>Log</b> the engine, the six-speed automatic and the power steering, and graph it.</li>
+      <li><b>Read and clear fault codes</b> on every module, in English.</li>
       <li><b>Read the oil level</b> from the engine's own sensor.</li>
       <li><b>Back up, change and restore coding</b> on eleven modules, with a signature check and read-back on every save.</li>
       <li><b>Run fourteen service jobs,</b> each after checking the module fitted to your car.</li>
-      <li><b>Flash the engine, transmission and power steering</b> as paid add-ons, each checking your module, software and file before it writes.</li>
+      <li><b>Flash the engine and transmission</b> (beta) <b>and the power steering</b> as paid add-ons, each checking your module, software and file before it writes.</li>
     </ul>
   </div>
   <div class="tile"><span class="tag">it can't</span>
     <ul class="tight">
-      <li><b>Change a module's software version.</b> Flashing keeps the software your car runs and writes BMW's data for it, or the tested GP3 steering profile. It isn't a version swap.</li>
+      <li><b>Change the engine's software version.</b> The engine flash writes a calibration for the software your car already runs. It isn't a version swap.</li>
       <li><b>Change coding on module software it hasn't been checked against.</b> Those modules can still be read and backed up. More are added with each update.</li>
-      <li><b>Promise a listed option works on your car.</b> MINI changed these modules many times over the years, and there are far more options than on the older cars. As with NCS Expert, an option showing up doesn't mean your car will accept it.</li>
+      <li><b>Promise a listed option works on your car.</b> MINI changed these modules many times over the years, and there are far more options than on the older cars. As with any coding tool, an option showing up doesn't mean your car will accept it.</li>
       <li><b>Code the newer MINIs</b> (F65, F66, F67, U25, J01, J05).</li>
       <li><b>Use a K+DCAN USB cable.</b> That's the older BMW cable; on these cars it's ENET or an OBD adapter.</li>
       <li><b>Run on iPhone.</b> Android only.</li>
     </ul>
   </div>
+</div>
+
+<h2 id="flashing">Flashing: engine and transmission, in beta</h2>
+<p class="lead">Engine (ECU) and transmission (TCU) flashing are both in beta, each a $25 add-on on top of the $45 unlock. They're under Tools → Flashing, over the ENET cable or the red MHD adapter.</p>
+
+<div class="row flip">
+<figure><img src="/assets/images/f5xcode/v3/tools-flashing.jpg" alt="The Flashing section of the Tools tab: Engine ECU information, Back up the engine tune, Flash engine calibration, Transmission TCU, Power steering, and Radio files and status" loading="lazy"><figcaption>Tools → Flashing: engine, transmission and steering</figcaption></figure>
+<div>
+<h3>Engine (ECU), beta</h3>
+<p>F5X Code backs up the engine's calibration and flashes a calibration onto the engine software the car already runs. My own F56's tunes go on from the phone this way, most recently on 6 December. Before it writes, it checks the VIN, the exact software and the file. After, the engine checks the new data itself and the app puts the engine's coding back. Tick the read-back box in the confirmation and it also reads the whole calibration back and compares it with the file, which adds a few minutes.</p>
+<p>If the link drops partway through, Flash doesn't leave you stuck. It finds the interrupted calibration, writes it again from the erase and restores the coding before it checks the engine is running its program, up to three tries.</p>
+<h3>Transmission (TCU), beta</h3>
+<p>The same idea for the six-speed automatic: back up the gearbox, then write a calibration for the software it already runs. It checks your exact module, software and file before it writes, and puts the gearbox's coding back when it's done.</p>
+</div>
 </div>
 
 <h2 id="gp3">Flashing: JCW GP3 steering on a standard F56</h2>
@@ -253,7 +266,7 @@
   <li><b>Kept the way back.</b> Install OEM EPS 8.21.0 puts BMW's standard file back the same way, and the original backup from before the update stays on the phone.</li>
 </ol>
 
-<pre class="result">EPS 8.21.0 with the JCW GP3 steering profile (SWFL_00001894_019_062_000) installed.
+<pre class="result">EPS 8.21.0 with the JCW GP3 steering profile installed.
 All four pinned images (bootloader, application, calibration, BMW data) passed their own memory check.
 Steering profile coding now selects the GP3 profile, signed on this phone.
 Running application, coding identity and all six coding blocks read back as saved.
@@ -282,43 +295,37 @@ Only EPS was programmed.</pre>
 </ul>
 <p>What isn't known yet: BMW made this version of the GP3 file for the GP3's own rack, and my car has the standard F56 rack. How it feels over time, how hard it works the motor and what it does at the rack's ends are what the steering logger is for. The GP3 launched on the same rack as mine with an earlier file, and BMW retuned both assist and return when it changed the rack in 2020.</p>
 
-<div class="row flip">
-<figure><img src="/assets/images/f5xcode/v3/tools-flashing.jpg" alt="The Flashing section of the Tools tab: Engine ECU information, Back up the engine tune, Flash engine calibration, Transmission TCU, Power steering, and Radio files and status" loading="lazy"><figcaption>Tools → Flashing: engine, transmission and steering</figcaption></figure>
-<div>
-<h3>Engine calibration — the $25 engine add-on</h3>
-<p>Under Tools → Flashing, F5X Code backs up the engine's calibration and flashes a calibration onto the engine software the car already runs. My V12.10.1 tune went on this way on 19 November. Before it writes, it checks the VIN, the exact software and the file; after, the engine checks the new data itself, the app reads the whole calibration back and compares it byte for byte, and puts the engine's coding back. A full read-back takes about two minutes over the ENET cable.</p>
-<p>It only flashes the engine software your car already runs. It isn't a way to change software versions. The gearbox (TCU) flash is the same idea and the newest of the three; I haven't run it on a car yet.</p>
-</div>
-</div>
-
 <h2 id="logging">What it logs</h2>
-<p class="lead">Pick a preset, tap Start logging and drive. Each preset reads what that job needs as fast as the adapter allows, and opens on graphs drawn for it.</p>
+<p class="lead">Pick a preset, tap Start logging and drive. Nineteen presets sit under three headings, Tuning and boost, Transmission and Other. Each reads what that job needs as fast as the adapter allows, and opens on graphs drawn for it.</p>
 
 <div class="grid3">
-  <div class="tile"><span class="tag">Engine</span><b>Boost, spark and fuel</b>
+  <div class="tile"><span class="tag">Tuning and boost</span><b>Boost, spark and fuel</b>
     <ul class="tight">
       <li><b>Tuning:</b> RPM, boost and target, wastegate, MAF, load, timing on each cylinder, pedal and throttle, temps, lambda and target, trims, fuel pressures and torque.</li>
       <li><b>Boost model:</b> the same, plus the engine's own boost-control working: requested airflow, pressure ratio and what's limiting it.</li>
-      <li><b>Cold start lean check</b> and <b>Fuel trims and vacuum leaks.</b></li>
-      <li><b>Temps and health:</b> one row a second for a whole drive.</li>
-    </ul></div>
-  <div class="tile"><span class="tag">Engine</span><b>Drivability</b>
-    <ul class="tight">
-      <li><b>Rough running:</b> misfires per cylinder, with a dip flagged when RPM falls as the pedal goes down.</li>
+      <li><b>Shift boost:</b> for boost spikes during a shift. The boost controller's working through the shift, wastegate command and position, air mass, spark, and the torque the engine was asked for against what it made.</li>
       <li><b>Tip-in: pedal to torque:</b> what the driver asks for against what the engine lets through.</li>
       <li><b>Lift-off and engine braking:</b> pedal, throttle, valve lift, fuel cut and spark on overrun.</li>
-      <li><b>Stutter and shudder:</b> engine data next to the gearbox's speeds, slip and lockup.</li>
+      <li><b>Fuel trims and vacuum leaks.</b></li>
     </ul></div>
-  <div class="tile"><span class="tag">Gearbox</span><b>The six-speed automatic</b>
+  <div class="tile"><span class="tag">Transmission</span><b>The six-speed automatic</b>
     <ul class="tight">
       <li><b>Transmission, fast:</b> slip and lockup several times a second.</li>
       <li><b>Shifts, Downshifts</b> and <b>Converter:</b> torque cut, the downshift blip and lockup around each shift.</li>
       <li><b>Track: downshifts:</b> times every downshift from request to arrival.</li>
-      <li><b>Transmission tune check</b> and <b>Transmission CAN.</b></li>
+      <li><b>Transmission tune check</b> and <b>Transmission broadcasts</b>, the gearbox's own PT-CAN messages without asking any module.</li>
+      <li><b>Stutter and shudder:</b> engine data next to the gearbox's speeds, slip and lockup.</li>
     </ul></div>
-  <div class="tile"><span class="tag">Steering</span><b>EPS return to center</b><p>Wheel position and rate, hand-wheel torque, the motor's commanded torque and road speed from the power steering on its 8.21 software, with Mark for the moment the wheel holds and when it starts to unwind. It's the logger behind the GP3 work above.</p></div>
+  <div class="tile"><span class="tag">Other</span><b>Running, temps and steering</b>
+    <ul class="tight">
+      <li><b>Rough running:</b> misfires per cylinder, with a dip flagged when RPM falls as the pedal goes down. The phone's own accelerometer records vibration in step with the engine data.</li>
+      <li><b>Cold start lean check.</b></li>
+      <li><b>Temps and health:</b> one row a second for a whole drive.</li>
+      <li><b>EPS return to center:</b> wheel position and rate, hand-wheel torque, the motor's commanded torque and road speed from the power steering on its 8.21 software. It's the logger behind the GP3 work above.</li>
+    </ul></div>
+  <div class="tile"><span class="tag">Your own</span><b>Custom channels</b><p>Tick any of the standard engine values and record just those, each on its own chart. Fewer channels means more rows a second. Every adapter can read them.</p></div>
 </div>
-<p class="note">Several of the newer presets (boost model, tip-in, lift-off, shifts, downshifts, converter, transmission CAN) read values from inside my car's exact engine and gearbox software, some only through my own CAN board. On other cars they record the standard values instead.</p>
+<p class="note">Several of the presets (boost model, shift boost, tip-in, lift-off, shifts, downshifts, converter, transmission broadcasts) read values from inside my car's exact engine and gearbox software, some only through my own CAN board. On other cars they record the standard values instead.</p>
 
 <div class="row">
 <div>
@@ -327,14 +334,19 @@ Only EPS was programmed.</pre>
   <li><b>Replay any log</b> on one time axis, pinch to zoom, and read every channel at the point you tap.</li>
   <li><b>Lambda as AFR</b> by default, with fuel cut shaded and lean stretches you can jump between.</li>
   <li><b>Map views:</b> knock in 3D and as a table, trims and lambda by RPM and load, and a scatter of every row.</li>
-  <li><b>Alarms and peaks:</b> lean on boost, knock, high trims, hot charge air and coolant, with the session's peaks in the menu.</li>
+  <li><b>Your tune's maps:</b> open a tune file or use your engine tune backup, and Ign 3D, Ign map, Lambda 3D and Lambda map sort the log onto the tune's own ignition and lambda maps, timing pulled in red and the mixture's miss rich or lean. Tune table finds any map in the tune with the log drawn on it. For the engine software my F56 runs.</li>
+  <li><b>Boost chase:</b> boost against target on one time axis with the gap shaded, and the boost controller's working stacked under it. Boost 3D and Boost trim show where the controller had to close the wastegate past the table.</li>
+  <li><b>Alarms and peaks:</b> lean on boost, knock, high trims, hot charge air and coolant, with the session's peaks in the menu. Each alarm marks the log where it tripped.</li>
   <li><b>Marks.</b> Tap Mark when the car does the thing, and the mark is on every chart.</li>
+  <li><b>Autolog: keep only pulls.</b> The graphs stay live, but only the pulls reach the file: from 4 seconds before the pedal passes 85 % to 3 seconds after it drops under 50 %. The numbers are yours to change.</li>
+  <li><b>Dash:</b> the channels you pick as big live readings, sized to the screen.</li>
+  <li><b>Tablets:</b> bigger chart text on a 7 to 10 inch tablet, and the channel chips beside the chart in landscape.</li>
   <li><b>Screen off.</b> Recording carries on with the phone locked, with Mark and Stop on the notification.</li>
   <li><b>Share</b> any log as CSV to Drive, Files or a message, or send it to me from the app.</li>
   <li><b>Share log link</b> uploads a log to <a href="https://logs.geekopolis.com/">Geekopolis Logs</a> and gives you a link to graph it in any browser. Included with the unlock, checked against your Play purchase, and nothing goes up until you tap Upload.</li>
 </ul>
 </div>
-<figure><img src="/assets/images/f5xcode/v3/logger-presets.jpg" alt="What do you want to log: EPS return to center, Tuning, Boost model, Shifts, Shifts + TCU RAM, Downshifts, Converter, Tip-in, Lift-off, Rough running, Stutter, Transmission, Track downshifts, Transmission tune check, Transmission CAN, Cold start, Fuel trims and Temps" loading="lazy"><figcaption>All eighteen presets</figcaption></figure>
+<figure><img src="/assets/images/f5xcode/v3/logger-presets.jpg" alt="What do you want to log: EPS return to center, Tuning, Boost model, Shifts, Shifts + TCU RAM, Downshifts, Converter, Tip-in, Lift-off, Rough running, Stutter, Transmission, Track downshifts, Transmission tune check, Transmission CAN, Cold start, Fuel trims and Temps" loading="lazy"><figcaption>Picking a preset</figcaption></figure>
 </div>
 
 <h2 id="coding">Coding and more</h2>
@@ -357,6 +369,7 @@ Only EPS was programmed.</pre>
   <li><b>Instrument cluster:</b> true speed, digital speed readout, chime in reverse, auto start/stop status.</li>
   <li><b>Body module:</b> auto start/stop remembers its setting, or starts every drive off; radio stays on when the door opens; hazards flash under hard braking.</li>
   <li><b>Head unit:</b> skip the legal notices, tyre pressures and temperatures.</li>
+  <li><b>Flat tyre warning from wheel speeds (RPA):</b> one wizard switches stability control, the cluster, the head unit and the body module from tyre pressure sensors to the wheel-speed warning, each backed up, written and read back in turn. Switch back the same way.</li>
 </ul>
 <p>True speed takes the speedometer's built-in over-read out of the digital readout. The needle keeps its lead. Each quick coding is tied to the exact coding file it was built from, so on a module running other software the app says it doesn't apply and leaves it alone. Each one also says whether it's been tried on a car yet.</p>
 </div>
@@ -364,7 +377,7 @@ Only EPS was programmed.</pre>
 </div>
 
 <h3 id="track">Track settings</h3>
-<p>BMWs of the E82 and E90 era keep a set of helpers running in the stability control module even with DSC and DTC switched off. On those cars, track drivers code them out with NCS Expert, and paradoxical3's <a href="https://www.e90post.com/forums/showthread.php?t=1216639">guide on e90post</a> is the usual list. The F56's stability control has the same functions under the same BMW names, and each one is a switch in the app.</p>
+<p>BMWs of the E82 and E90 era keep a set of helpers running in the stability control module even with DSC and DTC switched off. On those cars, track drivers code them out, and paradoxical3's <a href="https://www.e90post.com/forums/showthread.php?t=1216639">guide on e90post</a> is the usual list. The F56's stability control has the same functions under the same BMW names, and each one is a switch in the app.</p>
 <ul class="tight">
   <li><b>Electronic diff lock (EDLC):</b> the e-diff. It brakes a spinning front wheel to push drive to the other. With a mechanical limited slip diff it fights the diff, so turn it off. On an open diff it's what stops the inside wheel spinning up, so leave it on.</li>
   <li><b>Brake standby:</b> moves the pads to the discs when you lift off the throttle fast, then backs them off if you don't brake in time. On track that reads as a pedal that changes from corner to corner. EVB on the E9x.</li>
@@ -389,7 +402,7 @@ Only EPS was programmed.</pre>
   <div class="tile"><b>Body module recovery</b><p>Back up the body module in any state and put a saved backup back unchanged, for a module left half-written by an interrupted session. On the Backups tab.</p></div>
 </div>
 
-<p>Coding covers eleven modules: airbag, engine, transmission, stability control, steering, active sound, body, instrument cluster, head unit, controller and climate. The option lists are big. The body module alone has 3,905 named settings and stability control 457, and MINI changed these modules many times over the years, so an option listed for one software version can be ignored or refused by another. As with NCS Expert, seeing an option doesn't mean your car will take it. Every save is read back, so you know whether it landed.</p>
+<p>Coding covers eleven modules: airbag, engine, transmission, stability control, steering, active sound, body, instrument cluster, head unit, controller and climate. The option lists are big. The body module alone has 3,905 named settings and stability control 457, and MINI changed these modules many times over the years, so an option listed for one software version can be ignored or refused by another. As with any coding tool, seeing an option doesn't mean your car will take it. Every save is read back, so you know whether it landed.</p>
 
 <h2 id="service">Service tools</h2>
 <p class="lead">The jobs a workshop tool does after a battery, brakes or a part swap. All fourteen are on the Tools tab under Service. Each one checks the module fitted to your car first, walks you through the steps, and refuses a variant it doesn't know.</p>
