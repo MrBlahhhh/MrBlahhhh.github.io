@@ -82,7 +82,9 @@ TPMS decoding lives in the app, not the pyrometer. It reads Zeepin / TPMSII, DJT
 
 ## ProForm corner scales
 
-This started as a side project. I wanted live weights from my **ProForm wireless scale pads** on my phone instead of juggling the factory display. The app now wakes all four pads, maps them to FL/FR/RL/RR, and streams live weights.
+This started as a side project. I wanted live weights from my **ProForm wireless corner weight scales** (part 67644; the pads report as VS800W17) on my phone instead of juggling the factory display. That's the one scale the app streams from. Weights from any other scale can be typed in on the BALANCE tab.
+
+The pads don't hold a Bluetooth connection. Once woken, each one broadcasts its raw load-cell count, and the app listens to all four at once. Waking takes a quick connect and a short command per pad, which the app does by itself when you open the scales. It converts each pad's count to pounds with that pad's own calibration and a fresh zero, and smooths out the flicker. The [manual](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html#which-scales-work) has the full detail, including the broadcast layout.
 
 ![ProForm scales wake and map screen](/assets/images/trackday-pyrometer-helper/livescales-setup.jpg){:.img-md}
 *Wake each pad over BLE, map it to a corner, calibrate, then zero with the car off the pads.*
@@ -131,7 +133,7 @@ Optional: a 3.7 V LiPo on the board's MX1.25 connector instead of the 18650 grip
 
 ### Corner scales
 
-- **ProForm wireless corner weight scale pads** (4), BLE
+- **ProForm wireless corner weight scales**, part 67644 (four VS800W17 pads), for live weights. Any other scale works by typing the numbers in.
 
 ### Phone
 

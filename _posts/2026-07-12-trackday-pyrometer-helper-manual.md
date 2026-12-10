@@ -1,7 +1,7 @@
 ---
 title: "Trackday Pyrometer Helper User Manual"
 date: 2026-07-12 00:00:00 -0400
-last_modified_at: 2026-12-10 06:30:00 -0500
+last_modified_at: 2026-12-10 07:30:00 -0500
 categories: car tech
 tags: [android, pyrometer, tpms, ble, track-day, manual, corner-balance]
 cover: /assets/images/pyrometer-helper-manual/hero.png
@@ -45,7 +45,7 @@ Only the phone is required. Everything else is optional.
 - **A PyroTC handheld pyrometer** *(optional)*: my [3D-printed K-type gun](/car/tech/2026/06/18/trackday-pyrometer-helper.html). Skip it and you only lose pyrometer sessions. Pressures, the monitor, corner balance and checklists all still work.
 - **BLE TPMS sensors, one per corner**: **Zeepin / TPMSII**, **DJTPMS** or **Tesla-style** BLE sensors. You can mix brands. These give hot and cold pressures and feed the background monitor.
 - **Posca PC-3M paint markers**: the color system that ties sensors to corners is built around a 14-marker kit. Optional, but it's what keeps rotations painless.
-- **ProForm wireless corner-scale pads (×4)**: only for live corner balancing. Typing the weights in works without them.
+- **ProForm wireless corner weight scales (67644, pads read VS800W17)**: only for live corner balancing. Weights from any other scale can be typed in. See [Which scales work](#which-scales-work).
 
 ## Before anything: Bluetooth and permissions
 
@@ -202,6 +202,35 @@ From then on the recommendation shows **turns on one perch**, and half that if y
 Within **±0.25%** of 50 the readout goes green, the card reads **● DIALED IN**, and it reminds you to check ride heights, since chasing cross can move them.
 
 Weigh in race trim: driver (or ballast) in the seat, fuel set, hot pressures, ride heights where you want them, and the car rolled and settled. Re-weigh after every perch change. It takes a few rounds.
+
+### Which scales work
+
+Live weights work with one scale: the **ProForm wireless corner weight scale set, part 67644**. The pads report as model **VS800W17**. It's four separate pads with no cables between them and no control box the app needs; the phone talks to each pad on its own.
+
+Any other scale (Longacre, Intercomp, a borrowed set at the shop) works through **MANUAL**: read the four numbers off its display and type them in. All the math, the recommendation and the turn estimate are the same either way. Only the live streaming and CAPTURE are ProForm-only.
+
+### How the pads talk to the phone
+
+The ProForm pads don't hold a Bluetooth connection open. They **broadcast**: each pad keeps putting its raw load-cell reading into its Bluetooth advertisement, and any phone in range can listen. The app never pairs with them and four pads don't fight over one connection.
+
+They don't broadcast until they're woken, though. Out of the box a pad sits asleep and only announces its name. To wake it the app connects for a moment, sends a short wake command, and disconnects. From then on the pad streams its reading. The app wakes every mapped pad about 3 seconds after you open the scales, and **⚡ WAKE** does it again whenever one drops off.
+
+What the app does with the broadcasts:
+
+1. **Raw counts, not pounds.** Each pad sends a raw count from its load cell. The app turns that into weight with `(count − zero) ÷ counts per lb`, so each pad needs a calibration (counts per lb) and a zero.
+2. **Calibration belongs to the pad.** It's stored against the pad's own Bluetooth address, not the corner, so you can move pads between corners and they keep their calibration.
+3. **Zero is per session.** The app doesn't trust yesterday's zero. Tap **◉ ZERO ALL** with the car off the pads each time you weigh; until a pad is zeroed its corner stays blank.
+4. **Smoothing.** It keeps the last 15 readings from each pad, throws out the high and low ones and averages the middle five, so the numbers sit still instead of flickering.
+5. **Stale pads go blank.** If a pad hasn't been heard for 6 seconds its corner clears instead of showing an old number, and the **n/4 live** counter drops. CAPTURE stays disabled until all four are live, so you can't save three fresh corners and one stale one.
+
+For anyone writing their own client, here's the layout the app uses:
+
+| Item | Value |
+|------|-------|
+| Service (wake) | `0xFFF0` |
+| Wake command | write `4F 4E 4E 43 00 54 6E` to the writable characteristic under `0xFFF0`, then disconnect |
+| Live weight | manufacturer data, company ID `0x3231`, bytes 5–7: signed 24-bit little-endian raw count |
+| Typical scale | about 1,030–1,100 counts per lb (my four pads: 1039 to 1096) |
 
 ### Scale pads over Bluetooth
 

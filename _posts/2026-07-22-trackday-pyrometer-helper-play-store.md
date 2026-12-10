@@ -139,7 +139,7 @@ The **BALANCE** tab takes four corner weights, typed in or streamed live from **
 ![Dialed in](/assets/images/pyrometer-helper-manual/balance-dialed.jpg){:.img-md}
 *49.93%: dialed in, no perch change needed.*
 
-The pads need waking, mapping to corners and a one-time calibration; **CAPTURE** freezes a live reading so it holds while you turn perches. Every step is in the [manual's corner balance section](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html#corner-balance).
+Live weights come from the **ProForm 67644** set (pads report as VS800W17). The pads broadcast their load-cell counts once woken, so the phone listens to all four without pairing; the app wakes them, converts each pad's count with its own calibration, and smooths the readings. Any other scale works by typing the four weights in. The pads need waking, mapping to corners and a one-time calibration; **CAPTURE** freezes a live reading so it holds while you turn perches. Every step is in the [manual's corner balance section](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html#corner-balance).
 
 ## Everything else
 
