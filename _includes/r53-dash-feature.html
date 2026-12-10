@@ -113,9 +113,9 @@
 
 <h2 id="wiring">Hooking it up</h2>
 <p>One USB-C cable from the bridge to the screen. The bridge is the USB host and powers the screen, exactly as the methanol controller does with its screen. That means the bridge needs its screen build of the firmware, and in that build its USB-C is the screen's, so the serial console moves to the spare header (D4 and D5). The normal build is unchanged for anyone without a screen.</p>
-<p>Both go on from Chrome or Edge with the <a href="https://mrblahhhh.github.io/esp32-shift-light-R53-mini/">R53 flasher</a>, build 11 on:</p>
+<p>Both go on from Chrome or Edge with the <a href="https://mrblahhhh.github.io/flasher/#r53">web flasher</a>, R53 build 11 on:</p>
 <ul class="tight">
-  <li><b>The bridge.</b> Plug in the XIAO, press Connect, tick <b>This board drives a dash screen</b> and flash. Update keeps your K-line polling and shift light settings. From then on the USB-C is the screen's, so to flash the bridge again, hold BOOT on the XIAO while you plug it into the computer.</li>
+  <li><b>The bridge.</b> Plug in the XIAO, press Connect, pick <b>Drives a dash screen</b> under the board and flash. Update keeps your K-line polling and shift light settings. From then on the USB-C is the screen's, so to flash the bridge again, hold BOOT on the XIAO while you plug it into the computer.</li>
   <li><b>The screen.</b> Flash it on its own, not plugged into the bridge. Both have the same chip, so the first time the flasher asks which one it is, the 2.1&Prime; or the 2.8&Prime;; after that it knows from the firmware.</li>
 </ul>
 

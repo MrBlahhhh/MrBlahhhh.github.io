@@ -17,7 +17,7 @@ photos"): the dash screen (bridge build 381) and the always-on SD log (build 380
 5. **It logs everything** (`#logging`): raw CAN and K-line, the decoded log, delete-oldest.
 6. **Presets** (`#presets`): the four presets and their DME blocks.
 7. **Hooking it up** (`#wiring`): one USB-C, the bridge is host, console moves to D4/D5; then
-   flashing both from the R53 flasher (build 11): the "drives a dash screen" box, BOOT to reflash
+   flashing both from the R53 flasher (build 11): the "Drives a dash screen" build switch, BOOT to reflash
    the bridge, and the screen picker (2.1 or 2.8).
 8. **Where it's at** (`#status`): builds and renders, on the flasher as build 11, not yet run on a
    screen in the car; keep build 10 on a bridge you rely on.
@@ -25,7 +25,7 @@ photos"): the dash screen (bridge build 381) and the always-on SD log (build 380
 ## Standing rules
 
 - The bridge firmware repo is private: no GitHub links. The flasher
-  (mrblahhhh.github.io/esp32-shift-light-R53-mini) is public and is the way to install it.
+  (mrblahhhh.github.io/flasher, the R53 builds at #r53) is public and is the way to install it.
   Its build numbers (11) are the flasher's, not the firmware's (381); say which when quoting.
 - Numbers come from the firmware: presets and channels from `shared/screenlink/r53screen.h`, the
   SD reserve (256 / 512 MB, 64 MB files) from `sdlog.cpp`, RPM arc colours (5,800 amber, 6,800 red)
