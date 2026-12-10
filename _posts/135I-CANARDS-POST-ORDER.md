@@ -16,7 +16,10 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
    forward roof fin and vane rows (12-08) have one summary paragraph at the end of `#roof-fins`, no table. The square
    end plates row links to `#square-plates`, a short subsection at the end of `#gurney`; that pair ran on two
    computers, and the page says so. The engine bay row "with its real exits" replaced the cancelled same-computer
-   repeat of the open-bay run.
+   repeat of the open-bay run; it ran on the same computer as its floor-in control and is the car as it is, so the
+   open-bay row now reads "Replaced by the run below". The vortex generator row links to `#wing-vg`, a subsection
+   after `#square-plates` with its own table; that pair ran on one computer, both with the finer wing mesh and the
+   wing 2 deg steeper than installed, and the page says so.
 4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
    still running, not decided. Then three notes: the repeat-run spread (including the no-fin car about 6 lb apart on
    two computers), the floor under the bay that every run but the open-bay one had, and the splitter sitting about an
@@ -28,7 +31,7 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
 7. **Splitter and underbody** (`#splitter-ride-height`).
 8. **Installed baseline loads at 100 mph** (`#numbers`).
 9. **Rear wing pitched flatter** (`#wing-angle`).
-10. **Gurney on the rear wing** (`#gurney`).
+10. **Gurney on the rear wing** (`#gurney`), with `#square-plates` and `#wing-vg` (vortex generators under the wing).
 11. **Roof fins ahead of the wing** (`#roof-fins`).
 12. **Front corner changes that were tried** (`#front-corner`): `#cup-size`, `#spats`, `#second-canard`.
 13. **Air through the brake ducts** (`#brake-flow`).
