@@ -19,7 +19,7 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
    repeat of the open-bay run; it ran on the same computer as its floor-in control and is the car as it is, so the
    open-bay row now reads "Replaced by the run below". The vortex generator row links to `#wing-vg`, a subsection
    after `#square-plates` with its own table; that pair ran on one computer, both with the finer wing mesh and the
-   wing 2 deg steeper than installed, and the page says so. Its figure `wing-vg-stall.jpg` is the underside stall map,
+   wing 2 deg steeper than installed, and the page says so. Its figure `wing-vg-stall.jpg` is the underside stall map in the wing's real outline (`--plan`, Matt 12-09: "leave it curved"),
    no vanes above tall vanes, drawn by car-aero `rear-aero/stall_compare.py` from `wing_stall.py` at iteration 800.
 4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
    still running, not decided. Then three notes: the repeat-run spread (including the no-fin car about 6 lb apart on
