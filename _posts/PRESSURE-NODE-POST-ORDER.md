@@ -25,8 +25,13 @@ Not a post. The running order for `2026-11-16-pressure-can-node.md`, whose page 
    the default pressure fields, then "Your own layout": what the app can set (bus, frames, signals,
    values, conversions, zero command, checks, DBC), the four presets and the terminator.
 7. **The phone app** (`#app`): four tiles: live, graph, zero and record, setup.
-8. **An optional screen** (`#screen`): one paragraph on the round touch screen on USB-C.
-9. **Fitting it to a car** (`#install`): the car diagram (six channels numbered by sensor: pitot,
+8. **Testing a board** (`#bench-test`): the app's Test tab with a loopback harness (PWM1–4 to
+   AIN1–4, OUT1–4 to AIN5–8, firmware 0.5.0+). What the harness takes, three pictures (wiring
+   diagram, where each plug goes, which hole), four steps, tiles for what it checks and how to read
+   a failure, and the safety note (never with a car's outputs connected; outputs drop 2 s after the
+   app stops and on disconnect). The "Outputs off by default" tile in `#how` links here.
+9. **An optional screen** (`#screen`): one paragraph on the round touch screen on USB-C.
+10. **Fitting it to a car** (`#install`): the car diagram (six channels numbered by sensor: pitot,
    front floor, diffuser, cowl, and the airbox either side of the filter; hoses to the node in the
    cabin; the pitot's static line onto the node's sealed box), four tap close-ups (drilled, tape-on
    pad, pitot-static, hose end), the plumbing table (sensor, range, port, reads), then tiles for the
@@ -34,15 +39,15 @@ Not a post. The running order for `2026-11-16-pressure-can-node.md`, whose page 
    each saying what the barometer adds), hoses and mounting, the five test steps, what the numbers
    look like (the intake tile links the F56 CFD post), what race teams do, and the Sources list.
    "What it measures" links here, and so do the F56 and R53 intake CFD posts.
-10. **Schematic** (`#schematic`): legend, the overview block diagram (blocks link to their sheets),
+11. **Schematic** (`#schematic`): legend, the overview block diagram (blocks link to their sheets),
     sheet links, then sheets 1 power input and buck, 2 5 V OR and 3.3 V, 3 sensor 5 V supply and
     supply sense, 4 ESP32-S3 with USB and buttons, 5 sensor bus and barometer, 5a one sensor branch,
     6 one analog input with the AIN1–8 parts table under it, 7 CAN, 8 signal outputs with the
     per-output table under it, and 9 the ESP32 pin map with the test pads.
-11. **Firmware and case files** (`#source`): the public GitHub repo (firmware, screen firmware,
+12. **Firmware and case files** (`#source`): the public GitHub repo (firmware, screen firmware,
     protocol and DBC, case as SolidCraft/STEP/STL), MIT for code, CC BY 4.0 for the case, no board
     design, uncalibrated pressure scale in the public firmware. The hero links here too.
-12. **Last line**: renders plus photos of the first rev H boards; bench only, not on a car; the
+13. **Last line**: renders plus photos of the first rev H boards; bench only, not on a car; the
     fitting section is the plan.
 
 ## Latest revision
@@ -93,8 +98,10 @@ The Rev F review notes below describe the previous design.
   ground and to battery. Buck budget 0.49 A, 0.74 A with a screen. Outputs: 0/5 V push-pull
   signals, not load drivers (Matt: no high-current outputs planned), receiving input above about
   2 kΩ, about 4.95 V high unloaded, a 12 V short pushes about 6.5 mA back, off by default.
-- The output firmware isn't written. Describe the intended control (CAN command, a rule set in the
-  app, by hand from the app) without claiming it runs, and don't give a CAN ID for it.
+- The output firmware isn't written, apart from the board test (firmware 0.5.0, BLE command 30, the
+  app's Test tab), which is the only thing that switches an output. Describe the intended control
+  (CAN command, a rule set in the app, by hand from the app) without claiming it runs, and don't
+  give a CAN ID for it.
 - Temperatures in °F first, °C in brackets where it helps (Matt uses Fahrenheit). CAN and protocol
   units stay as sent (°C, Pa, mV).
 - Schematic sheets are inline SVG in the include, using the legend's classes: red rails, green
@@ -121,5 +128,12 @@ USB-C, BMP384, LM5164 buck converter and JST PH output power connector.
 - `board-top.jpg`, `board-back.jpg` (1600 x 1205): Matt's photos of the first rev H boards, 2026-12-09,
   resized from 4080 x 3072, phone metadata stripped. Shown at the top of `#board`.
 - `cover.jpg` (1568 x 882) is now cut from `board-top.jpg`.
+
+- `loopback-wiring.jpg` (1560 x 1860): the loopback harness drawn as plugs and wires in yellow, blue,
+  white and green, plus the two power plugs. Drawn from the board's pin list, not a photo.
+- `loopback-where.jpg` (1520 x 1292) and `loopback-holes.jpg` (1256 x 1152): `board-top.jpg` marked
+  with where each plug goes and the pin each wire lands on. Pin positions come from the board's pad
+  coordinates, turned to the photo (output connectors along the bottom). Keep one viewpoint: two
+  pictures from opposite sides read as contradictory.
 
 The labelled tour and the sensor close-up stay renders (the real boards have no sensors fitted yet).
