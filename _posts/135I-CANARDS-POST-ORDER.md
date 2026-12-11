@@ -3,7 +3,7 @@
 Not a post. The running order for `2026-11-30-135i-front-canards-cfd.md`, whose page is
 `_includes/135i-canards-feature.html`. Add to this structure instead of appending to the end.
 
-The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here are gone):
+The page as of 2026-12-11 (the 165 mph two-canard sections that used to be here are gone):
 
 1. **Hero**: the 100 mph whole car. Stats: 131 lb baseline downforce and 128 lb drag on the modeled half, 74% on
    the front axle.
@@ -59,11 +59,13 @@ The page as of 2026-12-07 (the 165 mph two-canard sections that used to be here 
   drop that limit.
 - Mounting margins are a hand estimate with an assumed tape strength. Don't quote the multiples.
 - No sources named.
-- The 3D viewers live off the site, at `https://logs.geekopolis.com/blog/135i-canards/` (since 2026-12-06, to keep the
-  site under GitHub Pages' 1 GB limit): the 100 mph viewer in `track100/`, the splitter viewer in `splitter/`, their
-  `whole-flow/` data, the older `whole-flow/`, `dense-flow/` and `blade-flow/` data and the three canard videos.
-  Link and embed them by that address. Their old addresses on the blog are redirect pages. New viewer builds go to
-  `/var/www/blog/135i-canards/` on the VPS, not into this repo; the post's own pictures stay here.
+- The 100 mph viewer now ships as one HTML file at `/assets/images/135i-canards/track100/whole-car-airflow.html`.
+  The simulation data still lives at `https://logs.geekopolis.com/blog/135i-canards/track100/whole-flow/`.
+  Keep that directory off Pages. When publishing another simulation, update the generated HTML, bump the query
+  version in the article, and verify that the live blog can load the data. The 165 mph splitter viewer and videos
+  remain on the VPS. The original standalone VPS URL is a separate copy.
+- The aero layout, assets/css/aero.css and assets/aero.js apply to this article. Keep section IDs stable so run
+  links can open the detailed chapters. Check the opening chart against the wing-vg table whenever it changes.
 
 ## How the pictures were made
 

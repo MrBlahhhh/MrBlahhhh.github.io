@@ -1,71 +1,58 @@
-<!-- LS-swapped 135i CFD results. Rendered by the November 30 135i canards post. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rajdhani:wght@600;700&display=swap">
-<style>
-.cn{--ink:#EAF2F7;--mute:#A9B9C4;--accent:#FF4D42;--accent-hi:#FF8F86;--line:rgba(255,77,66,.16);--line2:rgba(255,77,66,.36);--card:rgba(20,26,34,.85);
-  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55;
-  background:radial-gradient(ellipse 80% 40% at 85% 0%,rgba(255,77,66,.12),transparent 60%),linear-gradient(180deg,#141a22,#0b0f14 40%,#07090c);
-  border-radius:22px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
-.cn *{box-sizing:border-box}
-.cn a{color:var(--accent-hi)}
-.cn .k{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
-.cn h1,.cn h2,.cn h3,.cn .stat b{font-family:"Rajdhani","Atkinson Hyperlegible",sans-serif;letter-spacing:.01em}
-.cn .hero{padding:4px 0 22px;border-bottom:1px solid var(--line)}
-.cn .hero h1{font-size:clamp(34px,6.2vw,56px);line-height:1;margin:0;color:var(--ink)}
-.cn .hero p.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:64ch;margin:14px 0 0}
-.cn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px;margin:20px 0 0}
-.cn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cn .stat b{display:block;font-size:32px;line-height:1;color:var(--accent-hi)}
-.cn .stat span{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.cn h2{font-size:clamp(26px,3.6vw,36px);margin:44px 0 6px;color:var(--ink);border:0}
-.cn h3{font-size:21px;margin:22px 0 6px;color:var(--ink)}
-.cn p{margin:0 0 12px}
-.cn .lead{font-size:18px;color:var(--mute);margin:0 0 16px;max-width:68ch}
-.cn ul.tight{margin:0 0 14px;padding-left:20px}
-.cn ul.tight li{margin:6px 0;color:var(--mute)}
-.cn ul.tight li b{color:var(--ink)}
-.cn figure{margin:0 0 20px;min-width:0}
-.cn figure img,.cn figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);background:#07090c}
-.cn figure.portrait{max-width:640px;margin-left:auto;margin-right:auto}
-.cn figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
-.cn .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 10px}
-.cn .shots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 10px}
-.cn .tbl{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:14px}
-.cn table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;margin:0}
-.cn th,.cn td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;color:var(--mute);background:transparent;overflow-wrap:normal;word-break:normal}
-.cn th,.cn td:nth-child(2),.cn td:nth-child(3){white-space:nowrap}
-.cn th{color:var(--ink);font-weight:700}
-.cn td b{color:var(--ink)}
-.cn tr:last-child td{border-bottom:0}
-.cn .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0 18px}
-.cn .flow-viewer{display:block;width:100%;height:clamp(540px,74vh,780px);border:1px solid var(--line2);border-radius:14px;background:#101d2a}
-.cn table.runs{min-width:760px}
-.cn table.runs td{white-space:normal}
-.cn table.runs td:nth-child(n+3):nth-child(-n+5){white-space:nowrap}
-.cn table.runs tr.grp th{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:16px}
-.cn table.runs td.on{color:var(--ink);font-weight:700}
-</style>
-
-<div class="cn">
-
-<div class="hero">
-  <span class="k">BMW E82 135i · LS swap · December 8 CFD update</span>
-  <h1>Airflow around my 135i at 100 mph</h1>
-  <p class="sub">See where air goes when I change the hood vents, splitter end plates or rear wing. With the rear wing held at the same angle, I compared the existing center vent against two positions for a pair of side vents.</p>
-  <p><a href="#hood-pressure">Explore the 3D pressure map</a> · <a href="#cfd-method">Model, equations and validation</a></p>
-  <div class="stats">
-    <div class="stat"><b>131 lb</b><span>baseline downforce on the modeled half</span></div>
-    <div class="stat"><b>128 lb</b><span>baseline drag on the modeled half</span></div>
-    <div class="stat"><b>74%</b><span>of baseline downforce on the front axle</span></div>
+<article>
+<div class="intro" id="viewer">
+  <div>
+    <p class="eyebrow">BMW E82 &nbsp;/&nbsp; LS-swapped 135i &nbsp;/&nbsp; CFD</p>
+    <h1>Airflow at <em>100 mph</em></h1>
   </div>
+  <p class="lead">In the baseline simulation, the front axle gets 74% of the downforce. Can I get more load on the rear tires without giving up front grip?</p>
 </div>
+<div class="tunnel">
+  <iframe id="flow" src="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=side375" title="Interactive 3D airflow around the 135i at 100 mph" allowfullscreen></iframe>
+</div>
+<div class="caption">
+  <span><b class="mouse">Drag to orbit.</b><b class="touch">Tap Rotate 3D to orbit.</b> Change the setup at top left or pick a camera below.</span>
+  <a id="standalone" href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=side375" target="_blank" rel="noopener">Open viewer <span aria-hidden="true">↗</span></a>
+</div>
+<a class="baseline" href="#numbers">
+  <div><span class="eyebrow">Installed baseline</span><small>Simulated driver half</small></div>
+  <div><strong>130.9 <small>lb</small></strong><span>Downforce</span></div>
+  <div><strong>128.4 <small>lb</small></strong><span>Drag</span></div>
+  <div><strong>73.7<small>%</small></strong><span>Front share</span></div>
+  <div class="balance" aria-hidden="true"><div></div>Front <span>Rear</span></div>
+</a>
 
-<h2 id="viewer">Explore the airflow in 3D</h2>
-<iframe class="flow-viewer" src="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#side-vent" title="Interactive 135i whole-car airflow at 100 mph" loading="lazy" allowfullscreen></iframe>
-<p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375" target="_blank" rel="noopener">Open the 100 mph viewer</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#rear-glass" target="_blank" rel="noopener">Rear glass to wing</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#wing" target="_blank" rel="noopener">Rear wing</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#splitter" target="_blank" rel="noopener">Under the splitter</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#canard" target="_blank" rel="noopener">Canard</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#all-brakes" target="_blank" rel="noopener">All brake ducts</a></p>
-<p>Choose a study or group the first table by a part, then select a setup in the second to see its solved airflow, pressure where available, and loads. The camera stays in place when both setups support the view. <strong>Build a hardware preview</strong> lets you inspect other part combinations. The passenger side mirrors the solved driver’s half.</p>
+<nav class="jump" aria-label="Article sections">
+  <a href="#viewer">3D viewer</a><a href="#every-run">Results</a><a href="#on-the-car">My setup</a><a href="#hood-pressure">Pressure</a><a href="#chapters">All studies</a>
+</nav>
 
-<h2 id="every-run">Every run at a glance</h2>
-<p>Each row is one run, or a few runs that tested the same idea. The numbers are the change in pounds at 100 mph for one side of the car, the modeled half, against the setup in the second column. Double them for the whole car. The hood and Infinity Wing sections quote whole-car figures, so their rows here are half of those. Follow a link for the detail.</p>
+<section id="every-run">
+  <div class="feature">
+    <div>
+      <p class="eyebrow">01 &nbsp;/&nbsp; Rear wing</p>
+      <h2>Half the vanes, <em>just as much load.</em></h2>
+      <p>I tried 24 vanes per side under the wing, each just 4 mm tall. Rear downforce rose by 28.7 lb per side in the model. Doubling the count gave me no clear benefit. I’m still deciding whether to run them.</p>
+      <a href="#wing-vg">See where the wing stalls ↓</a>
+    </div>
+    <figure class="bars">
+      <figcaption>Rear axle downforce <small>lb · modeled half</small></figcaption>
+      <div><span>No vanes</span><i style="--size:70.2%"></i><b>70.2</b></div>
+      <div><span>78 × 2.5 mm</span><i style="--size:82.4%"></i><b>82.4</b></div>
+      <div><span>48 × 4 mm</span><i style="--size:97.5%"></i><b>97.5</b></div>
+      <div class="best"><span>24 × 4 mm</span><i style="--size:98.9%"></i><b>98.9</b></div>
+      <small>Vanes per side · wing 2° steeper than installed · 100 mph</small>
+    </figure>
+  </div>
+  <div class="sectionHead">
+    <h2>Compare the runs</h2>
+    <p>Changes in pounds per side at 100 mph. A positive axle number means more downforce. Positive drag means more air resistance. Select a change for the full study.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter runs" hidden>
+    <button data-group="0">Wing &amp; roof</button>
+    <button data-group="1">Hood &amp; bay</button>
+    <button data-group="2">Splitter</button>
+    <button data-group="3">Front corner</button>
+    <button data-group="all">All runs</button>
+  </div>
 <div class="tbl"><table class="runs">
   <thead><tr><th scope="col">What changed</th><th scope="col">Compared with</th><th scope="col">Front axle</th><th scope="col">Rear axle</th><th scope="col">Drag</th><th scope="col">Verdict</th></tr></thead>
   <tbody>
@@ -104,63 +91,91 @@
     <tr><td><a href="#second-canard">Second canard below the high-downforce one</a></td><td>High-downforce canard alone</td><td>+0.7 lb</td><td>—</td><td>+0.5 lb</td><td>Not worth it</td></tr>
   </tbody>
 </table></div>
+
+<details class="footnote"><summary>How to read these comparisons</summary>
+<p>Each row compares one change or a group of related runs with the setup named alongside it. For whole-car simulations, double the per-side load changes to estimate the full car. The detailed hood and Infinity Wing sections already give full-car loads.</p>
 <p>The hood runs can’t tell the 300 and 375 mm positions apart. Their ranges overlap, and most of the 375 mm lead came in its last 100 iterations, so where to cut comes down to what fits under the hood. The lip run’s rear axle averaged 10 lb lower, but that’s the run’s slow swing, not the lip: at the last iteration both runs read the same on the rear axle. The lip only moves air between the exits, about 26 CFM more out of the center vent and slightly less through the radiator.</p>
 <p>The front corner runs model only the front of the car, so they have no rear axle figure. Their front figure is the change in downforce on the splitter board, the bumper and the part itself. Their drag is the part’s own, plus the tire and fender flare where those changed by more than the noise.</p>
+</details>
+</section>
 
-<h2 id="on-the-car">What’s on the car and what I’m keeping</h2>
-<ul class="tight">
-  <li><b>On the car:</b> the rear wing at its installed angle with the 14 mm stick-on gurney, the center hood vent, the high-downforce canard, and the splitter board with its ramps. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</li>
-  <li><b>Keeping:</b> the Infinity Wing at 1.35× with its lip touching the splitter, in place of the original end plates. On December 7 it was redrawn to fit a scan of the real corner, and it now bolts to the splitter at both ends.</li>
-  <li><b>Planned:</b> dropping the splitter’s front edge to 3.5 in.</li>
-  <li><b>Tested and not worth it:</b> a flatter rear wing; square rear wing end plates; wedge fins, dart fins and flat vanes on the roof, at its rear edge or 6 to 12 in forward, straight or angled; a lip ahead of the center hood vent; a second canard; strakes or the curved vane under the splitter; and a lip gap, faired nose or closed pocket on the Infinity Wing.</li>
-  <li><b>Engine bay exits:</b> with its real exits through the transmission tunnel and beside the headers, the bay costs the splitter board only 4.4 lb against the same car with a floor under it, on the same computer. Total downforce was 4.3 lb lower, inside the run’s swing, and radiator air was within 1%. The broad open floor in the earlier sensitivity run cost 22 lb; my car’s exits are tight enough that they behave much more like the floor.</li>
-  <li><b>Still running:</b> the wing at its installed angle and 4° steeper on the same model.</li>
-  <li><b>Not decided:</b> small <a href="#wing-vg">vortex generators under the rear wing</a>, which added 27 lb to the rear axle in the model with 48 of the 4 mm vanes a side, 29 lb with half as many, and 12 lb with the 2.5 mm set, nearly all of it at the rear. And the side hood vents. The runs can’t tell 300 mm from 375 mm apart, so where to cut comes down to fit, and those runs had a floor under the engine bay that my car doesn’t have.</li>
+<section id="on-the-car">
+<p class="eyebrow">02 &nbsp;/&nbsp; Build decisions</p>
+<h2>What I’m keeping</h2>
+<ul class="decisions">
+  <li><b>On the car</b> <span>The rear wing at its installed angle with the 14 mm stick-on gurney, the center hood vent, the high-downforce canard, and the splitter board with its ramps. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</span></li>
+  <li><b>Keeping</b> <span>The Infinity Wing at 1.35× with its lip touching the splitter, in place of the original end plates. On December 7 it was redrawn to fit a scan of the real corner, and it now bolts to the splitter at both ends.</span></li>
+  <li><b>Planned</b> <span>Dropping the splitter’s front edge to 3.5 in.</span></li>
+  <li><b>Ruled out</b> <span>A flatter rear wing; square rear wing end plates; wedge fins, dart fins and flat vanes on the roof, at its rear edge or 6 to 12 in forward, straight or angled; a lip ahead of the center hood vent; a second canard; strakes or the curved vane under the splitter; and a lip gap, faired nose or closed pocket on the Infinity Wing.</span></li>
+  <li><b>Engine bay exits</b> <span>With its real exits through the transmission tunnel and beside the headers, the bay costs the splitter board only 4.4 lb against the same car with a floor under it, on the same computer. Total downforce was 4.3 lb lower, inside the run’s swing, and radiator air was within 1%. The broad open floor in the earlier sensitivity run cost 22 lb; my car’s exits are tight enough that they behave much more like the floor.</span></li>
+  <li><b>Still running</b> <span>The wing at its installed angle and 4° steeper on the same model.</span></li>
+  <li><b>Not decided</b> <span>Small <a href="#wing-vg">vortex generators under the rear wing</a>, which added 27 lb to the rear axle in the model with 48 of the 4 mm vanes a side, 29 lb with half as many, and 12 lb with the 2.5 mm set, nearly all of it at the rear. And the side hood vents. The runs can’t tell 300 mm from 375 mm apart, so where to cut comes down to fit, and those runs had a floor under the engine bay that my car doesn’t have.</span></li>
 </ul>
+<details class="footnote"><summary>Where the model differs from the car</summary>
 <p class="note">Identical runs on different computers have differed by up to about 2 lb on the splitter board and 3 lb on the bumper, so smaller changes there aren’t real. The same car without fins, run on two computers, differed by about 6 lb in total downforce, more than any fin change. The axle figures also swing 9 to 12 lb within a single run, so a smaller axle change is a lean, not a result.</p>
 <p class="note">The original hood-placement comparisons used a floor under the engine bay behind the splitter. The open-bay sensitivity run opened that floor. On my car the splitter reaches the oil pan, and the main lower exit is around the transmission, with tight gaps by the headers. Opening that floor reduced the splitter board load by about 22 lb and the front-axle load by about 18.5 lb per side in the sensitivity run. The size of the change on my car depends on the actual exits. A change measured between two runs that both had the floor still compares fairly.</p>
 <p class="note">A December 7 scan of the real front corner shows the splitter board sitting about an inch lower against the bumper than in every model so far. A scan with the ground in view will show which way that moves the numbers.</p>
+</details>
+</section>
 
-<h2 id="hood-pressure">Pressure around the 135i at 100 mph</h2>
+<section id="hood-pressure">
+  <div class="feature">
+    <div>
+      <p class="eyebrow">03 &nbsp;/&nbsp; Hood vents</p>
+      <h2>Where would I <em>cut the hood?</em></h2>
+      <p>Adding side vents to the existing center vent helped in the model. The two positions were too close to call. I’ll choose based on what fits underneath.</p>
+      <p>The blue areas show low pressure on top of the hood. What pulls air through a vent is the pressure difference across it.</p>
+      <a href="#hood-comparison">Compare all three layouts ↓</a>
+    </div>
+    <figure class="map">
+  <a href="/assets/images/135i-canards/track100/hood-wall-pressure.png"><img src="/assets/images/135i-canards/track100/hood-wall-pressure.png" width="1280" height="1216" loading="lazy" alt="Plan view of the hood, windshield at the top. Blue marks low exterior pressure, red marks high pressure, and the center louvers are visible between them."></a>
+  <figcaption>The hood at iteration 800 of the closed-floor center-vent reference. The pressure scale runs from −1,200 to +1,200 Pa. Colors saturate at the ends. The passenger side mirrors the solved driver side. Vent extraction also depends on pressure underneath the louvers.</figcaption>
+    </figure>
+  </div>
+  <h3>Explore surface pressure in 3D</h3>
 {% assign corrected_pressure = site.static_files | where: "path", "/assets/images/135i-canards/track100/corrected/surface-pressure.html" | first %}
 {% if corrected_pressure %}
 <p>The corrected model has the installed center vent and no rear diffuser. Its splitter extends to the oil pan, and the engine-bay outlets follow the transmission tunnel and tight gaps alongside the headers. The map comes from the 100 mph solution at iteration 800.</p>
-<iframe class="flow-viewer" loading="lazy" title="Corrected engine-bay outlet model, solved wall pressure" src="/assets/images/135i-canards/track100/corrected/surface-pressure.html"></iframe>
+<iframe class="flow-viewer" allowfullscreen loading="lazy" title="Corrected engine-bay outlet model, solved wall pressure" src="/assets/images/135i-canards/track100/corrected/surface-pressure.html"></iframe>
 <p><a href="/assets/images/135i-canards/track100/corrected/surface-pressure.html">Open the corrected-car pressure viewer full screen</a></p>
 <figure class="portrait"><a href="/assets/images/135i-canards/track100/corrected/hood-wall-pressure.png"><img src="/assets/images/135i-canards/track100/corrected/hood-wall-pressure.png" width="1280" height="1216" loading="lazy" alt="Hood wall pressure with the corrected tunnel and header outlets."></a><figcaption>Corrected tunnel, center vent only. The colors use the same outlet reference and scale as the earlier closed-floor result.</figcaption></figure>
 <h3>Earlier closed-floor reference</h3>
 {% endif %}
 <p>The colored car in the reference viewer is the solved center-vent setup. It has the 1.35× touching Infinity Wing, high-downforce canard, rear wing 2° steeper than installed, 14 mm Gurney and no rear diffuser. Its floor closes the engine bay behind the splitter. The second model shows the corrected outlet around the gearbox and the small gaps beside the headers. {% unless corrected_pressure %}Its pressure field is pending.{% endunless %}</p>
 <p>Turn the car over to see the splitter underside, look down on the hood, or isolate the rear wing to inspect both faces. Click a colored surface to read its local pressure. Negative values are below the outlet reference. Downforce depends on the pressure difference across a part and the direction its faces point. <a href="#cfd-method">How we calculate and check the loads</a>.</p>
-<iframe class="flow-viewer" loading="lazy" title="Rotatable 135i wall pressure and corrected engine-bay geometry" src="/assets/images/135i-canards/track100/surface-pressure.html"></iframe>
-<p><a href="/assets/images/135i-canards/track100/surface-pressure.html">Open the pressure viewer full screen</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=centerGurney#hood">Follow airflow through the center vent</a></p>
-<figure class="portrait">
-  <a href="/assets/images/135i-canards/track100/hood-wall-pressure.png"><img src="/assets/images/135i-canards/track100/hood-wall-pressure.png" width="1280" height="1216" loading="lazy" alt="Plan view of the hood, windshield at the top. Blue marks low exterior pressure, red marks high pressure, and the center louvers are visible between them."></a>
-  <figcaption>The hood at iteration 800 of the same center-vent reference. Both maps use the same scale, from −1,200 to +1,200 Pa. Colors saturate at the ends. The passenger side mirrors the solved driver side. Vent extraction also depends on pressure underneath the louvers.</figcaption>
-</figure>
+<iframe class="flow-viewer" allowfullscreen loading="lazy" title="Rotatable 135i wall pressure and corrected engine-bay geometry" src="/assets/images/135i-canards/track100/surface-pressure.html"></iframe>
+<p><a href="/assets/images/135i-canards/track100/surface-pressure.html">Open the pressure viewer full screen</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=centerGurney#hood" target="_blank" rel="noopener">Follow airflow through the center vent</a></p>
 <p>With the fan off, the modeled driver half averaged <strong>632 CFM out of the center vent</strong> and 926 CFM through the tunnel. About 1,209 CFM passed through the radiator and 310 CFM through the oil cooler. The exits read about 36 CFM above the shared fan discharge. That difference limits the precision of the outlet split.</p>
 
 <h3 id="hood-comparison">How much downforce can I keep without cutting the hood?</h3>
-<p>The <strong>375 mm side vents</strong> produced the highest mean in this 100 mph hood study at <strong>355.7 lb of estimated full-car downforce</strong>. All three cars below have the 1.35× Infinity Wing touching the splitter, high-downforce V2 canards, and the NRG rear wing 2° steeper than my installed angle with a 14 mm Gurney flap and the original rear endplates. The center vent stays open in each case.</p>
+<p>The <strong>375 mm side vents</strong> produced the highest mean in this 100 mph hood study at <strong>355.7 lb of estimated full-car downforce</strong>. All three cars below have the 1.35× Infinity Wing touching the splitter, high-downforce canards, and the NRG rear wing 2° steeper than my installed angle with a 14 mm Gurney flap and the original rear endplates. The center vent stays open in each case.</p>
 <div class="tbl"><table>
 <thead><tr><th scope="col">Hood setup · open in viewer</th><th scope="col">Full-car downforce</th><th scope="col">Full-car drag</th><th scope="col">Radiator flow, driver half</th><th scope="col">Side vent out, driver half</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=centerGurney#hood">Center vent only, sides uncut</a></th><td>301.7 lb</td><td>285.0 lb</td><td>1,209 CFM</td><td>—</td></tr>
-<tr><th scope="row"><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side300#side-vent">Side vents 300 mm (11.8 in) aft</a></th><td>339.9 lb</td><td>298.4 lb</td><td>1,527 CFM</td><td>950 CFM</td></tr>
-<tr><th scope="row"><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=side375#side-vent">Side vents 375 mm (14.8 in) aft</a></th><td>355.7 lb</td><td>298.2 lb</td><td>1,530 CFM</td><td>973 CFM</td></tr>
+<tr><th scope="row"><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=centerGurney#hood" target="_blank" rel="noopener">Center vent only, sides uncut</a></th><td>301.7 lb</td><td>285.0 lb</td><td>1,209 CFM</td><td>—</td></tr>
+<tr><th scope="row"><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=side300#side-vent" target="_blank" rel="noopener">Side vents 300 mm (11.8 in) aft</a></th><td>339.9 lb</td><td>298.4 lb</td><td>1,527 CFM</td><td>950 CFM</td></tr>
+<tr><th scope="row"><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=side375#side-vent" target="_blank" rel="noopener">Side vents 375 mm (14.8 in) aft</a></th><td>355.7 lb</td><td>298.2 lb</td><td>1,530 CFM</td><td>973 CFM</td></tr>
 </tbody></table></div>
 <p>Keeping the sides uncut retained <strong>84.8% of the 375 mm setup’s downforce</strong> and <strong>88.8% of the 300 mm setup’s</strong>. The 375 mm setup averaged 54.0 lb more downforce and 13.3 lb more drag than the uncut hood. Moving the same side vents from 300 to 375 mm added 15.8 lb of mean downforce at nearly identical drag. The force ranges for the two vent positions overlap.</p>
 <p>The underbody photos show a restricted outlet around the transmission. All three hood comparisons above used the same closed floor between the splitter and the firewall. In a separate center-vent-only run with that section open, full-car downforce averaged about 273 lb. The 375 mm result still needs a matched side-vent comparison with the photographed tunnel and header exits to estimate what I would gain on my car.</p>
 <p>Forces average iterations 700–800 and mirror the solved driver half. The two vent positions differed by only 3.4 CFM in combined radiator and oil-cooler flow on that half. At both positions the three measured exits carried about 175 CFM more than the shared fan outlet, so some side-vent flow may come from elsewhere in the bay.</p>
 
-<h2 id="cfd-method">How we model the car and check a result</h2>
+</section>
+
+<section id="chapters">
+  <p class="eyebrow">04 &nbsp;/&nbsp; Engineering notes</p>
+  <h2>Inside each study</h2>
+  <p>Open a study for its setup, measurements and limits. All loads and flows are simulation estimates. I haven’t verified them on track.</p>
+<details class="chapter" id="cfd-method">
+  <summary><span class="index">01</span><span><strong>CFD method and validation</strong><small>How much variation counts as a real change?</small></span></summary>
+  <div class="study">
 <p>We fit scans of the real corners and wing to an E82 body surface, then give the splitter, louvers, ducts and rotating wheels their own surfaces. The road moves at the inlet speed and the wheels turn at the corresponding road speed. The kidney grilles feed the radiator, the lower opening feeds the oil cooler, and both discharge through the same fan, modeled off at speed. The cores and fan add an estimated resistance to flow.</p>
 <p>For the <a href="#hood-pressure">colored center-vent reference</a>, OpenFOAM v2412 divided the air around the driver half into <strong>13,230,585 cells</strong>. A symmetry plane runs down the middle of the car. In each cell, the steady incompressible solver balances mass and momentum. Continuity is <i>∇·U = 0</i>, meaning the net volume flow through a cell is zero. Mean momentum balances acceleration along the flow against the pressure gradient, viscous and turbulent stresses, and any modeled resistance in that cell. The SIMPLE algorithm corrects pressure and velocity together, and the <i>k–ω</i> SST turbulence model estimates the effect of turbulent mixing on the mean flow. The pictures show that mean flow. They cannot resolve a wing wake shedding from side to side.</p>
 <h3>From the solution to a pressure color, a load or a flow rate</h3>
 <ul class="tight">
-  <li><b>Pressure.</b> OpenFOAM stores pressure divided by density. We use <i>Δp = ρ(p<sub>solver</sub> − p<sub>outlet</sub>)</i> in pascals. The outlet is set to zero and air density <i>ρ</i> is 1.20 kg/m³. At 100 mph (44.704 m/s), the dynamic pressure <i>q = ½ρU²</i> is 1,199 Pa. The dimensionless pressure coefficient is <i>C<sub>p</sub> = Δp/q</i>. A surface at about −600 Pa therefore reads −0.50 C<sub>p</sub>.</li>
-  <li><b>Drag and downforce.</b> Each surface face contributes <i>−Δp n A</i> from pressure, where <i>n</i> points out of the solid and <i>A</i> is the face area. We sum those forces and wall shear. The whole-model monitor also includes resistance from the porous zones. Projecting the total rearward gives drag and projecting it downward gives downforce. The pitching moment and wheelbase give the front/rear split. We double half-car loads where the tables say “full-car estimate.”</li>
-  <li><b>Duct and vent flow.</b> For each opening, <i>Q = ∫ U·n dA</i>. We add the signed flow across its sampled faces, so local backflow subtracts. Multiplying m³/s by 2,119 gives CFM. The resistance through a core uses a linear and a quadratic term, <i>Δp<sub>loss</sub> = aV + bV|V|</i>, where <i>V</i> is through-core velocity and the coefficients are estimates. The solver determines how the flow splits.</li>
+  <li><b>Pressure.</b> <span>OpenFOAM stores pressure divided by density. We use <i>Δp = ρ(p<sub>solver</sub> − p<sub>outlet</sub>)</i> in pascals. The outlet is set to zero and air density <i>ρ</i> is 1.20 kg/m³. At 100 mph (44.704 m/s), the dynamic pressure <i>q = ½ρU²</i> is 1,199 Pa. The dimensionless pressure coefficient is <i>C<sub>p</sub> = Δp/q</i>. A surface at about −600 Pa therefore reads −0.50 C<sub>p</sub>.</span></li>
+  <li><b>Drag and downforce.</b> <span>Each surface face contributes <i>−Δp n A</i> from pressure, where <i>n</i> points out of the solid and <i>A</i> is the face area. We sum those forces and wall shear. The whole-model monitor also includes resistance from the porous zones. Projecting the total rearward gives drag and projecting it downward gives downforce. The pitching moment and wheelbase give the front/rear split. We double half-car loads where the tables say “full-car estimate.”</span></li>
+  <li><b>Duct and vent flow.</b> <span>For each opening, <i>Q = ∫ U·n dA</i>. We add the signed flow across its sampled faces, so local backflow subtracts. Multiplying m³/s by 2,119 gives CFM. The resistance through a core uses a linear and a quadratic term, <i>Δp<sub>loss</sub> = aV + bV|V|</i>, where <i>V</i> is through-core velocity and the coefficients are estimates. The solver determines how the flow splits.</span></li>
 </ul>
 <h3>What 800 iterations tells us</h3>
 <p>The solver made <strong>800 iterations</strong> toward a steady solution. The map uses the wall field at iteration 800. The loads and flows use <strong>11 readings</strong>, taken every 10 iterations from 700 through 800. The ranges below give the lowest and highest of those 11 readings.</p>
@@ -185,11 +200,14 @@
 <p><strong>Wheel wake.</strong> The real rear wheel has open spokes. Both simulated wheel faces are closed. The tires rotate, and a rotating fluid zone covers the front brake rotor, but air cannot pass through the wheel faces. This limits what we can conclude about how the canard changes the wheel wake or how brake air exits through the rim.</p>
 <p><strong>Tunnel size.</strong> The simulated car half projects 1.119 m² into a 25.523 m² cross-section, giving <strong>4.39% blockage</strong>. The outlet is 7.99 m behind the car, or <strong>1.77 car lengths</strong>. Our comparison targets are 1–2% blockage and 5–8 car lengths downstream. A wider, taller and longer reference run would show how sensitive the hood pressure, drag and axle loads are to those boundaries.</p>
 <p><strong>On-car validation.</strong> The scan constrains the shape where it covers the car. Core losses, underhood clearances and parts of the underside remain estimates. We have track coolant and oil temperatures as a cooling sanity check. Direct pressure-tap and aerodynamic load measurements for this setup are still missing. A direct check would use simultaneous taps above and below the hood vent and across the radiator at the modeled speed and ride height. The corrected center-vent model retains the splitter to the oil pan and gives air a route past the gearbox and through the tight header gaps. {% if corrected_pressure %}Its solved pressure map appears above the reference.{% else %}Its pressure map will follow when the corrected case finishes.{% endif %}</p>
-
-<h2 id="infinity-wing">Infinity Wing and 2° steeper rear wing</h2>
+  </div>
+</details>
+<details class="chapter" id="infinity-wing">
+  <summary><span class="index">02</span><span><strong>Infinity Wing and rear wing pitch</strong><small>The combination added 13.3 lb of downforce across the car.</small></span></summary>
+  <div class="study">
 <p>At 100 mph, the two changes together added an estimated <strong>13.3 lb of whole-car downforce</strong> and <strong>3.3 lb of drag</strong>. The front axle gained 21.0 lb of downforce and the rear lost 7.6 lb. These estimates mirror the solved half and average iterations 601–800. The force ranges overlap, and changing both parts together leaves each part’s contribution uncertain.</p>
 <div class="tbl"><table>
-  <thead><tr><th>100 mph</th><th>Original end plate<br>Installed rear wing</th><th>Infinity Wing<br>2° steeper rear wing</th></tr></thead>
+  <thead><tr><th>100 mph</th><th>Original end plate<br> Installed rear wing</th><th>Infinity Wing<br> 2° steeper rear wing</th></tr></thead>
   <tbody>
     <tr><td>Whole-car downforce</td><td>256.3 lb</td><td>269.6 lb</td></tr>
     <tr><td>Whole-car drag</td><td>256.8 lb</td><td>260.0 lb</td></tr>
@@ -198,12 +216,18 @@
   </tbody>
 </table></div>
 <p>More air turned outward at splitter height, but more also passed the plane ahead of the front tire. The iteration-800 snapshot gives no clear evidence of better tire shielding. Some of that air can still turn before reaching the tread.</p>
-<p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=cup2#endplate">Inspect the Infinity Wing at the front tire</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=cup2#wing">Inspect the steeper rear wing</a></p>
-
-<h2 id="splitter-ride-height">Splitter and underbody</h2>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=cup2#endplate" target="_blank" rel="noopener">Inspect the Infinity Wing at the front tire</a> · <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=cup2#wing" target="_blank" rel="noopener">Inspect the steeper rear wing</a></p>
+  </div>
+</details>
+<details class="chapter" id="splitter-ride-height">
+  <summary><span class="index">03</span><span><strong>Splitter and underbody</strong><small>How the splitter sits relative to the bumper and ground.</small></span></summary>
+  <div class="study">
 <p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
-
-<h2 id="numbers">Installed baseline loads at 100 mph</h2>
+  </div>
+</details>
+<details class="chapter" id="numbers">
+  <summary><span class="index">04</span><span><strong>Installed baseline</strong><small>Loads on the axles, wing, splitter and canard.</small></span></summary>
+  <div class="study">
 <p>Forces are per modeled side, averaged over eleven solver readings from iterations 700–800. Splitter load includes the plywood, ramp and end plate.</p>
 <div class="tbl"><table>
   <thead><tr><th>Surface</th><th>Downforce</th><th>Drag</th></tr></thead>
@@ -217,8 +241,11 @@
   </tbody>
 </table></div>
 <p class="note">Downforce on the modeled half ranged from 120 to 145 lb across the averaging window. The simulation uses steady flow at fixed ride height. The floor behind the splitter is simplified, and the wing mount details are estimated.</p>
-
-<h2 id="wing-angle">Rear wing pitched flatter</h2>
+  </div>
+</details>
+<details class="chapter" id="wing-angle">
+  <summary><span class="index">05</span><span><strong>Flattening the rear wing</strong><small>Less drag came at a cost in rear grip.</small></span></summary>
+  <div class="study">
 <p>Same model and speed, with the wing tilted 2° and then 4° flatter about its mounts. Flatter cut the rear axle’s downforce by a third or more for 3% less drag, so it goes the wrong way for this car.</p>
 <div class="tbl"><table>
   <thead><tr><th>Modeled half</th><th>As installed</th><th>2° flatter</th><th>4° flatter</th></tr></thead>
@@ -230,8 +257,11 @@
   </tbody>
 </table></div>
 <p class="note">The rear axle figure moves a lot between solver readings: 18 to 30 lb at 2° flatter and 25 to 44 lb as installed. Read it as a trend.</p>
-
-<h2 id="gurney">Gurney on the rear wing</h2>
+  </div>
+</details>
+<details class="chapter" id="gurney">
+  <summary><span class="index">06</span><span><strong>Gurney flap and end plates</strong><small>A 14 mm lip shifted downforce to the rear.</small></span></summary>
+  <div class="study">
 <p>A stick-on rubber gurney with a 14 mm lip along the wing’s trailing edge, on the wing at its installed pitch. It added about <strong>23 lb to the rear axle</strong> on the modeled half for 8 lb more drag, and took 9 lb off the front axle. That’s the rear load I was after, so the gurney is on the car.</p>
 <div class="tbl"><table>
   <thead><tr><th>Modeled half</th><th>As installed</th><th>With gurney</th></tr></thead>
@@ -246,12 +276,15 @@
 </table></div>
 <p class="note">The wing blade and drag figures are clear of each other between the two runs. The axle figures swing about 9 lb either way within a run. The model has the lip standing rigid; a rubber strip that lays back at speed will do less.</p>
 
-<p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurney&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">See the air come off the roof onto the wing with the gurney, in 3D</a>.</p>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=gurney&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">See the air come off the roof onto the wing with the gurney, in 3D</a>.</p>
 
 <h3 id="square-plates">Square end plates</h3>
 <p>Larger square end plates, 205 mm, on the same wing with the gurney. Against the gurney car with the original plates they added <strong>2.7 lb to the rear axle</strong> and 1.1 lb to the front for 0.6 lb more drag. The wing blade itself didn’t gain anything (−0.5 lb), so the plates aren’t making the wing work harder. The two runs were on different computers, and the same gurney car has read about 6 lb apart between computers, more than this change. Not worth making.</p>
-
-<h3 id="wing-vg">Vortex generators under the rear wing</h3>
+  </div>
+</details>
+<details class="chapter" id="wing-vg">
+  <summary><span class="index">07</span><span><strong>Vortex generators</strong><small>Four stall maps show what changed under the wing.</small></span></summary>
+  <div class="study">
 <p>The model shows about half of the wing’s underside stalled at 100 mph, letting go 12 to 42% of the way back from the front edge. Aircraft fix that with rows of small vanes ahead of the stall, so this run put 48 per side under the wing: 4 mm tall, 12 mm long, in pairs angled 15° each way, about 7.5% of the chord back from the front edge, none at the mount. Against the same wing without them, on the same computer, they added <strong>27 lb to the rear axle</strong> on the modeled half for 1 lb more drag. The front axle didn’t move.</p>
 <div class="tbl"><table>
   <thead><tr><th>Modeled half</th><th>No vanes</th><th>4 mm vanes, 48 a side</th><th>2.5 mm vanes, 78 a side</th><th>4 mm vanes, 24 a side</th></tr></thead>
@@ -268,9 +301,12 @@
 <p class="note">The no-vane and 4 mm runs’ ranges don’t overlap for the rear axle, the wing blade or the total, so the gain is bigger than the swing inside a run. The blade gains 13 lb and carries less drag, and the map above shows why: the air stays attached over most of the underside. The vanes themselves carry under 1 lb. All of it goes on the rear: the front’s share of the downforce drops from 53% to 45%. All four runs have the wing 2° steeper than installed, with the gurney, on the tunnel model with a finer mesh on the wing. Steady CFD judges vortex generators poorly, so this is a reason to try them on the car, not a number to bank.</p>
 <p>The smaller set is 2.5 mm tall and 7.5 mm long, 78 per side in the same pattern. It did about half as much: 12 lb on the rear axle and 6 lb on the blade, and the blade’s drag didn’t fall. The blade’s gain is outside the swing of the no-vane run; the rear axle’s isn’t quite. So between the two sizes the 4 mm vane is the one to try. The small vane is only two mesh cells tall in this model, which may be selling it short. Its map shows it barely helps inboard of the mount.</p>
 <p>Half as many of the 4 mm vanes, 24 per side with the pairs twice as far apart, did at least as well as the full set: <strong>29 lb on the rear axle</strong> and 17 lb on the blade, 4 lb more than with 48, for a little less blade drag. The rear axle and blade gains are outside the no-vane run’s swing. The front axle’s 4 lb drop is inside its own swing, so the balance moves to the rear the same way, with the front’s share down to 44%. Half as many to print and stick on for the same result makes this the set to try. Its map leaves a little more stalled between the wider-spaced pairs, mostly inboard, yet the blade carries more.</p>
-<p><a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=wingvg&amp;case=tunnelWingVgTall&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">See the air over and under the wing with the vortex generators, in 3D</a>. The “Wing vortex generators” group has the same wing without them to switch between.</p>
-
-<h2 id="roof-fins">Roof fins ahead of the wing</h2>
+<p><a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=tunnelWingVgTall&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">See the air over and under the wing with the vortex generators, in 3D</a>. The “Wing vortex generators” group has the same wing without them to switch between.</p>
+  </div>
+</details>
+<details class="chapter" id="roof-fins">
+  <summary><span class="index">08</span><span><strong>Roof fins</strong><small>Moving the fins forward didn’t help the wing.</small></span></summary>
+  <div class="study">
 <p>Two fin styles along the rear edge of the roof, each tried on the car with the gurney: four wedges per side, 121 mm long and 32 mm tall, and six darts per side, 79 mm long and about 19 mm tall. The idea is to stir the air coming down the rear glass so the wing gets cleaner flow. Neither changed anything I can measure on the wing: the blade moved <strong>0.4 lb</strong> with the wedges and <strong>1.8 lb</strong> with the darts.</p>
 <div class="tbl"><table>
   <thead><tr><th>Modeled half</th><th>Gurney</th><th>Wedge fins</th><th>Dart fins</th></tr></thead>
@@ -284,10 +320,13 @@
 </table></div>
 <p class="note">All three runs were on the same computer. The rear axle figure swings about 12 lb within each run and the ranges overlap, so neither the wedges’ 5 lb drop nor the darts’ 4 lb gain is a real change. The darts’ gain does show up in every averaging window I tried, from 2 to 4 lb, so it leans toward helping, but it’s too small to call. The fins themselves carry less than half a pound of lift and almost no drag.</p>
 <p>The fins only touch the air within about 20 mm of the roof. With the darts, that air reaches the rear glass at the same speed with fewer slow streaks (3% of the paths under 20 mph, against 8% without fins) and crosses the trunk lid about 6 mph faster. The wedges did the opposite: it reached the glass 6 mph slower, with 12% of the paths under 20 mph. By the time it gets under the wing, both are within a mile an hour of the car without fins, which is why the wing doesn’t feel either of them. Air higher above the roof doesn’t change.</p>
-<p>Follow the air over the <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurneyFins&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">wedge fins</a> or the <a href="https://logs.geekopolis.com/blog/135i-canards/track100/whole-car-airflow.html?v=hood4&amp;case=gurneyDarts&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">dart fins</a> to the wing in 3D, then pick <strong>Gurney on the rear wing</strong> in the <strong>Gurney and roof fins</strong> study to compare it with the same car without them. Both open with <strong>Rear glass to wing</strong> and <strong>Rear wing</strong> ticked under <strong>Follow</strong>, so the air off the roof and the air at the wing show together; tick or untick any other group to add or drop it. In all three, the rear-glass lines start 4 mm above the roof, just ahead of the fins.</p>
+<p>Follow the air over the <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=gurneyFins&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">wedge fins</a> or the <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow12&amp;case=gurneyDarts&amp;follow=glass,wing#rear-glass" target="_blank" rel="noopener">dart fins</a> to the wing in 3D, then pick <strong>Gurney on the rear wing</strong> in the <strong>Gurney and roof fins</strong> study to compare it with the same car without them. Both open with <strong>Rear glass to wing</strong> and <strong>Rear wing</strong> ticked under <strong>Follow</strong>, so the air off the roof and the air at the wing show together; tick or untick any other group to add or drop it. In all three, the rear-glass lines start 4 mm above the roof, just ahead of the fins.</p>
 <p>Moving the rows 6 or 12 in further up the roof, where it slopes less, didn’t help either. Against the gurney car, no forward setup moved either axle by more than 3 lb or the drag by more than 1.4 lb, all inside how far the axle loads swing within a single run. Angling the darts 15° in opposing pairs, the way vortex generators sit on an airplane wing, didn’t separate them from the straight darts either. The fins and vanes themselves carry a fraction of a pound.</p>
-
-<h2 id="front-corner">Front corner changes that were tried</h2>
+  </div>
+</details>
+<details class="chapter" id="front-corner">
+  <summary><span class="index">09</span><span><strong>Front corner</strong><small>Splitter gaps, tire deflectors and a second canard.</small></span></summary>
+  <div class="study">
 <p>These runs model the front of the car only, at 100 mph, on a lighter mesh, so the corner can be rerun in about two hours. Loads are for one side. Running the identical case on two computers moved the splitter board’s load by 2 lb (8 N) and the bumper’s by 3 lb (15 N), so smaller changes than that don’t count.</p>
 
 <h3 id="cup-size">Infinity Wing size and lip gap</h3>
@@ -318,11 +357,17 @@
 
 <h3 id="second-canard">A second canard</h3>
 <p>The headlight leaves no room above the present canard, so the second one went below it, between the bumper duct and the fender flare. It made 1.5 lb (6.8 N) itself and took 0.9 lb (3.9 N) off the canard above. The pair gained 0.7 lb of downforce for 0.5 lb of drag per side, and the splitter and bumper loads didn’t move. Not worth a second part.</p>
-
-<h2 id="brake-flow">Air through the brake ducts</h2>
+  </div>
+</details>
+<details class="chapter" id="brake-flow">
+  <summary><span class="index">10</span><span><strong>Brake ducts</strong><small>Where the air goes between the bumper and the rotors.</small></span></summary>
+  <div class="study">
 <p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
 <p>On the modeled front corner, about <strong>81 CFM</strong> flowed in through the opening beside the rotor hat and about <strong>83 CFM net</strong> flowed out at the rim. The rotor can draw air from the wheel well as well as the duct. Brake temperatures and the cooling change from the new duct or rotor need separate measurements.</p>
 
 <p><a href="#hood-pressure">Explore the 100 mph whole-car pressure map</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/splitter/whole-car-airflow.html?v=current">Earlier 165 mph airflow viewer</a></p>
-
-</div>
+  </div>
+</details>
+</section>
+<p class="byline">By Matt · November 30, 2026 · Updated December 11, 2026</p>
+</article>

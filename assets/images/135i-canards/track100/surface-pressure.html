@@ -9,6 +9,12 @@ nav{display:flex;flex-wrap:wrap;gap:6px 12px}label{display:flex;align-items:cent
 #message{position:absolute;top:12px;left:12px;background:#122333ed;padding:6px 10px;border-radius:6px;pointer-events:none}
 footer{font-size:13px;color:#c3d3df}.legend{max-width:400px;margin-bottom:4px}.bar{height:9px;border-radius:12px;margin-top:3px;background:linear-gradient(to right,#3654aa,#67a7d3,#e0ece9,#e99b65,#b83c44)}.ticks{display:flex;justify-content:space-between}#hint{margin:3px 0 0}a{color:#a8deff} [hidden]{display:none!important}
 @media(max-width:600px){nav{gap:5px 8px}header,footer{padding:8px 10px}label{font-size:12px}#source{max-width:70vw}}
+header,footer{background:#0c1623}h1{font-size:18px;color:#f3f7fa}
+select,button{min-height:36px;background:#101c2b;border-color:#364b60;cursor:pointer}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:#d6fa48;border-color:#d6fa48}
+#stage{background:radial-gradient(ellipse at 50% 42%,#203448,#09121d)}
+#hint{color:#a0b1c4}#touch{color:#d6fa48}
+@media(max-width:600px){#hint{font-size:12px}#parts{max-width:60vw}}
 </style></head>
 <body><main><header><h1>135i surface pressure · 100 mph</h1>
 <nav aria-label="Pressure viewer controls">
@@ -16,7 +22,7 @@ footer{font-size:13px;color:#c3d3df}.legend{max-width:400px;margin-bottom:4px}.b
 <label>View <select id="view"><option>Front quarter</option><option>Hood</option><option>Underside</option><option>Rear wing</option><option>Side</option><option>Engine bay</option></select></label>
 <label>Show <select id="parts"><option>Whole car</option><option>Body</option><option>Hood vents</option><option>Splitter and canards</option><option>Rear wing</option><option>Wheels</option><option>Brakes and ducts</option><option>Engine bay</option></select></label>
 <label>Units <select id="units"><option>Pa</option><option>Cp</option></select></label>
-<button id="reset" type="button">Reset view</button></nav></header>
+<button id="reset" type="button">Reset view</button><button id="touch" type="button" hidden>Rotate 3D</button></nav></header>
 <div id="stage"><canvas aria-label="Rotatable car surface model"></canvas><div role="status" id="message">Loading car surfaces…</div></div>
 <footer><div id="legend" class="legend"><b id="quantity">Wall pressure relative to outlet (Pa)</b><div class="bar"></div><div class="ticks"><span id="low">≤ −1,200</span><span>0</span><span id="high">≥ +1,200</span></div></div>
 <div id="detail" aria-live="polite"></div><p id="hint">Drag to orbit · Scroll or pinch to zoom · Right-drag or use two fingers to pan · Click a surface to read pressure.</p>
@@ -1236,7 +1242,8 @@ async function change(){
   const model=await sets.get(mode);if(ticket!==revision)return;
   if(active)scene.remove(active);active=model;scene.add(active);filter();
   el('legend').hidden=mode!=='solved';units.disabled=mode!=='solved';message.hidden=true;
-  el('hint').textContent='Drag to orbit · Scroll or pinch to zoom · Right-drag or use two fingers to pan.'+
+  el('hint').textContent=(window===window.top?'Drag to orbit. Scroll or pinch to zoom.':
+      el('touch').hidden?'Drag to orbit. Hold Ctrl or ⌘ and scroll to zoom.':'Select Rotate 3D to orbit and pinch to zoom.')+
       (mode==='solved'?' Click a surface to read pressure.':'');
  }catch(err){if(ticket===revision)fail(err)}
 }
@@ -1247,6 +1254,21 @@ try{
  scene.add(new THREE.HemisphereLight(0xf1f8ff,0x536378,1));
  const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(3,4,2);scene.add(sun);
  controls=new THREE.OrbitControls(camera,canvas);controls.minDistance=.12;controls.maxDistance=12;
+ if(window!==window.top){
+  canvas.addEventListener('wheel',e=>{controls.enableZoom=e.ctrlKey||e.metaKey},{capture:true,passive:true});
+  if(matchMedia('(pointer:coarse)').matches){
+   const touch=el('touch');
+   touch.hidden=false;
+   function setRotation(on){
+    controls.enabled=on;
+    canvas.style.touchAction=on?'none':'pan-y';
+    touch.textContent=on?'Scroll page':'Rotate 3D';
+    touch.setAttribute('aria-pressed',String(on));
+   }
+   touch.onclick=()=>setRotation(!controls.enabled);
+   setRotation(false);
+  }
+ }
  controls.addEventListener('change',render);view.onchange=resetCamera;parts.onchange=filter;units.onchange=legend;
  source.onchange=change;el('reset').onclick=()=>{view.value='Front quarter';parts.value='Whole car';filter();resetCamera()};
  let down;canvas.onpointerdown=e=>{down=[e.clientX,e.clientY]};
