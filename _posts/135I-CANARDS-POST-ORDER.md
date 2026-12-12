@@ -23,13 +23,16 @@ The page as of 2026-12-11 (the 165 mph two-canard sections that used to be here 
    no vanes, 48 tall, 24 tall and 78 small vanes top to bottom, drawn by car-aero `rear-aero/stall_compare.py` from `wing_stall.py` at iteration 800.
 4. **What's on the car and what I'm keeping** (`#on-the-car`): on the car, keeping, planned, tested and not worth it,
    still running, not decided. Then three notes: the repeat-run spread (including the no-fin car about 6 lb apart on
-   two computers), the floor under the bay that every run but the open-bay one had, and the splitter sitting about an
-   inch lower in the 12-07 corner scan.
+   two computers), the floor under the bay that every run but the open-bay one had, and the December 11 rocker measurements. The car was measured
+   with the Gurney off. Distinguish simulated configurations from fitted hardware.
 5. **Where the hood sees low pressure** (`#hood-pressure`), with **How much downforce can I keep without cutting
    the hood?** (`#hood-comparison`): center vent against 300 and 375 mm side vents, whole-car figures, and the
    open-bay paragraph.
 6. **Infinity Wing and 2° steeper rear wing** (`#infinity-wing`): whole-car figures, iterations 601 to 800.
-7. **Splitter and underbody** (`#splitter-ride-height`).
+7. **Splitter and underbody** (`#splitter-ride-height`). Keep `#splitter-backflow` and `#splitter-ramp` stable.
+   The fixed distances, nearest-cell suction and ramp section use the original 100 mph installed baseline at
+   iteration 800. Keep the fitted splitter figures in `assets/images/135i-canards/track100/splitter` on Pages.
+   Identify measured-height data separately when available. The ramp opening and each brake duct are separate cuts.
 8. **Installed baseline loads at 100 mph** (`#numbers`).
 9. **Rear wing pitched flatter** (`#wing-angle`).
 10. **Gurney on the rear wing** (`#gurney`), with `#square-plates` and `#wing-vg` (vortex generators under the wing).

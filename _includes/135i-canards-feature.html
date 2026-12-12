@@ -57,7 +57,7 @@
   <thead><tr><th scope="col">What changed</th><th scope="col">Compared with</th><th scope="col">Front axle</th><th scope="col">Rear axle</th><th scope="col">Drag</th><th scope="col">Verdict</th></tr></thead>
   <tbody>
     <tr class="grp"><th colspan="6" scope="colgroup">Rear wing and roof</th></tr>
-    <tr><td><a href="#gurney">14 mm stick-on gurney on the rear wing</a></td><td>Wing as installed</td><td>−9.3 lb</td><td>+22.8 lb</td><td>+8.3 lb</td><td class="on">On the car</td></tr>
+    <tr><td><a href="#gurney">14 mm stick-on gurney on the rear wing</a></td><td>Wing as installed</td><td>−9.3 lb</td><td>+22.8 lb</td><td>+8.3 lb</td><td>Simulated, off the car</td></tr>
     <tr><td><a href="#wing-angle">Rear wing 2° flatter</a></td><td>Wing as installed</td><td>−2.1 lb</td><td>−11.1 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#wing-angle">Rear wing 4° flatter</a></td><td>Wing as installed</td><td>−1.2 lb</td><td>−14.3 lb</td><td>−3.5 lb</td><td>Not worth it</td></tr>
     <tr><td><a href="#square-plates">Square rear wing end plates, 205 mm</a></td><td>Gurney car, original end plates</td><td>+1.1 lb</td><td>+2.7 lb</td><td>+0.6 lb</td><td>Not worth it</td></tr>
@@ -80,6 +80,7 @@
     <tr class="grp"><th colspan="6" scope="colgroup">Splitter and front corner, whole car</th></tr>
     <tr><td><a href="#infinity-wing">Infinity Wing at its drawn size, with the rear wing 2° steeper</a></td><td>Original end plates, wing as installed</td><td>+10.5 lb</td><td>−3.8 lb</td><td>+1.6 lb</td><td>Infinity Wing kept at 1.35×; wing left as installed</td></tr>
     <tr><td><a href="#splitter-ride-height">Splitter front edge lowered from 4 to 3.5 in</a></td><td>Gurney car</td><td>+6.4 lb</td><td>−6.6 lb</td><td>−2.3 lb</td><td>Planned</td></tr>
+    <tr><td><a href="#splitter-backflow">Fitted splitter ramps at measured body height</a></td><td>100 mph reference</td><td>—</td><td>—</td><td>—</td><td>Queued</td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Front corner only, one side</th></tr>
     <tr><td><a href="#cup-size">Infinity Wing scaled up 1.35×, lip touching the splitter</a></td><td>Drawn size</td><td>+13 to +18 lb</td><td>—</td><td>+1.2 lb</td><td class="on">Keeping</td></tr>
     <tr><td><a href="#cup-size">Gap of ½, 1 or 2 in under the Infinity Wing’s lip</a></td><td>Lip touching</td><td>No real change</td><td>—</td><td>+0.5 to +1.8 lb</td><td>Not worth it</td></tr>
@@ -103,18 +104,19 @@
 <p class="eyebrow">02 &nbsp;/&nbsp; Build decisions</p>
 <h2>What I’m keeping</h2>
 <ul class="decisions">
-  <li><b>On the car</b> <span>The rear wing at its installed angle with the 14 mm stick-on gurney, the center hood vent, the high-downforce canard, and the splitter board with its ramps. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</span></li>
+  <li><b>On the car</b> <span>The rear wing at its installed angle without the 14 mm Gurney flap, the center hood vent, the high-downforce canard and the <a href="#splitter-backflow">splitter board with its ramps</a>. No run has compared the center vent with an uncut hood, so its own effect isn’t known.</span></li>
   <li><b>Keeping</b> <span>The Infinity Wing at 1.35× with its lip touching the splitter, in place of the original end plates. On December 7 it was redrawn to fit a scan of the real corner, and it now bolts to the splitter at both ends.</span></li>
   <li><b>Planned</b> <span>Dropping the splitter’s front edge to 3.5 in.</span></li>
   <li><b>Ruled out</b> <span>A flatter rear wing; square rear wing end plates; wedge fins, dart fins and flat vanes on the roof, at its rear edge or 6 to 12 in forward, straight or angled; a lip ahead of the center hood vent; a second canard; strakes or the curved vane under the splitter; and a lip gap, faired nose or closed pocket on the Infinity Wing.</span></li>
   <li><b>Engine bay exits</b> <span>With its real exits through the transmission tunnel and beside the headers, the bay costs the splitter board only 4.4 lb against the same car with a floor under it, on the same computer. Total downforce was 4.3 lb lower, inside the run’s swing, and radiator air was within 1%. The broad open floor in the earlier sensitivity run cost 22 lb; my car’s exits are tight enough that they behave much more like the floor.</span></li>
+  <li><b>Checking next</b> <span>In the original simulation, air <a href="#splitter-ramp">enters the ramp from the wheel side</a>. I’m checking the ramp and brake duct flow at the measured ride height.</span></li>
   <li><b>Still running</b> <span>The wing at its installed angle and 4° steeper on the same model.</span></li>
   <li><b>Not decided</b> <span>Small <a href="#wing-vg">vortex generators under the rear wing</a>, which added 27 lb to the rear axle in the model with 48 of the 4 mm vanes a side, 29 lb with half as many, and 12 lb with the 2.5 mm set, nearly all of it at the rear. And the side hood vents. The runs can’t tell 300 mm from 375 mm apart, so where to cut comes down to fit, and those runs had a floor under the engine bay that my car doesn’t have.</span></li>
 </ul>
 <details class="footnote"><summary>Where the model differs from the car</summary>
 <p class="note">Identical runs on different computers have differed by up to about 2 lb on the splitter board and 3 lb on the bumper, so smaller changes there aren’t real. The same car without fins, run on two computers, differed by about 6 lb in total downforce, more than any fin change. The axle figures also swing 9 to 12 lb within a single run, so a smaller axle change is a lean, not a result.</p>
 <p class="note">The original hood-placement comparisons used a floor under the engine bay behind the splitter. The open-bay sensitivity run opened that floor. On my car the splitter reaches the oil pan, and the main lower exit is around the transmission, with tight gaps by the headers. Opening that floor reduced the splitter board load by about 22 lb and the front-axle load by about 18.5 lb per side in the sensitivity run. The size of the change on my car depends on the actual exits. A change measured between two runs that both had the floor still compares fairly.</p>
-<p class="note">A December 7 scan of the real front corner shows the splitter board sitting about an inch lower against the bumper than in every model so far. A scan with the ground in view will show which way that moves the numbers.</p>
+<p class="note">The December 11 garage measurements confirmed the splitter height. The earlier model had the body 33 mm too low at the front rocker and 38 mm too low at the rear. I’m <a href="#splitter-backflow">checking the flow under the splitter</a> with the body raised to match.</p>
 </details>
 </section>
 
@@ -220,9 +222,57 @@
   </div>
 </details>
 <details class="chapter" id="splitter-ride-height">
-  <summary><span class="index">03</span><span><strong>Splitter and underbody</strong><small>How the splitter sits relative to the bumper and ground.</small></span></summary>
+  <summary><span class="index">03</span><span><strong>Splitter and underbody</strong><small>Why a wide patch of backward flow still makes suction.</small></span></summary>
   <div class="study">
-<p>The flat plywood follows the bumper in plan, with a 4-inch extension and smooth outer corners. The underside sits 4 inches above the ground at the front and 4.5 inches at the rear. Each curved ramp sits over a cutout in the plywood. The modeled board runs from the centerline out to the end plates. The floor behind it is a simplified representation of the car’s underside.</p>
+<h3 id="splitter-backflow">Is my splitter stalled?</h3>
+<p>At 100 mph in the original simulation, the air 5 mm below the plywood flowed toward the nose across most of the front edge. I looked again just 15 mm closer to the road. <strong>The share of the board with backward flow shrank from 40% to 3%.</strong></p>
+<p>Try switching between 5 mm and 20 mm below the plywood, then look at the pressure on the board itself. The strongest suction is right up front, where the air close to the wood is moving backward.</p>
+<figure class="splitter-map">
+  <fieldset>
+    <legend>Under the splitter <span>100 mph · nose at top</span></legend>
+    <div class="slices">
+      <div class="slice-head"><span>Below board</span><span>Reversed area</span></div>
+      <input type="radio" id="slice-2" name="slice" aria-label="2 mm below board, 42.8% reversed area">
+      <label for="slice-2">2 mm <b>42.8%</b></label>
+      <input type="radio" id="slice-5" name="slice" aria-label="5 mm below board, 40.3% reversed area" checked>
+      <label for="slice-5">5 mm <b>40.3%</b></label>
+      <input type="radio" id="slice-10" name="slice" aria-label="10 mm below board, 33.7% reversed area">
+      <label for="slice-10">10 mm <b>33.7%</b></label>
+      <input type="radio" id="slice-20" name="slice" aria-label="20 mm below board, 3.0% reversed area">
+      <label for="slice-20">20 mm <b>3.0%</b></label>
+      <input type="radio" id="slice-cp" name="slice">
+      <label for="slice-cp">Surface pressure</label>
+      <div class="slice-view">
+        <img class="at-2" width="354" height="198" src="/assets/images/135i-canards/track100/splitter/flow-2.png" loading="lazy" alt="At 2 mm, flow points toward the nose across almost the entire front of the board.">
+        <img class="at-5" width="354" height="198" src="/assets/images/135i-canards/track100/splitter/flow-5.png" loading="lazy" alt="At 5 mm, the wide band of reversed flow reaches both ramp openings. Flow farther back points to the rear.">
+        <img class="at-10" width="354" height="198" src="/assets/images/135i-canards/track100/splitter/flow-10.png" loading="lazy" alt="At 10 mm, the reversed band is narrower in the center and still reaches the outer corners.">
+        <img class="at-20" width="354" height="198" src="/assets/images/135i-canards/track100/splitter/flow-20.png" loading="lazy" alt="At 20 mm, almost the entire board has rearward flow.">
+        <img class="at-cp" width="354" height="198" src="/assets/images/135i-canards/track100/splitter/pressure.png" loading="lazy" alt="The lowest pressure is just behind the leading edge near the center of the splitter.">
+        <div class="scale speed"><span>To nose</span><span>To rear</span><span>−20 m/s</span><span>0</span><span>+50 m/s</span></div>
+        <div class="scale suction"><span>More suction</span><span>Less suction</span><span>−1.4</span><span>Pressure coefficient</span><span>0</span></div>
+      </div>
+    </div>
+  </fieldset>
+  <figcaption>The driver’s half is mirrored across the centerline. The two gaps near the nose are the ramp openings. Each percentage covers the plywood alone, weighted by area. Colors stop at the limits of the scale.</figcaption>
+</figure>
+<p>How can that part of the splitter still make downforce? The air underneath can curl back toward the nose while the pressure there stays low. As long as the pressure above the plywood is higher, the net force on that patch points down.</p>
+<p>I matched each patch to the nearest cell of air in the simulation. Air flowed toward the nose over <strong>43.8% of the underside</strong>. Those same patches accounted for <strong>65.7% of the net suction underneath</strong>. That’s about 52 of the 80 lb of suction on this half of the board. The <a href="#numbers">load on the complete splitter</a> also includes the top surface, ramps and end plates.</p>
+<p>So I see a broad, shallow pocket of reversed flow. Its size alone can’t tell me how much downforce I could recover.</p>
+
+<h3 id="splitter-ramp">Air comes in through the ramp</h3>
+<p>I expected air to run up the curved ramp toward the front wheel. A slice through the driver’s side shows the opposite. Follow the white arrows just under the black outline from right to left.</p>
+<figure class="ramp-cut">
+  <div><span>← Nose</span><span>Front wheel →</span></div>
+  <a href="/assets/images/135i-canards/track100/splitter/ramp.png"><img width="2040" height="680" loading="lazy" src="/assets/images/135i-canards/track100/splitter/ramp.png" alt="Side section. Air enters from the wheel side, follows the ramp down and moves forward under the flat plywood. Air farther below moves rearward."></a>
+  <figcaption>Orange flows toward the nose and blue toward the wheel, on the same speed scale as the maps above. Arrows show local direction. Dark gray has no flow samples. <a href="/assets/images/135i-canards/track100/whole-car-airflow.html?v=flow13&amp;case=track100#splitter" target="_blank" rel="noopener">Look under the splitter in 3D ↗</a></figcaption>
+</figure>
+<p>I measured across the opening 5 mm inside the lip. About 140 cubic feet per minute (CFM) came in from the wheel side and 2 CFM went out. That leaves <strong>138 CFM flowing back into the ramp</strong>. The same cut showed 121, 123 and 138 CFM inward at solver iterations 600, 700 and 800. The <a href="#brake-flow">brake ducts</a> have their own passages and flow measurements.</p>
+<p>Is the ramp too steep? The air is already going the wrong way under the flat plywood ahead of it. In the last 20 mm before the opening, the air 5 mm below the board averaged 10.3 m/s toward the nose. At 20 mm below, it averaged 9.9 m/s toward the rear. Changing the exit angle alone might leave that pocket in place.</p>
+
+<h3>What I’m checking next</h3>
+<p>My splitter sticks out 4 inches past the bumper. It sits 4 inches off the ground at the front and 4½ inches at the back. Those heights checked out. The surprise was the body. With the car on its wheels, I measured 5½ inches under the rockers near the front and 6 inches near the rear. The model had the body about 1½ inches too low.</p>
+<p>I’ve queued another 100 mph test with the body at the measured height. I’ll check whether the flow through the ramp changes direction, then compare front and rear axle loads, drag and airflow through each brake duct. A cleaner-looking flow map alone won’t convince me to change the car.</p>
+<p class="note"><strong>How I sampled it.</strong> These maps use iteration 800 of the original steady 100 mph simulation with the fitted ramps and a simplified floor behind the splitter. I sampled 18,434 patches on the modeled half at four fixed distances below the plywood. The nearest cells used for the suction calculation sit at varying distances. Their velocity gives a clue to separation. Measuring exactly where the flow separates would take wall shear data. The measured-height runs are pending. I don’t have pressure readings from the car yet.</p>
   </div>
 </details>
 <details class="chapter" id="numbers">
@@ -262,7 +312,7 @@
 <details class="chapter" id="gurney">
   <summary><span class="index">06</span><span><strong>Gurney flap and end plates</strong><small>A 14 mm lip shifted downforce to the rear.</small></span></summary>
   <div class="study">
-<p>A stick-on rubber gurney with a 14 mm lip along the wing’s trailing edge, on the wing at its installed pitch. It added about <strong>23 lb to the rear axle</strong> on the modeled half for 8 lb more drag, and took 9 lb off the front axle. That’s the rear load I was after, so the gurney is on the car.</p>
+<p>A stick-on rubber gurney with a 14 mm lip along the wing’s trailing edge, on the wing at its installed pitch. It added about <strong>23 lb to the rear axle</strong> on the modeled half for 8 lb more drag, and took 9 lb off the front axle. I measured the car on December 11 with the flap off. The runs labeled “Gurney” include it.</p>
 <div class="tbl"><table>
   <thead><tr><th>Modeled half</th><th>As installed</th><th>With gurney</th></tr></thead>
   <tbody>
@@ -362,7 +412,7 @@
 <details class="chapter" id="brake-flow">
   <summary><span class="index">10</span><span><strong>Brake ducts</strong><small>Where the air goes between the bumper and the rotors.</small></span></summary>
   <div class="study">
-<p>At iteration 800, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
+<p>At iteration 800 of the same 100 mph run used for the <a href="#splitter-ramp">splitter ramp section</a>, the revised front bumper duct carried about <strong>427 CFM</strong>, the lower control-arm duct carried <strong>105 CFM</strong>, and the rear duct carried <strong>118 CFM</strong>. Each reading comes from a cross-section inside one duct. The front rotors spin at about 1,373 rpm in the model, with 36 assumed straight vanes per rotor.</p>
 <p>On the modeled front corner, about <strong>81 CFM</strong> flowed in through the opening beside the rotor hat and about <strong>83 CFM net</strong> flowed out at the rim. The rotor can draw air from the wheel well as well as the duct. Brake temperatures and the cooling change from the new duct or rotor need separate measurements.</p>
 
 <p><a href="#hood-pressure">Explore the 100 mph whole-car pressure map</a> · <a href="https://logs.geekopolis.com/blog/135i-canards/splitter/whole-car-airflow.html?v=current">Earlier 165 mph airflow viewer</a></p>
