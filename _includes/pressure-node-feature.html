@@ -1,4 +1,4 @@
-<!-- Pressure CAN node feature page (rev G). Rendered by _posts/2026-11-16-pressure-can-node.md. Edit here, not in the post.
+<!-- Pressure CAN node feature page (rev H). Rendered by _posts/2026-11-16-pressure-can-node.md. Edit here, not in the post.
      Section order, standing rules and how every image was made: _posts/PRESSURE-NODE-POST-ORDER.md. Images in assets/images/pressure-node. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <style>
@@ -25,6 +25,10 @@
 .pcn figure{margin:0;min-width:0}
 .pcn figure img{display:block;width:100%;height:auto;border-radius:14px}
 .pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch}
+.pcn .film{margin:20px 0 24px}
+.pcn .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#060b10}
+.pcn .film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;max-width:none}
+.pcn .film a{white-space:nowrap}
 .pcn .shot{margin:22px 0 0}
 .pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
 .pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -126,6 +130,36 @@
 <div class="hero">
   <span class="k">CAN sensor node · rev H</span>
   <h1>Pressure CAN node</h1>
+  <figure class="film">
+    <video id="rev-h-film" width="1920" height="1080" controls playsinline muted loop preload="none"
+           poster="/assets/images/pressure-node/pressure-can-node-rev-h-poster.jpg"
+           aria-label="Rev H component placement and copper routing animation" aria-describedby="rev-h-caption">
+      <source src="/assets/images/pressure-node/pressure-can-node-rev-h-1080p.mp4" type="video/mp4">
+    </video>
+    <figcaption id="rev-h-caption">
+      <span>Watch the parts slide into place and the traces light up on both sides. Unmute for music.</span>
+      <a href="/assets/images/pressure-node/pressure-can-node-rev-h-1080p.mp4">1080p MP4 · 24 s</a>
+    </figcaption>
+  </figure>
+  <script>
+    (() => {
+      const film = document.getElementById('rev-h-film');
+      if (!('IntersectionObserver' in window) || navigator.connection?.saveData ||
+          matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)').matches) return;
+
+      // Start once when the player comes into view. Leave replay and sound to the reader.
+      let start = true;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+          film.pause();
+        } else if (start) {
+          start = false;
+          film.play().catch(() => {}); // Autoplay blocked. Native controls remain available.
+        }
+      });
+      observer.observe(film);
+    })();
+  </script>
   <p class="sub">I wanted aero, intake and cooling pressures in the same log as the car’s CAN data. This board combines six pressure sensors, a barometer and eight 0–5 V inputs in a 100 Hz stream. The phone app sets the frame layout. Four 12 V PWM outputs send signals to separately powered controllers, and four outputs switch relay coils.</p>
   <div class="stats">
     <div class="stat"><b>6</b><span>pressure channels: four 10 kPa, two 40 kPa</span></div>

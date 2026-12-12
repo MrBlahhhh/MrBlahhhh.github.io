@@ -3,7 +3,7 @@
 Not a post. The running order for `2026-11-16-pressure-can-node.md`, whose page is
 `_includes/pressure-node-feature.html`. Add to this structure instead of appending to the end.
 
-1. **Hero**: what it is and what it does (the signal outputs in its last sentence), five stats
+1. **Hero**: title, Rev H animation, what it is and what it does (the signal outputs in its last sentence), five stats
    (6 pressure channels, 8 analog inputs at 1 MΩ, 8 signal outputs, 100 Hz on CAN in a layout set
    from the phone, 12 V or USB), the angled render.
 2. **Capabilities** (`#capabilities`): one table, a line each for pressure, barometer, analog
@@ -110,7 +110,12 @@ The Rev F review notes below describe the previous design.
   connection, value and pin number was checked against the netlist exported from the rev F
   schematic; check again whenever the circuit changes.
 
-## Images
+## Video and images
+
+The opening animation in `assets/images/pressure-node/pressure-can-node-rev-h-1080p.mp4`
+shows placement and both outer copper layers in 24 seconds. The blue finish and
+timing are illustrative. Use the frame at 23 seconds for `pressure-can-node-rev-h-poster.jpg`.
+Keep `cover.jpg` for post previews.
 
 The Rev H board renders are in `assets/images/pressure-node/`. KiCad 10
 rendered the routed 89 × 80 mm board with red mask, white silkscreen and
