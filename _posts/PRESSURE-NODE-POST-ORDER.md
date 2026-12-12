@@ -113,8 +113,9 @@ The Rev F review notes below describe the previous design.
 ## Video and images
 
 The opening animation in `assets/images/pressure-node/pressure-can-node-rev-h-1080p.mp4`
-shows placement and both outer copper layers in 24 seconds. The blue finish and
-timing are illustrative. Use the frame at 23 seconds for `pressure-can-node-rev-h-poster.jpg`.
+shows the four layers, L2 ground, L3 routing and 201 flying parts in 32 seconds.
+The blue finish, layer spacing and timing are illustrative. Use the frame at
+31 seconds for `pressure-can-node-rev-h-poster.jpg`.
 Keep `cover.jpg` for post previews.
 
 The Rev H board renders are in `assets/images/pressure-node/`. KiCad 10

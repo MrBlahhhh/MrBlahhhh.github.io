@@ -1,7 +1,7 @@
 ---
 title: "A six-channel CAN pressure logger"
 date: 2026-11-16 00:00:00 -0500
-last_modified_at: 2026-12-12 09:16:00 -0500
+last_modified_at: 2026-12-12 09:37:00 -0500
 categories: car tech
 tags: [pcb, can-bus, esp32, esp32-s3, pressure, barometer, aero, airbox, data-logging, kicad, sensors, bluetooth, android, pwm]
 cover: /assets/images/pressure-node/cover.jpg
