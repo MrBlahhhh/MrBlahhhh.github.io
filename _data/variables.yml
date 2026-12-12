@@ -1,0 +1,26 @@
+# GitHub Pages' remote theme loader does not load TeXt's _data directory.
+# Keep the layout and browser dependencies used by Garage & Code here.
+default:
+  lang: en
+  sources: jsdelivr
+  page:
+    mode: normal
+    type: webpage
+    show_title: true
+    show_tags: true
+    show_date: true
+    full_width: false
+    search: default
+    article_header:
+      align: left
+      theme: dark
+    articles:
+      show_cover: true
+      show_excerpt: false
+      show_readmore: false
+      show_info: false
+
+sources:
+  jsdelivr:
+    jquery: https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js
+    font_awesome: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css
