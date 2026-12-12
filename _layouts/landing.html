@@ -40,22 +40,37 @@
 </head>
 <body>
 <a class="skip" href="#projects">Skip to posts</a>
-<header class="mast">
-  <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <nav aria-label="Site">
-      {% for item in home.nav %}
-        {% if item.url == "/" %}
-          <a href="#projects">Posts</a>
-        {% elsif item.icon == "mail" %}
-          <a class="contact" href="{{ item.url }}">{{ item.title }} {% include home/icon.html name="arrow" %}</a>
-        {% else %}
-          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-        {% endif %}
-      {% endfor %}
-    </nav>
+<aside class="side" aria-label="Site menu">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <a class="profile" href="{{ '/' | relative_url }}">
+    {% if home.profile.avatar and home.profile.avatar != "" %}
+      <img class="avatar" src="{{ home.profile.avatar | relative_url }}" alt="">
+    {% else %}
+      <span class="avatar" aria-hidden="true">{{ home.profile.initials | escape }}</span>
+    {% endif %}
+    <span><strong>{{ home.profile.name | escape }}</strong>{{ home.profile.tagline | escape }}</span>
+  </a>
+  <nav class="side-nav" aria-label="Site">
+    {% for item in home.nav %}
+      {%- assign href = item.url -%}
+      {%- unless href contains ":" or href contains "#" -%}
+        {%- assign href = href | relative_url -%}
+      {%- endunless -%}
+      <a href="{{ href | escape }}"{% if item.url == page.url %} aria-current="page"{% endif %}>
+        {% include home/icon.html name=item.icon %}
+        <span>{{ item.title | escape }}{% if item.icon == "mail" %}<small>{{ home.contact_email | escape }}</small>{% endif %}</span>
+      </a>
+    {% endfor %}
+  </nav>
+  <div class="follow">
+    <p class="label">Follow along</p>
+    {% for social in home.socials %}
+      <a href="{{ social.url | escape }}" target="_blank" rel="noopener me" aria-label="{{ social.title | escape }}">
+        {% include home/icon.html name=social.icon suffix="-side" %}<span>{{ social.title | escape }}</span>{% include home/icon.html name="arrow" %}
+      </a>
+    {% endfor %}
   </div>
-</header>
+</aside>
 <main>
   <section class="feature" aria-labelledby="headline">
     <div class="feature-photo">

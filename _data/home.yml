@@ -13,6 +13,9 @@ nav:
   - title: Home
     url: /
     icon: home
+  - title: Posts
+    url: "#projects"
+    icon: grid
   - title: Archive
     url: /archive.html
     icon: archive
