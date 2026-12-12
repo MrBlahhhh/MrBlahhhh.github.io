@@ -1,6 +1,7 @@
 ---
 title: "Inside my R53 K-line and CAN bridge"
 date: 2026-08-27 08:00:00 -0400
+last_modified_at: 2026-12-12 10:40:00 -0500
 categories: car tech
 tags: [mini, r53, esp32, esp32-s3, xiao, can-bus, k-line, obd2, l9637d, sn65hvd230, ems2000, datalogger, shift-light, wiring, pcb, kicad, jlcpcb]
 cover: /assets/images/r53-kline-bridge/board-pictorial.png
@@ -15,11 +16,23 @@ article_header:
     src: /assets/images/r53-kline-bridge/board-pictorial.png
 ---
 
-My [R53 shift light](/car/tech/2026/07/11/r53-esp32-shift-light.html) started as eight LEDs and an RPM reading. The board in the footwell now collects engine, chassis and wideband data and sends it to my phone over one Bluetooth link.
-
 <!--more-->
 
-> **Hardware build log.** Some details here are historical. For current pricing, supported ECUs and beta features, see the [R53 Logger – Flasher guide](/car/tech/2026/08/18/r53-logger-august-update.html).
+<style>
+  .article__header--overlay .hero__content > .main{display:block;padding-block:20px}
+  .article__header--overlay .hero__content > .main::after,.article__header--overlay .hero .overlay__excerpt{display:none}
+  .article__header--overlay .hero .article__header{margin-top:10px}
+</style>
+
+{% include board-film.html id="rev-f"
+   src="/assets/images/r53-kline-bridge/r53-kline-can-bridge-rev-f-1080p.mp4"
+   poster="/assets/images/r53-kline-bridge/r53-kline-can-bridge-rev-f-poster.jpg"
+   label="R53 K-line and CAN bridge Rev F layer and assembly animation"
+   caption="Rev F has four layers and 74 parts. On the back, follow CAN H and L in cyan and the K-line in orange." %}
+
+My [R53 shift light](/car/tech/2026/07/11/r53-esp32-shift-light.html) started as eight LEDs and an RPM reading. The board in the footwell now collects engine, chassis and wideband data and sends it to my phone over one Bluetooth link.
+
+> **Hardware build log.** The animation shows Rev F. The wiring diagrams and build notes below cover the earlier XIAO board. For current pricing, supported ECUs and beta features, see the [R53 Logger – Flasher guide](/car/tech/2026/08/18/r53-logger-august-update.html).
 
 Here’s what runs on the board.
 
@@ -36,7 +49,7 @@ The bridge timestamps the ECU blocks, CAN channels and lambda together so the ph
 
 ## The whole board in one picture
 
-![Pictorial wiring diagram: CAN transceiver, XIAO ESP32-S3, L9637D front end and the OBD2 plug, every wire in its own colour](/assets/images/r53-kline-bridge/board-pictorial.png)
+![Pictorial wiring diagram: CAN transceiver, XIAO ESP32-S3, L9637D front end and the OBD2 plug, every wire in its own colour](/assets/images/r53-kline-bridge/board-pictorial.png){: loading="lazy" decoding="async" width="5352" height="2552" style="height:auto" }
 
 Every net gets a colour of its own, and the six car-side wires carry the actual colours of the OBD2 pigtail. Where two wires cross, the one on top is drawn with a bridge — a bridge is never a join.
 
@@ -54,7 +67,7 @@ The build config changes too. The Waveshare part is an ESP32-S3FH4R2 with 4 MB f
 
 This surprises people: the R53 does not carry the powertrain bus to the OBD2 socket from the factory. So this is not a tap. The pair is being *run* to the connector and landed on pin 6 (CAN H) and pin 14 (CAN L), which makes the socket the single service point for CAN, 12 V and ground.
 
-![Board-level block diagram: the car, the L9637D front end, the SN65HVD230 module and the XIAO](/assets/images/r53-kline-bridge/board-block-diagram.png)
+![Board-level block diagram: the car, the L9637D front end, the SN65HVD230 module and the XIAO](/assets/images/r53-kline-bridge/board-block-diagram.png){: loading="lazy" decoding="async" width="3004" height="2002" style="height:auto" }
 
 Transceiver is the usual blue-terminal **SN65HVD230** breakout off the XIAO's `3V3` pad. Two things about it:
 
@@ -65,7 +78,7 @@ The ESP32 stays in `TWAI_MODE_LISTEN_ONLY`, so it never ACKs and cannot disturb 
 
 ## The K-line front end
 
-![K-line schematic: OBD2 pin 16 through the TVS and 1 k pull-up to the K net, into L9637D pin 6, with the divider back to the XIAO](/assets/images/r53-kline-bridge/kline-schematic.png)
+![K-line schematic: OBD2 pin 16 through the TVS and 1 k pull-up to the K net, into L9637D pin 6, with the divider back to the XIAO](/assets/images/r53-kline-bridge/kline-schematic.png){: loading="lazy" decoding="async" width="3112" height="1904" style="height:auto" }
 
 K-line is a single bidirectional wire idling at battery voltage, so it needs a real transceiver rather than a transistor and hope. This uses an ST **L9637D** on a PA0002 SOIC-8 → DIP-8 adapter, which is convenient because DIP pin N is SOIC pin N.
 
@@ -83,7 +96,7 @@ The one requirement that drove the transceiver choice: **62500 baud**. That is t
 
 The harness is a J1962 male plug on a 16-way flying-lead pigtail. Six wires used, ten cut back.
 
-![OBD2 connector face with all sixteen pins drawn in their wire colours](/assets/images/r53-kline-bridge/obd2-pin-colours.png)
+![OBD2 connector face with all sixteen pins drawn in their wire colours](/assets/images/r53-kline-bridge/obd2-pin-colours.png){: loading="lazy" decoding="async" width="2734" height="1364" style="height:auto" }
 
 | Pin | Colour | Signal |
 |---:|---|---|
@@ -161,7 +174,7 @@ Full write-up of the port: [PORTING.md](https://github.com/MrBlahhhh/R53_Mini_Kl
 
 I transferred the protoboard circuit to a **90 × 64 mm, four-layer PCB**.
 
-![3D render of the carrier board](/assets/images/r53-kline-bridge/pcb-3d.png)
+![3D render of the carrier board](/assets/images/r53-kline-bridge/pcb-3d.png){: loading="lazy" decoding="async" width="1768" height="1768" style="height:auto" }
 
 The XIAO drops into the two sockets in the middle. The car harness screws into the green block along the bottom, and the 5 V module stands in its own three-way socket top left.
 
@@ -176,7 +189,7 @@ I originally used surface pads for signals and drilled points for the power rail
 
 I also moved one of the three `+3V3` taps to `EXT_3V3`. The XIAO’s regulator supplies the first rail. The AMS1117 supplies the external rail for accessories.
 
-![Top view, routed](/assets/images/r53-kline-bridge/pcb-top.png)
+![Top view, routed](/assets/images/r53-kline-bridge/pcb-top.png){: loading="lazy" decoding="async" width="1768" height="1768" style="height:auto" }
 
 All surface-mount parts are on top. I chose SOIC-8, SOT-353, SOT-223, SOT-23, 0805, 1206, 1210, SMA and SMC packages so I could reflow the board on a hotplate.
 
@@ -186,17 +199,17 @@ I left the through-hole components off the assembly BOM. I hand-solder the two X
 
 Four sheets. The netlist is written in Python and the KiCad files are build outputs — `python gen/build_board.py` places, routes, stitches the planes and tidies the silkscreen from nothing.
 
-![Harness and rails](/assets/images/r53-kline-bridge/sch-power.png)
+![Harness and rails](/assets/images/r53-kline-bridge/sch-power.png){: loading="lazy" decoding="async" width="2620" height="1853" style="height:auto" }
 
 Fuse, then clamp, then module, in that order. Pin 16 is permanent live and the car does not fuse it, so the polyfuse is there to stop the OBD2 wire becoming the fusible link no matter what the TVS decides to do.
 
-![K-line front end](/assets/images/r53-kline-bridge/sch-kline.png)
+![K-line front end](/assets/images/r53-kline-bridge/sch-kline.png){: loading="lazy" decoding="async" width="1853" height="1310" style="height:auto" }
 
 Note the two 1 kΩ pull-up positions in parallel. The second is not fitted. If 62500 baud will not frame cleanly the fix is a stiffer pull-up, and 500 Ω should cost a soldering iron rather than a board respin.
 
-![CAN](/assets/images/r53-kline-bridge/sch-can.png)
+![CAN](/assets/images/r53-kline-bridge/sch-can.png){: loading="lazy" decoding="async" width="1853" height="1310" style="height:auto" }
 
-![XIAO sockets and shift light](/assets/images/r53-kline-bridge/sch-mcu.png)
+![XIAO sockets and shift light](/assets/images/r53-kline-bridge/sch-mcu.png){: loading="lazy" decoding="async" width="1853" height="1310" style="height:auto" }
 
 ### It is 12 V automotive, which is not the same as 12 V
 
@@ -242,13 +255,13 @@ J5 started as a stock `PinSocket_1x06` — which is exactly the mistake the 5 V 
 
 I guessed 15 × 15 mm. A photo of the real part, ruler included, said otherwise:
 
-![The microSD breakout, measured](/assets/images/r53-kline-bridge/pcb-sd-clearance.png)
+![The microSD breakout, measured](/assets/images/r53-kline-bridge/pcb-sd-clearance.png){: loading="lazy" decoding="async" width="1800" height="1200" style="height:auto" }
 
 18 × 18 mm PCB, 20 mm across including the folded-steel card-slot shell. Building the footprint against that number instead of the guess, I turned the module to face *inward*, over the board, reasoning that facing outward it would hang most of its length off the 10 mm of clear board past J5. Facing inward it collided with four other parts the moment the real size replaced the guess — but the collision was the second problem, not the first. The first is that a microSD slot facing into the board interior is not reachable. You cannot remove a card you cannot get a finger on.
 
 The fix was to face it outward, the way J5 was placed to begin with, and let it overhang the board edge — on purpose. The enclosure gets a cutout above it, so the card comes out without opening the case:
 
-![The module as placed, overhanging the edge on purpose](/assets/images/r53-kline-bridge/pcb-3d.png)
+![The module as placed, overhanging the edge on purpose](/assets/images/r53-kline-bridge/pcb-3d.png){: loading="lazy" decoding="async" width="1768" height="1768" style="height:auto" }
 
 Ten millimetres of unsupported PCB, held only by the six-pin header. That reads as a defect in isolation and is a requirement in context — it is the reason J5 sits this close to the board edge at all. The lesson is not "measure the part," although that's true too. It's that a fix which makes the geometry work can still be backwards, if the reason the geometry was wrong in the first place was that something has to be reachable by a human hand.
 

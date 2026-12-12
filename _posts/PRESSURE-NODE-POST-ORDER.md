@@ -114,6 +114,7 @@ The Rev F review notes below describe the previous design.
 
 The opening animation in `assets/images/pressure-node/pressure-can-node-rev-h-1080p.mp4`
 shows the four layers, L2 ground, L3 routing and 201 flying parts in 32 seconds.
+Keep the MP4 silent, with no audio stream. The player is in `_includes/board-film.html`.
 The blue finish, layer spacing and timing are illustrative. Use the frame at
 31 seconds for `pressure-can-node-rev-h-poster.jpg`.
 Keep `cover.jpg` for post previews.

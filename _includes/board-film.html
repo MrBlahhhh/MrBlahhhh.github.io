@@ -1,0 +1,36 @@
+<style>
+  figure.board-film{margin:20px 0 24px;min-width:0}
+  .board-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#060b10}
+  .board-film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;max-width:none;margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+  .board-film a{white-space:nowrap;color:#8ddfe6}
+</style>
+<figure class="board-film">
+  <video id="{{ include.id }}-film" width="1920" height="1080" controls playsinline muted loop preload="none"
+         poster="{{ include.poster | relative_url }}"
+         aria-label="{{ include.label | escape }}" aria-describedby="{{ include.id }}-caption">
+    <source src="{{ include.src | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption id="{{ include.id }}-caption">
+    <span>{{ include.caption | escape }}</span>
+    <a href="{{ include.src | relative_url }}">1080p MP4 · 32 s</a>
+  </figcaption>
+</figure>
+<script>
+  (() => {
+    const film = document.getElementById('{{ include.id }}-film');
+    if (!('IntersectionObserver' in window) || navigator.connection?.saveData ||
+        matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)').matches) return;
+
+    // Start once when the player comes into view. Leave replay to the reader.
+    let start = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        film.pause();
+      } else if (start) {
+        start = false;
+        film.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+      }
+    });
+    observer.observe(film);
+  })();
+</script>
