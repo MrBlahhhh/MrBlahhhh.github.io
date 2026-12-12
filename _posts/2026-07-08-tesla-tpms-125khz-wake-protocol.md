@@ -15,7 +15,7 @@ article_header:
     src: /assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg
 ---
 
-I want tire pressures while the tread is still hot. By the time I’m in the paddock, the Bluetooth sensors on my 135i can be asleep. A signal I captured from an Autel tool set to a **2008 BMW with Continental sensors** also woke my Tesla-style sensors.
+I want tire pressures while the tread is still hot. By the time I’m in the paddock, the Bluetooth sensors on my 135i can be asleep. The 125 kHz wake signal for a **2008 BMW with Continental sensors** also woke my Tesla-style sensors.
 
 <!--more-->
 
@@ -23,13 +23,13 @@ I want tire pressures while the tread is still hot. By the time I’m in the pad
 
 Once awake, the sensors broadcast pressure, temperature and battery data over Bluetooth Low Energy. I read those values in [TrackDay Pyrometer Helper](/car/tech/2026/06/18/trackday-pyrometer-helper.html) and [TPMS Monitor](/car/tech/2026/06/21/tpms-monitor-app.html).
 
-Motion or a pressure change can wake a sensor. A service tool like the **ATEQ VT30** can do it on demand with a **125 kHz burst** near the valve stem.
+Motion or a pressure change can wake a sensor. A TPMS service tool can do it on demand with a **125 kHz burst** near the valve stem.
 
 I wanted one button on my handheld **PyroTC** to do that job. The phone could then pick up the broadcast and save the pressure alongside the tire temperatures.
 
 ## Capturing the wake telegram
 
-I captured the Autel signal on the scope and ran the trace through `decode_scope_to_replay.py` to extract the timings.
+I captured the burst on the scope and measured its timing.
 
 The **on-off keying (OOK)** table has **184 slots of 128 µs**. That’s about **23.6 ms per message**. Each slot switches the carrier on or off. If the capture changes, regenerate `cont_wake_data.h` and copy it with `lf_wake.h` and `lf_wake.cpp`. The data header is generated.
 

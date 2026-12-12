@@ -115,15 +115,15 @@ The model looks for related findings across systems. Low injector current on cyl
 
 ## The hardest part: the channel map
 
-The Haltech sends its data in fixed slots. A firmware change can move a channel between slots. I matched the raw bytes to CSV exports from Haltech’s NSP software while changing known inputs. I needed a running engine to distinguish RPM, MAP, oil, fuel pressure and knock readings.
+The Haltech sends its data in fixed slots. A firmware change can move a channel between slots. I matched the raw bytes against inputs I changed on purpose. I needed a running engine to distinguish RPM, MAP, oil, fuel pressure and knock readings.
 
 I label each mapping by the evidence behind it.
 
 | Confidence | What it means | What we do with it |
 |---|---|---|
-| **CONFIRMED / high** | Verified against NSP CSV or known state change | Include in detectors |
+| **CONFIRMED / high** | Verified against a known state change | Include in detectors |
 | **TENTATIVE / medium** | Plausible but not yet verified | Include but flag it |
-| **PENDING / not identified** | In the CSV but not yet located in the window | **Exclude entirely** — never guess |
+| **PENDING / not identified** | Expected but not yet located in the window | **Exclude entirely** — never guess |
 | **COLLISION** | Two channels map to the same slot | **Exclude** — ambiguous |
 
 I’ve confirmed about **306 channels** across the two windows I poll. The Graphs picker offers only slots in those windows and labels unknown channels explicitly. A flat zero would look too much like a real measurement.
@@ -163,15 +163,11 @@ After install you should see package `com.geekopolis.haltechlogger` (version nam
 
 If you only want to poke at UI without the car, install still works; live channels stay empty until you're on the ECU network.
 
-Source and protocol notes stay on GitHub: [haltech-rebel-logger](https://github.com/MrBlahhhh/haltech-rebel-logger).
-
 ## What's next
 
 The channel map and live logging path are on the car now — ~10 Hz sessions, Graphs, playback, DTCs, and loaner distribution via Firebase. Next is hardening the Wi-Fi reconnect path when the phone briefly loses the ECU network, collecting real track sessions, and tuning detector thresholds against flagged events instead of synthetic data.
 
 Deliberately deferred: cloud sync, multi-vehicle support, live on-track alerting, Play Billing / paid unlock, and machine learning models. Each has to earn its place by proving the deterministic layer isn't enough.
-
-The full project covers the Android app in Kotlin, Python analysis scripts, and the protocol documentation. If you're reverse-engineering an aftermarket ECU's telemetry, the protocol-analysis work covers the full approach.
 
 ---
 

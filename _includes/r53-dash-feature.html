@@ -1,5 +1,5 @@
 <!-- R53 bridge dash screen feature page. Rendered by _posts/2026-11-17-r53-bridge-dash-screen.md. Edit here, not in the post.
-     Section order and where every image came from: _posts/R53-DASH-POST-ORDER.md. Images in assets/images/r53-dash-screen.
+     Section order and where every image came from: R53-DASH-POST-ORDER.md (private notes, not in this repo). Images in assets/images/r53-dash-screen.
      Numbers come from the bridge firmware (build 381: sdlog.cpp, screen_link.cpp) and shared/screenlink/r53screen.h; keep them in step. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -124,7 +124,7 @@
     <tr><td><b>Boost</b></td><td>MAP, throttle and RPM, as fast as it goes.</td><td><span class="chips"><span class="chip">18</span><span class="chip">13</span></span></td></tr>
   </tbody>
 </table></div>
-<p>Presets only request data from the car. The bridge remembers your selection after restart. Choosing a preset turns off the app’s DDLI fast mode, and R53 Logger can set its own block list again at any time.</p>
+<p>Presets only request data from the car. The bridge remembers your selection after restart. Choosing a preset turns off the app’s fast mode, and R53 Logger can set its own block list again at any time.</p>
 
 <h2 id="wiring">Connecting and flashing both boards</h2>
 <p>The wired build makes the bridge a USB host. It powers the screen and moves the serial console to the spare header on D4 and D5. If you run the bridge without a screen, use the plain build.</p>

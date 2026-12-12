@@ -45,8 +45,6 @@ The bridge timestamps the ECU blocks, CAN channels and lambda together so the ph
 
 [R53 Logger – Flasher](/car/tech/2026/08/18/r53-logger-august-update.html) handles logging, analysis and flashing on the phone.
 
-[Board design and firmware on GitHub](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)
-
 ## The whole board in one picture
 
 ![Pictorial wiring diagram: CAN transceiver, XIAO ESP32-S3, L9637D front end and the OBD2 plug, every wire in its own colour](/assets/images/r53-kline-bridge/board-pictorial.png){: loading="lazy" decoding="async" width="5352" height="2552" style="height:auto" }
@@ -162,13 +160,11 @@ Linking the two pins is the whole of it. That is what a K+DCAN cable does intern
 
 It is deliberately not a jumper on the PCB. There it would cost a terminal position and a net, and it would have to be assembled right to work at all. At the screw clamp it is a screwdriver, and backing it off puts the two lines back to independent if I ever want that.
 
-With the link in, the instrument cluster answers. That is where the chassis number comes from, and it is the prerequisite for coding modules over Bluetooth rather than over a cable. Wiring detail is in [the hardware notes](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight/blob/main/docs/HARDWARE.md).
+With the link in, the instrument cluster answers. That is where the chassis number comes from, and it is the prerequisite for coding modules over Bluetooth rather than over a cable.
 
 ### One porting note worth repeating
 
 The optional ADS1115 sat on GPIO7 and GPIO8 — which on the XIAO become CAN RXD and the pins reserved for the K-line UART. The I²C bring-up is lazy, so nothing happens until the phone asks for ADS1115 mode; at that moment `Wire.begin(7, 8)` would seize the CAN receive line. Moving it to `D4`/`D5` costs nothing and removes a fault that would have been miserable to find.
-
-Full write-up of the port: [PORTING.md](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight/blob/main/docs/PORTING.md).
 
 ## It is a real board now
 
@@ -314,6 +310,4 @@ ERC accepted those flags. The board netlist used a different field, so the Gerbe
 
 Each of these checks once returned a reassuring result without actually testing the condition I cared about. Now I check what the test examined as well as whether it passed.
 
-[Board files, Gerbers and BOM with LCSC part numbers](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight/tree/main/hardware/pcb). At the time of this write-up the PCBs were on order.
-
-[Interactive wiring reference and diagrams on GitHub](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)
+Board files aren't public yet.
