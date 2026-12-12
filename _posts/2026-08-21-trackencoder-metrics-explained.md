@@ -1,11 +1,11 @@
 ---
-title: "TrackEncoder — my glovebox phone records my track video, coaches me live, calls my brake points, and draws the racing line"
+title: "TrackEncoder turns a $150 Android phone into a track coach"
 date: 2026-08-21 00:00:00 -0400
 categories: car tech
 tags: [trackencoder, android, telemetry, racecapture, can, datalogger, vehicle-dynamics, track, cmp, vir, nccar, telegram, tts, coaching, garmin-catalyst, llm, yaw-rate, understeer-gradient]
 cover: /assets/images/trackencoder-metrics/hud-nccar.jpg
 lightbox: true
-excerpt: "A $150 Android phone that burns a live coaching overlay into track video, with sound, runs from my pocket over Telegram, calls brake points into my helmet by the circuit's own turn numbers, paints my best lap on the road like a racing game, and hands the session to an LLM that names the three things worth the most time. One post, the whole system, and now every card on the screen explained one at a time: what it tells me in plain English, then the maths underneath it."
+excerpt: "Follow three laps at NCCAR, then see how I set up the camera, read the telemetry overlay and compare my line with a ghost lap."
 article_header:
   type: overlay
   theme: dark
@@ -19,6 +19,8 @@ redirect_from:
   - /car/tech/2026/08/23/trackencoder-ghost-car.html
 ---
 
+On a traffic lap at NCCAR, I wanted to know how much time I’d lost waiting for a gap. TrackEncoder flagged the coasting and showed an estimated **3.3 seconds lost** right on the video. I could see the corner, my pedals and my reference lap together.
+
 <!--more-->
 
 <video controls loop muted playsinline preload="metadata"
@@ -27,38 +29,18 @@ redirect_from:
   <source src="/assets/images/trackencoder-metrics/hero-aggressive-lap.mp4" type="video/mp4">
 </video>
 
-*Three laps back to back at NCCAR on 12 September 2026, exactly as I drove
-them: a lap stuck behind traffic (1:47.5), the lap after it (1:40.95), and my
-best of the day (1:40.46). Every system in this post is working at once. On
-the exit of T7 the rear steps out on the throttle: POWER OVERSTEER lights,
-red rings ping over the rear tyres, the amber and red ribbons stack along the
-top of the input trace, and the corner card scores each corner as it happens,
-APEX EARLY, the delta ticking against the reference lap. The traffic lap is
-the comparison the overlay exists to make: the same corners, three times,
-scored the same way, with the COASTING chip and a `[3.3 s]` coaching line
-saying exactly what following a slower car cost. Top-left, the ghost-car
-panel paints the corner ahead on satellite imagery of the circuit: my best
-lap on the road in brake/transition/throttle colours, the hollow ghost
-running its clock, and my dot, lit by my own pedals, chasing it.*
+*NCCAR, September 12, 2026. The traffic lap took 1:47.5, the next 1:40.95 and my best of the day 1:40.46. Watch the exit of turn 7. The rear steps out under power, the rear tires light up red on the overlay and POWER OVERSTEER appears.*
 
 ## What this thing is
 
-TrackEncoder is an Android app that takes a USB camera feed and a USB
-microphone, pulls my RaceCapture MK4's CAN telemetry over Bluetooth, burns a
-coaching overlay into the video live, and writes the lot to an SD card in the
-car. No post-processing, no syncing data to footage afterwards — the analysis
-is already in the frame when I get home.
+I built TrackEncoder to record a coached lap in one pass. My Android phone takes video and audio over USB, reads RaceCapture MK4 telemetry over Bluetooth and writes the finished video to an SD card. When I get home, the telemetry is already in sync.
 
-The parts are no longer fixed. The camera can be a plain USB webcam, a DJI
-Osmo Action, a GoPro or the Garmin Catalyst's remote camera. The telemetry
-can come from a RaceCapture, a RaceBox, or [the logger I designed for
-it](/car/tech/2026/11/30/trackencoder-logger-boards.html). The car is a page of settings rather than my 135i built in, and the
-track is whichever one the GPS says I have just driven into.
+- **Camera.** I can use a USB webcam, DJI Osmo Action, GoPro or Garmin Catalyst remote camera.
+- **Data.** I can use a RaceCapture, RaceBox or [my own logger](/car/tech/2026/11/30/trackencoder-logger-boards.html).
+- **Car and track.** I configure the car in settings. GPS identifies the circuit.
 
 ![The full overlay](/assets/images/trackencoder-metrics/hud-nccar.jpg){:.img-lg}
-*The whole thing as it ships today, on the in-car Moto G at NCCAR on 12 September 2026: lap 4, turning in to T10 at 42 mph, 0.35 s up on the reference lap, the yaw panel and the corner card both live. Everything sits on the A-pillar, the headliner and the dashboard, the parts of the frame the car body blocks anyway. Only about 20% of a bolted-in camera's frame ever carries road, and the overlay is laid out around that. The ghost-car panel is top-left, on satellite imagery of the circuit.*
-
-This post is long, so here is where things are.
+*NCCAR, lap 4. At turn 10 I’m doing 42 mph and running 0.35 seconds ahead of my reference. I put the panels over the pillars, headliner and dashboard to keep the road clear. The ghost lap sits on the satellite map at top left.*
 
 **Setting it up and using it**
 
@@ -78,11 +60,7 @@ This post is long, so here is where things are.
 
 ## Setting it up, step by step
 
-This is the manual for getting a car onto the overlay: the car itself, the
-logger, and the car's CAN bus. The pictures are the app's own screens (the
-one in step 7 that shows messages is filled with example messages). Tap a
-picture to enlarge it. Do the steps in order. Steps 1 to 4 are on the phone, steps 5 to 10 are in a web
-browser on any phone or laptop.
+Complete **steps 1–4 on the Android phone**, then **steps 5–10 in a browser** on a second phone or laptop. Tap any screenshot to enlarge it. Step 7 uses sample CAN messages.
 
 **What you need**
 
@@ -288,9 +266,7 @@ car's values.
 
 ### Shortcut: load a whole car at once
 
-If the car runs a Haltech ECU, the box at the top of the CHANNELS page
-loads all 25 channels in one tap and sets the bus speed to 1000. It replaces
-every row of the selected car, so pick the car in step 2 first.
+**Haltech preset.** Check the selected car before tapping the preset at the top of CHANNELS. It replaces every channel row for that car, loads all 25 Haltech channels and sets the bus speed to 1000.
 
 ![The preset box](/assets/images/trackencoder-setup/12-preset.png){:.img-md}
 *The preset box at the top of the CHANNELS page.*
@@ -298,16 +274,9 @@ every row of the selected car, so pick the car in step 2 first.
 ## The overlay, card by card
 
 ![The full overlay at NCCAR](/assets/images/trackencoder-metrics/hud-nccar.jpg){:.img-lg}
-*NCCAR, 12 September 2026, lap 4 of the afternoon session, turning in to T10,
-the right-hander at the back of the new chicane. 42 mph, 85° of lock on the
-hand wheel, 0.35 s up on the reference lap. Every card below is cut from this
-one frame, so the numbers on them agree with each other.*
+*NCCAR, September 12, 2026. I’m turning into T10 on lap 4 at 42 mph with 85° of steering lock, 0.35 seconds ahead of my reference. All thirteen cards below come from this frame.*
 
-Thirteen cards. Starting top-left and going round the screen clockwise, each
-one gets the plain-English reading first, then the technical details: what is
-measured, what is computed from it, and where every constant came from. Where
-a card already has a long section further down the post, the details here are
-the short version and link to it.
+Read clockwise from the upper left. Each card starts with what I look for in the car, followed by how the app calculates it.
 
 ### 1. SAT: my best lap painted on the real road
 
@@ -317,19 +286,9 @@ The wide line is my best lap on the actual tarmac, coloured by its pedals.
 The thin line is this lap. The dot is me, the hollow ring is the ghost, and
 the arrows are the three apexes.*
 
-**In plain English.** This is the racing-game view. My fastest lap of the
-session is painted onto a photograph of the circuit: red where it was
-braking, amber from brake release to the apex, green on the throttle. My
-current lap draws over it in the same colours from my own pedals, so where
-my red starts against where the paint turns red is the brake-point
-comparison, on the road, before the corner arrives. The ring is my best lap
-replayed on this lap's clock. Ahead of the dot, I am losing. Behind it, I am
-winning.
+**In plain English.** Compare the start of the red section on each line. The wide line is my best lap, the thin line my current lap. Red means braking, amber runs from brake release to apex, and green means throttle. If the hollow ring is ahead of my dot, I’m behind my best time.
 
-The three arrows are apexes. Green is where the car *should* apex given its
-own power against its own grip. Blue is where my best lap apexed. Red is
-where this lap apexed. When they stack, the corner is solved. When they
-spread along the road, the gap is the lesson.
+The green arrow marks the calculated apex, blue marks my best lap and red marks this lap. When they spread out, I look at where I started braking and when I got back on the throttle.
 
 **The technical details.** The photo is stitched satellite tiles,
 georeferenced into the same local-metre frame as the surveyed centreline,
@@ -813,7 +772,6 @@ feet off is printed without colour, is in
 [Wheel spin versus wheel lock](#wheel-spin-versus-wheel-lock) and
 [The radar pings](#the-radar-pings).
 
-
 ## The ghost car
 
 <video controls playsinline preload="metadata"
@@ -822,31 +780,15 @@ feet off is printed without colour, is in
   <source src="/assets/images/trackencoder-metrics/ghost-car.mp4" type="video/mp4">
 </video>
 
-*The ghost card, magnified, through T6 and T7 on my best lap at NCCAR, and
-the road under it is the real road. The
-card draws on satellite imagery of the circuit, georeferenced onto the same
-metre grid every measurement in the system lives on, showing about 130 metres
-of ground around the car. The wide line is my best lap painted onto the
-actual tarmac — red where it braked, amber between brake release and apex,
-green on throttle. The crisp line is me, live, wearing the same colours from
-my own pedals. The dot is my car, lit by what my feet are doing right now;
-the hollow ring is the ghost — my best lap replayed on this lap's clock,
-ahead of me or behind me exactly like a video game. B marks its brake point.
+*Turns 6 and 7 at NCCAR. The map covers about 130 meters around the car. The hollow ring replays my best lap on the current lap’s clock. B marks its brake point.*
 
-The arrows are apexes, three of them, and they are the reason this panel earns
-its space. **Green** is where this car should apex — worked out from its own
-acceleration against its own grip, so a car that puts power down early gets a
-later apex than one that has to carry speed. **Blue** is where my best lap
-apexed. **Red** is where I apexed the lap being driven, drawn the moment the
-steering comes off its peak and the car starts tracking out. Where they line
-up, that corner is solved. Where they spread along the road, the gap is the
-answer — green against blue says my best lap is not apexing where the car
-wants, blue against red says this lap is not repeating my best.*
+I borrowed the ghost from racing games, then added a way to tell whether I’m repeating the same mistake on my fastest lap. The app places three apex markers on the same satellite image.
 
-Racing games solved coaching display decades ago: paint the ideal line on the
-road, colour it by what the pedals should be doing, and run a ghost car so
-"ahead" and "behind" are something you *see* rather than compute. That is
-burned into every frame the recorder writes.
+- **Green** estimates where this car should apex from its acceleration and available grip.
+- **Blue** shows where I apexed on my best lap.
+- **Red** appears when I unwind the steering and start tracking out on the current lap.
+
+Green to blue is the difference between the model and my best attempt. Blue to red tells me how well I repeated it. I can review both differences in the recording.
 
 ### How the green apex is worked out
 
@@ -1138,15 +1080,9 @@ video-only: a missing audio track must never cost video.
 
 ## Two rules everything follows
 
-**Compare a measurement to a reference the car taught you, not to a number you
-assumed.** All four of my wheels free-roll about 4.7% slower than GPS — rolling
-circumference versus whatever the logger is configured for, which moves every
-time slicks go on. My throttle channel reads 12 at rest, not 0. So every
-threshold that matters is a percentage of something the app learns during the
-session, and nothing here compares a wheel speed to GPS.
+**Learn the reference from the car.** All four wheels on mine read about 4.7% slower than GPS while free-rolling. A tire change moves that offset again. My throttle reads 12 at rest. I use thresholds relative to the values learned during the session and avoid direct wheel-speed comparisons against GPS.
 
-**Never trust one sensor for something two can settle** — and know which sensor
-fails when:
+**Cross-check the sensors.** Each one has a blind spot.
 
 | Sensor | Trust | Fails when |
 |---|---|---|
@@ -1154,33 +1090,18 @@ fails when:
 | Steering angle | High — hardwired | Zero can drift |
 | Accelerometers | Good for magnitude | **Goes quiet during a slide** |
 | GPS | Position only | Drops, drifts, lags under braking |
-| Yaw gyro | Proven this month: tracks a_y/v to corr 0.99 | bias at rest, so it is only ever integrated with a leak |
+| Yaw gyro | Correlation of 0.988 with kinematic yaw above 30 mph at NCCAR | Bias at rest requires leaky integration |
 
-Two of those rows shape a lot of the design.
+For most of the overlay I can estimate rotation from wheel speed, steering and lateral acceleration. The yaw panel’s balance verdict needs a direct measurement. I left that verdict off until I could test the gyro.
 
-The **gyro** row is why nothing on this overlay depends on a gyro if it can
-help it. Every widget that needs to know the car is rotating gets there from
-wheel speeds, steering and lateral g instead, hardwired channels, all of
-them. The one instrument that genuinely needs a rotation measurement, the
-balance verdict on the yaw panel, shipped dark until the gyro proved itself
-on the car. It did this month: 38,086 samples above 30 mph at NCCAR, the
-gyro against the kinematic yaw rate `a_y·g/v`, correlation 0.988. That is
-the design rule working as intended, not a workaround: a sensor stays
-untrusted until a session says otherwise, and the widget that depends on it
-stays off in the meantime.
-
-The **accelerometer** row gets its own section below, because it fails in a way
-that is far more interesting.
+At NCCAR I compared **38,086 samples above 30 mph** against the kinematic estimate `a_y·g/v`. The correlation was **0.988**, enough for me to enable the verdict on my car. I still account for the gyro’s bias at rest.
 
 ## Coasting — the biggest time-loser
 
-If you're not speeding up, not slowing down, and not turning, the car is doing
-nothing with its tyres and you could have gone faster. That's the whole idea,
-and it's the first thing Ross Bentley goes after in a novice's data in *Speed
-Secrets*.
+I first look for stretches where I’m barely accelerating, braking or turning. Ross Bentley looks for these in novice data in *Speed Secrets*. Traffic can force a lift too, so I always check the video before calling it a mistake.
 
 ![Coasting regions on the input trace](/assets/images/trackencoder-metrics/trace-coast.jpg){:.img-lg}
-*Two coasts in one eight-second window, on the exit of T12 at NCCAR with a slower car ahead. Throttle green, brake red, steering white, the MoTeC/AiM colour convention. Each yellow region has a bright line at its start and end, and it is recorded per column, so it scrolls off with the data that produced it instead of vanishing the moment the car settles. The COASTING chip under the trace is lit while the rule holds.*
+*Two coasts in eight seconds at the exit of T12, behind a slower car. Green tracks throttle, red brake and white steering. The yellow bands scroll with the trace. The COASTING indicator lights only while the rule holds.*
 
 ```
 coasting  =  speed        > 20 mph
@@ -1192,13 +1113,7 @@ coasting  =  speed        > 20 mph
          sustained for    > 250 ms
 ```
 
-Every term earns its place. The throttle test is a **ceiling**, not a floor — a
-partial lift held down a straight is dead time too. The g test does the real
-work, because a car earning its lap time is always using grip for something. The
-throttle ceiling covers the one case g can't see: flat out at terminal velocity,
-where every g is zero and nothing is being wasted. Steering and slip cover the
-case where g gets it *wrong* — see the slide section below. And the 250 ms is so
-a gear shift isn't counted as a coast.
+Low acceleration does most of the detection. The throttle ceiling allows a partial lift to count while excluding full throttle at terminal speed. Steering angle and rear slip help rule out a slide, where the accelerometer can also go quiet. The 250 ms delay filters out a quick gear change.
 
 ![The out-lap](/assets/images/trackencoder-metrics/coasting.jpg){:.img-lg}
 *Same frame in context: `COAST 7%` in the metrics block, on the lap spent behind traffic, and the corner card pricing what it cost at T12: 14.9 mph down at the apex, 3.3 s. On the best lap of the day COAST reads 1%.*
@@ -1565,13 +1480,7 @@ slip-angle integrator) applies it. With that in, the slip angle peaks at
 
 ## Run it from the paddock
 
-The phone lives in the glovebox and I never open it. A recorder bolted
-somewhere you can't reach needs to be operable from somewhere you can, and
-there are three ways in — none of them need the phone in your hand.
-
-**Telegram** is the one I actually use. One card in the chat, rewritten in
-place rather than repeated, with the state written into the buttons — so the
-answer is visible without pressing anything:
+The phone stays in the glovebox. Of the three ways to control it remotely, I use **Telegram** most. A single card updates in place and its buttons show the current state.
 
 ![The Telegram card](/assets/images/trackencoder-metrics/telegram-card.png){:.img-md}
 *The card mid-session: recording at 1080p30, card space, phone temperature,
@@ -1692,22 +1601,9 @@ and an all-clear when it comes back down.
 
 ## "Turn eight, brake at 475"
 
-The recorder has a voice — brake calls into my helmet over Bluetooth.
+I get a distance call in my helmet over Bluetooth, about **seven seconds before the braking zone**. I judge the actual timing against the track’s marker boards. A delayed packet can’t turn a voice cue into a late command to brake.
 
-I brake against the marker boards — the 300 / 200 / 100 boards the track
-paints before its big braking zones. So the voice doesn't say *brake now*,
-which would make Bluetooth latency part of my braking zone. It says a
-**number**, well in advance — about seven seconds before the braking zone at
-whatever speed I'm carrying — and I execute it against the boards with my own
-eyes. Nothing about the call is timing-critical, which is what makes a $150
-Android phone able to do the Catalyst's headline trick.
-
-The number is my own best lap's brake point for that corner, measured back
-from turn-in and rounded to the 25 ft a board lets you place. That makes it a
-ratchet: brake later than the call, and the best updates, so next lap the call
-moves deeper. Compressing a braking zone stops being something I reconstruct
-from data on Monday and becomes something the car asks me to do, corner by
-corner, while I'm there.
+The number comes from my best lap at that corner, measured back from turn-in and rounded to the nearest 25 feet. When the reference changes, the call changes too. It tells me where I braked on that lap. I still have to judge the grip and traffic in front of me.
 
 ### And turn eight is really turn eight
 
@@ -1829,19 +1725,11 @@ at a track that has none.
 
 ## The handoff: one button, three findings
 
-What the car can't do is notice that five findings are one habit. "T7 apex
-speed", "T9 apex speed" and "T12 apex speed" are three lines in a list; *"you
-turn in early on every long-radius right, and it's worth eight tenths"* is a
-level of reasoning above what a threshold can reach.
+Several slow corners can point to the same habit. If I lose apex speed at T7, T9 and T12, I want to know what the corners have in common.
 
-So there's a **COACH** button on the Telegram card. Press it and the phone
-builds a plain-text summary and sends it to a language model, which reads the
-whole session at once and answers with a ranked three — straight back into the
-same chat, next to the temperature warnings.
+When I press **COACH** in Telegram, the phone sends a short text report to a language model. It replies in the same chat with three ranked findings and their evidence. **No video, GPS trace or raw telemetry leaves the phone for this analysis.**
 
-What goes out is deliberately narrow — **no video, no GPS trace, no raw
-telemetry**. It's the analysis the app already wrote, a few tens of kilobytes
-of derived numbers:
+The report runs to a few tens of kilobytes and includes the following.
 
 - lap times, the optimal-splice lap, and per-sector consistency
 - the session's pace trend (improving / stable / degrading, seconds per lap)
@@ -1852,39 +1740,19 @@ of derived numbers:
 - the circuit's kerb map, so "use more kerb at T6" is only ever said where a
   kerb exists
 
-The provider is one row in the settings: paste a key, or a key, a URL and a
-model. The request
-speaks the standard OpenAI-compatible chat format, so OpenRouter, Nous,
-Together, a local llama.cpp on the bench, or Anthropic's API (its shape is
-auto-detected from the URL) all work by changing that row. Mine currently
-points at DeepSeek. The model is capped at a few hundred tokens of reply:
-three findings and their evidence, not an essay. With the end-of-session
-summary switched on, the same debrief arrives by itself when the session
-ends.
+I set the provider in one settings row. The app supports OpenAI-compatible endpoints such as OpenRouter, Nous, Together and a local llama.cpp server. It also recognizes Anthropic’s API from the URL. I use DeepSeek and limit the reply to a few hundred tokens.
+
+Enable the end-of-session summary to get the same debrief automatically.
 
 ## Street mode
 
-Everything above is an engineering screen for a circuit. On the road it is
-absurd — and worse, actively wrong: a lap timer and a corner-by-corner
-scoreboard on a public road are scoring me against a track I am not on,
-which is not a thing I want burned into video or in my eyeline.
+On public roads I switch to **Street mode**. It hides the ghost car, timing, consistency, track position, lap metrics and coaching, including brake calls.
 
-So one switch, Street mode in the settings, puts the lap-shaped half
-away: the ghost car, the timing stack, the consistency figures, the track
-position bar, the lap metrics, and the whole coaching chain including the
-brake calls in my helmet. What stays is everything that is about the *car*
-rather than the lap — wheel slip and the radar pings, the grip circle, the
-yaw panel, the steering rate, the dials, the input traces. Those mean
-exactly as much on a back road as they do at CMP.
-
-Switch it off and it is a track day again.
+The recording still shows wheel slip, radar indicators, grip circle, yaw, steering rate, dials and input traces. I switch the lap features back on at the circuit.
 
 ## Conditions, and why the coaching never mixes them
 
-One more thing that sits underneath all the coaching: every corner best is
-filed against the tyre and surface that set it. A dry slick lap is not a
-target to chase in the rain, and chasing it is worse than having no target —
-the driver either dismisses the overlay or trusts it and crashes.
+I keep separate corner records for each combination of tire and surface. That keeps my dry lap on slicks out of the reference times when it rains.
 
 So there is a conditions field, cycling `200TW · DRY → SLICK · DRY → STREET ·
 DRY`, the same three wet, and then `STREET MODE` before it wraps. STREET is

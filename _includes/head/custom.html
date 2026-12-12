@@ -34,3 +34,15 @@
     line-height: 1.35;
   }
 </style>
+{% if page.collection == 'posts' %}
+  {% assign post_art = site.data.post_art[page.slug] %}
+  <link rel="preload" as="font" crossorigin href="{{ '/assets/fonts/barlow/BarlowCondensed-ExtraBoldItalic.ttf' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/posts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>
+    :root {
+      --art: url("{% if post_art %}{{ post_art.image | prepend: '/assets/images/' | relative_url }}{% else %}{{ page.cover | relative_url }}{% endif %}");
+      --focus: {{ post_art.position | default: 'center' }};
+      {% if post_art.pair %}--fit: contain;{% endif %}
+    }
+  </style>
+{% endif %}

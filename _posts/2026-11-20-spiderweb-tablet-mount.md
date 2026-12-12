@@ -1,20 +1,29 @@
 ---
-title: "Bending a spiderweb tablet mount to failure"
+title: "Where a lightweight tablet mount breaks in simulation"
 date: 2026-11-20 12:00:00 -0500
 categories: car tech
 tags: [3d-printing, solidcraft, paht-cf, stl, tablet-mount]
 cover: /assets/images/spiderweb-tablet-mount/fracture-cover.jpg
-excerpt: "A simulated bend test pulls a printed 62 mm socket arm apart, rib by rib. See where the spiderweb cracks, how the new curved wrap flexes, and download either design in four sizes."
+excerpt: "I modeled a 62 mm RAM-style arm under load, then tried curved ribs and a gyroid. See the bend test and download the print files."
+article_header:
+  type: overlay
+  theme: dark
+  background_image:
+    src: /assets/images/spiderweb-tablet-mount/fracture-cover.jpg
 ---
 
-I wanted a lighter arm for my Samsung tablet in its RAM case. Could the ribs around a single clamp bolt do the job? We opened up a 62 mm double-socket arm, then pulled on its outer cup in a simulated bend test. The first crack and the final break happened at opposite ends.
+The first crack appeared beside the loaded socket. The final break took the opposite socket off the arm. That’s what happened when I simulated bending a **62 mm spiderweb mount** for my Samsung tablet in its RAM case. I still need to test a physical print.
+
+[Watch the bend test](#original-spiderweb-bend-test) · [Compare the curved wrap](#from-spiderweb-to-organic-wrap) · [Get the print files](#download-the-models)
 
 <!--more-->
 
 ## A 150 mm gyroid arm with two ways to reach 90°
 {: #dual-pivot-gyroid}
 
-The exposed gyroid is my favorite shape so far. Its curved sheet runs between the screw boss and the two ball seats. I also opened the broad face of each socket. On both the new gyroid and spiderweb jaws, a 12 mm stem on a 1-inch ball clears the full swing from straight to 90° through either the split or the broad face, at either end in CAD. Ball grip under load still needs a bench test.
+My favorite design so far uses a curved gyroid sheet between the screw boss and both ball seats. I opened the broad faces of the sockets to give each stem a second path through 90°.
+
+In CAD a 12 mm stem on a 1-inch ball clears that swing at either end, through the split or the open face. Both the gyroid and spiderweb jaws pass that check. Ball grip under load still needs a bench test.
 
 ![Three assemblies with the left stem pointing through the split and the right stem coming through the broad face. Below them is one lightweight gyroid jaw with its ball seats exposed.](/assets/images/spiderweb-tablet-mount/dual-pivot/Preview.jpg){:.img-lg}
 
@@ -22,7 +31,7 @@ The exposed gyroid is my favorite shape so far. Its curved sheet runs between th
 
 ### Will the open gyroid bridge cleanly?
 
-One line in the slicer preview looked like a **5.91 mm bridge**. Following the nozzle across the layer underneath showed that the widest stretch of air on that line was only **0.52 mm**. A different line near the center screw boss crossed **5.39 mm** of air. Increasing the internal fill put plastic under that roof while keeping the visible lattice open.
+The slicer marked a **5.91 mm bridge**. When I traced the layer underneath, the widest unsupported span along that path was only **0.52 mm**. The bigger problem was a **5.39 mm** gap near the center screw boss. More internal fill supported that roof while leaving the visible lattice open.
 
 ![Previous-layer extrusion footprints under the 5.91 mm toolpath. Short orange segments cross air, with the widest gap labeled 0.52 mm.](/assets/images/spiderweb-tablet-mount/dual-pivot/Bridge-footprint.png){:.img-lg}
 
@@ -32,7 +41,9 @@ One line in the slicer preview looked like a **5.91 mm bridge**. Following the n
 | 60% | 2.30 mm | 27.46 g |
 | 80% | 1.34 mm | 28.30 g |
 
-**I’d print the first jaw at 80%.** That costs 1.70 g over the original slice. I used a hardened 0.4 mm nozzle, 0.20 mm layers, 0.45 mm lines, five perimeters, bed-only snug supports and a 4 mm brim. All 101 model layers passed the isolated-start check. These gap measurements follow the centerline of each slicer-tagged bridge move over the previous layer’s nominal bead widths. Actual sag and support removal still need checking on a PAHT-CF print.
+**I’d start at 80% fill.** An extra 1.70 g of filament cuts the largest unsupported gap from 5.39 mm to 1.34 mm.
+
+I sliced for a hardened 0.4 mm nozzle, 0.20 mm layers, 0.45 mm lines, five perimeters, bed-only snug supports and a 4 mm brim. All 101 model layers passed the isolated-start check. I measured each bridge path along its centerline against nominal bead widths on the previous layer. I still need to check sag and support removal on a PAHT-CF print.
 
 ### What the edge reinforcement buys
 
@@ -107,7 +118,9 @@ Starting from scratch? The 62 mm open-fork pack includes the reinforced jaw, the
 
 ## From spiderweb to organic wrap
 
-The spiderweb put most of its openings **between** the two balls. For the next version I wanted the ribs to wrap **around** each 1-inch ball as well. Look at the black ball through the opening on the left. The curved fingers touch it on spherical pads. On the 62 mm jaw those pads retain about 74% of the contact area of the original solid cup. The new jaw is 46.5 mm wide across its broadest point, up from 42.9 mm on the spiderweb.
+The first spiderweb arm opened the space between the balls. On the next design, fingers curl around each 1-inch ball and end in spherical pads. Look at the black ball through the opening on the left.
+
+On the 62 mm jaw, the pads retain about **74% of the original solid cup’s contact area**. Width grew from 42.9 mm to 46.5 mm.
 
 ![Four CAD views showing the exposed ball, the assembled thumb knob, the curved ribs of the 120 mm jaw and the contact pads inside the 62 mm jaw](/assets/images/spiderweb-tablet-mount/organic/Organic-wrap-preview.jpg){:.img-lg}
 
@@ -158,9 +171,13 @@ One jaw, with the left cup fixed and the load applied 50 mm beyond the right cup
 
 ## The first rib to go
 
-The filmed mesh first reached the assumed tensile limit at **136 N on one jaw**, with 2.56 mm of load-point travel. The first damage was in a web rib beside the loaded cup. Several other ribs continued to carry load. The reaction peaked at **163 N** and then fell as damage spread. The fixed cup eventually tore away, leaving most of the web on the loaded side.
+The video shows the sequence for **one simulated jaw**.
 
-First damage is especially sensitive to how finely the thin rib is meshed. A finer mesh placed first damage in the same pair of rib-to-cup junctions, on the opposite side, at **77 N**. That gives me a place to watch during a bench test. The breaking force of an actual print and the load at which the rubber balls slip are still unmeasured.
+1. At **136 N** and 2.56 mm of travel, a rib beside the loaded cup reached its assumed tensile limit.
+2. The other ribs kept carrying load. Reaction force peaked at **163 N** and then fell as damage spread.
+3. The fixed cup tore away, leaving most of the web on the loaded side.
+
+**Mesh size changed the first-damage estimate.** A finer mesh gave **77 N** at the opposite member of the same pair of rib-to-cup junctions. That tells me where to look during the bench test. I haven’t measured the breaking load of a print or the force at which the rubber balls slip.
 
 ## Spiderweb print files
 {: #download-the-models}

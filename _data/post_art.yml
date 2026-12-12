@@ -1,0 +1,140 @@
+# The home grid and article mastheads share this art, keyed by post slug.
+# Paths are relative to assets/images. "position" adjusts the crop, "pair" presents two app screens.
+# The small WebP copies of large originals are for delivery on the index.
+135i-l92-track-build:
+  image: 135i/overhead-photo.jpg
+  alt: "My red number 78 BMW leading a group through a bend"
+  position: "50% 83%"
+bmw-prop-driveshaft-seal-replacement:
+  image: driveshaft-cv/new-seal.jpg
+  alt: "The replacement seal around the driveshaft joint"
+trackday-pyrometer-helper:
+  kind: Car & track
+  image: thumbnails/trackday-pyrometer-helper.webp
+  alt: "A stack of track tires beside my 135i in the wet"
+  position: "50% 20%"
+pipboy-check-engine-display:
+  image: pipboy-check-engine-display/pipboy-installed.jpg
+  alt: "The small display mounted inside the car"
+  position: "50% 53%"
+tpms-monitor-app:
+  image: tpms-monitor-app/monitor-jcw-live.jpg
+  alt: "Pressure readings for the MINI and the RV with a car hauler"
+  pair: tpms-monitor-app/monitor-rv-carhauler.jpg
+an-12-orb-oil-funnel:
+  image: an-12-orb-oil-funnel/installed.jpg
+  alt: "Oil funnel fitted to the engine"
+  position: "50% 36%"
+r53-mini-ecu-cover:
+  image: r53-ecu-cover/installed.jpg
+  alt: "The finished black ECU cover held beside the car"
+  position: "50% 63%"
+nccar-gladiator-tires:
+  image: nccar-gladiator-tires/youtube-thumb.jpg
+  alt: "Onboard view of the NCCAR session with the lap overlay"
+tesla-tpms-125khz-wake-protocol:
+  image: tpms-lf-wake-protocol/scope-125khz-burst.jpg
+  alt: "A 125 kHz wake burst on the oscilloscope"
+r53-esp32-shift-light:
+  kind: Electronics
+  image: shift-light/f56-installed.jpg
+  alt: "LED strips installed beside the MINI instruments"
+r53-track-airbox:
+  image: r53-airbox/snorkel-installed-routing.jpg
+  alt: "Red intake pipe routed through the R53 engine bay"
+r53-airbox-printed-parts-for-sale:
+  image: r53-airbox/airbox-with-filter.jpg
+  alt: "Blue filter inside the printed red airbox"
+  position: "50% 58%"
+135i-front-brake-air-shields:
+  image: thumbnails/135i-front-brake-air-shields.webp
+  alt: "The red brake deflector fitted to the backing plate"
+r53-coding:
+  image: r53-coding/pin78/jumper-fitted.jpg
+  alt: "Jumper fitted in the MINI diagnostic socket"
+  position: "50% 72%"
+haltech-rebel-logger:
+  image: haltech-rebel-logger/graphs-landscape.jpg
+  alt: "Haltech engine channels plotted during a run"
+mxr4000gt4-generator-app:
+  image: mxr4000gt4-generator-app/dashboard-power.jpg
+  alt: "Generator output and remaining fuel on the Android dashboard"
+  pair: mxr4000gt4-generator-app/fuel-estimate.jpg
+r53-logger-august-update:
+  image: r53-logger/v2/dash-chrono.jpg
+  alt: "The R53 Logger twin dial dashboard"
+trackencoder-metrics-explained:
+  image: trackencoder-metrics/hud-nccar.jpg
+  alt: "TrackEncoder telemetry over onboard footage at NCCAR"
+r53-kline-canbus-bridge-hardware:
+  kind: Electronics
+  image: thumbnails/r53-kline-canbus-bridge-hardware.webp
+  alt: "Board layout of the USB and CAN bridge"
+  position: "50% 48%"
+r53-can-bus-wire-colours:
+  image: r53-shift-light/install-can-tap.jpg
+  alt: "Connecting to the CAN wiring behind the dash"
+  position: "50% 51%"
+touge-offline-routing-and-recording:
+  image: touge/v3/drive-cover.jpg
+  alt: "Offline route displayed in Touge"
+pumpwitness:
+  image: pumpwitness/bronco.webp
+  alt: "A vehicle and its fuel log in PumpWitness"
+  pair: pumpwitness/dashboard.webp
+f5x-code:
+  image: f5xcode/cover.jpg
+  alt: "Coding and engine data in F5x Code"
+methanol-injection-controller:
+  kind: Electronics
+  image: methanol-controller/board-rev-e.jpg
+  alt: "The assembled controller on the workbench"
+f56-front-brake-3d:
+  image: f56-3d/front-body.jpg
+  alt: "A view through the front body of the virtual MINI"
+r53-jarvis:
+  image: r53-jarvis/exploded.jpg
+  alt: "Exploded systems view of the virtual R53"
+f56-cold-air-intake-cfd:
+  image: f56-intake/cad-top.jpg
+  alt: "The F56 intake housing and duct model"
+f56-push-pull-paddle:
+  image: f56-push-pull-paddle/exploded.jpg
+  alt: "Exploded view of the paddle mechanism"
+r53-intake-factory-vs-printed-cfd:
+  image: r53-intake-cfd/case2-snout-closed.jpg
+  alt: "Airflow paths through the R53 intake simulation"
+pressure-can-node:
+  kind: Electronics
+  image: pressure-node/hero.jpg
+  alt: "Angled rendering of the pressure sensor board"
+e82-n54-intake-cfd:
+  image: e82-n54-intake/snorkels-and-duct.jpg
+  alt: "Red intake snorkels fitted behind the BMW grille"
+r53-bridge-dash-screen:
+  kind: Electronics
+  image: r53-dash-screen/club-480.png
+  alt: "Preview of the round Club dial with its edge-to-edge tachometer"
+  frame: dial
+spiderweb-tablet-mount:
+  image: spiderweb-tablet-mount/fracture-cover.jpg
+  alt: "Fracture simulation for the lightweight tablet socket"
+135i-brake-cooling-ducts:
+  image: thumbnails/135i-brake-cooling-ducts.webp
+  alt: "Front cooling duct installed beside the brake caliper"
+135i-air-oil-separator-cfd:
+  image: 135i-aos/lid-off.jpg
+  alt: "The separator model with its lid removed"
+135i-front-canards-cfd:
+  kind: Car & track
+  image: 135i/side-pan-photo.jpg
+  alt: "My red number 78 BMW 135i at speed"
+  position: "50% 58%"
+trackencoder-logger-boards:
+  kind: Electronics
+  image: trackencoder-boards/m9n-iso.jpg
+  alt: "The logger model with its GPS receiver and connectors"
+f56-brake-duct-cap:
+  image: f56-brake-duct-cap/duct-cap-on-car.jpg
+  alt: "The red brake duct cap fitted below the MINI grille"
+  position: "24% 56%"

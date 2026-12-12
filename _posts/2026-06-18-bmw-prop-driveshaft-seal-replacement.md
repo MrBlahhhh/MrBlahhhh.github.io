@@ -1,11 +1,11 @@
 ---
-title: "BMW prop/driveshaft seal replacement"
+title: "Replacing the rear CV seal on a BMW driveshaft"
 date: 2026-06-18 00:00:00 -0400
 categories: car
 tags: [bmw, driveshaft, cv-joint, maintenance, "11553453300"]
 cover: /assets/images/driveshaft-cv/cv-joint-repack.jpg
 lightbox: true
-excerpt: "BMW prop shaft rear CV seal replacement"
+excerpt: "How I repacked the joint and fitted a replacement seal without getting grease on the adhesive surface."
 article_header:
   type: overlay
   theme: dark
@@ -15,24 +15,21 @@ article_header:
     src: /assets/images/driveshaft-cv/cv-joint-repack.jpg
 ---
 
-The rear CV seal on a BMW prop shaft is normally not serviceable. I found a replacement seal — BMW part **11553453300** — and ordered a few from [Shem Group](https://shem-group.com) in Ukraine.
+I found a replacement for the rear CV seal on my BMW prop shaft at [Shem Group](https://shem-group.com) in Ukraine. They list it as **11553453300**. The tricky part was getting the seal seated before the adhesive dried.
 
 <!--more-->
 
 ## Removing the old seal
 
-The old seal is press-clamped onto the shaft. I pick every bit of the old rubber out of the lip before installing the new one. Clean the lip thoroughly, then clean it again.
+The old seal was clamped onto the shaft. I picked the remaining rubber out of the lip and cleaned it thoroughly.
 
 <div>{%- include extensions/youtube.html id='8pNaqQrz-OY' -%}</div>
 
 ## Repacking the joint
 
-I repack the CV joint with a syringe before installing the seal:
+I used a syringe to put grease inside the joint, then added a dab to the outside of each ball.
 
-1. Grease inside the joint first
-2. A dab on each ball on the outside
-
-Don't overdo the grease — if it gets on the glue surface the seal won't bond.
+I kept grease off the bonding surfaces so the adhesive would stick.
 
 ![Grease syringe for repacking the CV joint](/assets/images/driveshaft-cv/grease-syringe.jpg){:.img-md}
 *Grease loaded in a syringe for repacking.*
@@ -45,19 +42,17 @@ Don't overdo the grease — if it gets on the glue surface the seal won't bond.
 ![New rear CV seal, part 11553453300](/assets/images/driveshaft-cv/new-seal.jpg){:.img-md}
 *Replacement seal from Shem Group, part 11553453300.*
 
-Shem Group sells the seal under part number **11553453300**. It includes a ring for the inner lip — I remove that ring and use **safety wire** instead, because with the ring in place it's too hard to get the seal on fast enough once the adhesive is applied.
+The replacement comes with a ring for the inner lip. I swapped it for **safety wire** because the ring slowed me down too much once the adhesive was on.
 
 ## Installing the seal
 
 ![3M 08008 weatherstrip adhesive](/assets/images/driveshaft-cv/3m-adhesive.jpg){:.img-md}
 *3M Black Super Weatherstrip and Gasket Adhesive (08008).*
 
-I use **3M Black Super Weatherstrip and Gasket Adhesive (08008)**. It dries fast — have everything ready before you open the tube.
+I laid everything out before opening the **3M Black Super Weatherstrip and Gasket Adhesive (08008)**. Here’s the sequence I used.
 
-**Order of operations:**
+1. Clean and grease the joint, keeping the lips clean and dry.
+2. Apply a bead of 08008 to both shaft lips and the outer lip of the seal.
+3. Press the seal into place promptly. Mine resisted all the way in.
 
-1. Clean and grease the joint (no adhesive yet)
-2. Run a bead of 08008 on the shaft outer lip, inner lip, and the seal outer lip
-3. Press the seal on quickly — it will resist the whole way
-
-If it leaks, it'll be at the outer lip. That joint is somewhat serviceable if you're careful on the next attempt.
+The outer lip is the first place I’d check for a leak. That joint can be reworked with care.

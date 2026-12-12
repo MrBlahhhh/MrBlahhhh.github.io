@@ -1,5 +1,7 @@
 # Home page content, read by _layouts/landing.html.
 
+featured: 135i-front-canards-cfd
+
 profile:
   name: Matt Ryan
   tagline: Track cars, hardware and apps
@@ -43,7 +45,7 @@ filters:
   - key: apps
     label: Apps
     icon: phone
-    tags: [android, app, ios, iphone, web-bluetooth]
+    tags: [android, app, android-app, ios, iphone, web-bluetooth]
   - key: electronics
     label: Electronics
     icon: chip
@@ -55,4 +57,4 @@ filters:
   - key: car
     label: Car & track
     icon: flag
-    tags: [track, track-day, ls-swap, maintenance, tires, brake-cooling]
+    tags: [track, track-day, ls-swap, maintenance, tires, brake-cooling, aero, cfd, bmw, mini]

@@ -1,11 +1,11 @@
 ---
-title: "R53 Mini ECU Cover — Printable Replacement"
+title: "A printable ECU cover for the R53 MINI and R52 Cooper S"
 date: 2026-06-30 00:00:00 -0400
 categories: car tech
 tags: [3d-printing, fusion-360, mini, r53, r52, ecu, cults3d]
 cover: /assets/images/r53-ecu-cover/installed.jpg
 lightbox: true
-excerpt: "Printable ECU cover for R53 Mini and R52 Cooper S"
+excerpt: "A scan of the original cover gave me the outline. I rebuilt the clips in Fusion 360 and printed a replacement in ASA."
 article_header:
   type: overlay
   theme: dark
@@ -15,31 +15,25 @@ article_header:
     src: /assets/images/r53-ecu-cover/installed.jpg
 ---
 
+I heard the familiar snap while pulling an ECU cover for a customer’s JCW. With another retaining clip gone, the cover would rattle over the wiring. This time I scanned the original and drew a replacement for the **R53 MINI and R52 Cooper S**.
+
 <!--more-->
-
-I broke another ECU cover retainer clip while testing an ECU for a customer — another **JCW VIN change and immobilizer delete**. Same story every time: pull the cover, hear the snap, clip's gone.
-
-I sell plug-and-play unlocked **R53 ECUs** with VIN changed and **S**, **JCW**, or **GP1** software on [Facebook Marketplace](https://www.facebook.com/share/1JFpRKxSGq/) and **NAM**. The STL is on Cults3D if you want to print your own.
-
-**2001–2007 R53 Minis** and **R52 Cooper S** models share a plastic ECU cover over the fuse box in the engine bay. The OEM clips are brittle — they snap off when you remove the cover for the first time, or the next time, or the time after that. Once the clips are gone the cover rattles and the wiring underneath is exposed.
 
 ## Scanning the OEM cover
 
-First time using my **Pop 4** scanner, and first time in **blue laser** mode.
+This was my first scan with the **Pop 4** in blue laser mode.
 
 ![Pop 4 blue laser scan of OEM ECU cover](/assets/images/r53-ecu-cover/Screenshot%202026-06-30%20212118.png){:.img-md}
 *First scan with the Pop 4 — blue laser mode. Not a closed mesh, but enough to trace the cover.*
 
-Didn't get a fully solid mesh — holes along the bottom edge and incomplete clip geometry — but it was good enough to sketch the replacement around in **Fusion 360**.
+The scan missed parts of the lower edge and clips. I used it as a reference in **Fusion 360** and rebuilt the missing geometry.
 
 ![Fusion 360 — mesh scan reference for ECU cover](/assets/images/r53-ecu-cover/Screenshot%202026-06-30%20211726.png){:.img-md}
 *Imported mesh in Fusion — `r53_ecu_cover` and `r53_ecu_cover_Edited` bodies, solid `ecu-cover` sketched on top.*
 
-Printed in **ASA** and put the STL on Cults3D.
-
 ## The part
 
-One piece — `ecu-cover.stl` — with integrated snap clips on the sides and a clip on the bottom edge that hooks the fuse box housing. Same overall shape as the factory cover so it drops in without modifying the car.
+The side clips and lower hook print as part of the cover. The hook catches the fuse box housing at the original mounting point.
 
 ![Printed ECU cover — clip side](/assets/images/r53-ecu-cover/part-clips.jpg){:.img-md}
 *Clip geometry on the long edge — modeled to match the OEM latch points.*
@@ -49,7 +43,7 @@ One piece — `ecu-cover.stl` — with integrated snap clips on the sides and a 
 
 ## Installed
 
-Snaps into the existing fuse box and ECU harness routing. No zip ties, no tape, no hoping the old broken clips still sort of work.
+My ASA print clipped into place without changing the fuse box or harness routing.
 
 ![ECU cover installed in the engine bay](/assets/images/r53-ecu-cover/installed.jpg){:.img-md}
 *Replacement cover clipped in — red intake plumbing and fuse box unchanged.*
@@ -61,7 +55,7 @@ Snaps into the existing fuse box and ECU harness routing. No zip ties, no tape, 
 
 <div>{%- include extensions/youtube.html id='4SF-1RPapOk' -%}</div>
 
-Print **standing up** so the clip layers run the full length of each tab — much stronger than printing flat where the clips are built from short layer bonds. **ASA** works and handles under-hood heat; **nylon** would be better for clip flex and long-term fatigue if you have it.
+I printed the cover upright so each tab runs the length of the print. I used ASA for the engine bay. I’d also consider nylon for clips that see frequent removal.
 
 | Setting | Notes |
 |---------|-------|
@@ -77,4 +71,6 @@ Print **standing up** so the clip layers run the full length of each tab — muc
 | **Fits** | 2001–2007 **R53** Mini, **R52** Cooper S |
 | **Price** | **$5** on Cults3D |
 
-> **Download:** [R53 mini ECU cover on Cults3D](https://cults3d.com/en/3d-model/tool/r53-mini-ecu-cover) — $5.
+[Download the ECU cover on Cults3D](https://cults3d.com/en/3d-model/tool/r53-mini-ecu-cover).
+
+I also offer R53 ECUs with S, JCW or GP1 software through [Facebook Marketplace](https://www.facebook.com/share/1JFpRKxSGq/) and NAM.

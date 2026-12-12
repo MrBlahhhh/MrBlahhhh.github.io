@@ -1,11 +1,11 @@
 ---
-title: "HOD NCCAR — Gladiator X Comp HP Tire Test"
+title: "A $569 set of Gladiator X Comp HP tires at NCCAR"
 date: 2026-07-06 00:00:00 -0400
 categories: car
 tags: [nccar, hod, track-day, gladiator, tires, nitto-nt01, ls3, 135i, n54, garmin-catalyst]
 cover: /assets/images/nccar-gladiator-tires/hod-selfie.jpg
 lightbox: true
-excerpt: "July 4th HOD at NCCAR — Gladiator X Comp HP vs worn NT01 in 105°F heat"
+excerpt: "Three sessions in 105°F heat, then a comparison with my worn Nitto NT01s. The gap was 1.34 seconds on optimal lap time."
 article_header:
   type: overlay
   theme: dark
@@ -15,15 +15,17 @@ article_header:
     src: /assets/images/nccar-gladiator-tires/hod-selfie.jpg
 ---
 
+At **105°F** at NCCAR, I wanted to see whether a $569 set of Gladiator X Comp HP tires could survive a track weekend. They made it through three sessions. The alternator gave up first.
+
 <!--more-->
 
-**Hooked On Driving** ran a Fourth of July weekend at **NCCAR** (North Carolina Center for Automotive Research). Jackie drove my silver **135i**; I drove the red [LS3 135i](/car/2025/10/15/135i-l92-track-build.html). NCCAR is rough on tires even on a good day — combined with **~105°F** ambient and a scorching track surface, I was not chasing lap times. I wanted to shake down a new set of **Gladiator X Comp HP** drifter tires and see whether a cheap steer/grip compound could survive a hot HPDE weekend without the usual street-tire weirdness.
+Jackie drove my silver 135i at the Fourth of July Hooked On Driving event. I took the [red V8 135i](/car/2025/10/15/135i-l92-track-build.html) out on the rough pavement at the North Carolina Center for Automotive Research.
 
 ## Gladiator X Comp HP
 
-These are marketed as a drifter **steer** or **grip** tire — not an R-comp, not a 200TW street tire. Square setup on the 135i: **275/35ZR18** on 18×10 wheels.
+Gladiator markets the X Comp HP as a drift steer tire. I fitted the same size to all four 18×10 wheels.
 
-| | |
+| Setup | Details |
 |---|---|
 | **Tire** | Gladiator X Comp HP |
 | **Size** | 275/35ZR18 (square) |
@@ -32,16 +34,14 @@ These are marketed as a drifter **steer** or **grip** tire — not an R-comp, no
 
 ## Saturday — Gladiator tires
 
-Three sessions on the Gladiators before the alternator died. Grip was obviously down compared to anything stickier, but the car was **predictable** — when they broke loose it was gradual and easy to catch. No delamination, chunking, tearing, or other heat-related drama in brutal conditions. And no funky street-tire behavior on NCCAR's rough surface.
-
-The surprise was pace: within about **one second** of the very worn NT01s, despite lower overall grip.
+The Gladiators had less grip than I’m used to, but the breakaway was gradual and easy to catch. I got three sessions in before the alternator failed.
 
 ![Garmin Catalyst — Gladiator session, July 4](/assets/images/nccar-gladiator-tires/garmin-catalyst-gladiator.jpg){:.img-md}
 *July 4 — optimal **1:36.82**, average **1:38.06**. Max speed **142.9 mph** on the straight.*
 
 ## Wear after three sessions
 
-Pulled the Gladiators off the wheels after Saturday to see what three HPDE sessions at NCCAR in **105°F** heat did to a fresh set.
+I took the tires off the wheels on Saturday to inspect the tread and sidewalls.
 
 ![Gladiator X Comp HP tread after three sessions](/assets/images/nccar-gladiator-tires/971e07f3-5e82-4b33-abc2-845dd135dc47.jpg){:.img-md}
 
@@ -50,13 +50,13 @@ Pulled the Gladiators off the wheels after Saturday to see what three HPDE sessi
 ![Gladiator tread close-up](/assets/images/nccar-gladiator-tires/7ec1acc5-a6ce-4c7a-9d87-f839d495a87c.jpg){:.img-md}
 *Rubber pickup in the grooves — typical NCCAR marbles, nothing delaminating.*
 
-Overall wear looked normal for a rough track in extreme heat. No belts showing, no chunks missing, no sidewall damage. Complete set of tires for $569 that ran within a second of old NT01s, that is acceptable.
+I saw normal wear and rubber pickup. There were no exposed belts, missing chunks, signs of delamination or sidewall damage.
 
 ## Sunday — NT01 baseline
 
-Swapped back to the **4-year-old Nitto NT01s** for three more sessions. Same alternator problem ended the day early again — it died on Sunday too.
+I ran three more sessions on my four-year-old Nitto NT01s before the alternator failed again.
 
-Only about **one second faster** than the Gladiators. For a $569 set of drifter tires vs. dead R-comps, that is not a bad trade for a hot weekend where survival mattered more than peak grip.
+The Nittos were **1.34 seconds quicker on optimal lap time** and **1.02 seconds quicker on average**. They were heavily worn and I ran the tires on different days, so this comparison only tells me how the two sets worked that weekend.
 
 ![Garmin Catalyst — NT01 session, July 5](/assets/images/nccar-gladiator-tires/garmin-catalyst-nt01.jpg){:.img-md}
 *July 5 — optimal **1:35.48**, average **1:37.04**. Max speed **142.6 mph**.*
@@ -70,7 +70,7 @@ Only about **one second faster** than the Gladiators. For a $569 set of drifter 
 ## In the paddock
 
 ![Jackie and me, helmets on, ready to grid](/assets/images/nccar-gladiator-tires/hod-selfie.jpg){:.img-md}
-*105°F in the paddock — Jackie in the silver 135i, me in the red LS3 135i.*
+*105°F in the paddock. Jackie drove the silver 135i and I drove the red one.*
 
 ## On track
 

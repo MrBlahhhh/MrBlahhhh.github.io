@@ -49,32 +49,47 @@
 <div class="rd">
 
 <div class="hero">
-  <span class="k">Build 381</span>
-  <h1>A dash screen for the R53 bridge</h1>
-  <p class="sub">The K-line and CAN bridge now drives a touchscreen off its own USB-C, the way the methanol controller drives its round screen: live gauges, a 20-second graph, the SD log with a New log and a Mark button, and presets for what it reads off the DME. Under it, the bridge now logs everything it hears to the SD card, all the time.</p>
+  <span class="k">Bridge 392 · Screen 0.1.7</span>
+  <h1>A wired touchscreen for my R53 bridge</h1>
+  <p class="sub">One USB-C cable carries power and live data from the K-line and CAN bridge to a round touchscreen. I can follow a pull on the graph, mark it in the SD log and choose which engine data to read next.</p>
   <div class="stats">
-    <div class="stat"><b>5</b><span>pages, swiped</span></div>
+    <div class="stat"><b>4</b><span>gauge layouts</span></div>
     <div class="stat"><b>20 Hz</b><span>live values</span></div>
-    <div class="stat"><b>2</b><span>Waveshare screens</span></div>
-    <div class="stat"><b>Always</b><span>logging to SD</span></div>
+    <div class="stat"><b>20 s</b><span>graph history</span></div>
+    <div class="stat"><b>5</b><span>main pages</span></div>
   </div>
 </div>
 
-<p class="note">Every screen image on this page is rendered from the screen firmware's own page code with simulated data, a third-gear pull at 5,940 rpm and 10.8 psi. They are not photos of the hardware.</p>
+<p class="note">These are firmware previews using simulated data. The Club dial below shows version 0.1.7. The six original page previews show an earlier build with a simulated third-gear pull at 5,940 rpm and 10.8 psi.</p>
 
-<h2 id="pages">The pages</h2>
-<p class="lead">Swipe left and right. The line at the top says whether the bridge is there and whether the card is recording; the dots at the bottom say which page you're on. Shown on the 2.8&Prime; round LCD.</p>
-<div class="shots">
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Round dash screen showing 5940 rpm on an amber arc, AFR 12.3, boost 10.8 psi, coolant 92, timing 20.0 in red" width="480" height="480" loading="lazy"><figcaption><b>Gauges.</b> RPM large, with an arc that goes amber at 5,800 and red at 6,800. AFR, boost, coolant and timing under it. Timing turns red while the DME is pulling knock retard.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-graph.png" alt="Round dash screen with three traces: RPM, AFR and MAP over twenty seconds through a pull" width="480" height="480" loading="lazy"><figcaption><b>Graph.</b> Three channels over the last 20 seconds, each on its own scale. Tap it for the next set: RPM, AFR and MAP; RPM, timing and knock retard; AFR and both fuel trims; coolant, intake and battery.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-log.png" alt="Round dash screen: Logging, file 0042_003.r53raw, 18.3 MB, 14:07, 20.9 GB free, New log and Mark buttons" width="480" height="480" loading="lazy"><figcaption><b>Log.</b> What the bridge's SD card is doing: the file, its size and time, the space left. <b>New log</b> starts fresh files; <b>Mark</b> drops a numbered mark into the log, so "that pull at the third cone" is easy to find later.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-presets.png" alt="Round dash screen listing four presets, Fuelling outlined in green as the one running, 5 blocks, 23 reads a second" width="480" height="480" loading="lazy"><figcaption><b>Presets.</b> Which DME blocks the bridge reads over the K-line. The running one is outlined in green, with how many reads a second it's getting.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-display.png" alt="Round dash screen with a brightness slider at 80 percent, a boost in psi switch, and the bridge's build number" width="480" height="480" loading="lazy"><figcaption><b>Display.</b> Brightness, boost in psi or MAP in kPa, and the link's health.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-no-bridge.png" alt="Round dash screen before the bridge is connected: every gauge reads two grey dashes, No bridge at the top" width="480" height="480" loading="lazy"><figcaption><b>No bridge.</b> Before the cable is in, or if the bridge stops talking: every value goes to grey dashes. Nothing on the screen is ever a frozen number from a second ago.</figcaption></figure>
+<h2 id="styles">Pick a layout</h2>
+<div class="three">
+  <figure><img src="/assets/images/r53-dash-screen/club-480.png" alt="Club dial firmware preview showing a needle at 5,940 rpm, four readings and a status footer" width="480" height="480" loading="lazy"><figcaption><b>Club dial.</b> Preview on a 480-pixel round display. The scale follows the edge of the glass.</figcaption></figure>
+  <div>
+    <p>Swipe to <b>Display</b>, tap <b>Style</b> and choose a layout. The screen returns to Gauges and remembers your choice.</p>
+    <ul class="tight">
+      <li><b>Classic</b> overlays three traces on one graph.</li>
+      <li><b>Club dial</b> pairs a needle tach with a single-channel graph.</li>
+      <li><b>Pit wall</b> wraps shift lights around the rim and stacks three graph rows.</li>
+      <li><b>Touch deck</b> puts trends and a Mark button on large tiles.</li>
+    </ul>
+    <p>On the three newer layouts, tap a reading to graph it or use <b>Menu</b> to jump to a page.</p>
+  </div>
 </div>
 
-<h2 id="screens">Two screens, one firmware</h2>
-<p class="lead">The screen firmware supports two Waveshare round touch boards, and only these two. Both are an ESP32-S3 behind a 480 &times; 480 IPS panel, so every page looks the same on either; the 2.8&Prime; is just bigger. The 2.1&Prime; is the methanol controller's screen.</p>
+<h2 id="pages">Using the five main pages</h2>
+<p class="lead">Swipe left or right to change pages. In 0.1.7, the footer shows connection and recording status above the page dots. A connected <a href="/car/tech/2026/11/16/pressure-can-node.html">pressure node</a> on CAN adds a sixth page for its sensors.</p>
+<div class="shots">
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Round dash screen showing 5940 rpm on an amber arc, AFR 12.3, boost 10.8 psi, coolant 92, timing 20.0 in red" width="480" height="480" loading="lazy"><figcaption><b>Gauges.</b> RPM large, with an arc that goes amber at 5,800 and red at 6,800. AFR, boost, coolant and timing under it. Timing turns red while the DME is pulling knock retard.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-graph.png" alt="Round dash screen with RPM, AFR and MAP traces over a 20-second pull" width="480" height="480" loading="lazy"><figcaption><b>Graph.</b> Tap the group name or <b>Channel</b> to change readings. <b>Hold</b> freezes the view while samples keep coming in. <b>Resume</b> catches up. Gaps mean samples were missing.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-log.png" alt="Logging screen with the filename, size, recording time and free space" width="480" height="480" loading="lazy"><figcaption><b>Log.</b> See the file, elapsed time and free space. Confirm <b>New log → Start</b> to start fresh files. <b>Mark</b> adds a numbered marker so you can find a pull later.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-presets.png" alt="Round dash screen listing four presets, Fuelling outlined in green as the one running, 5 blocks, 23 reads a second" width="480" height="480" loading="lazy"><figcaption><b>Presets.</b> Which DME blocks the bridge reads over the K-line. The running one is outlined in green, with how many reads a second it's getting.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-display.png" alt="Original display controls with an 80 percent brightness slider, boost units and bridge build number" width="480" height="480" loading="lazy"><figcaption><b>Display.</b> Choose a style, brightness, units or night mode. Check the link, enable the screen’s own SD log or try Demo with bridge 392 or later.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/lcd28c-no-bridge.png" alt="Original gauge screen showing grey dashes when the bridge is disconnected" width="480" height="480" loading="lazy"><figcaption><b>No bridge.</b> If data stops arriving, stale readings turn into grey dashes.</figcaption></figure>
+</div>
+
+<h2 id="screens">Which round LCD fits?</h2>
+<p class="lead">I’m covering two Waveshare boards here. Each has an ESP32-S3 and a 480 × 480 IPS panel. The larger screen shows the same readings on a bigger face.</p>
 <div class="three">
   <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Gauges page on the 2.1 inch round LCD" width="480" height="480" loading="lazy" style="max-width:225px"><figcaption><b>2.1&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.1. Its panel and touch code are already proven on the methanol controller.</figcaption></figure>
   <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Gauges page on the 2.8 inch round LCD" width="480" height="480" loading="lazy"><figcaption><b>2.8&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.8C. The bigger face: the 2.1&Prime;'s wiring with a different panel and touch chip.</figcaption></figure>
@@ -86,20 +101,20 @@
     <tr><td><b>2.8&Prime; round LCD</b></td><td><code>ESP32-S3-Touch-LCD-2.8C</code></td><td class="num">480 &times; 480 IPS</td><td>60&nbsp;mm pod or a printed bezel</td><td><a href="https://www.amazon.com/dp/B0DMJZPH2R">Amazon</a></td></tr>
   </tbody>
 </table></div>
-<p>Buy the exact part number. Waveshare sells other round and AMOLED boards with the same ESP32-S3 that look close, but they use different panels and touch chips and aren't supported.</p>
+<p>Match the full part number to the firmware. Two boards can use the same ESP32-S3 and still need different panel and touch drivers.</p>
 
-<h2 id="logging">It logs everything, all the time</h2>
-<p class="lead">The bridge has had a microSD slot since the rev C board. Until now it only logged when the app switched it on, and only the channels it decodes. Now it logs whenever a card is in, and keeps all of it.</p>
+<h2 id="logging">What the bridge records</h2>
+<p class="lead">With a microSD card in the rev C bridge, recording starts automatically. The bridge keeps raw traffic alongside the decoded log.</p>
 <ul class="tight">
   <li><b>Every CAN frame</b> off the bus, before any filter: the DME, the ABS, the AEM wideband, everything.</li>
   <li><b>Every K-line request and reply</b>, whoever asked: the bridge's own rotation, and anything the R53 Logger app asks for (coding reads, fault reads, the lot).</li>
   <li><b>The decoded log</b> as before, in TrackEncoder or RaceCapture format, beside the raw file.</li>
   <li><b>When the card fills, the oldest logs go.</b> Under 256&nbsp;MB free, the oldest of the bridge's own logs are deleted until 512&nbsp;MB is free. It never touches any other file on the card, so a card full of something else stops the logging instead of losing your files.</li>
 </ul>
-<p>The raw files are about 25&nbsp;MB an hour of driving and close every 64&nbsp;MB, so a 32&nbsp;GB card holds weeks of it and trims an hour at a time.</p>
+<p>The raw log uses about 25&nbsp;MB per hour of driving and rolls over to a new file at 64&nbsp;MB.</p>
 
-<h2 id="presets">Presets</h2>
-<p class="lead">The K-line is slow: every block the bridge reads costs time on the wire. A preset picks which DME blocks get that time. Fewer blocks, each read more often. The CAN bus and the raw SD log record everything whatever the preset.</p>
+<h2 id="presets">Choosing a DME preset</h2>
+<p class="lead">Each engine computer (DME) block takes time to read over the K-line. Choose fewer blocks to read each one more often. The bridge still records every CAN frame and raw K-line exchange.</p>
 <div class="tbl"><table>
   <thead><tr><th>Preset</th><th>What you see</th><th>DME blocks</th></tr></thead>
   <tbody>
@@ -109,17 +124,18 @@
     <tr><td><b>Boost</b></td><td>MAP, throttle and RPM, as fast as it goes.</td><td><span class="chips"><span class="chip">18</span><span class="chip">13</span></span></td></tr>
   </tbody>
 </table></div>
-<p>A preset is the same kind of block list the app already sets, and goes through the same checks: block reads only, nothing that writes to the car. The bridge keeps it across a restart, and the app can set its own at any time.</p>
+<p>Presets only request data from the car. The bridge remembers your selection after restart. Choosing a preset turns off the app’s DDLI fast mode, and R53 Logger can set its own block list again at any time.</p>
 
-<h2 id="wiring">Hooking it up</h2>
-<p>One USB-C cable from the bridge to the screen. The bridge is the USB host and powers the screen, exactly as the methanol controller does with its screen. That means the bridge needs its screen build of the firmware, and in that build its USB-C is the screen's, so the serial console moves to the spare header (D4 and D5). The normal build is unchanged for anyone without a screen.</p>
-<p>Both go on from Chrome or Edge with the <a href="https://mrblahhhh.github.io/flasher/#r53">web flasher</a>, R53 build 11 on:</p>
+<h2 id="wiring">Connecting and flashing both boards</h2>
+<p>The wired build makes the bridge a USB host. It powers the screen and moves the serial console to the spare header on D4 and D5. If you run the bridge without a screen, use the plain build.</p>
+<p>Disconnect the board from the car before flashing. Open the <a href="https://mrblahhhh.github.io/flasher/#r53">R53 web flasher</a> in Chrome or Edge on a computer. Use a USB data cable and flash one board at a time.</p>
 <ul class="tight">
-  <li><b>The bridge.</b> Plug in the XIAO, press Connect, pick <b>Drives a dash screen</b> under the board and flash. Update keeps your K-line polling and shift light settings. From then on the USB-C is the screen's, so to flash the bridge again, hold BOOT on the XIAO while you plug it into the computer.</li>
-  <li><b>The screen.</b> Flash it on its own, not plugged into the bridge. Both have the same chip, so the first time the flasher asks which one it is, the 2.1&Prime; or the 2.8&Prime;; after that it knows from the firmware.</li>
+  <li><b>Bridge.</b> Connect the XIAO and choose <b>Connect via USB</b>. Under the R53 K-line + CAN board, choose <b>Drives a dash screen</b>. To flash this build again later, hold BOOT on the XIAO as you plug it into the computer.</li>
+  <li><b>Screen.</b> Disconnect it from the bridge and plug it directly into the computer. Select your exact Waveshare model and the <b>Wired</b> variant. Both round LCDs use the same chip, so check the model before you confirm.</li>
 </ul>
+<p>For each board, choose <b>Review &amp; flash</b>. <b>Update</b> keeps saved settings on a compatible installation. <b>Fresh install</b> erases the board and its settings.</p>
 
-<h2 id="status">Where it's at</h2>
-<p>The firmware builds for the bridge and for both screens, the link between them is checked by tests on a PC, every page renders as you see above, and it's all on the flasher as build 11 (bridge firmware 381, screen firmware 0.1.0). None of it has run on a screen in the car yet, so keep build 10 on a bridge you rely on until it has. The 2.1&Prime; goes on first, since its panel and touch code are already proven on the methanol controller; the 2.8&Prime; follows.</p>
+<h2 id="status">What I’ve tested</h2>
+<p>R53 build <b>25</b> on the flasher pairs bridge firmware <b>392</b> with screen firmware <b>0.1.7</b>. Both round LCD builds compile and I’ve checked the layouts in the firmware preview. Touch response, graph refresh and bezel clearance still need checking on the hardware. I’d keep a known working build on any bridge I rely on until then.</p>
 
 </div>

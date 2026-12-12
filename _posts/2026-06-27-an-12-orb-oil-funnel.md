@@ -1,11 +1,11 @@
 ---
-title: "AN-12 ORB Oil Funnel — Two-Part Swivel Fill"
+title: "A swivel oil funnel for the AN-12 ORB fill port"
 date: 2026-06-27 00:00:00 -0400
 categories: car tech
 tags: [3d-printing, fusion-360, an-12, orb, ls3, oil-change, cults3d]
 cover: /assets/images/an-12-orb-oil-funnel/installed.jpg
 lightbox: true
-excerpt: "Two-piece AN-12 ORB funnel for the LS BTR valve cover"
+excerpt: "I printed a threaded base that spins independently, so the funnel stays level on my angled BTR valve cover."
 article_header:
   type: overlay
   theme: dark
@@ -15,43 +15,39 @@ article_header:
     src: /assets/images/an-12-orb-oil-funnel/installed.jpg
 ---
 
+The AN-12 ORB oil port on my [135i’s BTR valve cover](/car/2025/10/15/135i-l92-track-build.html) sits at an angle. The bay is too crowded to spin a whole funnel into place, so I designed one in Fusion 360 that lets me turn just the base.
+
 <!--more-->
-
-The [135i track build](/car/2025/10/15/135i-l92-track-build.html) runs an **LS BTR valve cover** with an **AN-12 ORB** oil fill port. Off-the-shelf funnels for that fitting basically do not exist — and the port sits at an angle in a crowded bay, so a straight drop-in funnel is awkward to use anyway.
-
-I mocked up a two-piece funnel in **Fusion 360**, printed it in ASA, and it works well enough that I put the STLs up on Cults3D.
 
 ## Two parts, one swivel joint
 
-The funnel splits into a **basin** (`oilfillfunnel.stl`) and a **threaded base** (`oilfillbase.stl`). They lock together with a small interference lip — enough to stay assembled, not enough to spin on their own. You can hold the funnel still while you thread the base into the port, or spin the base independently once it is seated.
+I hold the offset basin level and turn the base into the port. A shallow lip keeps the two printed parts together.
 
 ![Fusion 360 — AN-12 ORB oil funnel CAD](/assets/images/an-12-orb-oil-funnel/funnel-cad.png){:.img-md}
 *Wide basin, offset neck, and a separate AN-12 ORB base — modeled around the LS BTR valve cover fill location.*
 
 ## Snap-fit joint
 
-The retention geometry is a simple groove-and-lip with chamfered lead-ins. Press the two halves together until they snap; the lip rides in the groove with a small clearance gap so the parts rotate freely but cannot pull apart vertically.
+Chamfers guide the lip into its groove as the parts snap together. A little clearance lets the base rotate while the groove keeps it captive.
 
 ![Cross-section — swivel joint between funnel and base](/assets/images/an-12-orb-oil-funnel/joint-section.png){:.img-md}
 *Section view of the interference lip — captive joint with enough clearance for independent rotation.*
 
 ## In the engine bay
 
-Printed in black ASA and installed on the red valve cover — the offset neck keeps the wide opening level even though the port is angled. No more balancing a cut bottle or a generic funnel that does not seal to ORB threads.
+I printed both pieces in black ASA. The offset neck puts the opening above the red valve cover and leaves room to pour.
 
 ![AN-12 ORB oil funnel installed on the LS BTR valve cover](/assets/images/an-12-orb-oil-funnel/installed.jpg){:.img-md}
 *Two-piece funnel on the fill port — basin stays put while the base threads in.*
 
 ## Download the STLs
 
-The files are **free or pay what you want** on Cults3D:
-
 | Part | File | Approx. size |
 |------|------|--------------|
 | **Funnel basin** | `oilfillfunnel.stl` | 109 × 141 × 105 mm |
 | **AN-12 ORB base** | `oilfillbase.stl` | 40 × 42 × 40 mm |
 
-> **Download:** [AN-12 ORB oil funnel on Cults3D](https://cults3d.com/en/3d-model/tool/an-12-orb-oil-funnel) — free / open priced.
+[Download both STLs from Cults3D](https://cults3d.com/en/3d-model/tool/an-12-orb-oil-funnel) for free or pay what you want.
 
 ### Print settings
 

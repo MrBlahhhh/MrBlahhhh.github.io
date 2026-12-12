@@ -1,12 +1,12 @@
 ---
-title: "Methanol injection controller"
+title: "A water/methanol controller for the MINI F56"
 date: 2026-10-23 00:00:00 -0400
 last_modified_at: 2026-11-17
 categories: car tech
 tags: [methanol, water-methanol, mini, f56, b48, pt-can, can-bus, esp32, esp32-s3, xiao, pwm, android, app, lvgl, waveshare, shift-light, f56-code, pcb]
 cover: /assets/images/methanol-controller/cover-20261117.jpg
 lightbox: true
-excerpt: "A methanol controller for the MINI F56 that reads boost, RPM, pedal and torque off PT-CAN, learns your pump, carries F56 Code logging over Bluetooth and comes with a round touch screen and an Android app."
+excerpt: "My controller reads boost from the car’s CAN bus and checks pump current every 10 ms. Set the spray curve on Android and monitor it on a round dash display."
 article_header:
   type: overlay
   theme: dark

@@ -1,11 +1,11 @@
 ---
-title: "R53 Airbox & Cold-Air Snorkel — Now Sold Printed"
+title: "Ordering an R53 airbox and cold-air snorkel"
 date: 2026-07-12 00:00:00 -0400
 categories: car tech
 tags: [3d-printing, mini, r53, r52, airbox, intake, snorkel, asa, petg, petg-gf, abs-gf, asa-gf, asa-cf, paht-cf, cults3d]
 cover: /assets/images/r53-airbox/airbox-with-filter.jpg
 lightbox: true
-excerpt: "Printed R53 airbox and cold-air snorkel — snorkel $125 in ASA or $80 in PETG, airbox printed to order, intake kits 10% off, shipping usually $20 or less"
+excerpt: "Specs, materials and prices for my printed R53 and R52 Cooper S intake parts. Buy both pieces together for 10% off."
 article_header:
   type: overlay
   theme: dark
@@ -15,17 +15,17 @@ article_header:
     src: /assets/images/r53-airbox/airbox-with-filter.jpg
 ---
 
+I print the **v4 airbox and cold-air snorkel** to order for the R53 MINI and R52 Cooper S. You can order either part on its own or save **10%** on the pair.
+
 <!--more-->
 
-Since the [airbox writeup](/car/tech/2026/07/11/r53-track-airbox.html) went up, the most common question has been some version of *"I don't have a printer — will you print one for me?"* So yes: I now sell the **R53 airbox and cold-air snorkel as finished printed parts**, not just STLs.
+[Jump to ordering](#how-to-order) or [read the build and download the STLs](/car/tech/2026/07/11/r53-track-airbox.html).
 
-Everything is printed to order on a **Bambu Lab H2S** with an actively heated chamber — the airbox alone is a 12-hour print, the three-piece snorkel another 13.
-
-> **Updated November 16, 2026:** the cold-air snorkel is **$125 in ASA, any color**, or **$80 in PETG**. Shipping is generally **$20 or less**.
+The airbox takes about 12 hours on my heated-chamber Bambu Lab H2S. The three-piece snorkel takes another 13.
 
 ## Pricing
 
-The snorkel comes in ASA (any color) or PETG. Airbox prices are being reworked and coming down; email [ryan3ddesigns@gmail.com](mailto:ryan3ddesigns@gmail.com?subject=R53%20airbox%20price) for a current price:
+Prices as of **November 16, 2026**. [Email me for the current airbox price](mailto:ryan3ddesigns@gmail.com?subject=R53%20airbox%20price).
 
 | Part | Material | Price |
 |------|----------|-------|
@@ -33,18 +33,16 @@ The snorkel comes in ASA (any color) or PETG. Airbox prices are being reworked a
 | **Cold-air snorkel** (front section, 3-piece + shroud) | PETG | **$80** |
 | **Airbox** (v4) | ABS-GF / ASA-GF / ASA-CF / PAHT-CF | Email for price |
 
-**Full intake kit: 10% off** the two parts combined.
-
-Shipping is billed at actual cost and is generally **$20 or less**. Color choice is free on the ASA snorkel and on any GF airbox.
+Color choice is free on the ASA snorkel and glass-filled airboxes. I charge actual shipping, typically **$20 or less** for a single part. I quote full kits, Alaska, Hawaii and international orders separately.
 
 ![Red airbox with JCW-style filter installed](/assets/images/r53-airbox/airbox-with-filter.jpg){:.img-md}
-*Airbox as shipped — filter not included; it takes any 3.5" ID dry cone.*
+*The airbox takes a 3.5″ dry cone. Supply your own filter.*
 
 ## Choosing a material
 
-The **snorkel is printed in ASA or PETG**. It sits in the bumper pulling ambient air ahead of the engine and never heat-soaks, so either plastic handles it. ASA comes in any color and stands up best to sun and weather at the mouth; PETG is the budget option.
+The **snorkel** sits in the bumper where it draws outside air. I offer ASA for color and weather resistance, or PETG to keep the cost down.
 
-The **airbox** is where the material choice matters:
+The **airbox** sits in the engine bay, where heat soak after shutdown matters. I offer four materials.
 
 | Material | Color options | Airbox |
 |----------|---------------|--------|
@@ -54,14 +52,9 @@ The **airbox** is where the material choice matters:
 | **ASA-GF** | color choices | Good — ~212 °F, UV-resistant |
 | **PETG-GF** | — | **Not offered** — heat-soak risk |
 
-Two things drive the choice:
-
-- **Carbon-fiber blends are black; glass-filled blends take color.** Want a color-matched airbox? That's ABS-GF or ASA-GF. Want maximum heat resistance in black? PAHT-CF.
-- **The airbox lives in the engine bay.** It sees real heat — an R53 bay with the intercooler over the blower will pass 176 °F on a hot lap and beat that on heat-soak after shutdown, which is why I will not print the airbox in PETG: fiber fill stiffens a part, but it does not raise the temperature the base plastic softens at. **Heat-soak note:** on any non-PAHT airbox, expect the part to see its limits on brutally hot days; PAHT-CF is the no-questions material.
+The R53 engine bay can pass 176°F on hot laps, with more heat soak after shutdown. I recommend PAHT-CF for the most thermal headroom. The other materials can reach their limits on very hot days. I don’t offer PETG airboxes, even with glass fill.
 
 ## Fitment
-
-Same parts as the [build post](/car/tech/2026/07/11/r53-track-airbox.html):
 
 - Fits **R53 Mini Cooper S and R52 Cooper S** — v4 clears both partitioned and non-partitioned master-cylinder layouts
 - Airbox takes a **3.5" ID dry cone filter** ([Injen X-1021-BB](https://injen.com/i-30497685-injen-technology-supernano-web-dry-air-filter) or equivalent, ~5" base, ~4" top) — filter not included
@@ -77,14 +70,13 @@ Same parts as the [build post](/car/tech/2026/07/11/r53-track-airbox.html):
 ## The fine print
 
 - **Track / off-road use only.**
-- **No warranty against engine damage** — you are buying a printed plastic part for a supercharged engine bay; inspect it at every event like you would any other intake component.
-- Shipping is billed at actual cost and is generally **$20 or less**. **AK/HI and international are quoted separately**, as is the full kit (it needs a bigger box).
+- **No warranty against engine damage.** Inspect the printed parts at every event.
 
 ## How to order
 
-Email [**ryan3ddesigns@gmail.com**](mailto:ryan3ddesigns@gmail.com?subject=R53%20printed%20parts%20order) with the part, material, and color you want and your zip code, and you'll get a shipping quote back.
+Email [**ryan3ddesigns@gmail.com**](mailto:ryan3ddesigns@gmail.com?subject=R53%20printed%20parts%20order) with your **part, material, color and ZIP code**. I’ll send a shipping quote.
 
-Prefer to print it yourself? The STLs are still for sale:
+Prefer to print your own? These are the digital files.
 
 | Part | Cults3D | STL price |
 |------|---------|-----------|

@@ -64,8 +64,8 @@
 
 <div class="hero">
   <span class="k">MINI F56 · B48 · printed intake · CFD</span>
-  <h1>Cold air intake: the whole tract in CFD</h1>
-  <p class="sub">A printed front snorkel and round airbox for my F56, modelled as one piece of air from the two grille ports to the factory MAF neck before anything gets printed. Then changed where the flow said it was losing, and run again.</p>
+  <h1>Tracing airflow through my F56 intake</h1>
+  <p class="sub">I modelled the whole path from the two grille openings to the factory MAF neck. At my logged peak of 355 CFM, the latest design lost 19% less pressure than my first one. A pocket of air still flows backward inside the wider airbox spout.</p>
   <div class="stats">
     <div class="stat"><b>355</b><span>CFM, my logged peak</span></div>
     <div class="stat"><b>0.55</b><span>psi at the coupler, 355 CFM</span></div>
@@ -139,7 +139,7 @@
 </ul>
 
 <h2 id="flow">The flow</h2>
-<p class="lead">Arrows ride the air from both ports, through the trunk and the joint, round the drum, through the filter and out the neck, coloured by speed. They are slowed down so you can follow them.</p>
+<p class="lead">The arrows follow the air from both grille ports through the joint, around the drum, through the filter and out the neck. Colour shows speed. I slowed the playback to make the path easier to follow.</p>
 <h3>355 CFM at my logged peak</h3>
 <div class="shots">
 <figure><video src="/assets/images/f56-intake/flow-wide-355-top.mp4" poster="/assets/images/f56-intake/flow-wide-355-top.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Wider spout at 355 CFM, viewed from above."><a href="/assets/images/f56-intake/flow-wide-355-top.mp4">Watch the 355 CFM top view.</a></video><figcaption>Wider spout at 355 CFM, viewed from above.</figcaption></figure>
@@ -157,7 +157,7 @@
 </details>
 
 <h2 id="results">What the wider spout changed</h2>
-<p class="lead">"Coupler vacuum" is what a gauge on the factory coupler would read: everything the intake costs plus the speed of the air in the factory neck, which the stock box pays too.</p>
+<p class="lead">Total loss measures what the intake costs. Coupler vacuum is what a gauge at the factory coupler would read. It also includes the effect of air speed through the factory neck, which the stock box shares.</p>
 <div class="tbl"><table>
   <tr><th>Measurement</th><th>First design</th><th>Earlier spout</th><th>Wider spout</th></tr>
   <tr><td><b>Total loss, 355 CFM</b></td><td>3,274 Pa</td><td>2,759 Pa</td><td>2,657 Pa</td></tr>
@@ -168,7 +168,7 @@
   <tr><td><b>MAF uniformity, 355 CFM</b></td><td>0.831</td><td>0.859</td><td>0.841</td></tr>
 </table></div>
 
-<p>At my logged peak the whole intake costs 103 Pa less, but the loss from the joint into the drum rises from 311 to 384 Pa. The fast stream follows the right wall. At 65 mm behind the joint, air is moving backward across 20.4% of the wider passage. The earlier spout measured 9.6% at the same spot.</p>
+<p>At 355 CFM the wider spout cuts total loss by about 100 Pa compared with the earlier spout. Yet the section from the joint to the drum loses more, rising from 311 to 384 Pa. The fast stream hugs the right wall. At 65 mm past the joint, air flows backward across 20.4% of the passage, up from 9.6% at the same spot in the earlier spout.</p>
 <figure><img src="/assets/images/f56-intake/wide-spout-flow-length.png" alt="Horizontal cuts through the old and wide spouts with backward-moving air shown in blue on the lower left" loading="lazy"><figcaption>Follow the arrows from the flange at the left of each plot. In the lower-right plot, the blue pocket grows along the car-left side of the widened spout.</figcaption></figure>
 <figure><img src="/assets/images/f56-intake/wide-spout-flow-rates.png" alt="Six transverse cuts showing reverse flow along the wider spout at 355 and 563 CFM" loading="lazy"><figcaption>The blue areas carry air back toward the grille. The pocket appears at both flow rates.</figcaption></figure>
 <p>At 355 CFM the MAF probe sits in air moving 23% faster than the bore average, up from 6% with the earlier spout. At 563 CFM the wider intake saves 44 Pa in the final field and 85 Pa averaged over the last 300 iterations. Both high-flow runs fluctuate by more than that difference.</p>

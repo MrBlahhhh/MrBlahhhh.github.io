@@ -1,11 +1,11 @@
 ---
-title: "Building a Predictive Maintenance Logger for My Haltech Rebel LS"
+title: "What a 10 Hz Haltech logger can tell me about my engine"
 date: 2026-07-30 00:00:00 -0400
 categories: car tech
 tags: [haltech, rebel-ls, android, datalogger, telemetry, predictive-maintenance, ls, v8]
 cover: /assets/images/haltech-rebel-logger/graphs-live.jpg
 lightbox: true
-excerpt: "Reverse-engineering the Haltech Rebel LS Wi-Fi telemetry protocol and building an Android app that logs 1,000+ ECU channels for predictive engine health monitoring — live graphs, session playback, and what I've learned so far."
+excerpt: "I built an Android logger for my Rebel LS and a Python tool to separate sudden cylinder problems from slow changes in oil pressure."
 article_header:
   type: overlay
   theme: dark
@@ -15,45 +15,41 @@ article_header:
     src: /assets/images/haltech-rebel-logger/graphs-live.jpg
 ---
 
+A twenty-minute track session leaves me with **35–60 MB of Haltech data**. I want to know if a cylinder behaved differently on one lap, or if oil pressure has been slipping for weeks. I built two tools to answer those questions.
+
 <!--more-->
 
 ## Why I built this
 
-My Haltech Rebel LS is a fully programmable ECU on a supercharged LS V8. It monitors everything — injector current per cylinder, ignition coil voltage, knock sensors, lambda, fuel pressure, coolant temp, manifold pressure, RPM — and it has a built-in Wi-Fi access point that broadcasts this data over UDP.
+My supercharged LS V8 runs a Haltech Rebel LS. Its Wi-Fi access point gives my phone access to more than 1,000 channels, including injector current, coil voltage, knock, lambda, fuel pressure, coolant temperature, manifold pressure and RPM.
 
-The obvious thing: log it all and watch for trouble. The problem is **volume**: at ~10 Hz across 1,000 channels, a 20-minute track session generates 35–60 MB of raw data. Tens of millions of data points per session. How do you find the signal in that noise?
+The limit is **sample rate**. Some injector studies use **100 kS/s** to see changes in coil charging time as small as 0.2 ms. My phone polls at roughly **10 Hz**, with about 100 ms between samples. I can’t reconstruct injector waveforms or measure crank acceleration during a single combustion event from those logs.
 
-There's also a hard constraint I didn't fully appreciate at first. The published research on injector diagnostics describes fault signatures that need **100 kS/s** (10 µs resolution) — needle displacement reducing peak current by 35%, coil charging delay increasing by 0.2 ms. We poll at ~10 Hz. That means we cannot reconstruct injector current waveforms, misfire profiles from crank acceleration, or any per-combustion-event signal.
-
-But the ECU *already does* that internally and exposes the results as derived scalars: `Injector N Current`, `Injection Stage 1 Dead Time`, `Flow Rate`, misfire counters, knock levels. Our strategy is to log the ECU's conclusions rather than try to reproduce its measurements. The achieved sample rate is recorded in every session's metadata, and no detector runs if the rate cannot support it.
-
-This is the story of how I reverse-engineered the protocol, built an Android app to pull it all down, and wrote a Python analysis pipeline that looks for two different kinds of failures — without drowning in data.
+I record the ECU’s calculated values, including `Injector N Current`, `Injection Stage 1 Dead Time`, `Flow Rate`, misfire counters and knock levels. Each session stores its actual sample rate. The analysis skips any test that needs faster data.
 
 ![Live Graphs — oil temperature, oil pressure, ignition angles](/assets/images/haltech-rebel-logger/graphs-live.jpg){:.img-md}
 *Live Graphs screen. Named channels in engineering units (°F, psi, degrees), each with a rolling 60-second strip chart, min/max, and the ECU window/slot identity underneath.*
 
 ## Two kinds of failures
 
-I realized early on that engine failures show up in two completely different ways, and they need different tools:
+I use these examples to distinguish an abrupt change within a session from a gradual change across sessions.
 
 | Failure mode | Timescale | Example | What it looks like |
 |---|---|---|---|
 | **Sudden** | Seconds to minutes within one session | An injector starts clogging mid-session, a coil breaks down | One cylinder's injector current drops 8% below the other seven |
 | **Slow drift** | Weeks to months across many sessions | Rod bearing clearance grows, fuel pump wears | Oil pressure at 4,000 RPM is 5% lower than it was 10 sessions ago |
 
-One detector cannot cover both. So the system has two separate analysis paths — and completely different storage strategies to support them.
+I analyze each timescale separately and store the results in different formats.
 
 ## How it works
-
-The whole pipeline is just four layers:
 
 **Phone → Binary files → Python analysis → One-page summary**
 
 ### The app
 
-The phone joins the ECU's Wi-Fi (it broadcasts its own access point), polls it over a reverse-engineered UDP telemetry protocol, and writes every sample to a custom binary format (`.hrlg`). The format is self-describing — it carries the channel map inside it, so a session recorded today will still be readable years from now regardless of what app version wrote it.
+My Android app joins the ECU’s Wi-Fi network and polls it over UDP. Each binary log (`.hrlg`) includes its channel map, so I can still decode old sessions after an app update.
 
-What the app does today, on the car:
+On the car, the app handles the following jobs.
 
 - **Dual-window poll** at ~10 Hz for the electrical / spark / knock window and ~5 Hz (held between refreshes) for the sensor / fuel / oil window — neither window is a superset of the other.
 - **Graphs** in engineering units (°F, psi, λ, %). Manifold pressure is shown as gauge pressure (baro-corrected) so idle vacuum reads negative instead of looking like several psi of boost on a naturally aspirated engine.
@@ -107,25 +103,21 @@ That series is comparable. A raw session-mean would hide it entirely.
 
 > "Oil pressure p50 in the 4,000 RPM / 75% load cell declined 6% over 11 sessions; at this rate, it crosses the 40 psi advisory limit at session 24."
 
-Alongside the linear trend, a **change-point detector** looks for the session at which behavior began to shift. "The pump started degrading around session 14" is more useful than "there is a downward slope across all 20 sessions," and is the established approach for remaining-useful-life estimation under variable operating conditions.
+A **change-point detector** looks for when a trend began. If pressure fell around session 14, I can check what changed that weekend. I log oil grade, replacement parts, compression results and oil analysis references with every session so a parts swap doesn’t look like wear.
 
-There's also a **hot-idle fingerprint**: at the end of every session (fully warm, stable idle), I record oil pressure, manifold vacuum, fuel trims, and knock background level. One small, deliberately-revisited operating point is worth more for month-over-month comparison than the entire rest of the session. Rod bearing clearance growth shows up at hot idle first.
-
-**The maintenance log.** A trend across a window that contains an unrecorded injector swap is not a trend. Every session record carries metadata for oil grade, parts replaced, compression test results, and oil analysis references. This is the cheapest thing to get right and the most expensive to reconstruct later.
+I also record a **hot-idle baseline** after every session. Once the engine is warm and the idle settles, I save oil pressure, manifold vacuum, fuel trims and background knock. That gives me a repeatable condition to compare month by month, especially when I’m watching for a change in bearing clearance.
 
 ### The LLM summary
 
-The LLM never sees raw data. Feeding raw numeric series to an LLM as text is counterproductive — the tokenizer splits `1024` into either `10` + `24` or `102` + `4` depending on training data, numeric precision suffers, and large contexts degrade model performance. This is a well-documented pattern in the literature (IJCAI 2024 survey on LLMs for time series).
+Python handles extraction, z-scores, operating bins, regressions and event detection. The language model gets a compact report. Each value has units and a sample count, such as `Injector 3 current p50 = 0.71 A (n=3100)`. The raw samples stay out of the prompt.
 
-Deterministic Python does all the arithmetic — extraction, z-score computation, binning, regression, event detection. The LLM sees only a compact, unit-labeled report. The model's job is to correlate across subsystems — "cylinder 3 injector current is low *and* bank 1 fuel trim is positive *and* knock trim is retarding cylinder 3" — and produce a ranked list of what to inspect.
-
-Every number carries units and a sample count: "Injector 3 current p50 = 0.71 A (n=3100)" — never a bare number. Findings are ranked, cite their source sessions and channels, and the output is always a **"what to check"** list, not a verdict. The human makes the final call.
+The model looks for related findings across systems. Low injector current on cylinder 3, positive fuel trim on bank 1 and knock retard on that cylinder together give me a reason to inspect it. The report ranks the checks and cites the sessions and channels behind each one. I still have to diagnose the cause.
 
 ## The hardest part: the channel map
 
-The ECU broadcasts data in a fixed set of memory-mapped slots. Only a subset are actually mapped to ECU channels, and the slot a channel lives in can shift between firmware versions. The mapping from slot to channel identity was worked out by correlating raw bytes against Haltech's own PC software (NSP) CSV exports during known state changes — including an engine-running capture so RPM, MAP, oil, fuel pressure, and knock weren't just coincidences from an engine-off session.
+The Haltech sends its data in fixed slots. A firmware change can move a channel between slots. I matched the raw bytes to CSV exports from Haltech’s NSP software while changing known inputs. I needed a running engine to distinguish RPM, MAP, oil, fuel pressure and knock readings.
 
-Every mapping carries a confidence level:
+I label each mapping by the evidence behind it.
 
 | Confidence | What it means | What we do with it |
 |---|---|---|
@@ -134,26 +126,22 @@ Every mapping carries a confidence level:
 | **PENDING / not identified** | In the CSV but not yet located in the window | **Exclude entirely** — never guess |
 | **COLLISION** | Two channels map to the same slot | **Exclude** — ambiguous |
 
-We never act on a channel we're not sure about. About **306 channels** are confirmed across the two live windows the app polls. The Graphs picker only offers slots that actually exist in those windows — and anything still unidentified stays labelled that way rather than plotted as a misleading flat line.
+I’ve confirmed about **306 channels** across the two windows I poll. The Graphs picker offers only slots in those windows and labels unknown channels explicitly. A flat zero would look too much like a real measurement.
 
 ![Channel picker — confirmed vs not-yet-identified](/assets/images/haltech-rebel-logger/channel-picker.jpg){:.img-md}
 *Channel picker. Confirmed injector channels carry a slot; ignition corrections that aren't mapped yet stay labelled "not identified yet" and never get treated as real data.*
 
 ## What I'd do differently
 
-**Verify bytes off the wire, not in a simulation.** I spent a week debugging a protocol issue that didn't exist in my Python model. The actual app was sending a wrong-sized request while my "proven" reference was actually a different size. The fix: capture the phone's actual UDP traffic with tshark and compare against that — never against a filtered CSV extract. A later multi-second drop that looked like SoftAP corruption turned out to be a one-byte framing bug that only fired after a fixed number of transactions — same lesson, different week.
-
-**Never invent engineering-unit mappings from one capture.** The first time I "confirmed" RPM, MAP, and TPS from a single engine-off session, all three were wrong — they were raw analogue input millivolts. Correlation against an NSP CSV with the engine running is the only source of truth.
-
-**Never compare session averages.** Operating-point binning is the only way to get comparable numbers across sessions.
-
-**LLMs are synthesis tools, not data analysts.** They're terrible at reading raw numbers. Give them features, not samples.
-
-**Tune thresholds against real failures.** All detection thresholds are currently provisional, calibrated against synthetic test data. The conscious decision is to run with deliberately conservative thresholds and tune them against real flagged events as they occur. There is no substitute for real failure data.
+- **Capture what the phone sends.** I spent a week debugging a request my Python model got right and the app got wrong. The packet lengths differed. Later, a one-byte framing error caused a pause after a fixed number of transactions. Both looked like Wi-Fi trouble until I checked the UDP traffic.
+- **Verify the map with the engine running.** My first RPM, MAP and TPS matches from an engine-off capture turned out to be analog inputs in millivolts.
+- **Compare equivalent operating points.** Session averages mix idling, braking and full load.
+- **Run the math before writing the summary.** I give the language model the calculated features.
+- **Keep thresholds provisional.** I’ve tested them against synthetic data so far. Real failures still need to validate them.
 
 ## How to try the Android logger
 
-I'm distributing **time-limited loaner builds** through [Firebase App Distribution](https://firebase.google.com/docs/app-distribution) — R8-obfuscated APKs that hard-expire **30 days after I compile them**. This is not Play Store open testing: you still sign in with a Google account, but you can self-join via an invite link so I don't have to type emails one by one.
+I distribute R8-obfuscated **loaner builds** through [Firebase App Distribution](https://firebase.google.com/docs/app-distribution). Each APK expires **30 days after I compile it**. You’ll need a Google account to join the test group.
 
 ### Install
 

@@ -49,8 +49,8 @@
 
 <div class="hero">
   <span class="k">BMW E82 135i · LS swap · printed air/oil separator · CFD</span>
-  <h1>A catch can that passed oil, and the one I'm replacing it with</h1>
-  <p class="sub">The printed air/oil separator on my LS-swapped 135i loses about half a quart of oil in a 20-minute session. I put it through CFD to find out why, then redesigned it. This is the new one, with its airflow and oil mist runs at full and part throttle. It isn't printed yet.</p>
+  <h1>Why oil got past my catch can</h1>
+  <p class="sub">My LS-swapped 135i loses about half a quart in a 20-minute session. When I modelled the printed separator, most of the blow-by came in through the oil drain. I redesigned the can and simulated airflow and oil mist at full and part throttle. I still need to print and test it.</p>
   <div class="stats">
     <div class="stat"><b>200</b><span>of every 250 L/min came up the old can's drain line</span></div>
     <div class="stat"><b>2.4</b><span>kPa across the new can at 250 L/min. The version before it: 13.3</span></div>
@@ -62,15 +62,15 @@
 <p class="cap">The new can at 250 L/min (8.8 CFM) of blow-by, gate open. Drag to orbit, scroll or pinch to zoom. Air comes in from the valve cover on the left, goes up into the top of the can, down through the filter and out through the pipe in the middle. To follow oil mist through it, set <b>Oil release</b> to Front inlet under the picture, pick a drop size and tick <b>Play oil flight paths</b>. <a href="https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-oil-streamlines.html">Open it full screen</a> · <a href="https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-closed-streamlines.html">the same can at part throttle</a> · <a href="https://logs.geekopolis.com/blog/135i-aos-v32-3d/v33-oil-streamlines.mp4">watch it as a film</a>.</p>
 
 <h2 id="old">Why the old one passed oil</h2>
-<p class="lead">The can on the car has two lines to the valve cover: one that brings the blow-by in, and one that lets the caught oil drain back. That second line is the problem.</p>
+<p class="lead">Two lines run from the valve cover to the can. One should carry blow-by in. The other should let oil drain back. Both see the same crankcase pressure.</p>
 <ul class="tight">
   <li><b>The way in is tight.</b> The blow-by enters through a 10 mm tube coiled round the inside of the can.</li>
-  <li><b>The drain is wide open.</b> It's a full-size line with nothing in it, and it sees the same crankcase pressure as the inlet.</li>
-  <li><b>So the gas takes the drain.</b> In the simulation at 250 L/min, about 200 L/min came up the drain line and only about 50 went through the inlet. It comes up through the oil that's trying to drain. My read is that this is how the oil gets carried out the clean side.</li>
+  <li><b>The drain is wide open.</b> The return line has a full bore with no restriction inside it.</li>
+  <li><b>The gas takes the easier route.</b> In the 250 L/min simulation, about 200 L/min came up the drain and only 50 came through the inlet. I suspect the rising gas picks up oil as it tries to drain and carries it through the outlet.</li>
 </ul>
 <p><a href="https://logs.geekopolis.com/blog/135i-aos-v32-3d/original-cap-streamlines.html">The old can in the same 3D viewer</a>.</p>
 
-<h2 id="new">What's different in the new one</h2>
+<h2 id="new">How I changed the separator</h2>
 <figure><img src="/assets/images/135i-aos/cutaway.jpg" width="1140" height="780" alt="Cutaway render of the new separator: grey body with a sump at the bottom, a red insert carrying the filter ring, a green lid, a pipe down the middle that bends out to a threaded port on the right" loading="lazy"><figcaption>Cut through the middle. Body in grey, the drop-in insert in red, the lid in green. The light grey ring is the filter. Clean air leaves down the pipe in the middle and out of the port on the right. The space under the insert is the sump.</figcaption></figure>
 <ul class="tight">
   <li><b>A flap on the drain.</b> It hangs open so oil can run back to the engine. Gas trying to come up the drain line lifts it shut. Caught oil waits in the sump until the flow drops.</li>
@@ -83,7 +83,7 @@
 <figure class="narrow"><img src="/assets/images/135i-aos/lid-off.jpg" width="780" height="780" alt="Render of the whole can from above with the lid off: the blue retainer ring over the filter in the middle, the gate and pad at the top edge, the clean-side port at the lower right" loading="lazy"><figcaption>The whole can with the lid off. The blue ring holds the filter down. The gate and pad are at the top edge.</figcaption></figure>
 
 <h2 id="results">What the runs show</h2>
-<p class="lead">Two cases: full throttle at 250 L/min (8.8 CFM) with the gate held fully open, and part throttle at 40 L/min (1.4 CFM) with it shut. Oil mist was then tracked through both. "The version before" had the same layout without the pad, the gate or the bigger clean side.</p>
+<p class="lead">I tracked oil mist in two runs. At full throttle I held the gate open for 250 L/min (8.8 CFM). At part throttle I shut it for 40 L/min (1.4 CFM). The previous design had the same layout without the pad, the gate or the larger clean side.</p>
 
 <h3>Pressure</h3>
 <div class="tbl"><table>

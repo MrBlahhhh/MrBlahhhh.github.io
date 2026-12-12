@@ -157,11 +157,11 @@
 <div class="hero">
 <div class="copy">
 <p class="eyebrow">ESP32 · CAN bus · Toyota 86 / Subaru BRZ · MINI R53 and F56</p>
-<h1>Shift light,<br><em>straight off the CAN bus.</em></h1>
-<p class="lede">Eight LEDs on the steering column, reading RPM off the car's own CAN bus at 100 Hz. They light in pairs from both ends, close in the middle right at your shift point, and then the whole bar flashes. Every threshold and colour is a slider on your phone, live, with the engine running.</p>
+<h1>Eight LEDs.<br><em>One shift point.</em></h1>
+<p class="lede">The board reads engine speed from the car’s CAN bus 100 times a second. LED pairs light from both ends and meet in the middle at your shift point. Use the sliders on your phone to adjust thresholds and colours live.</p>
 <div class="bar8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="ctas"><a class="btn red" href="#order">Order one</a><a class="btn ghost" href="#cars">Pick your car</a></div>
-<p class="news"><b>Now shipping</b> · rev C boards for the Toyota 86, Subaru BRZ and Scion FR-S, the MINI R53 and the MINI F55 / F56 / F57, with the printed LED housing for each car. Four wires to the car, the bar on the column, and the rest is done from your phone.<br><b>New</b> · <a href="#the-f56">the F56 light</a>, in a housing printed to sit right on the edge of the tach.</p>
+<p class="news"><b>Rev C boards are shipping</b> with printed housings for the Toyota 86, Subaru BRZ, Scion FR-S and MINI R53, F55, F56 and F57. The <a href="#the-f56">F56 housing</a> sits on the edge of the tach.</p>
 </div>
 <figure class="phone"><img src="/assets/images/shift-light/86-tach-trd.jpg" alt="Twins Shift Light app at 6900 rpm: the bar tach filled in orange with the four threshold markers, and the strip mimic lit from both ends" loading="eager"><figcaption>86 app · TRD livery at 6,900</figcaption></figure>
 </div>
@@ -175,12 +175,12 @@
 
 <section id="see-it">
 <p class="eyebrow">01 · See it run</p>
-<h2>Read it <em>without reading it.</em></h2>
-<p class="body">A shift light you have to interpret is one you'll ignore. This one tells you two things at once, how many LEDs are lit and what colour they are, and both land in peripheral vision while your eyes stay on the track.</p>
+<h2>Watching the <em>shift point</em></h2>
+<p class="body">I wanted to keep my eyes on the track. In peripheral vision I can see both the colour of the LEDs and how much of the bar is lit.</p>
 <ul class="list">
 <li><b>Dark below the start point.</b> Cruising the paddock doesn't look like a police chase.</li>
-<li><b>Pairs fill from both ends.</b> The outer pair first, then inward, until the middle pair closes the bar right at the shift point. A bar converging on its own centre reads at a glance in a way a left-to-right progress bar never does.</li>
-<li><b>Colour fades through the warning zone.</b> Green, through amber, to red, smoothly with RPM.</li>
+<li><b>Pairs fill from both ends.</b> The outer pair lights first. The middle pair closes the gap at the shift point.</li>
+<li><b>Colour follows RPM.</b> The LEDs fade from green through amber to red.</li>
 <li><b>Past the blink point the whole bar flashes.</b> Shift. Now.</li>
 </ul>
 <div class="video"><div class="frame"><iframe src="https://www.youtube.com/embed/FrWZCIEsT3Q" title="CAN shift light sweeping through its range" loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div><p>Dark, green fill, the fade to red, then the flash</p></div>
@@ -449,7 +449,7 @@
 </div>
 <p class="body" style="margin-top:16px">The Android app installs straight from the download, outside the Play Store, so Android asks you to allow installs from your browser the first time. It asks for one permission, Nearby devices, which is how Android gates Bluetooth. It goes online for one thing: downloading a signed firmware update for your board when you ask for one. Nothing leaves the phone.</p>
 <div style="max-width:170px;margin:18px 0 0"><img src="/assets/images/r53-shift-light/app-qr.png" alt="QR code for the Shift Light APK" style="width:100%;height:auto;display:block;border-radius:4px"></div>
-<p class="note">Scan from the car for the app. Firmware updates flash from Chrome over USB-C and keep your saved settings: the <a href="https://mrblahhhh.github.io/flasher/">web flasher</a>, for the <a href="https://mrblahhhh.github.io/flasher/#r53">R53</a> and the <a href="https://mrblahhhh.github.io/flasher/#shiftlight/86">86 / BRZ / FR-S</a>.</p>
+<p class="note">Scan the code for your car to get the app. For firmware, open the <a href="https://mrblahhhh.github.io/flasher/">web flasher</a> in Chrome or Edge on a computer, connect over USB-C and choose <b>Update</b> to keep your settings. Jump to the <a href="https://mrblahhhh.github.io/flasher/#r53">R53</a> or <a href="https://mrblahhhh.github.io/flasher/#shiftlight/86">86 / BRZ / FR-S</a>.</p>
 </section>
 
 <div class="last">Orders, including a bulk order for a club: <a href="mailto:ryan3ddesigns@gmail.com?subject=Shift%20light%20order">ryan3ddesigns@gmail.com</a>. Questions or a car not listed here: <a href="mailto:matt@geekopolis.com">matt@geekopolis.com</a> or <a href="https://www.instagram.com/mattryan6729/">@mattryan6729</a>. The R53 firmware source is on <a href="https://github.com/MrBlahhhh/esp32-shift-light-R53-mini">GitHub</a>.</div>

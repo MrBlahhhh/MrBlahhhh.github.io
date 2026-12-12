@@ -1,5 +1,5 @@
 ---
-title: "F56 brake duct cap: printed, with square snap catches"
+title: "A 3D-printed brake duct cap for the MINI F56"
 date: 2026-12-08 00:00:00 -0500
 last_modified_at: 2026-12-08 20:50:00 -0500
 categories: car tech
@@ -7,7 +7,7 @@ tags: [mini, f56, cooper-s, brake-duct, 3d-printing, petg-gf, cults3d]
 cover: /assets/images/f56-brake-duct-cap/duct-cap-face.jpg
 lightbox: true
 license: true
-excerpt: "A printed replacement for the F56 Cooper S brake duct cap, with the factory part's snap tabs, square catches and latch tab. $25 on Cults3D, or printed to order."
+excerpt: "I scanned the Cooper S cap to reproduce its tabs and square catches. Get the print file on Cults3D or order a finished part."
 article_header:
   type: overlay
   theme: dark

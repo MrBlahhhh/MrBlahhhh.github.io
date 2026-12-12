@@ -1,11 +1,11 @@
 ---
-title: "The R53 K-line + CAN bridge — one board that reads the ECU, watches the bus and runs the shift light"
+title: "Inside my R53 K-line and CAN bridge"
 date: 2026-08-27 08:00:00 -0400
 categories: car tech
 tags: [mini, r53, esp32, esp32-s3, xiao, can-bus, k-line, obd2, l9637d, sn65hvd230, ems2000, datalogger, shift-light, wiring, pcb, kicad, jlcpcb]
 cover: /assets/images/r53-kline-bridge/board-pictorial.png
 lightbox: true
-excerpt: "The shift light grew a second job, then a third. One board now reads the ECU at 62500, watches the CAN bus, reads the chassis modules and runs the shift light — merging the lot into a single 8.5 Hz stream to the phone. Here is the whole thing: transceiver choice, OBD2 pin colours, the two parts that destroy something if you fit them backwards, every wire drawn in colour, and the PCB it all became."
+excerpt: "One board streams ECU and CAN data to my phone and runs the shift light on its own. Here’s the wiring, the PCB and what I tested on the car."
 article_header:
   type: overlay
   theme: dark
@@ -15,25 +15,24 @@ article_header:
     src: /assets/images/r53-kline-bridge/board-pictorial.png
 ---
 
+My [R53 shift light](/car/tech/2026/07/11/r53-esp32-shift-light.html) started as eight LEDs and an RPM reading. The board in the footwell now collects engine, chassis and wideband data and sends it to my phone over one Bluetooth link.
+
 <!--more-->
 
-> **This page is out of date.** The current page for R53 Logger - Flasher —
-> what it costs, which ECUs it can write, and what is still beta — is
-> **[R53 Logger - Flasher on the Play Store](/car/tech/2026/07/24/r53-logger-play-store.html)**.
+> **Hardware build log.** Some details here are historical. For current pricing, supported ECUs and beta features, see the [R53 Logger – Flasher guide](/car/tech/2026/08/18/r53-logger-august-update.html).
 
-
-The [CAN shift light](/car/tech/2026/07/11/r53-esp32-shift-light.html) was supposed to be a weekend job. Read RPM off the bus, light up eight LEDs, done. It has since grown a second job and then a third, and what is in the footwell now is a small bridge that does all of this at once:
+Here’s what runs on the board.
 
 - **Reads the ECU over K-line.** The R53's Siemens EMS2000 speaks DS2, and the board negotiates the fast 62500-baud session itself at key-on. It ships raw block payloads over BLE, so the phone does the decoding.
 - **Listens to the CAN bus.** RPM, throttle, coolant and road speed off the car's own bus, plus AEMnet lambda from the wideband gauge spliced onto the same pair.
 - **Reads the chassis modules.** Instrument cluster and the other body modules, on the second K-line, at the 9600 they insist on.
 - **Drives the shift light.** Same eight WS2812Bs as before, still working with no phone connected and no app running.
 
-All of it arrives at the phone as **one merged stream**. The board fuses the ECU blocks, the CAN channels and the lambda into a single feed over a single Bluetooth link, timestamped together, so the app is not stitching three sources into one row and hoping they line up.
+The bridge timestamps the ECU blocks, CAN channels and lambda together so the phone can log a single row for each sample.
 
-It feeds [R53 Logger - Flasher](/car/tech/2026/07/24/r53-logger-play-store.html), which does the logging, the analysis and the flashing. This post is the hardware.
+[R53 Logger – Flasher](/car/tech/2026/08/18/r53-logger-august-update.html) handles logging, analysis and flashing on the phone.
 
-Everything here now lives in its own repo: **[R53_Mini_Kline_Canbus_Logger_Shiftlight](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)**.
+[Board design and firmware on GitHub](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)
 
 ## The whole board in one picture
 
@@ -45,7 +44,7 @@ The car sits on the *right* on purpose. The L9637D's car-side pins (6 K, 7 VS) a
 
 ## The board is a XIAO, not the Waveshare
 
-The shift light ran on a Waveshare ESP32-S3-Zero. The bridge runs on a Seeed **XIAO ESP32-S3**, and that swap is not free.
+I moved from the Waveshare ESP32-S3-Zero to the Seeed **XIAO ESP32-S3**. The pin labels and memory configuration changed.
 
 On the S3-Zero the silkscreen number *is* the GPIO number. On the XIAO it is not: `D3` is GPIO4 and `D8` is GPIO7. Flash the old firmware to a XIAO unchanged and the WS2812B data line comes out on GPIO4 — which is `D3`, the pin this wiring gives to the CAN transceiver's `TXD`. The LED strip ends up driving the transceiver's input, and the symptom is a CAN bus that appears dead.
 
@@ -118,21 +117,20 @@ Resistors and the ceramic cap have no polarity at all, so those are free.
 
 ## Where it stands — it is on the car
 
-The board is built, flashed and running in the footwell. Every job on the list above happens at once, on one board, over one Bluetooth link.
+I built and flashed the prototype and tested it in the footwell, with all four jobs running together.
 
 ### 8.5 Hz, and the phone is not in the loop
 
-The number that matters for logging is how many complete rows per second reach the phone, and that is **8.5 Hz** now, up from 3.5.
+The phone went from **3.5 to 8.5 complete rows per second**. Two changes made the difference.
 
-Most of that came from moving the session onto the board. The bridge probes the ECU at key-on, negotiates the 62500-baud session itself, and then runs the poll rotation on its own — the phone hands it a list of blocks once and receives a stream. Previously every single block read cost a round trip out to the phone and back before the next one could start, and on the car that round trip measured 60 ms out of every 142 ms exchange. Nearly half the sample period was spent asking permission for a request that had already been decided.
+1. **I moved polling onto the board.** At key-on the bridge probes the ECU and negotiates a 62,500-baud session. The phone sends the block list once. Previously a phone round trip took 60 ms out of each 142 ms exchange.
+2. **I shortened the loop delay from 20 ms to 1 ms.** Each subsystem already managed its own timing.
 
-The rest came from the main loop. Each subsystem already paced itself, so the 20 ms delay holding the whole loop together was pure latency; at 1 ms nothing else changed and the rate more than doubled.
-
-The rotation lives in the board's flash, so it survives a reboot. Pull the bridge's power mid-drive and it comes back on its own, re-negotiates the fast session and picks up the same list of blocks it was running before.
+The bridge saves the block list in flash. After a power interruption it can negotiate a new session and resume polling on its own.
 
 ### One stream, not three
 
-The wideband, the CAN channels and the ECU blocks all arrive on the same link, merged on the board. That is worth more than it sounds. The lambda reading and the load and rpm it belongs with are sampled and sent together, so a fuelling number and the conditions that produced it are the same row rather than two rows that happen to be close in time.
+For fueling analysis I need lambda, load and RPM in the same row. The bridge combines the wideband reading, CAN channels and ECU blocks before sending them to the phone.
 
 ### It reads the whole ECU now
 
@@ -141,9 +139,7 @@ Two things that used to need the cable now work over Bluetooth:
 - **Chassis number from the instrument cluster**, so the app knows which car it is plugged into and applies that car's wideband calibration, AFR targets and alarms without being told.
 - **A full 512 KB ECU backup.** Around seven minutes over the air, and the image is byte-for-byte identical to one read over the cable — verified by reading the same ECU both ways and comparing.
 
-That second one is the useful one. A backup is the file you want before anyone touches a calibration, and until now it meant getting a laptop and a cable into the footwell.
-
-Writing to the ECU still goes down the cable, deliberately. A dropped radio link in the middle of a flash is a different class of problem to a dropped log, and there is no good reason to take that risk when the cable is right there for the one operation that needs it.
+On this build I could back up the calibration without bringing a laptop into the footwell. I kept ECU writes on the cable because a dropped connection during a flash is much harder to recover from than a gap in a log.
 
 ### Both K-lines
 
@@ -163,7 +159,7 @@ Full write-up of the port: [PORTING.md](https://github.com/MrBlahhhh/R53_Mini_Kl
 
 ## It is a real board now
 
-The wiring above describes a thing built on protoboard. It is also a PCB — 90 × 64 mm, four layers, routed clean.
+I transferred the protoboard circuit to a **90 × 64 mm, four-layer PCB**.
 
 ![3D render of the carrier board](/assets/images/r53-kline-bridge/pcb-3d.png)
 
@@ -176,15 +172,15 @@ Fifteen test points, all **plated through-holes**, differing only in size:
 | **Signal** | 6 | 0.7 mm | `VBAT_F`, `K_LINE`, `KL_RX`, `CANH`, `CANL`, `LED_DOUT` |
 | **Rail tap** | 9 | 1.0 mm | 2 × 3V3, 1 × EXT_3V3, 4 × ground, 2 × 5 V |
 
-The signal points were SMD pads first, on the reasoning that a scope tip only needs somewhere to touch. That left the board carrying two visibly different kinds of test point, and the first person to look at a photo of it read them as duplication — reasonably, because a distinction you have to explain is a distinction that is not working. A drilled point does everything the SMD pad did *and* takes a probe hook or a soldered wire. There was never a reason to have both, and defending the split was the wrong instinct.
+I originally used surface pads for signals and drilled points for the power rails. I switched to through-holes throughout so every point takes a probe hook or a soldered wire.
 
-The rails had a subtler version of the same problem: three taps on `+3V3` — the XIAO's own regulator, the one you should *not* load — and none at all on `EXT_3V3`, the AMS1117 rail that exists precisely so something can be hung off it. One got repointed.
+I also moved one of the three `+3V3` taps to `EXT_3V3`. The XIAO’s regulator supplies the first rail. The AMS1117 supplies the external rail for accessories.
 
 ![Top view, routed](/assets/images/r53-kline-bridge/pcb-top.png)
 
-Everything surface-mount is on the top side, in packages nothing exotic — SOIC-8, SOT-353, SOT-223, SOT-23, 0805, 1206, 1210, SMA, SMC. Nothing leadless, nothing on the bottom. That started as a constraint for reflowing it on a hotplate and turned out to be the right shape for machine assembly too.
+All surface-mount parts are on top. I chose SOIC-8, SOT-353, SOT-223, SOT-23, 0805, 1206, 1210, SMA and SMC packages so I could reflow the board on a hotplate.
 
-The through-hole parts are deliberately *not* on the assembly BOM: the two XIAO sockets, the screw terminal, the microSD socket, the spare header, the shift-light header and the 5 V module's socket are a handful of easy hand-solder joints on a board that arrives otherwise finished.
+I left the through-hole components off the assembly BOM. I hand-solder the two XIAO sockets, screw terminal, microSD socket, spare and shift-light headers, and the 5 V module socket.
 
 ### The schematic
 
@@ -289,23 +285,22 @@ Both directions are now driven off the netlist note rather than a designator lis
 
 ### Five failures that printed reassuring output
 
-That BOM bug turned out not to be the only one of its shape, and the rest surfaced in a single evening of checking the board before ordering it. Every one of them produced *plausible, confident output* while being wrong. None produced an error.
+I found five more problems in an evening of pre-order checks. Every tool had reported success.
 
 **A comment made every power rail thin.** The note explaining why the Power netclass is 0.60 mm was written *inside* the JSON template that generates the KiCad project file. That made the file unparseable, so KiCad silently reset the net settings to a single default class and routed every rail at 0.25 mm. Nothing failed, because narrow track is legal track. The only symptom was an ampacity note in my own audit, which for a while I read as a routing problem.
 
 **Two rails had no netclass at all.** `VBAT_FUSED` — the far side of the reverse-polarity diode, carrying identical current to `VBAT_F` — and the new LDO output. A rail that gets renamed halfway through a schematic needs a glob, not a second entry someone has to remember to add.
 
-**Three audit tables were describing a different board.** They were forked from an earlier design, and named nets and parts that do not exist here: seven rails reported as "plane-fed" that were simply absent, a dissipation check pointed at two parts not on the board, and a purchasing list that called the microSD socket a spare header and omitted the actual spare header entirely. Ordering from that list would have got an unusable 1×8 and no socket for the card. All three now cross-check themselves against the generated netlist and fail loudly.
+**Three audit tables described a different board.** They reported seven absent rails as plane-fed, checked dissipation on two missing parts and listed the microSD socket as a spare header. The actual spare header was missing from the order. I now check all three tables against the generated netlist.
 
 **Mounting holes 0.5 mm out of square.** The right-hand pair sat closer to the edge than the left, left over from an earlier outline. No copper was at risk — but anyone drilling a bracket from the pattern would have found out the hard way.
 
-**And a schematic that plotted five dead pins.** This one is my favourite, because it is so specific. The function that defines a part takes `(mpn, note, nc, lcsc)`. I passed a part number positionally in the wrong slot, so it landed in `note` — and the note *sentence* landed in `nc`, the list of no-connect pins. `nc` is iterated for pin numbers, and iterating a string in Python yields characters. Every pin whose digit appeared anywhere in that sentence got a no-connect flag. The microSD socket plotted with pins 2–6 dead.
+**Five pins vanished from the schematic.** A part number went into the wrong positional argument in `(mpn, note, nc, lcsc)`. That put a sentence into the no-connect list. Python iterated through it one character at a time. Every digit from 2 to 6 marked a microSD pin as disconnected.
 
-ERC passed, because drawing a no-connect is a legal thing to do. The board was never affected, because the netlist is built from a different field — the gerbers were correct the whole time. It was caught only because I rendered the sheet and looked at it before publishing it here.
+ERC accepted those flags. The board netlist used a different field, so the Gerbers were correct. I only caught the error when I rendered the schematic and looked at it.
 
-The through-line: **every one of these failed by printing something reassuring.** A check that examines nothing looks exactly like a check that passes. That is the case worth engineering against — not the crash, which tells you where it is.
+Each of these checks once returned a reassuring result without actually testing the condition I cared about. Now I check what the test examined as well as whether it passed.
 
-Board files, gerbers and a BOM where every line carries an in-stock LCSC part number: [hardware/pcb](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight/tree/main/hardware/pcb). Not manufactured yet — boards are on order.
+[Board files, Gerbers and BOM with LCSC part numbers](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight/tree/main/hardware/pcb). At the time of this write-up the PCBs were on order.
 
-Repo, with the full interactive wiring reference and every diagram above:
-**[github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)**
+[Interactive wiring reference and diagrams on GitHub](https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight)

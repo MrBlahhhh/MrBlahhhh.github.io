@@ -1,11 +1,11 @@
 ---
-title: "Reverse-engineered Tesla / Continental TPMS 125 kHz wake-up protocol"
+title: "Waking Tesla TPMS sensors with my PyroTC pyrometer"
 date: 2026-07-08 00:00:00 -0400
 categories: car tech
 tags: [tpms, esp32, pyrotc, tesla, continental, "125khz", ble, reverse-engineering]
 cover: /assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg
 lightbox: true
-excerpt: "Capturing and replaying the 125 kHz LF wake telegram on PyroTC"
+excerpt: "A Continental signal from a 2008 BMW woke the sensors on my 135i. I captured it, measured the timing and built a 125 kHz coil driver."
 article_header:
   type: overlay
   theme: dark
@@ -15,21 +15,23 @@ article_header:
     src: /assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg
 ---
 
+I want tire pressures while the tread is still hot. By the time I’m in the paddock, the Bluetooth sensors on my 135i can be asleep. A signal I captured from an Autel tool set to a **2008 BMW with Continental sensors** also woke my Tesla-style sensors.
+
 <!--more-->
 
 ## Why bother with 125 kHz?
 
-The cheap **Tesla-style BLE TPMS sensors** I run on the 135i (and decode in [TrackDayPyrometerHelper](/car/tech/2026/06/18/trackday-pyrometer-helper.html) and [TPMS Monitor](/car/tech/2026/06/21/tpms-monitor-app.html)) are great once they are awake — pressure, temperature, and battery over 401 MHz BLE. The problem is **getting them to wake up on demand**.
+Once awake, the sensors broadcast pressure, temperature and battery data over Bluetooth Low Energy. I read those values in [TrackDay Pyrometer Helper](/car/tech/2026/06/18/trackday-pyrometer-helper.html) and [TPMS Monitor](/car/tech/2026/06/21/tpms-monitor-app.html).
 
-Motion and a few PSI of pressure change will eventually wake a sleeping sensor, but that is slow and unreliable when you want a reading in the paddock when your trying to get hot tire temps. Factory tools like the **ATEQ VT30** (what Tesla service uses for Continental sensors) fire a **125 kHz low-frequency burst** at the valve stem. The sensor hears it, wakes, and starts broadcasting.
+Motion or a pressure change can wake a sensor. A service tool like the **ATEQ VT30** can do it on demand with a **125 kHz burst** near the valve stem.
 
-I wanted that same trick on my handheld **PyroTC** pyrometer — tap a button, wake the nearest sensor, passivly read the pressure from my pyrometer android app, then store when I have all tire temps done. That meant reverse-engineering the LF telegram and building a coil driver small enough to fit inside the enclosure I already designed.
+I wanted one button on my handheld **PyroTC** to do that job. The phone could then pick up the broadcast and save the pressure alongside the tire temperatures.
 
 ## Capturing the wake telegram
 
-The starting point was an **Autel TPMS tool** scope capture — the same kind of 125 kHz burst an EL-50448-style relearn wand sends, I used a 2008 bmw continental signal which happens to work on the tesla sensors. I ran the raw scope trace through `decode_scope_to_replay.py` to pull out the bit timings.
+I captured the Autel signal on the scope and ran the trace through `decode_scope_to_replay.py` to extract the timings.
 
-The result is a fixed **OOK replay table**: **184 uniform half-bit slots at 128 µs each** (~23.6 ms total telegram). Each slot is either on or off — no variable Manchester edges. The table lives in auto-generated `cont_wake_data.h`; regenerate upstream and re-copy `lf_wake.h`, `lf_wake.cpp`, and `cont_wake_data.h` if the capture changes. Do not hand-edit the data header.
+The **on-off keying (OOK)** table has **184 slots of 128 µs**. That’s about **23.6 ms per message**. Each slot switches the carrier on or off. If the capture changes, regenerate `cont_wake_data.h` and copy it with `lf_wake.h` and `lf_wake.cpp`. The data header is generated.
 
 ## What 125 kHz looks like on the bench
 
@@ -37,8 +39,6 @@ On a **Hantek DSO2C10** at 20 µs/div and 500 mV/div, the carrier is a clean **1
 
 ![Hantek scope — 125 kHz TPMS LF wake burst](/assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg){:.img-md}
 *~160 µs burst envelope on a 125 kHz carrier — this is what the replay table modulates.*
-
-The scope shot is the sanity check that the decoded timings actually produce the right carrier frequency before you point it at a tire.
 
 ## LF coil driver hardware
 
@@ -58,7 +58,7 @@ GPIO4 (`LF_COIL_PIN`, set in `platformio.ini` build flags) drives the MOSFET thr
 
 ## Firmware on PyroTC
 
-The LF wake driver is **built into [PyroTC](https://github.com/MrBlahhhh/PyroTC)** (`lf_wake.h`, `lf_wake.cpp`, `cont_wake_data.h`). On the **RECORD** screen a cyan **WAKE** button sits centre of the bottom rim between **CLEAR** and **BACK**. Tap it and the gun fires a **10 second burst** (`startWakeBurst`) — sensors mostly work with 5sec but some were stubborn. 
+In [PyroTC](https://github.com/MrBlahhhh/PyroTC), the cyan **WAKE** button sits between **CLEAR** and **BACK** on the **RECORD** screen. A tap starts a ten-second burst. Five seconds worked for most sensors, but a few took longer.
 
 Timing is **exclusive**: while `wakeActive`, `loop()` runs only `serviceLfWake()` and returns early. No MAX6675 read, no LCD repaint, no BLE — a thermocouple conversion takes ~220 ms and would jitter the 128 µs bit grid. The gap loop calls `delay(1)` to keep the task watchdog fed. The burst auto-ends after 10 s; there is no mid-burst cancel.
 
@@ -79,7 +79,7 @@ pio device monitor -b 115200
 
 ## Fitting it all in the housing
 
-The pyrometer enclosure was already tight — round Waveshare head, 18650 grip, MAX6675 breakout, rocker switch. Adding a **125 kHz coil**, a **9 V boost module** (XL6009E1 step-up), and the MOSFET driver meant revisiting the Fusion 360 assembly.  Someday i will learn to put all the filet's at the end, so many broken filets when I stretched the initial body sketch...
+The Waveshare display, 18650 grip, MAX6675 breakout and rocker switch already filled the case. I stretched the Fusion 360 model to make room for the coil, XL6009E1 boost board and MOSFET. One day I’ll remember to put the fillets last. Changing that first sketch broke a lot of them.
 
 ![Fusion 360 — handheld tire tester with LF coil and 9 V boost](/assets/images/tpms-lf-wake-protocol/housing-cad-fusion.png){:.img-lg}
 *`handheld-tire-tester-125khz` — ESP32-S3 round LCD up top, coil and DC-DC in the head, battery shields on the right, USB-C extension on the side.*
@@ -93,5 +93,3 @@ Original STLs for the pre-LF enclosure are in [`/cad/pyrotc/`](/cad/pyrotc/) (`t
 - Print the revised head and confirm coil placement wakes a sleeping Continental sensor on the first tap.
 - Decide whether the 10 s burst duration is right for paddock use or if a shorter pulse train is enough.
 - If TPMS **data** ever flows back through PyroTC over BLE, that needs new GATT characteristics coordinated with `PyroSync.kt` in the Android app — same rule as the temperature contract.
-
-For now, the hard part is done: I have the signal decoded, the replay firmware, and a housing layout that might actually close. The rest is mechanical patience.

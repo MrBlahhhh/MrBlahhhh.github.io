@@ -1,12 +1,12 @@
 ---
-title: "Touge"
+title: "Touge plans back-road drives and keeps the group in sight"
 date: 2026-09-16 00:00:00 -0400
 last_modified_at: 2026-10-09 00:00:00 -0400
 categories: car tech
 tags: [touge, android, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
 cover: /assets/images/touge/v3/drive-cover.jpg
 lightbox: true
-excerpt: "An Android app for back-road drives: offline maps, twisty routes, group tracking over radio or cell, and automatic GPX recording."
+excerpt: "My Android app builds twisty routes, works with downloaded maps and records GPX tracks. Radios keep the group connected beyond cell coverage."
 article_header:
   type: overlay
   theme: dark
@@ -75,8 +75,8 @@ article_header:
 
 <div class="hero">
 <span class="k">Android · maps · group drives</span>
-<h1>Touge</h1>
-<p>I built Touge for back-road drives. It plans twisty routes, works with downloaded maps, records the trip and shows where the rest of the group is, even without cell service when you have radios.</p>
+
+<p>I built Touge for the point in a group drive when the road gets interesting and the phones lose signal. Downloaded maps keep the route visible. With compatible radios, I can still see where the other drivers last reported.</p>
 <figure class="reel">
 <video controls playsinline preload="metadata" poster="/assets/images/touge/v3/touge-intro-poster.jpg">
 <source src="/assets/images/touge/v3/touge-intro.mp4" type="video/mp4">
@@ -96,31 +96,31 @@ article_header:
 
 <div class="get" id="get-it">
 <span class="k">Get Touge</span>
-<p class="lead">Touge is in Google Play testing, so it won't show up in a search. Two steps, both signed in with the Google account on your phone.</p>
+<p class="lead">Touge is in Google Play testing. Use the same Google account on your phone for both steps.</p>
 <div class="steps">
 <div class="step">
 <span class="num">1</span>
 <b>Join the test group</b>
-<p>Open to anyone, no approval.</p>
+<p>The group is open to anyone.</p>
 <a class="btn" href="https://groups.google.com/g/tougenav" target="_blank" rel="noopener">Join the group</a>
 </div>
 <div class="step">
 <span class="num">2</span>
 <b>Get the app</b>
-<p>About 10 minutes after joining, tap Become a tester, then install from Google Play.</p>
+<p>Wait about 10 minutes, choose Become a tester and install from Google Play.</p>
 <a class="btn" href="https://play.google.com/apps/testing/com.geekopolis.touge" target="_blank" rel="noopener">Get the app</a>
 </div>
 </div>
-<p class="note">Google takes about 10 minutes to give a new group member access. If Play says the app isn't available, wait a few more minutes and check you're signed in with the same Google account that joined the group.</p>
+<p class="note">If Play says Touge is unavailable, check that you’re using the account that joined the group. New members may need to wait a few more minutes.</p>
 </div>
 
-These are screenshots from a Samsung tablet and a Moto phone. The route examples around Tazewell and Floyd, Virginia, are real plans made on the bench. Group-driving screens show a demo ride with three simulated cars; radio screens show real radios on the bench. Android Auto screenshots come from the desktop head unit, with Touge running on the Moto.
+I planned the Tazewell and Floyd routes in Virginia on the bench. The group demo uses **three simulated cars**. The radios are real bench hardware. I captured the app on a Samsung tablet and a Moto phone, with Android Auto running through the desktop head unit.
 
 Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
 
 ## Ride together
 
-<p class="lead">See who is ahead, who is behind and when each car last reported.</p>
+<p class="lead">Each car shows its position relative to yours and the age of its last report.</p>
 
 <div class="row">
 <figure class="tall"><img src="/assets/images/touge/v3/phone-group.webp" alt="Phone layout in the dark theme on VA 8 north of Woolwine, Virginia: this car on the blue route with the bends ahead, a turn card for Woolwine Highway, the weather radar disc, and the group card listing Dave, Ana and Kev with distance back" loading="lazy"><figcaption>The phone layout during the demo ride on VA 8.</figcaption></figure>
@@ -293,17 +293,16 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 
 ## Choose a route
 
-<p class="lead">Compare travel time with how twisty each route is.</p>
+<p class="lead">On my route from Tazewell to Marion, saving 13 minutes cost just one point on the TWIST scale.</p>
 
 <div class="row flip">
 <figure><img src="/assets/images/touge/virginia/tazewell-marion-twistiest-landscape.webp" alt="Eight numbered routes from Tazewell to Marion, Virginia, with Twistiest selected; the highlighted VA 16 route takes 45 minutes and scores 48 twist" width="2304" height="1440" loading="lazy"><figcaption>Tazewell to Marion: eight choices, with the 33-mile VA 16 route selected. Routes found online.</figcaption></figure>
 <div>
 <span class="k">Route choice</span>
 <ul class="tight">
-<li>Compare up to eight routes per leg, from highways to back roads. Each has a colour, number, travel time and TWIST score.</li>
-<li>The TWIST score uses bends, corner radius and junctions along the route.</li>
-<li>In the Tazewell example, VA 16 scores 48 at 45 minutes. Two alternatives score 49 but take 58 or 59 minutes. When scores are within two points, Twistiest puts the quicker route first.</li>
-<li>Routes come from Valhalla using your driving preferences. Tap a destination name to change it.</li>
+<li>Compare up to eight routes per leg. Each gets a number, color, travel time and TWIST score based on bends, curve radius and junctions.</li>
+<li>VA 16 scores 48 and takes 45 minutes. Two alternatives score 49 but take 58 or 59 minutes. Within two points, Twistiest favors the quicker route.</li>
+<li>Valhalla calculates the routes using your driving preferences. Tap a destination name to change it.</li>
 </ul>
 </div>
 </div>
@@ -389,10 +388,10 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <div>
 <span class="k">Turn by turn</span>
 <ul class="tight">
-<li>Turn guidance includes lane arrows where map data is available. Spoken directions lower the music volume briefly.</li>
-<li>The map uses your direction of travel, so moving the phone at a stop doesn't rotate it.</li>
-<li>Speed limits work offline with a route. Without a route, the app asks the server for the road's limit.</li>
-<li>ETA, remaining distance and TWIST score update as you drive.</li>
+<li>Spoken directions briefly lower the music. Lane arrows appear where the map includes lane data.</li>
+<li>The map follows your direction of travel and holds its heading when you stop.</li>
+<li>Speed limits work offline on a planned route. Without a route, Touge needs the server to look them up.</li>
+<li>The ETA, remaining distance and TWIST score update as you drive.</li>
 </ul>
 </div>
 </div>
@@ -557,9 +556,9 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <div>
 <span class="k">Town and state</span>
 <ul class="tight">
-<li>Enter <b>Tazewell, VA</b> or <b>Floyd, VA</b> to distinguish the town from local roads with the same name.</li>
-<li>Search uses downloaded places and an online fallback. Online town and address search also works without a local place index.</li>
-<li>While a new lookup runs, the screen shows <b>Searching…</b> and clears the previous rows. Clearing the text or leaving search cancels the pending lookup.</li>
+<li>Include the state when a town shares its name with a local road. I tested <b>Tazewell, VA</b> and <b>Floyd, VA</b>.</li>
+<li>Touge checks downloaded places first and can search online without a local index.</li>
+<li>Starting a search clears the previous results. Clearing the text or leaving search cancels the lookup.</li>
 </ul>
 </div>
 </div>
@@ -569,15 +568,15 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <div>
 <span class="k">Street addresses</span>
 <ul class="tight">
-<li>Include the street number, town and state. The checked Floyd address returns the courthouse.</li>
-<li>If no downloaded place matches, address search needs an internet connection. An unavailable lookup settles to <b>Nothing found.</b></li>
+<li>I entered <b>100 East Main Street, Floyd, VA</b> and got Floyd County Courthouse on the desktop head unit.</li>
+<li>If the address isn’t in the downloaded places, Touge needs a connection. An unavailable lookup returns <b>Nothing found.</b></li>
 </ul>
 </div>
 </div>
 
 ## The settings screen
 
-<p class="lead">Seven categories, searchable settings and a summary of each category.</p>
+<p class="lead">Search for a setting or open one of seven categories to check what’s configured.</p>
 
 <div class="row flip">
 <figure><img src="/assets/images/touge/v3/settings.webp" alt="Setup on the tablet: the You card, then the categories with live summaries, starting with Maps and navigation, Group and radio, Sound and alerts, Display and layout and Devices and sensors; Maps and navigation open on the right with map packs, Home, vehicle and default route" loading="lazy"><figcaption>Settings grouped into seven categories.</figcaption></figure>

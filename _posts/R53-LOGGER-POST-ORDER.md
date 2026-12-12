@@ -1,15 +1,9 @@
 # R53 Logger - Flasher page: running order
 
-Not a post. The page body lives in `_includes/r53-logger-feature.html` and is
-rendered by two posts:
-
-- `2026-08-18-r53-logger-august-update.md`, the feature page.
-- `2026-07-22-r53-android-datalogger.md`, a mirror so old links land on the
-  same text.
-
-Both posts are front matter plus one include line. Edit the include, never the
-posts, or the two drift apart. Keep the two front matters identical apart from
-`date`.
+The only published article is `2026-08-18-r53-logger-august-update.md`. Its
+`redirect_from` list preserves both July URLs (the original datalogger
+post and the Play Store announcement). Edit the article body in
+`_includes/r53-logger-feature.html` and its metadata in the August post.
 
 The look copies the Touge radio flasher page (`touge-mesh-firmware-pages`):
 dark velvet background with an accent glow, Atkinson Hyperlegible, translucent
@@ -22,7 +16,7 @@ Core details first: what it flashes, what it costs, what to buy, and what it
 can't do. The logging screens and dashboards come after. (Reordered
 2026-10-14 at Matt's request; the old order put prices and hardware last.)
 
-1. **Hero**: what it is, the "this week" line, stats strip, a Play button and
+1. **Hero**: what it is, the CAN logging summary, stats strip, a Play button and
    jump links to prices, hardware and can't.
 2. **Flash options**: tiles for the base tunes (JCW, GP1, Stage 0, Stock S)
    and the options, then three parts:
@@ -35,7 +29,7 @@ can't do. The logging screens and dashboards come after. (Reordered
      family runs it (P10, J10, G00, L00, N20; `EcuLayout.stage0At`), not just
      G00, where the kit was read.
    - **Options on any tune** (h3 `#options`): BIN / Stock / Modify, the twelve
-     option tiles, injector and redline shots.
+     option tiles, injector and redline shots, and the pedal-map comparison.
    - **CAN logging broadcast** (h3 `#can-logging-broadcast`, added 2026-12-01):
      the beta program patch. What the ECU sends at 25 Hz, Modify / Stock / BIN,
      the backup check and Program recovery. Released for `740P10` only
@@ -57,7 +51,7 @@ can't do. The logging screens and dashboards come after. (Reordered
 5. **What it can and can't do**: two columns, then the supported ECUs as
    tiles. No ECU family is beta. The fuel recommendation never writes the
    bin (`TableEdits.kt`), so don't claim the app flashes the fix.
-6. **Why it's safe to flash**: backup, tune check, wrong-family refusal.
+6. **Before you flash**: backup, tune check, wrong-family refusal.
 7. **Log it**: fast aligned mode, CAN bus logging (h3 `#can-bus-logging`: 100 Hz
    off the bus, 25 Hz from the patched ECU, CAN first, log rate), autolog, the
    graph, the video.

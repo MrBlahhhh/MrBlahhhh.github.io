@@ -1,5 +1,5 @@
 ---
-title: "E82 135i Brake Cooling Ducts: Front and Rear"
+title: "Cooling the front and rear brakes on my E82 135i"
 date: 2026-11-23 00:00:00 -0500
 categories: car tech
 tags: [3d-printing, bmw, 135i, e82, e88, e90, brake-cooling, brake-ducts, track, cults3d, cfd]
@@ -8,7 +8,7 @@ lightbox: true
 license: true
 redirect_from:
   - /car/tech/2026/07/14/135i-brake-cooling-ducts.html
-excerpt: "Printed front and rear brake cooling ducts for the E82 135i, tested in CFD. Explore every part in 3D, then buy the STLs or a finished set printed and shipped."
+excerpt: "After the ceramic piston tips failed, I designed ducts around scans of my suspension. Explore the airflow in 3D and see how the parts fit."
 article_header:
   type: overlay
   theme: dark
@@ -32,11 +32,11 @@ article_header:
 </style>
 
 <div class="bd-viewer"><iframe src="/135i-brake-ducts-3d/" title="135i brake ducts in 3D" loading="eager" allowfullscreen></iframe></div>
-*Drag to orbit, scroll or pinch to zoom. The tabs switch between the whole front corner, the whole rear corner and the front arm duct on its own, with the air running through them. [Open the 3D view full screen](/135i-brake-ducts-3d/).*
+*Drag to orbit and pinch or scroll to zoom. Switch between the front corner, rear corner and front arm duct to follow the air. [Open the full-screen viewer](/135i-brake-ducts-3d/).*
 
 <!--more-->
 
-Printed brake cooling ducts for the E82 135i, front and rear, designed around a 3D scan of my own car and checked in CFD. Buy the STLs and print your own, or order a finished set and it'll be printed and shipped to you.
+I scanned my 135i, printed a duct for each axle and modeled the airflow. You can [order a finished set](#get-a-set) or print your own from the STL files.
 
 <div class="bd-cta">
   <a href="#get-a-set">Get a set</a>
@@ -52,13 +52,13 @@ Printed brake cooling ducts for the E82 135i, front and rear, designed around a 
 
 ## Why I built them
 
-The brakes never faded on me. The heat cooked the hardware instead: I overheated the rears plenty of times, and in the end the **ceramic piston tips in the calipers broke up from the heat, front and rear**.
+I never felt the brakes fade. The first real warning was hardware damage. After repeated overheating, the **ceramic piston tips broke up in both the front and rear calipers**.
 
-The E82 has cooling passages molded into the front bumper, but they only let air into the wheel well. Nothing aims it at the caliper. The rear gets nothing at all, which is why the rears were the ones that kept cooking. Molded kits cost hundreds and end in a hose you still have to route, so I modeled my own: a front duct on the control arm and a rear duct off the subframe, both with the outlet pointed straight at the caliper.
+The factory front bumper passages let air into the wheel wells without aiming it at the calipers. The rears have no dedicated cooling. I put one duct on the front control arm and one on the rear subframe so each outlet points at a caliper.
 
 ## Designed from a 3D scan
 
-Both ducts were modeled against a **3D scan of my car's hub, arms and floor** (the tan mesh below), so they clear the real hardware through suspension travel instead of fitting a drawing.
+The tan mesh below comes from my **3D scan of the hub, arms and floor**. I used it to check clearances through the suspension travel.
 
 ![Front duct modeled against the 3D-scanned suspension](/assets/images/135i-brake-ducts/cad-scan-front.jpg){:.img-lg}
 *The front duct (gray) drawn in place against the scan (tan), clearing the real arm and upright.*
@@ -108,14 +108,14 @@ More on them in the [air shields post](/car/tech/2026/07/26/135i-front-brake-air
 
 ## What the CFD shows
 
-Each duct went through a wind tunnel simulation at 100 mph, built from the same scans the parts were designed against, with the suspension put back at ride height. The 3D view at the top is those runs: pick a duct tab and tick "Only air through the duct" to see just the air each one takes in.
+I simulated both ducts in clean air at **100 mph** with the suspension at ride height. In the [3D viewer](/135i-brake-ducts-3d/), choose a duct and tick “Only air through the duct” to isolate its flow.
 
 | Duct | Air through it at 100 mph |
 |------|---------------------------|
 | **Front control-arm duct** | 209 CFM |
 | **Rear duct** | 225 CFM |
 
-The flow is measured on cross-sections inside each duct, and the sections agree within 1%. The front corner tab is the whole front corner of my car at 125 mph, with the air running through it: bumper duct, splitter with its end plates and ramps, fender flares, the arm duct, the air shield and the brake.
+The calculated flow at different sections inside each duct agrees within 1%. The full front corner view shows a separate **125 mph** run with the bumper duct, splitter, end plates, ramps, fender flares, arm duct, shield and brake in place.
 
 ## Fitment
 
@@ -127,7 +127,7 @@ The flow is measured on cross-sections inside each duct, and the sections agree 
 
 ## How they've worked out
 
-They work. The cooling has **noticeably extended pad and rotor life**, and the piston tips haven't failed since.
+On my car the pads and rotors have lasted longer, and the piston tips have held up since I fitted the ducts.
 
 With this much air on them, the brakes can squeak on tracks without heavy braking zones, where the pads never get up to temperature. On a track with real braking zones that goes away.
 

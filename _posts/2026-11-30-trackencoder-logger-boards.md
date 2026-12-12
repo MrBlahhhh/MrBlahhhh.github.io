@@ -1,11 +1,11 @@
 ---
-title: "TrackEncoder logger: three board designs"
+title: "Three ways to build a TrackEncoder logger"
 date: 2026-11-30 00:00:00 -0500
 categories: car tech
 tags: [pcb, kicad, esp32, esp32-s3, gps, gnss, u-blox, imu, bmi270, can-bus, data-logging, bluetooth, trackencoder, m5stack]
 cover: /assets/images/trackencoder-boards/cover.jpg
 lightbox: true
-excerpt: "Three boards for the logger behind the TrackEncoder app: 25 Hz GPS, a 400 Hz gyro and listen-only CAN to the phone over Bluetooth, on power from the USB-C hub. One takes the plug-in modules, one keeps the AtomS3R and solders a NEO-M9N to the board, one has every chip soldered on. Renders, a side-by-side comparison, parts cost and full schematics."
+excerpt: "I compared plug-in, hybrid and fully soldered designs for GPS, motion and CAN logging. See how the circuits and parts costs differ."
 article_header:
   type: overlay
   theme: dark

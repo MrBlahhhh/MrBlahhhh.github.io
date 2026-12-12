@@ -136,7 +136,7 @@
 <div class="hero">
   <span class="k">TrackEncoder logger · three board designs</span>
   <h1>Three ways to build the TrackEncoder logger</h1>
-  <p class="sub">The logger sends 25 Hz GPS, 400 Hz gyro and accelerometer readings and the car's CAN data to the TrackEncoder app on the phone over Bluetooth. These three boards do that job on power from the USB-C hub that already runs the phone and the camera. The first takes the plug-in modules as they are. The second keeps the plug-in AtomS3R and solders a better GPS receiver to the board. The third has every chip soldered on.</p>
+  <p class="sub">I drew three boards to send GPS, motion and listen-only CAN data to TrackEncoder over Bluetooth. All would run from the USB-C hub that powers the phone and camera. One takes plug-in modules, one pairs the AtomS3R with a soldered GPS receiver, and one puts everything on the board. I haven’t built them yet.</p>
   <div class="stats">
     <div class="stat"><b>25 Hz</b><span>GPS position and speed, with a PPS line</span></div>
     <div class="stat"><b>400 Hz</b><span>BMI270 gyro and accelerometer</span></div>
@@ -149,7 +149,7 @@
 </div>
 
 <h2 id="capabilities">Capabilities</h2>
-<p class="lead">What all three do. They differ in how they are built, not in what the phone gets.</p>
+<p class="lead">I designed all three for 25 Hz GPS and 400 Hz gyro and accelerometer readings. Hardware tests will tell me whether they hit those targets.</p>
 <div class="tablewrap"><table><tbody>
 <tr><td>GPS</td><td>A u-blox receiver at 25 Hz: position, speed and heading 25 times a second, and a PPS line that marks each second for timing.</td></tr>
 <tr><td>Motion</td><td>A Bosch BMI270 gyro and accelerometer read at 400 Hz from its FIFO, batched and sent with each sample's time.</td></tr>
@@ -162,7 +162,7 @@
 </tbody></table></div>
 
 <h2 id="compare">Side by side</h2>
-<p class="lead">The same job three ways. The numbers come from the board files.</p>
+<p class="lead">Here’s how the choice of modules changes the board size, connectors and assembly. The dimensions come from the board files.</p>
 <div class="tablewrap"><table class="cmp"><thead><tr><th></th><th>1 · Plug-in modules</th><th>2 · AtomS3R + NEO-M9N</th><th>3 · All surface mount</th></tr></thead><tbody>
 <tr><td>Size</td><td>39.0 × 31.7 mm</td><td>52.6 × 34.5 mm</td><td>59 × 50 mm</td></tr>
 <tr><td>Processor</td><td>AtomS3R, plugs in</td><td>AtomS3R, plugs in</td><td>ESP32-S3-WROOM-1 module, 8 MB flash, 8 MB PSRAM, soldered</td></tr>
@@ -182,7 +182,7 @@
 </tbody></table></div>
 
 <h2 id="price">What each costs in parts</h2>
-<p class="lead">One board's parts at single-unit prices. Boards, assembly and shipping are left out, since they depend on the order.</p>
+<p class="lead">These estimates use single-unit component prices. Add the cost of the bare board, assembly and shipping for your order.</p>
 <div class="tablewrap"><table class="cmp"><thead><tr><th></th><th>1 · Plug-in modules</th><th>2 · AtomS3R + NEO-M9N</th><th>3 · All surface mount</th></tr></thead><tbody>
 <tr><td>Parts the board house places</td><td>$0.90</td><td>$17.88, of which the receiver $16.30</td><td>$21.65, of which the ESP32 module $4.98, the MAX-M10S $10.78 and the BMI270 $3.63</td></tr>
 <tr><td>Through-hole parts</td><td>$0.38, the CAN terminal</td><td>$0.38, the CAN terminal</td><td>$1.17, two terminals and the SMA jack</td></tr>

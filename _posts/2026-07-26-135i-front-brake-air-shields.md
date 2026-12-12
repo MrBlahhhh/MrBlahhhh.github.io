@@ -1,11 +1,11 @@
 ---
-title: "E82 135i Front Hub Brake Air Shields"
+title: "Making aluminum brake air shields for the E82 and E88 135i"
 date: 2026-07-26 00:00:00 -0400
 categories: car tech
 tags: [bmw, 135i, e82, e88, brake-cooling, air-shields, deflectors, aluminum, sendcutsend, cults3d, track]
 cover: /assets/images/135i-front-brake-air-shields/deflector-raw.jpg
 lightbox: true
-excerpt: "Aluminum front hub air shields that replace the E82 factory dust shields — cut flat, bend yourself, CAD on Cults3D for $25"
+excerpt: "I used a printed mockup to bend flat 5052 aluminum around the front hub. Here’s what needed trimming under 17-inch wheels."
 article_header:
   type: overlay
   theme: dark
@@ -15,20 +15,19 @@ article_header:
     src: /assets/images/135i-front-brake-air-shields/deflector-raw.jpg
 ---
 
+A duct can get air to the hub and still let it escape into the wheel. I replaced the factory front dust shields on my 135i with aluminum deflectors that wrap around the inboard face of the rotor.
+{: #what-they-are}
+
 <!--more-->
 
-## What they are
-
-These are **front hub backing-plate air deflectors** for the **E82 / E88 135i**. They replace the factory dust shields and keep ducted (or wheel-well) air on the rotor instead of letting it wash out into the wheel.
-
-They're the metal half of the front cooling path I wrote up in the [brake cooling ducts post](/car/tech/2026/11/23/135i-brake-cooling-ducts.html) — same parts, now sold as their own CAD pack.
+These are the sheet metal parts from my [front and rear brake cooling project](/car/tech/2026/11/23/135i-brake-cooling-ducts.html). I offer the [shield CAD files separately](#where-to-buy).
 
 ![Bent aluminum brake air deflector](/assets/images/135i-front-brake-air-shields/deflector-raw.jpg){:.img-md}
 *Finished aluminum shield — flat blank from SendCutSend, bent by hand.*
 
 ## Design
 
-Modeled against a **3D scan of the hub and upright**, so the shield wraps the inboard rotor face and clears the caliper without fouling suspension travel.
+I modeled the shield over a **3D scan of the hub and upright**, leaving room for the caliper and suspension travel.
 
 ![Deflector modeled at the hub against the 3D scan](/assets/images/135i-front-brake-air-shields/cad-deflector-hub.jpg){:.img-lg}
 *Shield (gray) over the scanned hub (tan) — boxed around the back of the rotor with the caliper cleared to the side.*
@@ -38,15 +37,15 @@ Modeled against a **3D scan of the hub and upright**, so the shield wraps the in
 
 ## Material and fab
 
-I run them in **5052 H32 aluminum, 0.080"**:
+I used **0.080″ 5052 H32 aluminum** and made the shields in three steps.
 
 1. Cut **flat** at [SendCutSend](https://sendcutsend.com/)
 2. **Bend by hand** to the finished shape
 3. Trim as needed for your wheel package
 
-`.080"` is stiff enough to hold shape next to a hot rotor, and still flexes a bit at full lock where clearance is tight.
+At this thickness the metal holds its shape next to the rotor but still has some give at full lock.
 
-Before bending metal, I **3D-printed a red mockup** — fit check on the car, and a former to bend the flat blank around.
+The red print did two jobs. I checked the fit on the car first, then bent the aluminum around the mockup.
 
 ![3D-printed red deflector used for fitment and as a bend helper](/assets/images/135i-front-brake-air-shields/deflector-red.jpg){:.img-md}
 *Printed red part — mockup and bend helper, not the final car part.*
@@ -56,11 +55,10 @@ Before bending metal, I **3D-printed a red mockup** — fit check on the car, an
 - Replaces the **factory front dust shields** on the E82 / E88 135i hub
 - Some trimming is expected — these are fab parts, not bolt-on stamped OEM
 - **Wheel clearance:** tight under **17×10**; better under **18×10**. On the 17s I ended up removing the **top and bottom front edge flaps**
-- Full lock is a tight fit; the `.080"` aluminum has enough give
 
 ## What's in the download
 
-Five files — STEP for fab shops, STL for print mockups / bend helpers:
+The download contains two STEP files and three STL files.
 
 | File | Use |
 |------|-----|

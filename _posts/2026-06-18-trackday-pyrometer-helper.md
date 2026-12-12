@@ -1,12 +1,16 @@
 ---
-title: "My First Android App, TrackDayPyrometerHelper"
+title: "Trackday Pyrometer Helper setup guide"
 date: 2026-06-18 00:00:00 -0400
 last_modified_at: 2026-12-10 06:30:00 -0500
 categories: car tech
-tags: [android, esp32, pyrometer, proform, tpms, ble, track-day, corner-balance]
+redirect_from:
+  - /car/tech/2026/07/12/trackday-pyrometer-helper-july-update.html
+  - /car/tech/2026/07/12/trackday-pyrometer-helper-manual.html
+  - /car/tech/2026/07/22/trackday-pyrometer-helper-play-store.html
+tags: [android, esp32, pyrometer, proform, tpms, ble, track-day, corner-balance, manual, stl, 3d-print, hardware, 125khz, play-store]
 cover: /assets/images/trackday-pyrometer-helper/tiretemp-home.jpg
 lightbox: true
-excerpt: "Track-day app with pyrometer, TPMS and corner scales"
+excerpt: "How I built a Bluetooth tire pyrometer and an Android app to track pressures, heat cycles and corner weights. Includes setup, firmware and printable parts."
 article_header:
   type: overlay
   theme: dark
@@ -18,127 +22,255 @@ article_header:
 
 <!--more-->
 
-**TrackDayPyrometerHelper** is my first Android app. Tire temps are the main job: a custom BLE pyrometer to replace my broken gun, synced into the app as OUT/MID/IN on all four corners. It grew into TPMS for hot and cold pressures and ProForm corner scales over Bluetooth. Everything for the LS3 135i in one place.
+My Longacre pyrometer died mid-session. I had an ESP32, a thermocouple board and a 3D printer on the bench, so I built a replacement. Then I wrote my first Android app to solve the part I hated most, copying twelve temperatures into a notebook while the tires cooled.
 
-> **It's on Google Play now:** [Trackday Pyrometer Helper](https://play.google.com/store/apps/details?id=com.trackdaypyrometerhelper). Install it on any Android 8.0+ phone with Bluetooth LE. The [user manual](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html) covers setup screen by screen.
+**Trackday Pyrometer Helper** now keeps the temperatures, pressures, heat cycles and corner weights for my 135i in one place. I can move wheels between sessions and still know which tire ran where.
 
-The ESP32 pyrometer firmware is public: [MrBlahhhh/PyroTC](https://github.com/MrBlahhhh/PyroTC).
+[Get the free Android app](https://play.google.com/store/apps/details?id=com.trackdaypyrometerhelper) · [Run a session](#recording-a-tire-temp-session) · [Set up TPMS](#first-time-setup-tpms-colors) · [Balance the car](#corner-balance) · [Build PyroTC](#building-your-own-pyrotc)
 
-## Tire temps
+## At the track
+{: #recording-a-tire-temp-session }
 
-A pressure gauge tells you how much air is in the tire. A pyrometer tells you how hard the tire is working. Probe three points across the tread (inside edge, middle, outside edge) and you can see how the car is putting weight on the pavement. The spread shows camber and pressure problems a driver often can't feel from the seat.
+I do the slow work in the paddock before going out. Once I come in, the clock is running on the tread temperatures.
 
-![Tire temp sessions list](/assets/images/trackday-pyrometer-helper/tiretemp-home.jpg){:.img-md}
-*Sessions are timestamped and tagged by compound: slick, R-comp, RE-71RS and so on.*
+1. **Before the first run**, select the car in **CAR**. In **TIRES**, tap **＋ NEW** and choose what to record under **DATA TO LOG**. You can keep just temperatures, or add cold pressure, hot pressure and bleed.
+2. **While the tires are cold**, tap **AMBIENT → GET**, **NEAREST** for the track, then **SYNC COLD PSI**. The app uses the ambient reading to flag a warm tire.
+3. **Back in the paddock**, pick a corner on PyroTC and probe **outside → middle → inside**. Tap **RECORD** for each reading. Repeat for all four corners, then **SYNC FROM PYROMETER** on the phone. All twelve temperatures come across in one shot.
+4. Tap **SYNC HOT PSI**. Each tire that reports a pressure gets a heat cycle. Check the bleed amount against the **HOT TARGET** you set for that tire model.
 
-![Tire temp entry with pyrometer and PSI sync](/assets/images/trackday-pyrometer-helper/tiretemp-reading.jpg){:.img-md}
-*OUT / MID / IN per corner, plus sync from the pyrometer and from TPMS for cold and hot PSI.*
+![Session showing the tire on each corner, tread temperatures and pressure readings](/assets/images/pyrometer-helper-manual/session-card.png){:.img-md}
 
-The **TIRES** tab records **OUT**, **MID** and **IN** for all four corners. Static camber per corner feeds the setup notes. Aim for the lowest hot pressure that doesn't roll the outer shoulder; heat or graining on the outer edge is the rollover sign. Take temps right after coming in. They fade fast.
+The log groups runs by track and day. A new session copies the last setup and numbers itself. The tire selector names the whole set. The corner cards show individual tires, even if they changed places between runs.
 
-**SYNC FROM PYROMETER** pulls the readings from PyroTC over BLE. Tap record on the gun, hit sync in the app, and the cells fill.
+### Reading the spread
+{: #tire-temps }
 
-## PyroTC: a custom BLE pyrometer
+The heatmap gives me two comparisons. **Inside vs. outside** feeds the camber suggestion. **Middle vs. the edges** feeds the pressure suggestion. Enter **STATIC CAMBER** at each corner. Mark a corner **MAXED** if there's no adjustment left.
 
-My old tire pyrometer died. Instead of buying another standalone gun I built **PyroTC**, a handheld K-type reader on the Waveshare round ESP32-S3 touch LCD, in a 3D-printed housing.
+Under **Settings → Tire targets**, the default inside-hot range is 10–22°F, with a ±8°F center band. Those are adjustable per car. **COLD START** estimates a starting pressure from your hot target, ambient temperature and the rises in your own log. It assumes about a 3 psi rise until you have some history.
 
-![PyroTC enclosure CAD exploded view](/assets/images/trackday-pyrometer-helper/pyro-cad.png){:.img-md}
-*Head, handle, faceplate and screw-on battery cap, designed around the round display and an 18650 in the grip.*
+## Set up the app
+{: #get-the-app }
 
-The gun holds all twelve readings (four corners × OUT/MID/IN). On **SELECT** you pick LF/RF/LR/RR. On **RECORD** you see the live probe temp, the three slots, and big **RECORD**, **CLEAR** and **BACK** buttons. A short beep confirms each capture, so there's no trigger to wire.
+Install [Trackday Pyrometer Helper](https://play.google.com/store/apps/details?id=com.trackdaypyrometerhelper) on an Android 8.0 or newer phone with Bluetooth LE. The car records stay on the phone. There's no account.
 
-<div>{%- include extensions/youtube.html id='VCvQOdNqaJc' -%}</div>
+### What you need
 
-Tap a corner, record OUT → MID → IN, hit **SYNC FROM PYROMETER** in the app, and the cells fill over BLE.
+| To record | Equipment |
+|---|---|
+| Tread temperatures | [PyroTC handheld](#building-your-own-pyrotc) |
+| Pressures and automatic heat cycles | One BLE tire pressure sensor per corner. Zeepin / TPMSII, DJTPMS and Tesla-style sensors can share a car. |
+| Corner weights | Any scales for manual entry, or ProForm 67644 pads for live readings |
+| Alignment, packing lists and manual tire history | Just the phone |
 
-The firmware is one `main.cpp`, built with PlatformIO, **NimBLE-Arduino 2.x** and a **MAX6675** on software SPI. Full source: [github.com/MrBlahhhh/PyroTC](https://github.com/MrBlahhhh/PyroTC).
+### Bluetooth and permissions
+{: #before-anything-bluetooth-and-permissions }
 
-> **Download the enclosure:** [`tiretester.stl`](/cad/pyrotc/tiretester.stl) (body), [`cover.stl`](/cad/pyrotc/cover.stl) (faceplate), [`cap.stl`](/cad/pyrotc/cap.stl) (battery cap), all in [`/cad/pyrotc/`](/cad/pyrotc/).
+Let the app find the devices. Skip pairing in Android settings.
+
+- **Android 12 and newer** needs **Nearby devices**. On Android 11 or older, enable **Location** for Bluetooth scans.
+- **AMBIENT** uses Open-Meteo. **NEAREST** checks a built-in list of about 1,900 tracks offline, with OpenStreetMap as an online fallback. Both use the last known location. You can type both values manually.
+- For all-day logging, allow **Notifications** on Android 13 and newer. Set **Settings → Apps → Trackday Pyrometer Helper → Battery → Unrestricted** if Android keeps stopping the monitor.
+
+### Car profiles
+
+The **CAR** menu creates, renames and switches profiles. Each car keeps its own weights, perch calibration, static camber, tire targets, alignment and sessions. **Reset** clears the selected car's data and keeps the profile. **Delete** removes it.
+
+### The main screen
+
+![TIRES tab with track and day groups above the static camber fields](/assets/images/pyrometer-helper-manual/tires-home.png){:.img-md}
+
+Use **TIRES** for sessions, **BALANCE** for scales and the top row for **TPMS**, **MON**, CSV export and **Settings**. A lit **● MON** means the monitor is running.
+
+## Match the sensors to the wheels
+{: #first-time-setup-tpms-colors }
+
+I paint each valve stem a different color with a Posca PC-3M. My spare is half red and half white. **SPLIT** gives it a matching two-tone label alongside the 14 standard colors.
+
+1. In **TPMS → SENSORS**, tap **SCAN**. If the sensors are asleep, roll the car a few feet. Tap a color and its sensor under **DISCOVERED**. The app recognizes the brand when you bind it.
+2. In **WHEELS**, tap each corner and pick the color that's there. You can also assign a corner from the sensor row.
+3. Save the layout under **SETS**. After a rotation, move the colors in **WHEELS** or use **Settings → Rotate tire set**. If a screw-on sensor moves to another tire, change its tire assignment too.
+
+![Wheel map above the color-tagged TPMS sensor list](/assets/images/pyrometer-helper-manual/tpms-setup.png){:.img-md}
+
+### Tire inventory and heat cycles
+
+Open **Settings → Tire inventory → ADD SET**. Enter the name, compound and count. The app numbers each tire and binds it to the sensor currently on its corner. **ADD** makes a single tire. Use **EDIT** to change its name or compound.
+
+![Numbered tires with their sensors, compounds and heat-cycle history](/assets/images/pyrometer-helper-manual/tire-inventory.png){:.img-md}
+
+**SYNC HOT** and the optional background detection count at most one cycle per tire every ten minutes. **+CYCLE** has no limit, so I use it to enter the history on a set I've already run. A tire marked **no sensor** counts only manual cycles. A history like `LF×4 RF×2` means four cycles at left front and two at right front.
+
+**RETIRE** frees the sensor and keeps the history. **UNRETIRE** brings the tire back for reassignment. **DELETE** removes it.
+
+### Background pressure monitor (MON)
+
+![Live pressure and temperature by corner with saved monitor runs below](/assets/images/pyrometer-helper-manual/mon-live.png){:.img-md}
+
+I start **MON → START BACKGROUND MONITOR** while the tires are cold and leave the phone in the car. It logs about every 15 seconds, sooner if pressure changes. The notification shows the last reading and how old it is. This is a logger with no alarms.
+
+- Tap a wheel and **CHART** for its highs and lows. Tap a saved run for all four corners over elapsed time.
+- Enable heat-cycle detection in Settings to count a cycle as a tire heats up from baseline and drops back from its peak.
+- Stop from the notification or tap **MONITORING, TAP TO STOP**. Export each run from **LOGGED RUNS** as CSV.
+
+I carried this into the app from my [standalone TPMS monitor](/car/tech/2026/06/21/tpms-monitor-app.html).
+
+## Corner balance
+
+### Which scales work
+
+I use **ProForm 67644** scales. The four pads identify themselves as **VS800W17** and stream directly to the phone. With any other set, tap **BALANCE → MANUAL** and type in all four weights. Either way, I weigh the car in race trim, with the driver or ballast in place, fuel and pressures set, and the suspension settled.
+
+### Reading the screen
+
+![Manual weight entry with the right-front and left-rear corners marked in amber](/assets/images/pyrometer-helper-manual/balance-manual.jpg){:.img-md}
+
+The top of the diagram is the front of the car. Amber marks right front and left rear. The lb/kg switch converts existing readings. Until all four corners have a reading, the app leaves the result blank.
+
+### How the numbers work
+
+**Cross weight = (RF + LR) ÷ total × 100.** On my 2,904 lb example, RF + LR weigh 1,302 lb. That's **44.83%**. Half of 2,904 is 1,452, so the recommendation is to move **150 lb onto the RF + LR diagonal**, about 75 lb per corner.
+
+![The app calculates a 150 lb shortfall on the RF and LR diagonal](/assets/images/pyrometer-helper-manual/balance-recommend.jpg){:.img-md}
+
+The app suggests raising RF or LR, or lowering LF or RR, for this example. Cross reads blue below the target and amber above it. The other diagonal and the front/rear and left/right splits are there for comparison.
+
+### Turning pounds into perch turns
+
+Under **TURN ESTIMATE**, enter the change in **RF + LR** you measure after one full perch turn. Use the change in the diagonal total, even if you measured it by moving one corner. Each car keeps its own calibration. At 36 lb per turn, a 150 lb difference works out to about 4.2 turns on one perch.
+
+![Turn estimate using a measured 36 pounds per turn](/assets/images/pyrometer-helper-manual/balance-turns.jpg){:.img-md}
+
+### Dialed in
+
+Roll and settle the car, then reweigh after each adjustment. Within a quarter of a percentage point of 50%, the card turns green. I still check ride heights. They can change while you're chasing cross weight.
+
+![The green dialed-in card at 49.93 percent cross](/assets/images/pyrometer-helper-manual/balance-dialed.jpg){:.img-md}
+
+### Scale pads over Bluetooth
+
+1. **Wake.** Open **BALANCE → SCALES**. Mapped pads wake automatically after about three seconds. Tap **WAKE** to retry and check the **LOG**.
+2. **Map.** Choose **MAP PADS → AUTO-STEP**, then stand on one pad at a time as prompted, FL → FR → RR → RL. Or assign each corner by hand.
+3. **Calibrate each pad once.** Tap **TARE** with the pad empty. Put a known weight on it, type the pounds and tap **SET**. Calibration follows the pad's Bluetooth address when you move it. **RESET ALL CALS** clears every pad.
+4. **Zero every session.** Tap **ZERO ALL** with the car off the pads, then roll it on. In **LIVE SCALES**, wait for **4/4 live**. **CAPTURE** saves the readings and returns to manual mode so the numbers hold.
+
+<details markdown="1">
+<summary>See the four scale setup screens</summary>
+
+![Pad status, wake controls and Bluetooth log](/assets/images/pyrometer-helper-manual/scales-setup.png){:.img-md}
+![Assignment of each ProForm pad to its corner](/assets/images/pyrometer-helper-manual/scales-map.png){:.img-md}
+![One-point calibration for each of the four pads](/assets/images/pyrometer-helper-manual/scales-cal.png){:.img-md}
+![Four live readings and the capture button](/assets/images/pyrometer-helper-manual/live-scales.png){:.img-md}
+
+</details>
+
+### How the pads talk to the phone
+
+The app briefly connects to wake each pad, then listens to all four broadcasts. It converts raw counts with `(count − zero) ÷ counts per lb` and averages the middle five of the last 15 readings. After six seconds of silence, the corner goes blank and **CAPTURE** is disabled.
+
+<details markdown="1">
+<summary>ProForm broadcast format for other clients</summary>
+
+| Field | Value |
+|---|---|
+| Wake | Write `4F 4E 4E 43 00 54 6E` to the writable characteristic under service `0xFFF0`, then disconnect |
+| Load | Manufacturer data `0x3231`, bytes 5–7, signed 24-bit little-endian count |
+| My pads | 1,039–1,096 counts per pound |
+
+</details>
+
+## Wheel alignment
+
+**Settings → Wheel alignment** keeps dated string-alignment sheets for each car. Enter wheelbase, wheel diameters and string measurements to get individual toe in degrees and inches, total toe front and rear, thrust angle and centerline. Camber carries over to **TIRES**.
+
+## Packing checklists
+
+Start with **Day Drive**, **Tow** or **Camp** under **Settings → Packing checklists**, or build a list from scratch. Tap items as you load up, edit names with the pencil and use **UNCHECK ALL** before the next event. **SHARE** sends a plain-text copy to a notes app.
+
+![Reusable packing checklist with separate tabs for each trip](/assets/images/pyrometer-helper-manual/checklist.png){:.img-md}
+
+## Settings and backup
+
+I leave the theme on **Daylight** for the paddock. **Dark** and **Follow system** are available too.
+
+![Theme, backup and per-car tire targets in Settings](/assets/images/pyrometer-helper-manual/settings.png){:.img-md}
+
+- **CSV** in the header exports one row per tire per session across all cars, including pressure, bleed, temperatures, ambient, camber and notes.
+- **JSON backup** keeps car profiles, sessions, tire and sensor records, scale calibration and checklists. **Restoring replaces existing data.** Before changing phones, also export any monitor runs you want to keep. Those are separate CSVs.
+
+## Building your own PyroTC
+
+My handheld uses a K-type tire probe, a round Waveshare touchscreen and an 18650 in the grip. It saves a full session without the phone nearby. [PyroTC on GitHub](https://github.com/MrBlahhhh/PyroTC) has the firmware and build notes.
+
+![Exploded view of the PyroTC head, handle, faceplate and battery cap](/assets/images/trackday-pyrometer-helper/pyro-cad.png){:.img-lg}
+
+### Download and print
+
+[Body and grip STL](/cad/pyrotc/tiretester.stl) · [Faceplate STL](/cad/pyrotc/cover.stl) · [Battery cap STL](/cad/pyrotc/cap.stl)
+
+These files are for the original housing. The optional wake coil and boost board need extra room in the head.
+
+### Parts list
+
+| Part | My build |
+|---|---|
+| Waveshare ESP32-S3-Touch-LCD-1.28 | GC9A01 display, CST816S touch, CH343P USB serial |
+| MAX6675 breakout | Software SPI with SCK on GPIO15, SDO on GPIO17, CS on GPIO18 |
+| K-type tire probe | Yellow positive, red negative on mine |
+| Active buzzer | GPIO33 and ground, `BUZZER_ACTIVE 1` |
+| Power | 18650, contact spring in the cap and a [rocker switch](https://www.amazon.com/dp/B07S2QJKTX) in the head |
+
+### The PyroTC handheld
+
+{% include extensions/youtube.html id='VCvQOdNqaJc' %}
+
+On **SELECT**, each tile shows how many of its three slots are full. Amber means partial and green means complete. Choose a corner to see the live probe in °F and the **O / M / I** slots. One beep confirms a reading. Two quick beeps mean the probe reading is invalid or that corner is full.
+
+Tap a filled slot to clear it, **CLEAR** to redo the whole corner or **BACK** to pick another tire. Once all four are green, sync on the phone.
+
+![Temperatures from the handheld alongside cold and hot pressure readings](/assets/images/trackday-pyrometer-helper/tiretemp-reading.jpg){:.img-md}
 
 ### BLE layout
 
-The app and the firmware share a fixed GATT layout. Change one side without the other and the link breaks without an error.
-
-| Item | Value |
-|------|-------|
-| Device name | `PyroTC` |
-| Service | `a1b20001-7a9c-4b1e-9d3a-2f6c8e5d4c30` |
-| **TEMP** `…0002` | READ + NOTIFY about 4 Hz: `float32` LE °C + `uint8` fault (live probe) |
-| **STATE** `…0003` | READ + NOTIFY on change: 24 bytes, 12 × `int16` LE deci-°C in order LF[O,M,I], RF[O,M,I], LR[O,M,I], RR[O,M,I]; `-32768` = empty |
+The firmware uses PlatformIO and NimBLE-Arduino 2.x. I use [nRF Connect](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp) to check that **TEMP** follows the probe and **STATE** changes on **RECORD**.
 
 {% highlight bash %}
 pio run -t upload
 pio device monitor -b 115200
 {% endhighlight %}
 
-## TPMS sensors
+| Field | Format |
+|---|---|
+| Name | `PyroTC` |
+| Service | `a1b20001-7a9c-4b1e-9d3a-2f6c8e5d4c30` |
+| TEMP (`a1b20002…`) | Read and notify at about 4 Hz, little-endian float32 °C followed by a uint8 fault flag |
+| STATE (`a1b20003…`) | Read and notify on change, 12 little-endian int16 readings in tenths of a °C, LF → RF → LR → RR, each O/M/I. Empty slots use `-32768`. |
 
-![TPMS sensor mapping by color tag](/assets/images/trackday-pyrometer-helper/tpms-sensors.jpg){:.img-md}
-*Tag each sensor by valve-stem color, then map colors to corners. When you rotate tires you re-point colors, not sensor addresses.*
+If taps land on the wrong side of the panel, check `TOUCH_FLIP_X` and `TOUCH_FLIP_Y` in the firmware.
 
-TPMS decoding lives in the app, not the pyrometer. It reads Zeepin / TPMSII, DJTPMS and Tesla-style BLE valve-stem sensors. Scan finds the sensors nearby (they only broadcast while rolling or just stopped), you tag each with the color on its valve stem, then assign colors to LF/RF/LR/RR. Saved **sets** cover different wheel and tire combos.
+### Optional 125 kHz TPMS wake coil
 
-**SYNC COLD PSI** and **SYNC HOT PSI** on the tire temp screen fill pressures from the mapped sensors. Ambient temperature comes from a one-shot Open-Meteo lookup so the app can flag tires that aren't cold.
+I wanted a pressure reading between runs without rolling the car. With the coil fitted, I hold the nose at the valve stem and tap **WAKE**. PyroTC sends a ten-second burst for Tesla-style sensors. Readings, Bluetooth updates and screen refresh pause while it runs. For Zeepin or DJTPMS, roll the car to wake them.
 
-## ProForm corner scales
+![ESP32 and coil driver on the bench beside the PyroTC shell](/assets/images/tpms-lf-wake-protocol/426148cc-7d4b-4cd4-bfab-56883f680a6c.jpg){:.img-md}
 
-This started as a side project. I wanted live weights from my **ProForm wireless corner weight scales** (part 67644; the pads report as VS800W17) on my phone instead of juggling the factory display. That's the one scale the app streams from. Weights from any other scale can be typed in on the BALANCE tab.
+<details markdown="1">
+<summary>Coil driver, scope trace and revised housing</summary>
 
-The pads don't hold a Bluetooth connection. Once woken, each one broadcasts its raw load-cell count, and the app listens to all four at once. Waking takes a quick connect and a short command per pad, which the app does by itself when you open the scales. It converts each pad's count to pounds with that pad's own calibration and a fresh zero, and smooths out the flicker. The [manual](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html#which-scales-work) has the full detail, including the broadcast layout.
+The driver uses an EL-50448 coil with a 10 nF parallel capacitor and an IRLZ44N low-side switch. GPIO4 drives the gate through 100 Ω. An XL6009E1 supplies 9 V to the coil circuit, with a common ground to the ESP32. The pattern in `cont_wake_data.h` has 184 slots at 128 µs each.
 
-![ProForm scales wake and map screen](/assets/images/trackday-pyrometer-helper/livescales-setup.jpg){:.img-md}
-*Wake each pad over BLE, map it to a corner, calibrate, then zero with the car off the pads.*
+![Scope trace of the 125 kHz carrier](/assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg){:.img-md}
+![Coil and boost board in the revised handheld enclosure](/assets/images/tpms-lf-wake-protocol/housing-cad-fusion.png){:.img-lg}
 
-![Live corner weights from four scale pads](/assets/images/trackday-pyrometer-helper/livescales.jpg){:.img-md}
-*Live mode streams all four corners. Manual entry works when your corner numbers come from somewhere else.*
+I wrote up the [Tesla / Continental wake signal and bench tests](/car/tech/2026/07/08/tesla-tpms-125khz-wake-protocol.html) separately.
 
-The scales screen handles the fiddly parts: waking sleepy pads, per-pad calibration, and **ZERO ALL** with the car off the pads.
+</details>
 
-### Corner balance
+## Troubleshooting
 
-![Balance tab with four corner weights](/assets/images/pyrometer-helper-manual/balance-manual.jpg){:.img-md}
-*The BALANCE tab. Right front and left rear (amber dots) are the cross-weight diagonal.*
+- **No sensors in SCAN?** Check Bluetooth and [permissions](#before-anything-bluetooth-and-permissions). If Android stops asking after a denial, use the app's link to system settings. Roll the wheels to wake sleeping sensors.
+- **PyroTC not found?** Wake the handheld and wait for its screen. A missing characteristic usually means the [firmware](https://github.com/MrBlahhhh/PyroTC) needs updating.
+- **MON stopped logging?** Check the app's battery setting. **AMBIENT** or **NEAREST** missing a fix? Open Maps once or type the values yourself.
+- **A pad stays asleep?** Tap **WAKE** and watch **LOG**. Check its batteries and bring the phone closer. A blank corner also needs a map, calibration and fresh zero.
 
-The **BALANCE** tab takes four corner weights, typed in or from the pads, and works out:
-
-- **Cross weight**: (RF + LR) ÷ total, against a **50.00%** target.
-- **Front/rear** and **left/right** splits, and both diagonal totals.
-- **What to turn**: how many pounds to move onto or off the RF+LR diagonal, and whether to raise RF or LR or lower LF or RR. Raising a perch loads that corner and its diagonal partner, so either option fixes cross.
-
-![Recommendation for 44.83% cross](/assets/images/pyrometer-helper-manual/balance-recommend.jpg){:.img-md}
-*44.83% cross on 2,904 lb: half the car is 1,452 lb and RF+LR has 1,302, so move 150 lb onto that diagonal.*
-
-Measure how much cross one full perch turn moves on your car, enter it once under **TURN ESTIMATE**, and the card converts pounds into turns. Within a quarter percent of 50 it goes green and reads **DIALED IN**. The [manual's corner balance section](/car/tech/2026/07/12/trackday-pyrometer-helper-manual.html#corner-balance) walks through every step.
-
-## Parts list
-
-### PyroTC pyrometer
-
-| Part | Notes |
-|------|-------|
-| Waveshare **ESP32-S3-Touch-LCD-1.28** | GC9A01 round LCD + CST816S touch; display, touch, IMU and battery ADC are on the board |
-| **MAX6675** breakout | K-type, software SPI: SCK GPIO15, SDO GPIO17, CS GPIO18 |
-| K-type **tire pyrometer probe** | Yellow +, red − on the terminal block |
-| **Active buzzer** | GPIO33 → (+), (−) → GND (`BUZZER_ACTIVE 1` in firmware) |
-| **18650** Li-ion cell | Fits the printed handle; screw-on cap with a contact spring at the base |
-| **Rocker power switch** | Panel mount in the head: [Amazon B07S2QJKTX](https://www.amazon.com/dp/B07S2QJKTX) |
-| **USB** charge/data port | CH343P USB-UART on the Waveshare board |
-| **3D-printed enclosure** | [`tiretester.stl`](/cad/pyrotc/tiretester.stl) (body), [`cover.stl`](/cad/pyrotc/cover.stl) (faceplate), [`cap.stl`](/cad/pyrotc/cap.stl) (battery cap) |
-
-Optional: a 3.7 V LiPo on the board's MX1.25 connector instead of the 18650 grip pack.
-
-### TPMS
-
-- **BLE TPMS sensors** (Zeepin / TPMSII, DJTPMS or Tesla-style valve-stem units), one per corner, color-tagged on the stem
-
-### Corner scales
-
-- **ProForm wireless corner weight scales**, part 67644 (four VS800W17 pads), for live weights. Any other scale works by typing the numbers in.
-
-### Phone
-
-- Android 8.0 or newer with Bluetooth LE, and [the app from Google Play](https://play.google.com/store/apps/details?id=com.trackdaypyrometerhelper)
-
-## Building your own PyroTC
-
-Start with [nRF Connect](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp): check that **TEMP** follows the probe and **STATE** updates when you tap RECORD. Flip `TOUCH_FLIP_X` / `TOUCH_FLIP_Y` in the firmware if the corner buttons land in the wrong place on your panel.
+If something still gets in your way, [send me a note on Instagram](https://www.instagram.com/mattryan6729/) with the version at the bottom of **Settings**. Tell me which screen you were on and what you expected to happen.

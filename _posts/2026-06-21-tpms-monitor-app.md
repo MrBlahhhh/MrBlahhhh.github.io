@@ -1,11 +1,11 @@
 ---
-title: "TPMS Monitor — My Own Android App for Cheap BLE Sensors"
+title: "One Android tire monitor for my car, RV and trailers"
 date: 2026-06-21 00:00:00 -0400
 categories: car tech
 tags: [android, tpms, ble, rv, trailer, tire-pressure]
 cover: /assets/images/tpms-monitor-app/monitor-jcw-live.jpg
 lightbox: true
-excerpt: "BLE TPMS monitor for cars, RVs, and trailers"
+excerpt: "I tag each Bluetooth sensor with paint, bind it to a wheel and get pressure alerts even with the app in the background."
 article_header:
   type: overlay
   theme: dark
@@ -15,13 +15,13 @@ article_header:
     src: /assets/images/tpms-monitor-app/monitor-jcw-live.jpg
 ---
 
+When I move the car hauler from my F-150 to the RV, I want its four tires to come with it on the dashboard. I built **TPMS Monitor** for Android so I can switch tow vehicles without pairing the trailer again.
+
 <!--more-->
 
-Cheap **BLE valve-stem TPMS sensors** are everywhere now — Tesla-style 401 MHz units that broadcast pressure, temperature, and battery over Bluetooth Low Energy. They wake on motion or a few PSI of change, so you get live readings without a dedicated receiver box.
+My valve-stem sensors broadcast pressure, temperature and battery level over Bluetooth Low Energy. They wake with motion or a pressure change. The phone picks up those readings directly.
 
-The hardware is fine. The **bundled Android apps are not** — clunky UIs, questionable permissions, and the usual “Chinese app store” feel. I already decode these sensors in [TrackDayPyrometerHelper](/car/tech/2026/06/18/trackday-pyrometer-helper.html) for cold/hot PSI on the 135i, but I wanted a **dedicated monitor** that runs in the background, alerts on pressure drops, and handles the layouts I actually drive: a car, a truck, an RV with dually rear wheels, and trailers with different wheel counts.
-
-**TPMS Monitor** is that app. Source is private for now; Play Store release is on the someday list.
+I already used the same readings for cold and hot pressures in [TrackDay Pyrometer Helper](/car/tech/2026/06/18/trackday-pyrometer-helper.html). For towing, I needed background alerts and a layout that handles dual rear wheels.
 
 ## Live dashboard
 
@@ -34,7 +34,7 @@ Each tire card goes green when pressure is in range, and the header shows how ma
 
 ## Scan and bind
 
-Pairing is a three-step flow so you are not guessing which MAC address is which tire:
+I use a paint mark to match each sensor to a wheel without writing down Bluetooth addresses.
 
 1. **Mark the sensor** — dab the valve stem with a paint color (red, blue, green, etc.).
 2. **Pick the wheel position** — FL, FR, RL, RR, or the RV/trailer slots below.
@@ -47,12 +47,10 @@ Pairing is a three-step flow so you are not guessing which MAC address is which 
 
 ## Garage — vehicle and trailer profiles
 
-Bindings are saved **per tow vehicle and per trailer**, not as one giant list. Swap the F-150 for the RV on Monday and the same carhauler trailer keeps its four sensor assignments.
+I save each trailer separately from the tow vehicle. Each profile remembers its layout and which sensor goes where.
 
 ![Garage — tow vehicle and trailer picker](/assets/images/tpms-monitor-app/garage.jpg){:.img-md}
 *JCW (car, 4 sensors), wini (RV, 6 sensors), f150 (truck, 4 sensors) — plus trailers from none up to a 4-wheel carhauler or 2-wheel ATV hauler.*
-
-Each profile stores its own layout type and sensor map. Add, rename, or delete vehicles and trailers from here.
 
 ## RV plus trailer layout
 
@@ -70,7 +68,7 @@ Not every haul is ten wheels. The F-150 plus ATV trailer profile is **four truck
 
 ## Background monitoring and alerts
 
-The part that makes this worth running daily: a **foreground service** keeps scanning while you drive. A persistent notification shows summary status — all tires OK, or which corner dropped.
+An Android foreground service keeps scanning while I drive. A persistent notification shows either an all-clear or the corner that dropped.
 
 ![Background notification — all tires OK](/assets/images/tpms-monitor-app/notification-ok.jpg){:.img-md}
 *Silent ongoing notification — no sound unless something is wrong.*
@@ -80,14 +78,11 @@ Expand it for per-corner PSI and temperature without opening the app.
 ![Expanded notification — FL/FR/RL/RR PSI and temp](/assets/images/tpms-monitor-app/notification-detail.jpg){:.img-md}
 *34 / 35 / 35 / 34 psi at a glance from the shade.*
 
-When pressure falls below your threshold, the notification escalates — you get a **PSI drop alert** even if the app is not in the foreground. That is the whole point of TPMS on a tow rig.
+A drop below my pressure threshold triggers an alert even with another app open.
 
 ## What is not tested yet
 
-Layout and binding logic are done. **Sensor range on a long RV-plus-trailer haul is not.** BLE is short-range by design; the phone sits in the cab while trailer sensors can be 30+ feet back. I have verified binding and live reads in the driveway and on short trips. A full highway tow with all ten sensors reporting reliably is still on the to-do list — repeater placement, phone mount location, and whether the sensors rebroadcast often enough at highway speed all need real miles.
+I’ve verified binding and live readings in the driveway and on short trips. On the RV, the trailer sensors can sit more than 30 feet behind the phone. **I still need a highway tow with all ten sensors reporting** to check broadcast intervals, phone position and whether I need a repeater.
 
-## What is next
-
-Play Store submission when the range question is answered and I am happy with alert tuning. Until then it is my daily driver for anything with color-tagged BLE sensors on the stems.
-
-If you are running the same cheap sensors, the paint-and-position bind flow is the workflow — mark one, assign one, move on. No MAC-address spreadsheet required.
+The source is private. I’ll revisit a Play Store release after the range test and a final pass on alert thresholds.
+{: #what-is-next}

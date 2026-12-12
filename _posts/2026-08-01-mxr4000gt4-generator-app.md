@@ -1,11 +1,11 @@
 ---
-title: "MXR4000GT4 Control — A Clean App for My Inverter Generator"
+title: "An Android dashboard for my MXR4000GT4 generator"
 date: 2026-08-01 00:00:00 -0400
 categories: tech
 tags: [android, app, generator, ble, mxr4000gt4, maxpeedingrods, garage]
 cover: /assets/images/mxr4000gt4-generator-app/dashboard-power.jpg
 lightbox: true
-excerpt: "A no-ads Android client for the MaXpeedingRods MXR4000GT4 — live watts, fuel estimate, and remote START/ECO. Play Store release is on the someday list."
+excerpt: "My Bluetooth app tracks peak watts and estimates fuel time from the load. It also puts START and ECO on the same screen."
 article_header:
   type: overlay
   theme: dark
@@ -15,33 +15,28 @@ article_header:
     src: /assets/images/mxr4000gt4-generator-app/dashboard-power.jpg
 ---
 
+A fuel gauge reading of 15% doesn’t tell me whether I can finish a job. I built **MXR4000GT4 Control** for Android to estimate how much time I have left at the current load.
+{: #why-i-built-it}
+
 <!--more-->
 
-## Why I built it
+The app connects directly to my MaXpeedingRods inverter generator over Bluetooth. I can check load and fuel without ads or a vendor account.
 
-I run a **MaXpeedingRods MXR4000GT4** inverter generator around the garage and for weekend power. The factory app works, but it's the usual package — ads, cloud account, and more UI than I want when I'm just checking load and fuel.
-
-**MXR4000GT4 Control** is my own Android client for that unit. Bluetooth to the generator, live gauges on the phone, no vendor account. Source stays private for now; a Play Store release is on the someday list.
-
-Personal project for hardware I own — not affiliated with MaXpeedingRods.
+This is my own project. I’m unaffiliated with MaXpeedingRods and the source is private.
 
 ## Live dashboard
-
-Connect and you get the basics at a glance: power, fuel, voltage, and frequency.
 
 ![Dashboard — watts dial, fuel ring, voltage and frequency](/assets/images/mxr4000gt4-generator-app/dashboard-power.jpg){:.img-md}
 *~1.4 kW on the dial, peak marked on the rim. Fuel at 15% goes red so you don't miss it.*
 
-The big dial is **watts**, with a sticky peak arrow on the outer ring — long-press clears it after a pull or a heavy tool run. Fuel is a ring gauge (green → yellow → red). Voltage and frequency sit beside it so you can sanity-check the AC output without walking over to the panel.
+The main dial shows **watts**. An arrow holds the peak reading after I shut off a tool. A long press clears it. The fuel gauge changes from green to yellow to red, with voltage and frequency alongside.
 
 ## Fuel estimate
-
-The part I actually wanted: **how long until empty**, not just a percentage.
 
 ![Fuel estimate and last-20-minute chart](/assets/images/mxr4000gt4-generator-app/fuel-estimate.jpg){:.img-md}
 *Remaining time up top, fuel and time-left over the last 20 minutes below. Low-fuel warning when you're under 10%.*
 
-It starts from a simple full-tank baseline (~3 hours at ~1800 W) and learns a burn rate on the phone as you run. There's a rolling chart for the last twenty minutes, and a background monitor that can ping you when fuel gets low. Export dumps the usage log if you want to keep a record.
+I start with a baseline of about **three hours per tank at 1,800 W**. The phone learns the burn rate during a run and charts the last 20 minutes. I can export the usage log or leave the monitor running in the background for low-fuel alerts.
 
 ## Controls and themes
 
@@ -52,8 +47,8 @@ START and ECO are toggles on the same screen. Theme is System / Light / Dark —
 
 ## What's next
 
-Still polishing against real runs — remaining-time accuracy under different loads, reconnect behavior, and a cleaner first-connect flow. When it's ready for other MXR4000GT4 owners, I'll put it on Play closed testing the same way I did the track-day apps.
+I’m checking the time estimate under different loads and refining the first connection and reconnect behavior. I plan to use closed Play testing when it’s ready.
 
-Questions or want an early install when testing opens:
+For questions or an early install when testing opens, reach me here.
 
 **→ [matt@geekopolis.com](mailto:matt@geekopolis.com)** or [**@mattryan6729**](https://www.instagram.com/mattryan6729/) on Instagram.

@@ -1,12 +1,12 @@
 ---
-title: "F56 in 3D"
+title: "Explore the MINI F56 in 3D with Jarvis"
 date: 2026-10-26 00:00:00 -0400
 categories: car tech
 tags: [mini, f56, b48, brakes, wiring, dsc, 3d, webgl, three-js]
 cover: /assets/images/f56-3d/cover.jpg
 lightbox: true
 license: false
-excerpt: "My F56 as a hologram you can pull apart: front and rear running gear, underbody, doors, windows and mirrors, with part numbers and available torques, specs and wiring."
+excerpt: "Pull apart an assembly and tap a component for part numbers, wiring and available torque specs. The explorer is included with F5X Code."
 article_header:
   type: overlay
   theme: dark

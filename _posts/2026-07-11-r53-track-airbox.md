@@ -1,11 +1,11 @@
 ---
-title: "R53 Track Airbox — Ten Years of Intake Revisions"
+title: "Ten years of airbox revisions on my R53 MINIs"
 date: 2026-07-11 00:00:00 -0400
 categories: car tech
 tags: [3d-printing, fusion-360, mini, r53, r52, airbox, intake, cults3d]
 cover: /assets/images/r53-airbox/installed-engine-bay.jpg
 lightbox: true
-excerpt: "Custom 3D-printed airbox and cold-air snorkel for R53 track Minis"
+excerpt: "The fourth version clips to the stock lower box, clears both master-cylinder layouts and feeds a dry cone through a larger snorkel."
 article_header:
   type: overlay
   theme: dark
@@ -15,25 +15,27 @@ article_header:
     src: /assets/images/r53-airbox/installed-engine-bay.jpg
 ---
 
+Both of my R53 track cars had broken snorkel mounts. Ten years and several printed airboxes later, I have an intake that stays attached and lets me hear the supercharger.
+
 <!--more-->
 
-Almost ten years ago I started designing a custom airbox for my **R53 track Minis**. It has been through a lot of revisions since then — different filter sizes, rear-port layouts, mounting schemes — but I have finally settled on this one.
+[Skip to the print settings](#how-to-print-it) or [order finished parts](/car/tech/2026/07/12/r53-airbox-printed-parts-for-sale.html).
 
-I run **JCW-style dry cone filters** (3.5" ID flange) instead of the factory paper element. The box is shaped like a JCW unit without the rear noise port. More air, less restriction, and a lot more supercharger whine than stock.
+My airbox takes a JCW-style dry cone with a **3.5″ inlet**. I left out the JCW rear noise port and the factory paper element.
 
-I detailed my logs and tune changes years ago on NAM, when I upgraded to a 64mm throttle body and modified the tune to use the factory overboost code that was never enabled.
+I posted the early logs and tune changes on NAM when I moved to a 64 mm throttle body and enabled the factory overboost code.
 
 ## The factory snorkel problem
 
-The OEM cold-air snorkel never stayed clipped to the radiator shroud. Even when these cars were new — twenty-five years ago now — those tabs would pop loose. Both of my R53s had broken mount points at the shroud before I ever touched them.
+The original tabs popped loose at the radiator shroud, even on young cars. The replacement needed a better anchor.
 
-Worse, the factory snorkel has a built-in **NVH reducer** — a resonator/silencer box that shrinks the air tract and kills intake noise. Fine for a quiet commuter. Wrong for a supercharged track car where you want every CFM you can get and you actually *want* to hear the blower.
+I also wanted to remove the factory resonator. It narrows the air path to quiet the intake, and I like hearing the blower on track.
 
-I designed a replacement snorkel that **enlarges the tube, removes the silencer**, and adds a front section that **snaps onto the core support** so it stays put. I am thinking about opening the core-support hole further since the factory clip tabs are not used anymore anyway.
+I enlarged the tube and made the front section snap into the core support. With the original clip tabs out of the way, there’s room to open up the inlet further.
 
 ## Early black prototype
 
-The black airbox was one of my first working designs — printed in **ASA**, JCW-style blue dry filter, rear port that glued on separately. It worked, but the shape was a compromise and the snorkel connection was still a fight.
+I printed the black prototype in **ASA**, fitted a blue dry cone and glued the rear port on separately. The box worked, but connecting the snorkel was still a fight.
 
 ![Early black airbox — held over the engine bay](/assets/images/r53-airbox/early-black-held.jpg){:.img-md}
 *First-generation black ASA box with a JCW-style cone filter — MINI rocker cover visible behind.*
@@ -67,7 +69,7 @@ v3 tapered the rear to clear cars with the plastic partition around the master c
 
 ## Cold-air snorkel
 
-The snorkel is a separate print in **red ASA-CF** — three-piece tube plus a shroud cap that snaps into the core-support opening and connects to the **airbox**, not the throttle body. Same goals as the airbox side: bigger tract, no resonator, stays connected.
+I printed the snorkel in red ASA-CF as three tube sections and a shroud cap. The front snaps into the core support. The back uses the factory rubber accordion boot at the airbox.
 
 ![Fusion 360 — r53-grill-air-snout](/assets/images/r53-airbox/snorkel-cad.png){:.img-lg}
 *Snorkel shroud in CAD — wide mouth, no factory NVH box.*
@@ -91,7 +93,7 @@ Can be run with the **OEM shroud cap** if you want to keep the factory look at t
 
 ## Installed
 
-Both cars run the red v4 airbox and matching snorkel now. The whole air intake from the core support to throttle body tube is larger and straighter than stock — you hear it immediately.
+Both cars now run the red v4 box and matching snorkel. The new intake path is larger and straighter, and I can hear the difference from the driver’s seat.
 
 ![Installed — full engine bay overview](/assets/images/r53-airbox/installed-engine-bay.jpg){:.img-lg}
 *Red airbox, red snorkel, JCW intercooler cover — the whole intake path in one shot.*
@@ -99,7 +101,7 @@ Both cars run the red v4 airbox and matching snorkel now. The whole air intake f
 ![Snorkel routing through the engine bay](/assets/images/r53-airbox/snorkel-installed-routing.jpg){:.img-md}
 *Tube routed from the core support back to the airbox — no resonator box in the way.*
 
-On track at **VIR North** last year — you can hear the extra intake and supercharger noise through the helmet mic.
+Listen through the helmet mic on this lap at **VIR North**.
 
 <div>{%- include extensions/youtube.html id='XqJysvKZr80' -%}</div>
 
@@ -107,7 +109,7 @@ On track at **VIR North** last year — you can hear the extra intake and superc
 
 | Setting | Notes |
 |---------|-------|
-| **Material** | PETG minimum — I used **ASA** for the black prototype and **ASA-CF** for the red parts |
+| **Material** | I used **ASA** for the black prototype and **ASA-CF** for the red parts. I reserve PETG for the cooler snorkel. |
 | **Airbox** | Add manual supports around the filter lip on v3/v4 |
 | **Snorkel** | Print with supports — four STLs (shroud, cold-air side, airbox side, cap) |
 | **Filter** | 3.5" ID dry cone — Injen X-1021-BB or equivalent |

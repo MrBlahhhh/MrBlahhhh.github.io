@@ -1,11 +1,11 @@
 ---
-title: "Pip-Boy Check Engine Display — Haltech CAN Warnings"
+title: "A Pip-Boy display for Haltech warnings in my 135i"
 date: 2026-06-19 00:00:00 -0400
 categories: car tech
 tags: [esp32, can-bus, haltech, bmw, 135i, e82, pip-boy, telemetry]
 cover: /assets/images/pipboy-check-engine-display/pipboy-installed.jpg
 lightbox: true
-excerpt: "Pip-Boy display for Haltech CAN warnings"
+excerpt: "The stock cluster misses Haltech oil alerts. An ESP32 sends them over Wi-Fi to a 2.41-inch AMOLED in the driver’s vent."
 article_header:
   type: overlay
   theme: dark
@@ -15,21 +15,19 @@ article_header:
     src: /assets/images/pipboy-check-engine-display/pipboy-installed.jpg
 ---
 
+I kept the factory cluster in my [V8-swapped 135i](/car/2025/10/15/135i-l92-track-build.html). It still shows speed and temperature, but it can’t display the Haltech Rebel LS oil warnings. I gave those alerts their own screen in the driver’s vent.
+
 <!--more-->
-
-The [135i track build](/car/2025/10/15/135i-l92-track-build.html) runs a **Haltech Rebel LS** with the factory BMW dash still in place — speed, temps, and the usual cluster stuff all work fine. What it does **not** show are Haltech-side warnings: high oil temp, low oil pressure, and other fault states the ECU knows about but never forwards to the BMW cluster.
-
-This is a small **Pip-Boy-style display** mounted in the driver-side vent as a **second readout**, fed from the Haltech CAN bus over WiFi. Same car, two dashes — factory cluster for driving, Pip-Boy for the stuff Haltech won't put on the BMW screen.
 
 ## How it works
 
-A **RaceCapture ESP32-CAN-X2** ([Autosport Labs](https://wiki.autosportlabs.com/ESP32-CAN-X2)) sits on the Haltech CAN network, reads the channels I care about, and sends updates wirelessly to the display module. The screen is a separate **Waveshare ESP32-S3-Touch-AMOLED-2.41** — 2.41″ square AMOLED at **600×450**, capacitive touch, WiFi/BLE — running a Pip-Boy boot sequence and alert UI.
+A **RaceCapture ESP32-CAN-X2** reads oil pressure, oil temperature and fault flags from the Haltech CAN bus. It sends those readings over Wi-Fi to a **Waveshare ESP32-S3** display running my Pip-Boy interface.
 
-On track, if oil pressure or oil temp crosses a limit, the display flashes the warning immediately.
+When a reading crosses a limit, the warning flashes in my line of sight.
 
 <div>{%- include extensions/youtube.html id='4_iXQk7Ijtc' -%}</div>
 
-Boot sequence and normal operation — Pip-Boy aesthetic, real Haltech data behind it.
+*Boot sequence and normal operation with live Haltech data.*
 
 ## Display hardware
 
@@ -50,16 +48,14 @@ The dev board is a [Waveshare ESP32-S3-Touch-AMOLED-2.41](https://www.waveshare.
 *Separate RAM-ball adapter if you want an adjustable arm instead of the fixed pod.*
 
 ![Vent mount with gauge pod and RAM base installed](/assets/images/pipboy-check-engine-display/vent-gauge-installed.jpg){:.img-md}
-*Both mounts fit the E82/128i/135i driver-side top vent. RAM ball for phone or secondary gauge; pod bracket for the Pip-Boy screen.*
+*Both designs fit the driver’s upper vent on the E82 128i and 135i.*
 
-Two 3D-printed parts, both PETG or ASA minimum for in-car heat:
+I use PETG or ASA for these in-car parts. The fixed bracket accepts the Waveshare screen directly. The RAM insert takes an adjustable arm for a phone or a second gauge.
 
 | Part | Link | Price |
 |------|------|-------|
-| **E82 vent gauge square gauge pod bracket** (LCD mount) | [Cults3D — free STL](https://cults3d.com/en/3d-model/tool/e82-vent-gauge-square-gauge-pod-bracket) | Free |
+| **E82 vent gauge square gauge pod bracket** (screen mount) | [Cults3D — free STL](https://cults3d.com/en/3d-model/tool/e82-vent-gauge-square-gauge-pod-bracket) | Free |
 | **E82 driver left-side vent RAM mount** | [Cults3D — RAM ball adapter](https://cults3d.com/en/3d-model/various/e82-drivers-left-side-vent-ram-mount) | Paid |
-
-The free bracket is sized for the Waveshare 2.41″ AMOLED module. The RAM mount is a vent insert with a standard RAM ball — useful on its own or combined with the pod above it.
 
 ## Parts list
 
@@ -68,6 +64,4 @@ The free bracket is sized for the Waveshare 2.41″ AMOLED module. The RAM mount
 | [Waveshare ESP32-S3-Touch-AMOLED-2.41](https://www.waveshare.com/esp32-s3-touch-amoled-2.41.htm) | 2.41″ AMOLED 600×450, touch, ESP32-S3 |
 | **RaceCapture ESP32-CAN-X2** | [Autosport Labs ESP32-CAN-X2](https://wiki.autosportlabs.com/ESP32-CAN-X2) — dual CAN, automotive power, WiFi/BLE |
 | **Haltech Rebel LS** | Already in the 135i — CAN source for oil pressure, oil temp, fault flags |
-| **E82 vent gauge pod bracket** | [Free STL on Cults3D](https://cults3d.com/en/3d-model/tool/e82-vent-gauge-square-gauge-pod-bracket) — print PETG/ASA |
-| **E82 vent RAM mount** (optional) | [Cults3D listing](https://cults3d.com/en/3d-model/various/e82-drivers-left-side-vent-ram-mount) |
-| **RAM arm + phone holder** (optional) | Standard 1″ RAM components if using the RAM vent mount |
+| **RAM arm + phone holder** (optional) | Standard 1″ RAM components for the adjustable mount |

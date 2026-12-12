@@ -1,11 +1,11 @@
 ---
-title: "R53 intake in CFD: factory piece against my snout, rear port closed and open"
+title: "Where the MINI R53 airbox restricts flow"
 date: 2026-11-15 00:00:00 -0500
 categories: car tech
 tags: [mini, r53, supercharged, intake, cold-air-intake, airbox, cfd, openfoam, 3d-printing, 3d-scanning, cults3d]
 cover: /assets/images/r53-intake-cfd/case2-snout-closed.jpg
 lightbox: true
-excerpt: "Four versions of the same R53 intake at 240 whp airflow, with flow videos: factory front piece, my printed snout, and my snout with a 3-inch and a 6 by 4.2 inch rear port. Vacuum ahead of the throttle body goes 20.7, 14.4, 6.6, 5.9 kPa. Updated with the new curved-top airbox, which flows the same."
+excerpt: "In four simulations, a 3-inch rear port made a bigger difference than changing the front snout. A larger opening gained just another 0.7 kPa."
 article_header:
   type: overlay
   theme: dark
