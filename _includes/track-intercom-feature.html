@@ -204,7 +204,8 @@
     chapters.hidden = false;
   })();
   </script>
-  <p class="sub">The worst time to miss half an instruction is when I’m flat on the throttle. I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear, but even at full volume the car could drown it out. I want more usable volume in both helmets.</p>
+  <p class="sub">I’m a track instructor, usually in the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
+  <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call and I want to hear their reply.</p>
   <p class="it-status"><strong>I’m preparing five prototypes.</strong> The film shows my board layout and a model of the case. I still need to print the housing, check the fit, finish the firmware and measure both audio outputs.</p>
   <div class="stats">
     <div class="stat"><b>60 × 102 mm</b><span>Four-layer circuit board</span></div>
@@ -217,12 +218,12 @@
   </nav>
 </div>
 
-<h2 id="headsets">Two helmets in the same car</h2>
-<p class="lead">I might show up with an IMSA plug and get paired with an instructor who uses a Trac-Com headset. I want us both to plug straight into the box.</p>
+<h2 id="headsets">A different helmet in the left seat</h2>
+<p class="lead">I know what’s on the end of my helmet cable. I don’t always know what my student will bring. If one of us has an IMSA plug and the other has a Trac-Com, I want us both to plug straight into the box.</p>
 <div class="grid2">
   <div class="tile"><b>One switch per seat</b><p>Each person gets a female IMSA jack and a five-pin mini-XLR with male contacts. My Trac-Com cable has five sockets. A switch on the right selects one jack at a time for each seat.</p></div>
-  <div class="tile"><b>Two volume knobs</b><p>The upper knob sets what I hear. The lower one is for my instructor. I put them at opposite ends of the case so I can find mine with gloves on.</p></div>
-  <div class="tile"><b>Wind on one mic</b><p>If air from my window hits my boom, the noise goes straight into my instructor’s ears. I gave each mic its own wind button so I can filter just that side.</p></div>
+  <div class="tile"><b>Two volume knobs</b><p>The upper knob is for my student. The lower one is mine. I put them at opposite ends of the case so I can tell them apart with gloves on.</p></div>
+  <div class="tile"><b>Wind on one mic</b><p>If wind from the right window hits my mic, my student gets an earful. I gave each mic its own wind button so I can filter mine without touching theirs.</p></div>
   <div class="tile"><b>Phone audio</b><p>I’m planning Bluetooth for calls, music, navigation and track apps. I want the music to drop when either of us talks and the conversation to carry on if the phone disconnects.</p></div>
 </div>
 
@@ -243,9 +244,9 @@
   </figure>
 </div>
 <h3 class="it-explore">Where the cables go</h3>
-<p>The four headset jacks bolt to the left panel so the case takes the pull when someone unplugs a helmet. USB-C sits between the two driver’s jacks, closer to the lid. The model leaves just <strong>0.5 mm</strong> between the driver’s IMSA washer and the USB opening.</p>
-<p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board and the other does the same for the instructor. Both use 2 mm JST-PH connectors.</p>
-<p>Above the instructor’s mini-XLR, the model leaves <strong>1.5 mm</strong> at the first bend in the wires. I’ll fit one complete set of cables and close the lid before trimming the rest.</p>
+<p>The four headset jacks bolt to the left panel so the case takes the pull when someone unplugs a helmet. USB-C sits between the driver’s two jacks, closer to the lid. The model leaves just <strong>0.5 mm</strong> between the driver’s IMSA washer and the USB opening.</p>
+<p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board. The other runs from mine. Both use 2 mm JST-PH connectors.</p>
+<p>Above my mini-XLR, the model leaves <strong>1.5 mm</strong> at the first bend in the wires. I’ll fit one complete set of cables and close the lid before trimming the rest.</p>
 
 <h2 id="board">Two sides of a 60 × 102 mm board</h2>
 <p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
@@ -269,13 +270,13 @@
     </div>
     <div class="it-key">
       <span class="it-side-name">Controls</span>
-      <div data-x="83.33" data-y="12.75"><b>Driver volume</b><p>The upper knob sets what I hear. I can turn up my instructor without changing the level in their helmet.</p></div>
-      <div data-x="50" data-y="12.75"><b>Driver wind</b><p>This button is for the mic in my helmet. If wind hits my boom, my instructor is the one who’ll hear the difference.</p></div>
+      <div data-x="83.33" data-y="12.75"><b>Driver volume</b><p>If my student says I’m too quiet, I reach for the upper knob. It only changes the volume in their helmet.</p></div>
+      <div data-x="50" data-y="12.75"><b>Driver wind</b><p>If I hear wind over my student’s voice, this is the button I’ll use. It filters the driver’s mic.</p></div>
       <div data-x="76.67" data-y="38.24"><b>Status lights</b><p>One light shows power. The other shows a mute request. I’ll check the actual output separately.</p></div>
       <div data-x="50" data-y="50.98"><b>Phone</b><p>I put the call button between the two wind controls. Phone support is still on my firmware list.</p></div>
       <div data-x="83.33" data-y="50.98"><b>Mute</b><p>One press requests mute for both seats. I’ve tested the button logic on a computer, including a button held down at startup.</p></div>
-      <div data-x="50" data-y="85.29"><b>Instructor wind</b><p>A separate button lets me filter the instructor’s microphone without changing what they hear from me.</p></div>
-      <div data-x="83.33" data-y="80.39"><b>Instructor level</b><p>The lower knob sets the level in the instructor’s helmet. Both knobs mount directly to the board.</p></div>
+      <div data-x="50" data-y="85.29"><b>Instructor wind</b><p>This button filters my mic. I’ll use it if my student hears wind coming from my side of the car.</p></div>
+      <div data-x="83.33" data-y="80.39"><b>Instructor level</b><p>The lower knob sets how loud my student sounds in my helmet. Both knobs mount directly to the board.</p></div>
     </div>
   </div>
   <div class="it-side" id="it-electronics" role="group" aria-label="Electronics">
@@ -287,7 +288,7 @@
     <div class="it-key">
       <span class="it-side-name">Electronics</span>
       <div data-x="7.83" data-y="13.24"><b>Driver plug</b><p>The four wires carry a microphone pair and an earpiece pair. A selector on the case connects the driver’s choice of jack.</p></div>
-      <div data-x="7.83" data-y="26.96"><b>Instructor plug</b><p>This lead goes to its own selector. We can use different headset types in the same car.</p></div>
+      <div data-x="7.83" data-y="26.96"><b>Instructor plug</b><p>This lead runs to my selector. I can switch between IMSA and Trac-Com without changing my student’s connection.</p></div>
       <div data-x="56.67" data-y="17.65"><b>Audio codec</b><p>The codec samples both mics and converts the two mixes back to analog audio. A nearby clock sets the timing.</p></div>
       <div data-x="24.33" data-y="43.53"><b>Headphone amp</b><p>The two outputs drive separate headsets. I’m starting with a conservative output level for the first tests on dummy loads.</p></div>
       <div data-x="66.67" data-y="48.53"><b>ESP32</b><p>The module under the shield will mix both voices and handle Bluetooth. The two seats need to keep talking if the phone drops out.</p></div>
@@ -413,7 +414,7 @@
         </g>
       </svg>
     </div>
-    <figcaption>Follow the top row to see why the wind button for my mic affects what my instructor hears. Both rows share the same codec and processor.</figcaption>
+    <figcaption>Follow my voice along the bottom row. My wind button filters my mic, and the driver’s volume knob sets how loud I sound in my student’s helmet. The top row carries their reply back to me.</figcaption>
   </figure>
 </section>
 <section class="sheet" id="power">
@@ -576,5 +577,5 @@
     </tbody>
   </table>
 </div>
-<p class="last">I’m keeping the design files and firmware private for now. The test I care about most is whether I can catch the whole instruction the first time, with the car at full throttle.</p>
+<p class="last">I’m keeping the design files and firmware private for now. My test from the right seat is simple. With my student at full throttle, can I give a cue once and hear their answer without either of us having to shout?</p>
 </div>

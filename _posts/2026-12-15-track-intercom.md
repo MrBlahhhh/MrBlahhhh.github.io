@@ -1,12 +1,12 @@
 ---
 title: "Building a two-seat track intercom"
 date: 2026-12-15 00:00:00 -0500
-last_modified_at: 2026-12-15 12:51:00 -0500
+last_modified_at: 2026-12-15 13:14:52 -0500
 categories: car tech
 tags: [track, esp32, bluetooth, audio, pcb, kicad, electronics]
 cover: /assets/images/track-intercom/wired-housing.jpg
 lightbox: true
-excerpt: "Watch the copper traces light up and 180 parts land on the board. Then see how I designed a 3D-printed case for the board, battery and four headset jacks."
+excerpt: "I usually teach from the right seat. I’m building an intercom so my student can hear my calls over the engine and I can hear their answers."
 article_header:
   type: overlay
   theme: dark
