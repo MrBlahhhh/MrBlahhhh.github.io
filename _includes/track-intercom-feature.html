@@ -17,7 +17,7 @@
 .pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
 .pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
 .pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.pcn .stat b{display:block;font:600 28px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn .stat b{display:block;font:600 clamp(22px,2.4vw,26px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 .pcn .stat span{color:var(--mute);font-size:13px}
 .pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
 .pcn figure{margin:0;min-width:0}
@@ -30,13 +30,53 @@
 .pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
 .pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
 .pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.pcn .tourfig{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 4px}
-.pcn svg.tour{display:block;width:100%;height:auto;min-width:740px}
-.pcn svg.tour .ct{font:600 31px var(--display);fill:var(--ink)}
-.pcn svg.tour .cd{font:400 25px var(--text);fill:var(--mute)}
-.pcn svg.tour .ld{fill:none;stroke:#eef4f2;stroke-width:2.2;stroke-linejoin:round}
-.pcn svg.tour .ld-u{fill:none;stroke:#05080a;stroke-width:6;stroke-opacity:.75;stroke-linejoin:round}
-.pcn svg.tour .ld-dot{fill:var(--wire);stroke:#eef4f2;stroke-width:2.5}
+.pcn .tourfig{margin-top:22px;border:1px solid var(--line2);background:var(--panel);border-radius:16px;padding:clamp(10px,2.3vw,22px);container-type:inline-size}
+.pcn .tourfig [hidden]{display:none}
+.pcn .tourfig button{appearance:none;cursor:pointer;letter-spacing:normal;color:var(--ink);margin:0;background:none;border:0;font:500 15px/1.25 var(--text);text-transform:none}
+.pcn .tourfig button:focus-visible{outline:3px solid #ffba80;outline-offset:2px}
+.pcn .it-sides{display:flex;padding:4px;background:#0a1011;border:1px solid var(--line);border-radius:12px;max-width:420px;margin:0 auto 16px}
+.pcn .it-sides button{flex:1;border-radius:8px;min-height:42px;padding:6px 10px;font-weight:600}
+.pcn .it-sides button[aria-pressed=true]{background:var(--wire);color:#0b211d}
+.pcn .it-side{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);align-items:center;gap:clamp(12px,4cqi,36px)}
+.pcn .it-map{position:relative;margin:auto;width:min(92%,285px);background:radial-gradient(ellipse,#253732,transparent 70%)}
+.pcn .it-map svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 9px #0005)}
+.pcn .it-key{display:grid;gap:5px;min-width:0}
+.pcn .it-key p{margin:4px 0 14px;color:var(--mute);font-size:14px}
+.pcn .it-key>button{display:flex;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;text-align:left;gap:12px;background:#10181a}
+.pcn .it-key>button:hover{border-color:var(--wire)}
+.pcn .it-key>button[aria-pressed=true]{border-color:var(--wire);color:var(--wire);background:#1a3331}
+.pcn .it-key small{font:600 13px var(--mono);color:var(--mute)}
+.pcn .it-key [aria-pressed=true] small{color:inherit}
+.pcn .it-map .it-pin{position:absolute;z-index:1;border-radius:50%;display:grid;place-items:center;padding:0;transform:translate(-50%,-50%);width:clamp(24px,5cqi,34px);aspect-ratio:1;font:700 clamp(12px,2.25cqi,16px) var(--mono);background:#0b1417ed;border:2px solid #e9f3ef;box-shadow:0 1px 5px #0009}
+.pcn .it-pin[aria-pressed=true]{z-index:2;background:#70f2cf;color:#091d1d;border-color:#0a2a27;box-shadow:0 0 0 4px #86f9d868,0 2px 6px #0009}
+.pcn .it-readout{border-top:1px solid var(--line2);margin:17px 0 0;padding:16px 0 0;min-height:102px}
+.pcn .it-readout strong{display:block;font:600 20px/1.25 var(--display);margin-bottom:5px;color:var(--wire)}
+.pcn .it-readout p{font-size:16px;line-height:1.5;max-width:74ch;margin:0}
+.pcn .it-side-name{font:600 18px var(--display);color:var(--wire)}
+.pcn .tourfig figcaption{border-top:1px solid var(--line);margin-top:14px;padding:12px 0 0;max-width:none}
+@container (max-width:530px){
+ .pcn .it-side{gap:10px;grid-template-columns:46% minmax(0,1fr)}
+ .pcn .it-map{width:98%}
+ .pcn .it-key{gap:3px}
+ .pcn .it-key>button{padding:4px 5px;gap:5px;min-height:42px;font-size:clamp(12px,4.2cqi,15px)}
+ .pcn .it-key small{font-size:11px}
+ .pcn .it-sides button{font-size:14px}
+ .pcn .it-readout{min-height:154px}
+ .pcn .it-readout p{font-size:15px}
+ .pcn .it-map .it-pin{width:24px}
+}
+@container (max-width:275px){
+ .pcn .it-side{grid-template-columns:1fr}
+ .pcn .it-map{width:150px}
+ .pcn .it-key{grid-template-columns:1fr 1fr}
+}
+.pcn .it-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;background:var(--panel);border:1px solid var(--line2);padding:clamp(12px,3vw,22px);border-radius:14px}
+.pcn .it-results div{display:grid;gap:4px;font:600 14px var(--mono);color:var(--mute)}
+.pcn .it-results strong{color:var(--wire);font:600 clamp(23px,4vw,35px) var(--display)}
+.pcn .it-results figcaption{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:12px}
+.pcn .it-results span{font-size:13px;font-weight:400}
+.pcn .shot figcaption,.pcn .board-film figcaption span,.pcn .sch figcaption{font-style:italic}
+.pcn h3.it-explore{margin:26px 0 10px}
 .pcn .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
 .pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
 .pcn .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
@@ -93,10 +133,8 @@
 .pcn .sch .it-flow .b{stroke:var(--line2)}
 .pcn .sch .it-flow .accent{stroke:var(--wire)}
 .pcn .sch .it-flow .charge{stroke:var(--rail)}
-.pcn .tourfig figcaption{padding:0 8px 10px}
 .pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--rail);padding:3px 0 3px 14px}
 
-.pcn .it-pan{padding:0 8px 10px;color:var(--wire);font:500 13px/1.45 var(--text)}
 .pcn .it-rf{border:1px solid var(--line2);border-radius:16px;padding:clamp(12px,3vw,24px);background:var(--panel);margin:24px auto;max-width:720px}
 .pcn .it-rf p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .pcn .it-rf svg{display:block;width:100%;height:auto;margin:16px 0 10px;color:var(--ink);font-family:var(--mono)}
@@ -116,16 +154,16 @@
   <span class="k">Track hardware · Rev A</span>
   <h1>A two-seat track intercom</h1>
   {% capture intercom_film %}{% include board-film.html id="track-intercom"
-     src="/assets/images/track-intercom/intercom-concept.mp4"
-     poster="/assets/images/track-intercom/cover.jpg"
-     label="Moving view of the proposed handheld intercom, with two volume knobs and four headset sockets on the left"
-     caption="My case concept with all the cables coming out the left side." %}{% endcapture %}
+     src="/assets/images/track-intercom/wired-case.mp4"
+     poster="/assets/images/track-intercom/wired-cover.jpg"
+     label="Rotating model of the handheld intercom with two volume knobs, four buttons, four headset jacks and USB-C"
+     caption="The case measures 68 × 122 × 45 mm before the knobs. All five cables exit on the left." %}{% endcapture %}
   {{ intercom_film | replace: 'width="1920" height="1080"', 'width="1280" height="720"' | replace: '1080p MP4 · 32 s', '720p MP4 · 6 s' }}
-  <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track. I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried, too. The speech was clear, but even with the volume all the way up, the car could drown out what my instructor was saying. That’s what got me drawing my own intercom.</p>
-  <p class="it-status"><strong>I haven’t ordered the hardware yet.</strong> I’ve laid out the board and modeled the case. These are renders, and I haven’t measured either headset output.</p>
+  <p class="sub">The worst time to miss half an instruction is when I’m flat on the throttle. I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear, but even at full volume the car could drown it out. I want more usable volume in both helmets.</p>
+  <p class="it-status"><strong>I’ve prepared a run of five prototypes.</strong> The board is laid out and the case is modeled. These are renders. I still have firmware to write and both audio outputs to measure.</p>
   <div class="stats">
-    <div class="stat"><b>2 seats</b><span>Separate volume and wind controls</span></div>
-    <div class="stat"><b>4 sockets</b><span>IMSA and Trac-Com for each seat</span></div>
+    <div class="stat"><b>60 × 102 mm</b><span>Four-layer circuit board</span></div>
+    <div class="stat"><b>4 jacks</b><span>IMSA and Trac-Com for each seat</span></div>
     <div class="stat"><b>1 × 18650</b><span>Protected pack with a temperature sensor</span></div>
     <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
   </div>
@@ -135,132 +173,130 @@
 </div>
 
 <h2 id="headsets">Two helmets in the same car</h2>
-<p class="lead">If I show up with an IMSA plug and my instructor brings a Trac-Com headset, I want us both to plug straight into the box.</p>
+<p class="lead">I might show up with an IMSA plug and get paired with an instructor who uses a Trac-Com headset. I want us both to plug straight into the box.</p>
 <div class="grid2">
-  <div class="tile"><b>Pick a headset for each seat</b><p>I’ve drawn in a female IMSA jack and a male five-pin mini-XLR for each seat. My Trac-Com cable has five sockets in the plug. Each selector connects one headset at a time. I still need to check the fit and wiring with both actual headsets.</p></div>
-  <div class="tile"><b>Turn up the voice you hear</b><p>The driver’s knob controls the sound in the driver’s helmet. I can turn my instructor up without changing the level in their ears. With gloves on, I want to be able to find that knob by feel.</p></div>
-  <div class="tile"><b>Wind in one mic</b><p>If wind catches my boom, my instructor hears it. I want a button for each mic so I can filter the one picking up the wind and leave the other voice alone.</p></div>
-  <div class="tile"><b>Phone in the car</b><p>I’d like Bluetooth for calls, music, navigation and track-app audio. I want the music to drop when either person talks, and I want us to keep talking if the phone disconnects. That’s still on my firmware list.</p></div>
+  <div class="tile"><b>One switch per seat</b><p>Each person gets a female IMSA jack and a five-pin mini-XLR with male contacts. My Trac-Com cable has five sockets. A switch on the right selects one jack at a time for each seat.</p></div>
+  <div class="tile"><b>Two volume knobs</b><p>The upper knob sets what I hear. The lower one is for my instructor. I put them at opposite ends of the case so I can find mine with gloves on.</p></div>
+  <div class="tile"><b>Wind on one mic</b><p>If air from my window hits my boom, the noise goes straight into my instructor’s ears. I gave each mic its own wind button so I can filter just that side.</p></div>
+  <div class="tile"><b>Phone audio</b><p>I’m planning Bluetooth for calls, music, navigation and track apps. I want the music to drop when either of us talks and the conversation to carry on if the phone disconnects.</p></div>
 </div>
 
-<h2 id="board">The board</h2>
-<p class="lead">The helmet plugs take up a surprising amount of room. I put the jacks on a removable strip along the left wall. Two harnesses run back to the board, one for each seat.</p>
+<h3 class="it-explore">Where the cables go</h3>
+<p>The four headset jacks bolt to a removable strip on the left. That lets the case take the pull every time someone unplugs a helmet. The USB-C port fits on the same side, just above the headset cables.</p>
+<p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board and the other does the same for the instructor. Both use 2 mm JST-PH connectors.</p>
+<p>The tight spot is above the instructor’s mini-XLR. The model leaves only <strong>1.5 mm</strong> at the first bend in the wires. I’ll fit one complete set of cables and close the lid before trimming the rest.</p>
+
+<h2 id="board">Two sides of a 60 × 102 mm board</h2>
+<p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
 <figure class="shot">
-  <a href="/assets/images/track-intercom/intercom-board.jpg"><img src="/assets/images/track-intercom/intercom-board.jpg" alt="Angled render of the red intercom board with two white headset connectors along the near edge, a shielded processor in the middle and USB-C at the right" width="1656" height="928" loading="lazy" decoding="async"></a>
-  <figcaption>The two white connectors at the left end go to the headset selectors. The processor sits under the silver shield.</figcaption>
+  <a href="/assets/images/track-intercom/wired-board.jpg"><img src="/assets/images/track-intercom/wired-board.jpg" alt="The green four-layer intercom board with the headset connectors, audio electronics and shielded ESP32 module" width="1800" height="1080" loading="lazy" decoding="async"></a>
+  <figcaption>Rev A assembly render. I’ll hand-solder the four 2 mm connectors and both volume controls after the surface-mount parts go on.</figcaption>
 </figure>
-<figure class="tourfig">
-  <div class="it-pan" hidden>↔ Swipe sideways for the board labels and the diagrams below</div>
-  <div class="scroll" role="region" aria-label="Intercom board tour" tabindex="0">
-    <svg class="tour" viewBox="0 0 1420 1016" role="img" aria-labelledby="intercom-tour-title intercom-tour-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="intercom-tour-title">Track intercom board from above</title>
-      <desc id="intercom-tour-desc">The two headset connections are on the left. Microphone filters feed the audio codec at the top. The central processor mixes voices and handles Bluetooth. A headphone amplifier drives both headsets. Front panel controls connect on the right. The lower section includes the reset button, battery and temperature sensor connection, charger, power light and a USB-C port for charging and firmware updates.</desc>
-      <image href="/assets/images/track-intercom/intercom-tour.png" x="458" y="44" width="504" height="928"/>
-      <g>
-        <polyline class="ld-u" points="432,90 451,90 554,166"/>
-        <polyline class="ld" points="432,90 451,90 554,166"/>
-        <circle class="ld-dot" cx="554" cy="166" r="7"/>
-        <text class="ct" x="418" y="100" text-anchor="end">Mic input filters</text>
-        <text class="cd" x="418" y="133" text-anchor="end">Help reject radio pickup</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,228 451,228 499,181"/>
-        <polyline class="ld" points="432,228 451,228 499,181"/>
-        <circle class="ld-dot" cx="499" cy="181" r="7"/>
-        <text class="ct" x="418" y="238" text-anchor="end">Driver headset</text>
-        <text class="cd" x="418" y="271" text-anchor="end">To the driver’s jack selector</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,366 451,366 499,344"/>
-        <polyline class="ld" points="432,366 451,366 499,344"/>
-        <circle class="ld-dot" cx="499" cy="344" r="7"/>
-        <text class="ct" x="418" y="376" text-anchor="end">Instructor headset</text>
-        <text class="cd" x="418" y="409" text-anchor="end">To the instructor’s jack selector</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,504 451,504 598,515"/>
-        <polyline class="ld" points="432,504 451,504 598,515"/>
-        <circle class="ld-dot" cx="598" cy="515" r="7"/>
-        <text class="ct" x="418" y="514" text-anchor="end">Headphone amplifier</text>
-        <text class="cd" x="418" y="547" text-anchor="end">Drives both sets of earpieces</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,642 451,642 636,694"/>
-        <polyline class="ld" points="432,642 451,642 636,694"/>
-        <circle class="ld-dot" cx="636" cy="694" r="7"/>
-        <text class="ct" x="418" y="652" text-anchor="end">Battery connection</text>
-        <text class="cd" x="418" y="685" text-anchor="end">Cell and temperature sensor</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,780 451,780 492,843"/>
-        <polyline class="ld" points="432,780 451,780 492,843"/>
-        <circle class="ld-dot" cx="492" cy="843" r="7"/>
-        <text class="ct" x="418" y="790" text-anchor="end">USB-C</text>
-        <text class="cd" x="418" y="823" text-anchor="end">Charging and programming</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="432,918 451,918 569,843"/>
-        <polyline class="ld" points="432,918 451,918 569,843"/>
-        <circle class="ld-dot" cx="569" cy="843" r="7"/>
-        <text class="ct" x="418" y="928" text-anchor="end">USB serial bridge</text>
-        <text class="cd" x="418" y="961" text-anchor="end">Transfers firmware updates</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,90 969,90 740,285"/>
-        <polyline class="ld" points="988,90 969,90 740,285"/>
-        <circle class="ld-dot" cx="740" cy="285" r="7"/>
-        <text class="ct" x="1002" y="100" text-anchor="start">Audio codec</text>
-        <text class="cd" x="1002" y="133" text-anchor="start">Digitizes speech for mixing</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,228 969,228 736,352"/>
-        <polyline class="ld" points="988,228 969,228 736,352"/>
-        <circle class="ld-dot" cx="736" cy="352" r="7"/>
-        <text class="ct" x="1002" y="238" text-anchor="start">Audio clock</text>
-        <text class="cd" x="1002" y="271" text-anchor="start">Times each audio sample</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,366 969,366 784,519"/>
-        <polyline class="ld" points="988,366 969,366 784,519"/>
-        <circle class="ld-dot" cx="784" cy="519" r="7"/>
-        <text class="ct" x="1002" y="376" text-anchor="start">Processor and radio</text>
-        <text class="cd" x="1002" y="409" text-anchor="start">Voice mixing and Bluetooth</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,504 969,504 929,527"/>
-        <polyline class="ld" points="988,504 969,504 929,527"/>
-        <circle class="ld-dot" cx="929" cy="527" r="7"/>
-        <text class="ct" x="1002" y="514" text-anchor="start">Front panel</text>
-        <text class="cd" x="1002" y="547" text-anchor="start">Volume knobs and buttons</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,642 969,642 745,637"/>
-        <polyline class="ld" points="988,642 969,642 745,637"/>
-        <circle class="ld-dot" cx="745" cy="637" r="7"/>
-        <text class="ct" x="1002" y="652" text-anchor="start">Reset button</text>
-        <text class="cd" x="1002" y="685" text-anchor="start">Restarts the processor</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,780 969,780 636,828"/>
-        <polyline class="ld" points="988,780 969,780 636,828"/>
-        <circle class="ld-dot" cx="636" cy="828" r="7"/>
-        <text class="ct" x="1002" y="790" text-anchor="start">Battery charger</text>
-        <text class="cd" x="1002" y="823" text-anchor="start">Controls current to the cell</text>
-      </g>
-      <g>
-        <polyline class="ld-u" points="988,918 969,918 792,925"/>
-        <polyline class="ld" points="988,918 969,918 792,925"/>
-        <circle class="ld-dot" cx="792" cy="925" r="7"/>
-        <text class="ct" x="1002" y="928" text-anchor="start">Power light</text>
-        <text class="cd" x="1002" y="961" text-anchor="start">Shows when the unit is on</text>
-      </g>
-    </svg>
+<h3 class="it-explore">Board tour</h3>
+<p>I’ve laid out both faces below. The USB-C port stays on the left as you flip the board over.</p>
+<figure class="tourfig" aria-label="Interactive tour of the track intercom">
+  <div class="it-sides" role="group" aria-label="Board side" hidden>
+    <button type="button" aria-controls="it-controls">Controls</button>
+    <button type="button" aria-controls="it-electronics">Electronics</button>
   </div>
-  <figcaption>Top view of the proposed board with simplified parts and the routing hidden. <a href="/assets/images/track-intercom/intercom-tour.png">Open the board image.</a></figcaption>
+  <div class="it-side" id="it-controls" role="group" aria-label="Controls">
+    <div class="it-map">
+      <svg viewBox="0 0 720 1224" role="img" aria-label="The two knobs and four buttons sit on the same face as the power and mute lights." xmlns="http://www.w3.org/2000/svg">
+        <image href="/assets/images/track-intercom/wired-controls.png" width="720" height="1224"/>
+      </svg>
+    </div>
+    <div class="it-key">
+      <span class="it-side-name">Controls</span>
+      <div data-x="83.33" data-y="12.75"><b>Driver volume</b><p>The upper knob sets what I hear. I can turn up my instructor without changing the level in their helmet.</p></div>
+      <div data-x="50" data-y="12.75"><b>Driver wind</b><p>This button is for the mic in my helmet. If wind hits my boom, my instructor is the one who’ll hear the difference.</p></div>
+      <div data-x="76.67" data-y="38.24"><b>Status lights</b><p>One light shows power. The other shows a mute request. I’ll check the actual output separately.</p></div>
+      <div data-x="50" data-y="50.98"><b>Phone</b><p>I put the call button between the two wind controls. Phone support is still on my firmware list.</p></div>
+      <div data-x="83.33" data-y="50.98"><b>Mute</b><p>One press requests mute for both seats. I’ve tested the button logic on a computer, including a button held down at startup.</p></div>
+      <div data-x="50" data-y="85.29"><b>Instructor wind</b><p>A separate button lets me filter the instructor’s microphone without changing what they hear from me.</p></div>
+      <div data-x="83.33" data-y="80.39"><b>Instructor level</b><p>The lower knob sets the level in the instructor’s helmet. Both knobs mount directly to the board.</p></div>
+    </div>
+  </div>
+  <div class="it-side" id="it-electronics" role="group" aria-label="Electronics">
+    <div class="it-map">
+      <svg viewBox="0 0 720 1224" role="img" aria-label="Two headset plugs on the left, the audio circuits and processor in the middle, and USB-C at the lower left." xmlns="http://www.w3.org/2000/svg">
+        <image href="/assets/images/track-intercom/wired-electronics.png" width="720" height="1224"/>
+      </svg>
+    </div>
+    <div class="it-key">
+      <span class="it-side-name">Electronics</span>
+      <div data-x="7.83" data-y="13.24"><b>Driver plug</b><p>The four wires carry a microphone pair and an earpiece pair. A selector on the case connects the driver’s choice of jack.</p></div>
+      <div data-x="7.83" data-y="26.96"><b>Instructor plug</b><p>This lead goes to its own selector. We can use different headset types in the same car.</p></div>
+      <div data-x="56.67" data-y="17.65"><b>Audio codec</b><p>The codec samples both mics and converts the two mixes back to analog audio. A nearby clock sets the timing.</p></div>
+      <div data-x="24.33" data-y="43.53"><b>Headphone amp</b><p>The two outputs drive separate headsets. I’m starting with a conservative output level for the first tests on dummy loads.</p></div>
+      <div data-x="66.67" data-y="48.53"><b>ESP32</b><p>The module under the shield will mix both voices and handle Bluetooth. The two seats need to keep talking if the phone drops out.</p></div>
+      <div data-x="38.33" data-y="64.71"><b>Battery plug</b><p>Two contacts carry power. The third connects the temperature sensor on the protected 18650 pack to the charging circuit.</p></div>
+      <div data-x="6.13" data-y="84.31"><b>USB-C</b><p>This port charges the pack. With the power switch on, a USB data cable also connects the computer to the serial bridge.</p></div>
+    </div>
+  </div>
+  <div class="it-readout" aria-live="polite" aria-atomic="true" hidden><strong></strong><p></p></div>
+  <figcaption><span class="it-hint" hidden>Pick a side, then tap a number or a label. </span>Open the <a href="/assets/images/track-intercom/wired-controls.png">control side</a> or <a href="/assets/images/track-intercom/wired-electronics.png">electronics side</a> at full size.</figcaption>
 </figure>
+<script>
+(() => {
+  const tour = document.currentScript.previousElementSibling;
+  const switcher = tour.querySelector('.it-sides');
+  const tabs = Array.from(switcher.querySelectorAll('button'));
+  const readout = tour.querySelector('.it-readout');
+  const faces = tabs.map(tab => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const map = panel.querySelector('.it-map');
+    panel.querySelector('.it-side-name').hidden = true;
+    const locations = Array.from(panel.querySelectorAll('.it-key [data-x]'), (row, i) => {
+      const title = row.querySelector('b').textContent;
+      const detail = row.querySelector('p').textContent;
+      const label = document.createElement('button');
+      const pin = document.createElement('button');
+      pin.type = label.type = 'button';
+      const number = document.createElement('small');
+      number.textContent = ('0' + (i + 1)).slice(-2);
+      number.setAttribute('aria-hidden', 'true');
+      label.append(number, title);
+      pin.className = 'it-pin';
+      pin.textContent = i + 1;
+      pin.style.left = row.dataset.x + '%';
+      pin.style.top = row.dataset.y + '%';
+      pin.setAttribute('aria-label', title);
+      pin.tabIndex = -1;
+      map.append(pin);
+      row.replaceWith(label);
+      return {label, pin, title, detail};
+    });
+    let current = 0;
+    function select(index) {
+      current = index;
+      locations.forEach(({label, pin}, i) => {
+        label.setAttribute('aria-pressed', i === current);
+        pin.setAttribute('aria-pressed', i === current);
+      });
+      readout.querySelector('strong').textContent = locations[current].title;
+      readout.querySelector('p').textContent = locations[current].detail;
+    }
+    locations.forEach(({label, pin}, i) => {
+      label.addEventListener('click', () => select(i));
+      pin.addEventListener('click', () => select(i));
+    });
+    return {panel, show: () => select(current)};
+  });
+  function changeSide(active) {
+    faces.forEach(({panel}, index) => {
+      tabs[index].setAttribute('aria-pressed', index === active);
+      panel.hidden = index !== active;
+    });
+    faces[active].show();
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => changeSide(i)));
+  changeSide(0);
+  switcher.hidden = readout.hidden = tour.querySelector('.it-hint').hidden = false;
+})();
+</script>
 
 <h2 id="how">How it works</h2>
-<p class="lead">I’m using an ESP32-WROVER with a TI audio codec. The codec takes in both mics and converts the two mixes back to audio. The ESP32 is where I plan to filter and mix the voices.</p>
+<p class="lead">A TI audio codec turns both microphone signals into digital samples. I’ll use the ESP32-WROVER to filter and mix the voices, then send the two mixes back through the codec to a headphone amplifier.</p>
 <section class="sheet" id="voice">
   <div class="tb"><span class="no">01</span><h3>Who hears what</h3><span class="refs">Planned audio paths</span></div>
   <figure class="sch">
@@ -389,20 +425,21 @@
         </g>
       </svg>
     </div>
-    <figcaption>For updates I’ll switch the unit on and use a USB data cable. The serial bridge runs from the switched supply. I’ve kept the manual boot and reset buttons inside the case for recovery.</figcaption>
+    <figcaption>For firmware updates I’ll switch the unit on and use a USB data cable. That powers the serial bridge. The internal boot and reset buttons let me start the loader manually. The separate programming header stays unpopulated.</figcaption>
   </figure>
 </section>
 
 <figure class="shot">
-  <a href="/assets/images/track-intercom/intercom-usb.jpg"><img src="/assets/images/track-intercom/intercom-usb.jpg" alt="Close-up render of the USB-C socket on the edge of the intercom board" width="1512" height="840" loading="lazy" decoding="async"></a>
-  <figcaption>One opening in the case. I’ll check both plug orientations with a data cable and a headset plugged into the jack next to it.</figcaption>
+  <a href="/assets/images/track-intercom/wired-usb.jpg"><img src="/assets/images/track-intercom/wired-usb.jpg" alt="Close-up render of the USB-C socket on the edge of the intercom board" width="1800" height="1080" loading="lazy" decoding="async"></a>
+  <figcaption>One USB-C port handles charging and programming. I’ll try the data cable both ways with a headset plugged in beside it.</figcaption>
 </figure>
 
 <h2 id="interference">Looking for the phone buzz</h2>
 <p class="lead">I’ve heard a hum when I put my phone next to an intercom. For the wind I can work on the audio in software. The phone makes me look at what happens before the audio ever gets digitized.</p>
 <p>A headset cable can pick up radio energy. If the input circuit turns the bursts into an audible buzz, that buzz ends up in the recording along with the voice. <a href="https://www.analog.com/media/en/technical-documentation/application-notes/an-671.pdf">Analog Devices explains how that happens</a>. I still need to find out whether that’s what I’m hearing.</p>
-<h3>What a clean layout check missed</h3>
-<p>KiCad reported no clearance or connection errors. Then I projected the audio traces onto the copper underneath. The four long mic runs are about 26 to 30 mm each and have ground under them the whole way. The surprise was the driver’s volume knob. About 7 mm of its 10 mm trace runs past the edge of the ground plane. That’s the first trace I’d move.</p>
+<h3>Where I’m looking for pickup</h3>
+<p>The four long microphone traces run between 24 and 34 mm, all above a continuous ground plane. The longest sensitive trace belongs to the driver’s volume knob. Its signal travels almost 58 mm to the first resistor, coming within a quarter millimeter of the edge of the ground plane.</p>
+<p>I’ll leave both knobs halfway up and log their readings while I charge the pack and transmit audio from a phone. I want to see whether the volume changes with nobody touching the controls.</p>
 <h3>How much difference can one connection make?</h3>
 <p>With a 200 Ω source in <a href="https://ngspice.sourceforge.io/shared.html">ngspice</a>, the microphone circuit lost just 0.06 dB at 1 kHz. To see how it might behave up in the phone bands, I ran a separate calculation. I put the same radio signal on both mic wires and changed just the assumed inductance of the filter capacitors and their connections.</p>
 <figure class="it-rf" aria-labelledby="it-rf-title">
@@ -428,11 +465,7 @@
 </figure>
 <script>
 (function(){
-  var tour=document.querySelector('.pcn .tourfig .scroll');
-  if(tour && tour.clientWidth<tour.scrollWidth){
-    tour.scrollLeft=(tour.scrollWidth-tour.clientWidth)/2;
-    tour.parentElement.querySelector('.it-pan').hidden=false;
-  }
+
   var slider=document.getElementById('it-rf-freq');
   if (!slider) return;
   var box=slider.closest('figure'), cursor=box.querySelector('#it-rf-cursor');
@@ -457,24 +490,29 @@
 })();
 </script>
 <p>At 2.6 GHz that one assumption changes the answer by 12 dB. Now I want to check the ground connection on each side of the mic pair as carefully as the parts I picked.</p>
-<h3>The other end of the headset cable</h3>
-<p>There’s a second route into the box through the earpieces. I used <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a> to follow each headphone connection back to the amplifier. I checked two points on each channel. The feedback inputs cleared 20 dB in both simulations, but the estimate moved by almost 15 dB when I made the simulation grid finer. I’m leaving that question open.</p>
-<p>The output pins are much closer electrically to the cable. Both models put them under 20 dB across the whole sweep. On the finer grid the weakest spots were about <strong>6 dB on the driver’s side and 5 dB on the instructor’s</strong>. Those are rough numbers from the board traces and resistors alone. I still have to add the effects of the protection parts, the helmet cable and the powered amplifier.</p>
-<p>That changes my bench test. I’ll record the raw microphone samples and the loaded headphone output at the same time. If I can hear a buzz on the output while the mic samples stay clean, I’ll know where to look next.</p>
-
+<h3>Can the buzz get in through the earpieces?</h3>
+<p>The same cable that carries a voice out to a helmet can bring radio energy back to the amplifier. I modeled both earpiece connections in <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a>, including the small capacitors that divert RF to ground. I checked the output pin and the feedback input on each side.</p>
+<figure class="it-results">
+  <div>Driver<strong>21.1 dB</strong><span>1.1 dB above goal</span></div>
+  <div>Instructor<strong>27.6 dB</strong><span>7.6 dB above goal</span></div>
+  <figcaption>Smallest modeled loss from each headset connector to its amplifier output pin across three calculations. I checked 191 frequencies from 700 MHz to 2.6 GHz. Higher loss means less RF gets through.</figcaption>
+</figure>
+<p>All four paths cleared 20 dB at the sampled frequencies. The driver’s side has very little room to spare. When I made the simulation grid finer, the driver’s weakest point moved from 2.6 GHz all the way down to 700 MHz. I don’t trust that 1.1 dB margin yet.</p>
+<p>The calculations leave out the helmet lead, the powered amplifier and the real behavior of the protection parts. On the bench I’ll record the raw mic samples and the loaded headphone output at the same time. A buzz at the output with clean mic samples would point me toward the playback side.</p>
 
 <h2 id="bench">What I’ll test first</h2>
-<p class="lead">I want more usable volume in both helmets. I don’t have a loudness number for this board yet.</p>
+<p class="lead">The first pair of “ears” will be two resistors on the bench. I’m starting with a deliberately low output level so I can check the amplifier before I put a helmet on.</p>
 <div class="tablewrap">
   <table>
     <thead><tr><th scope="col">Check</th><th scope="col">What I want to find out</th></tr></thead>
     <tbody>
       <tr><td>Power</td><td>With a battery simulator, does charging stop when the temperature sensor is out of range or disconnected?</td></tr>
-      <tr><td>Audio</td><td>With both outputs driving dummy loads, where does the audio start to distort? Do I get a pop on startup or shutdown?</td></tr>
+      <tr><td>Audio</td><td>At what level does speech start to distort with both outputs loaded? Does either channel pop when I switch the power on or off?</td></tr>
+      <tr><td>Mute</td><td>If one amplifier supply sags and recovers, does either output come back on? I’ll watch the enable signal and both outputs together.</td></tr>
       <tr><td>Phone</td><td>Does the hum follow the phone, the headset cable or the charger? I’ll repeat the test on battery power and USB.</td></tr>
       <tr><td>Helmets</td><td>How loud is each earpiece at the same setting? I’ll measure that on a calibrated coupler before setting the limits for each headset.</td></tr>
     </tbody>
   </table>
 </div>
-<p class="last">I’m keeping the board files and firmware private for now. The test I care about most is whether I can catch the whole instruction the first time, with the car at full throttle.</p>
+<p class="last">I’m keeping the design files and firmware private for now. The test I care about most is whether I can catch the whole instruction the first time, with the car at full throttle.</p>
 </div>
