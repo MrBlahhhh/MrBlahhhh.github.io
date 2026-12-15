@@ -214,7 +214,7 @@
     <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#headsets">Headsets</a><a href="#case">3D-printed case</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#interference">Phone buzz</a><a href="#bench">Bench plans</a>
+    <a href="#headsets">Headsets</a><a href="#case">3D-printed case</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#bench">Bench plans</a>
   </nav>
 </div>
 
@@ -254,6 +254,18 @@
   <a href="/assets/images/track-intercom/wired-board.jpg"><img src="/assets/images/track-intercom/wired-board.jpg" alt="The green four-layer intercom board with the headset connectors, audio electronics and shielded ESP32 module" width="1800" height="1080" loading="lazy" decoding="async"></a>
   <figcaption>Of the 180 parts on each board, 163 surface-mount parts go on the electronics side and 11 on the control side. I’ll hand-solder the four 2 mm JST-PH connectors and both volume controls.</figcaption>
 </figure>
+<h3 class="it-explore" id="populated">Both faces with the parts fitted</h3>
+<p>These are renders of the wired Rev A layout. I’ve added chip markings so you can identify the parts. The packages and solder joints are illustrative.</p>
+<div class="it-populated">
+  <figure>
+    <a href="/assets/images/track-intercom/wired-parts-electronics.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-electronics.jpg" alt="Populated electronics side with the codec at the top, the shielded ESP32 in the middle and USB-C at lower left" width="1600" height="2400" loading="lazy" decoding="async"></a>
+    <figcaption><strong>Electronics · 167 parts</strong> The two white plugs at the top left are J301 and J302. The small gold socket on the ESP32 takes the antenna cable.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/wired-parts-controls.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-controls.jpg" alt="Populated control side showing both volume shafts, four switches and the two indicator lights that face the lid" width="1600" height="2400" loading="lazy" decoding="async"></a>
+    <figcaption><strong>Controls · 13 parts</strong> The board mounts with this face toward the lid. My student’s volume control is at the top and mine is at the bottom. The Ryan shield at lower left is the same one I used on the pressure CAN board.</figcaption>
+  </figure>
+</div>
 <h3 class="it-explore">Board tour</h3>
 <p>The two outside layers carry the routed traces. The inner layers are the ground and 3.3 V planes. I used the copper from my KiCad layout for the animation and chose the timing to make the paths easy to follow.</p>
 <p>I’ve laid out both faces below. The USB-C port stays on the left as you flip the board over.</p>
@@ -497,6 +509,8 @@
   <figcaption>One USB-C port handles charging and programming. I’ll try the data cable both ways with a headset plugged in beside it.</figcaption>
 </figure>
 
+{% include track-intercom-review.html %}
+
 <h2 id="interference">Looking for the phone buzz</h2>
 <p class="lead">I’ve heard a hum when I put my phone next to an intercom. For the wind I can work on the audio in software. The phone makes me look at what happens before the audio ever gets digitized.</p>
 <p>A headset cable can pick up radio energy. If the input circuit turns the bursts into an audible buzz, that buzz ends up in the recording along with the voice. <a href="https://www.analog.com/media/en/technical-documentation/application-notes/an-671.pdf">Analog Devices explains how that happens</a>. I still need to find out whether that’s what I’m hearing.</p>
@@ -577,5 +591,5 @@
     </tbody>
   </table>
 </div>
-<p class="last">I’m keeping the design files and firmware private for now. My test from the right seat is simple. With my student at full throttle, can I give a cue once and hear their answer without either of us having to shout?</p>
+<p class="last">I’m sharing the drawings and parts list for feedback. I’m keeping the editable board files and firmware private for now. My test from the right seat is simple. With my student at full throttle, can I give a cue once and hear their answer without either of us having to shout?</p>
 </div>

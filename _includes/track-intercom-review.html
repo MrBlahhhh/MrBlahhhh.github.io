@@ -1,0 +1,121 @@
+{% assign intercom = site.data.intercom %}
+<link rel="stylesheet" href="/assets/css/intercom-review.css">
+<h2 id="chips">What’s on the board</h2>
+<p class="lead">The two chips I’d like another set of eyes on are the codec and the headphone amp. When my student misses a call, I want to know whether the mic clipped or the amp ran out of headroom.</p>
+<p>Pick a reference to see its circuit. The linked part numbers go to the manufacturer’s documentation.</p>
+<div class="it-register">
+  <table aria-label="Rev A chips and master clock">
+    <thead><tr><th scope="col">Ref</th><th scope="col">Manufacturer part number</th><th scope="col">Job on this board</th></tr></thead>
+    <tbody>
+    {% for chip in intercom.chips %}
+      <tr>
+        <th scope="row"><a class="it-ref" href="#sch-{{ chip.sheet }}" data-ref="{{ chip.ref }}">{{ chip.ref }}</a></th>
+        <td><small>{{ chip.make }}</small>{% if chip.url != "" %}<a href="{{ chip.url }}">{{ chip.mpn }}</a>{% else %}{{ chip.mpn }}{% endif %}</td>
+        <td>{{ chip.role }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2 id="schematic">Schematic</h2>
+<p class="lead">I’d start at <a class="it-ref" data-ref="J302" href="#sch-headsets">J302</a>, where my mic enters the board. My voice goes through the codec and the ESP32. It comes back through the driver’s half of <a class="it-ref" data-ref="U301" href="#sch-headsets">U301</a> and leaves on <a class="it-ref" data-ref="J301" href="#sch-headsets">J301</a> for the left seat.</p>
+<figure class="it-drawing" id="sch-overview">
+  <a class="it-open" href="/assets/images/track-intercom/sheets/overview.svg"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/overview.svg" width="1200" height="660" loading="lazy" decoding="async" alt="System map linking the ESP32, USB interface, power supplies, codec and two headset connections"><span>Enlarge map</span></a>
+</figure>
+<nav class="it-directory" aria-label="Schematic drawings">
+  {% for sheet in intercom.sheets %}
+  <a href="#sch-{{ sheet.id }}"><b>{{ sheet.number }}</b> {{ sheet.title }}</a>
+  {% endfor %}
+</nav>
+<p class="it-drawing-help">Open a sheet to zoom in. The same net label on two sheets means the wires connect. DNP marks a part I’m leaving off this run.</p>
+{% for sheet in intercom.sheets %}
+  <section class="sheet it-circuit" id="sch-{{ sheet.id }}">
+    <div class="tb"><span class="no">{{ sheet.number }}</span><h3>{{ sheet.title }}</h3><span class="refs">{{ sheet.refs }}</span></div>
+    <figure class="it-drawing">
+      <a class="it-open" href="/assets/images/track-intercom/sheets/{{ sheet.id }}.svg"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/{{ sheet.id }}.svg" alt="Rev A schematic {{ sheet.number }} · {{ sheet.title }} · {{ sheet.refs }}" width="3200" height="1760" loading="lazy" decoding="async"><span>Enlarge sheet {{ sheet.number }}</span></a>
+      <figcaption>{{ sheet.caption }} <a href="#list-{{ sheet.id }}" data-list="{{ sheet.id }}">Parts for this sheet</a></figcaption>
+    </figure>
+  </section>
+{% endfor %}
+
+<aside class="it-questions" aria-labelledby="it-feedback">
+  <h3 id="it-feedback">Where I’d like a second opinion</h3>
+  <p><strong>Headroom.</strong> I’m starting with equal 12 kΩ input and feedback resistors. How much of the swing at <a class="it-ref" href="#sch-headsets" data-ref="U301">U301</a> will I give up across those 100 Ω output resistors with a real helmet plugged in? I’ll measure on both sides of <a class="it-ref" href="#sch-headsets" data-ref="R323">R323</a> with a dummy load first.</p>
+  <p><strong>Turn-off.</strong> If one of the ±5 V rails falls before the other, will the clamp pull <a class="it-ref" href="#sch-control" data-ref="TP5">TP5</a> low soon enough to keep a pop out of the earpieces? I’ll scope the enable signal and both outputs together.</p>
+  <p><strong>USB routing.</strong> With the USB-C plug turned one way, D− runs through two vias while D+ stays on the top layer. The copper lengths look almost identical until I count the trip through the board and back. That adds about 3.2 mm to D−. I’d like feedback on that crossover near <a class="it-ref" href="#sch-power" data-ref="J101">J101</a>.</p>
+  <p><strong>Static discharge.</strong> Each of the 11 protection diodes has a single ground via 0.85 mm from its pad. On my pressure CAN board I used two short returns or a ground pour. I’d like a second opinion on the return paths at the <a class="it-ref" href="#sch-usb" data-ref="D401">USB port</a> and <a class="it-ref" href="#sch-headsets" data-ref="D301">headset inputs</a>.</p>
+  <p><strong>Volume controls.</strong> The filter capacitors <a class="it-ref" href="#sch-control" data-ref="C4">C4</a> and <a class="it-ref" href="#sch-control" data-ref="C5">C5</a> sit about 14 mm from the ESP32 inputs. The battery monitor’s <a class="it-ref" href="#sch-power" data-ref="C114">C114</a> is nearly 28 mm from its input. I’ll log all three readings with the knobs still, then start a Bluetooth stream and look for changes.</p>
+</aside>
+
+<h2 id="parts">Parts lists</h2>
+<p class="lead">One intercom takes 174 factory placements and six parts I’ll solder by hand. I’ve separated the hardware that goes in the case. Quantities here are for one unit.</p>
+<div class="it-catalog">
+  <div class="it-filter" hidden>
+    <label for="it-find">Find a part</label>
+    <input type="search" id="it-find" placeholder="U301, OPA1622, 12 kΩ…" autocomplete="off" spellcheck="false">
+    <button type="button" id="it-reset">Clear</button>
+    <output for="it-find" aria-live="polite"></output>
+  </div>
+  {% for sheet in intercom.sheets %}
+    <details id="list-{{ sheet.id }}">
+      <summary><b>{{ sheet.number }}</b><span>{{ sheet.title }}</span><small>{{ sheet.count }} fitted</small></summary>
+      <table aria-label="{{ sheet.title }} parts">
+        <thead><tr><th scope="col">Reference</th><th scope="col">Part and package</th><th scope="col">Assembly</th><th scope="col">Qty</th></tr></thead>
+        <tbody>
+        {% for item in sheet.items %}
+          <tr>
+            <th scope="row">{% for ref in item.refs %}<a class="it-ref" href="#sch-{{ sheet.id }}" data-ref="{{ ref }}">{{ ref }}</a> {% endfor %}</th>
+            <td><span>{{ item.value | escape }}</span>{% if item.mpn != "" %}<strong>{{ item.mpn | escape }}</strong>{% endif %}<small>{{ item.package | escape }}</small></td>
+            <td>{{ item.fit }}<small>{{ item.side }}</small></td>
+            <td>{{ item.qty }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  {% endfor %}
+  <details id="list-case">
+    <summary><b>06</b><span>Case, jacks and wiring</span><small>Off board</small></summary>
+    <table aria-label="Off-board components">
+      <thead><tr><th scope="col">Item</th><th scope="col">Part or specification</th><th scope="col">Qty</th></tr></thead>
+      <tbody>
+      {% for part in intercom.external %}
+        <tr><th scope="row">{{ part.item | escape }}</th><td>{{ part.model | escape }}<small>{{ part.note | escape }}</small></td><td>{{ part.qty }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</div>
+<p class="it-drawing-help">The five empty positions are J2 and the four optional mic bias resistors. TP1 through TP7 are copper test pads. Neither group counts toward the 180 fitted parts.</p>
+<h2 id="cost">What five boards cost</h2>
+<p>JLCPCB quoted me <strong>$74.62 per board</strong> with parts mounted on both sides. Splitting the estimated shipping five ways brings that to <strong>$80.53 each</strong>.</p>
+<div class="tablewrap it-price">
+  <table aria-label="JLCPCB quote in US dollars">
+    <thead><tr><th scope="col">Rev A quote</th><th scope="col">Five boards</th></tr></thead>
+    <tbody>
+      <tr><td>Four-layer boards, 1.6 mm, ENIG</td><td>$46.23</td></tr>
+      <tr><td>Components and double-sided assembly</td><td>$326.87</td></tr>
+      <tr><td>Estimated shipping</td><td>$29.57</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Estimated subtotal</th><td>$402.67</td></tr></tfoot>
+  </table>
+</div>
+<p class="it-drawing-help">That’s the quote for the boards. I still have to add the four headers, two pots, battery, antenna, panel hardware, wiring, printed case and any tax.</p>
+
+<dialog class="it-viewer" aria-labelledby="it-sheet-title">
+  <div class="it-bar">
+    <strong id="it-sheet-title"></strong>
+    <button type="button" data-action="close" autofocus>Close</button>
+  </div>
+  <div class="it-tools">
+    <button type="button" data-action="out" aria-label="Zoom out">−</button>
+    <button type="button" data-action="fit">Fit</button>
+    <button type="button" data-action="in" aria-label="Zoom in">+</button>
+    <button type="button" data-action="copy">Copy link</button>
+    <a href="#" target="_blank" rel="noopener">SVG ↗</a>
+  </div>
+  <div class="it-pane" tabindex="0" role="region" aria-label="Zoomable circuit drawing"><div></div></div>
+  <div class="it-selection" role="status"></div>
+</dialog>
+<script src="/assets/intercom-review.js" defer></script>
