@@ -1,0 +1,480 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+.pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--line:rgba(230,236,234,.11);
+  --line2:rgba(230,236,234,.24);--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--acc:#ff7b6c;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;
+  background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(255,123,108,.13),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);
+  border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.pcn *{box-sizing:border-box}
+.pcn a{color:var(--wire)}
+.pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:48px 0 8px;color:var(--ink);border:0;text-wrap:balance}
+.pcn h3{font:600 20px/1.25 var(--display);margin:0;color:var(--ink);text-wrap:balance}
+.pcn p{margin:0 0 12px;max-width:70ch}
+.pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
+.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0;color:var(--ink);letter-spacing:.005em}
+.pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
+.pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pcn .stat b{display:block;font:600 28px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn .stat span{color:var(--mute);font-size:13px}
+.pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
+.pcn figure{margin:0;min-width:0}
+.pcn figure img{display:block;width:100%;height:auto;border-radius:14px}
+.pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch}
+.pcn .board-film figcaption{max-width:none}
+.pcn .shot{margin:22px 0 0}
+.pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
+.pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pcn .tourfig{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 4px}
+.pcn svg.tour{display:block;width:100%;height:auto;min-width:740px}
+.pcn svg.tour .ct{font:600 31px var(--display);fill:var(--ink)}
+.pcn svg.tour .cd{font:400 25px var(--text);fill:var(--mute)}
+.pcn svg.tour .ld{fill:none;stroke:#eef4f2;stroke-width:2.2;stroke-linejoin:round}
+.pcn svg.tour .ld-u{fill:none;stroke:#05080a;stroke-width:6;stroke-opacity:.75;stroke-linejoin:round}
+.pcn svg.tour .ld-dot{fill:var(--wire);stroke:#eef4f2;stroke-width:2.5}
+.pcn .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
+.pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.pcn .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.pcn th,.pcn td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.pcn th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
+.pcn td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.pcn tr:last-child td{border-bottom:none}
+.pcn .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--mute);align-items:center;margin:6px 0 14px}
+.pcn .legend svg{vertical-align:middle;margin-right:6px}
+.pcn .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px}
+.pcn .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.pcn .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.pcn .refs{font:12px var(--mono);color:var(--mute);text-align:right}
+.pcn figure.sch{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.pcn figure.sch .scroll{padding:12px 10px 4px}
+.pcn figure.sch svg{display:block;width:100%;height:auto}
+.pcn figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
+.pcn .last{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+@media (max-width:640px){.pcn .tb{grid-template-columns:auto 1fr}.pcn .refs{grid-column:1/-1;text-align:left}}
+
+.pcn .sch svg text{font-family:var(--mono)}
+.pcn .sch .w{fill:none;stroke:var(--wire);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.pcn .sch .w.r{stroke:var(--rail);stroke-width:2.3}
+.pcn .sch .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.pcn .sch .s.thin{stroke-width:1.2}
+.pcn .sch .b{fill:var(--body);stroke:var(--ink);stroke-width:1.6}
+.pcn .sch .f{fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.pcn .sch .ic{stroke-width:1.8}
+.pcn .sch .dot{fill:var(--wire)} .pcn .sch .dot.r{fill:var(--rail)}
+.pcn .sch .tag{fill:var(--panel);stroke:var(--wire);stroke-width:1.4} .pcn .sch .tag.r{stroke:var(--rail)}
+.pcn .sch .mk{fill:var(--wire)} .pcn .sch .mk.r{fill:var(--rail)}
+.pcn .sch .ref{font-size:12px;font-weight:600;fill:var(--ink)}
+.pcn .sch .val{font-size:11px;fill:var(--mute)}
+.pcn .sch .pn{font-size:9.5px;fill:var(--mute)}
+.pcn .sch .pnm{font-size:11px;fill:var(--ink)}
+.pcn .sch .icref{font-size:12px;font-weight:700;fill:var(--ink)}
+.pcn .sch .icname{font-size:13px;font-weight:600;fill:var(--ink)}
+.pcn .sch .net{font-size:11px;fill:var(--wire);font-weight:500}
+.pcn .sch .rail,.pcn .sch .tagt.r{font-size:11.5px;font-weight:700;fill:var(--rail)}
+.pcn .sch .tagt{font-size:11px;font-weight:600;fill:var(--wire)}
+.pcn .sch .note{font-size:11px;fill:var(--mute);font-style:italic}
+.pcn .sch .ovt{font:600 14px var(--display);fill:var(--ink)}
+.pcn .sch .ovlink:hover .ovbox,.pcn .sch .ovlink:focus-visible .ovbox{stroke:var(--wire);stroke-width:2.4}
+.pcn .scroll:focus-visible,.pcn .jump a:focus-visible{outline:2px solid var(--wire);outline-offset:2px}
+.pcn .scroll{overscroll-behavior-inline:contain}
+.pcn .sheet,.pcn h2{scroll-margin-top:5rem}
+.pcn .sch svg.it-flow{min-width:740px}
+.pcn .sch .it-flow .ovt{font-size:20px}
+.pcn .sch .it-flow .detail{font:400 16px var(--text);fill:var(--mute)}
+.pcn .sch .it-flow .w{stroke-width:2.5}
+.pcn .sch .it-flow .b{stroke:var(--line2)}
+.pcn .sch .it-flow .accent{stroke:var(--wire)}
+.pcn .sch .it-flow .charge{stroke:var(--rail)}
+.pcn .tourfig figcaption{padding:0 8px 10px}
+.pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--rail);padding:3px 0 3px 14px}
+
+.pcn .it-pan{padding:0 8px 10px;color:var(--wire);font:500 13px/1.45 var(--text)}
+.pcn .it-rf{border:1px solid var(--line2);border-radius:16px;padding:clamp(12px,3vw,24px);background:var(--panel);margin:24px auto;max-width:720px}
+.pcn .it-rf p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pcn .it-rf svg{display:block;width:100%;height:auto;margin:16px 0 10px;color:var(--ink);font-family:var(--mono)}
+.pcn .it-legend{display:flex;gap:8px;justify-content:space-evenly;font:500 14px var(--mono)}
+.pcn .it-legend span{flex:1;padding:8px;background:#101719;color:var(--wire);border-radius:8px;text-align:center}
+.pcn .it-legend span+span{color:#ff897c}
+.pcn .it-legend b{display:block;font-size:clamp(15px,2.6vw,22px)}
+.pcn #it-rf-control{padding-top:16px;color:var(--ink);font:500 14px var(--text)}
+.pcn #it-rf-control label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.pcn #it-rf-control output{font-family:var(--mono);color:var(--ink)}
+.pcn #it-rf-freq{width:100%;height:34px;accent-color:var(--wire);cursor:pointer;display:block;margin:0}
+.pcn #interference~h3{margin-top:24px}
+</style>
+<div class="pcn">
+
+<div class="hero">
+  <span class="k">Track hardware · Rev A</span>
+  <h1>A two-seat track intercom</h1>
+  {% capture intercom_film %}{% include board-film.html id="track-intercom"
+     src="/assets/images/track-intercom/intercom-concept.mp4"
+     poster="/assets/images/track-intercom/cover.jpg"
+     label="Moving view of the proposed handheld intercom, with two volume knobs and four headset sockets on the left"
+     caption="My case concept with all the cables coming out the left side." %}{% endcapture %}
+  {{ intercom_film | replace: 'width="1920" height="1080"', 'width="1280" height="720"' | replace: '1080p MP4 · 32 s', '720p MP4 · 6 s' }}
+  <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track. I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried, too. The speech was clear, but even with the volume all the way up, the car could drown out what my instructor was saying. That’s what got me drawing my own intercom.</p>
+  <p class="it-status"><strong>I haven’t ordered the hardware yet.</strong> I’ve laid out the board and modeled the case. These are renders, and I haven’t measured either headset output.</p>
+  <div class="stats">
+    <div class="stat"><b>2 seats</b><span>Separate volume and wind controls</span></div>
+    <div class="stat"><b>4 sockets</b><span>IMSA and Trac-Com for each seat</span></div>
+    <div class="stat"><b>1 × 18650</b><span>Protected pack with a temperature sensor</span></div>
+    <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
+  </div>
+  <nav class="jump" aria-label="In this article">
+    <a href="#headsets">Headsets</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#interference">Phone buzz</a><a href="#bench">Bench plans</a>
+  </nav>
+</div>
+
+<h2 id="headsets">Two helmets in the same car</h2>
+<p class="lead">If I show up with an IMSA plug and my instructor brings a Trac-Com headset, I want us both to plug straight into the box.</p>
+<div class="grid2">
+  <div class="tile"><b>Pick a headset for each seat</b><p>I’ve drawn in a female IMSA jack and a male five-pin mini-XLR for each seat. My Trac-Com cable has five sockets in the plug. Each selector connects one headset at a time. I still need to check the fit and wiring with both actual headsets.</p></div>
+  <div class="tile"><b>Turn up the voice you hear</b><p>The driver’s knob controls the sound in the driver’s helmet. I can turn my instructor up without changing the level in their ears. With gloves on, I want to be able to find that knob by feel.</p></div>
+  <div class="tile"><b>Wind in one mic</b><p>If wind catches my boom, my instructor hears it. I want a button for each mic so I can filter the one picking up the wind and leave the other voice alone.</p></div>
+  <div class="tile"><b>Phone in the car</b><p>I’d like Bluetooth for calls, music, navigation and track-app audio. I want the music to drop when either person talks, and I want us to keep talking if the phone disconnects. That’s still on my firmware list.</p></div>
+</div>
+
+<h2 id="board">The board</h2>
+<p class="lead">The helmet plugs take up a surprising amount of room. I put the jacks on a removable strip along the left wall. Two harnesses run back to the board, one for each seat.</p>
+<figure class="shot">
+  <a href="/assets/images/track-intercom/intercom-board.jpg"><img src="/assets/images/track-intercom/intercom-board.jpg" alt="Angled render of the red intercom board with two white headset connectors along the near edge, a shielded processor in the middle and USB-C at the right" width="1656" height="928" loading="lazy" decoding="async"></a>
+  <figcaption>The two white connectors at the left end go to the headset selectors. The processor sits under the silver shield.</figcaption>
+</figure>
+<figure class="tourfig">
+  <div class="it-pan" hidden>↔ Swipe sideways for the board labels and the diagrams below</div>
+  <div class="scroll" role="region" aria-label="Intercom board tour" tabindex="0">
+    <svg class="tour" viewBox="0 0 1420 1016" role="img" aria-labelledby="intercom-tour-title intercom-tour-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="intercom-tour-title">Track intercom board from above</title>
+      <desc id="intercom-tour-desc">The two headset connections are on the left. Microphone filters feed the audio codec at the top. The central processor mixes voices and handles Bluetooth. A headphone amplifier drives both headsets. Front panel controls connect on the right. The lower section includes the reset button, battery and temperature sensor connection, charger, power light and a USB-C port for charging and firmware updates.</desc>
+      <image href="/assets/images/track-intercom/intercom-tour.png" x="458" y="44" width="504" height="928"/>
+      <g>
+        <polyline class="ld-u" points="432,90 451,90 554,166"/>
+        <polyline class="ld" points="432,90 451,90 554,166"/>
+        <circle class="ld-dot" cx="554" cy="166" r="7"/>
+        <text class="ct" x="418" y="100" text-anchor="end">Mic input filters</text>
+        <text class="cd" x="418" y="133" text-anchor="end">Help reject radio pickup</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,228 451,228 499,181"/>
+        <polyline class="ld" points="432,228 451,228 499,181"/>
+        <circle class="ld-dot" cx="499" cy="181" r="7"/>
+        <text class="ct" x="418" y="238" text-anchor="end">Driver headset</text>
+        <text class="cd" x="418" y="271" text-anchor="end">To the driver’s jack selector</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,366 451,366 499,344"/>
+        <polyline class="ld" points="432,366 451,366 499,344"/>
+        <circle class="ld-dot" cx="499" cy="344" r="7"/>
+        <text class="ct" x="418" y="376" text-anchor="end">Instructor headset</text>
+        <text class="cd" x="418" y="409" text-anchor="end">To the instructor’s jack selector</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,504 451,504 598,515"/>
+        <polyline class="ld" points="432,504 451,504 598,515"/>
+        <circle class="ld-dot" cx="598" cy="515" r="7"/>
+        <text class="ct" x="418" y="514" text-anchor="end">Headphone amplifier</text>
+        <text class="cd" x="418" y="547" text-anchor="end">Drives both sets of earpieces</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,642 451,642 636,694"/>
+        <polyline class="ld" points="432,642 451,642 636,694"/>
+        <circle class="ld-dot" cx="636" cy="694" r="7"/>
+        <text class="ct" x="418" y="652" text-anchor="end">Battery connection</text>
+        <text class="cd" x="418" y="685" text-anchor="end">Cell and temperature sensor</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,780 451,780 492,843"/>
+        <polyline class="ld" points="432,780 451,780 492,843"/>
+        <circle class="ld-dot" cx="492" cy="843" r="7"/>
+        <text class="ct" x="418" y="790" text-anchor="end">USB-C</text>
+        <text class="cd" x="418" y="823" text-anchor="end">Charging and programming</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="432,918 451,918 569,843"/>
+        <polyline class="ld" points="432,918 451,918 569,843"/>
+        <circle class="ld-dot" cx="569" cy="843" r="7"/>
+        <text class="ct" x="418" y="928" text-anchor="end">USB serial bridge</text>
+        <text class="cd" x="418" y="961" text-anchor="end">Transfers firmware updates</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,90 969,90 740,285"/>
+        <polyline class="ld" points="988,90 969,90 740,285"/>
+        <circle class="ld-dot" cx="740" cy="285" r="7"/>
+        <text class="ct" x="1002" y="100" text-anchor="start">Audio codec</text>
+        <text class="cd" x="1002" y="133" text-anchor="start">Digitizes speech for mixing</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,228 969,228 736,352"/>
+        <polyline class="ld" points="988,228 969,228 736,352"/>
+        <circle class="ld-dot" cx="736" cy="352" r="7"/>
+        <text class="ct" x="1002" y="238" text-anchor="start">Audio clock</text>
+        <text class="cd" x="1002" y="271" text-anchor="start">Times each audio sample</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,366 969,366 784,519"/>
+        <polyline class="ld" points="988,366 969,366 784,519"/>
+        <circle class="ld-dot" cx="784" cy="519" r="7"/>
+        <text class="ct" x="1002" y="376" text-anchor="start">Processor and radio</text>
+        <text class="cd" x="1002" y="409" text-anchor="start">Voice mixing and Bluetooth</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,504 969,504 929,527"/>
+        <polyline class="ld" points="988,504 969,504 929,527"/>
+        <circle class="ld-dot" cx="929" cy="527" r="7"/>
+        <text class="ct" x="1002" y="514" text-anchor="start">Front panel</text>
+        <text class="cd" x="1002" y="547" text-anchor="start">Volume knobs and buttons</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,642 969,642 745,637"/>
+        <polyline class="ld" points="988,642 969,642 745,637"/>
+        <circle class="ld-dot" cx="745" cy="637" r="7"/>
+        <text class="ct" x="1002" y="652" text-anchor="start">Reset button</text>
+        <text class="cd" x="1002" y="685" text-anchor="start">Restarts the processor</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,780 969,780 636,828"/>
+        <polyline class="ld" points="988,780 969,780 636,828"/>
+        <circle class="ld-dot" cx="636" cy="828" r="7"/>
+        <text class="ct" x="1002" y="790" text-anchor="start">Battery charger</text>
+        <text class="cd" x="1002" y="823" text-anchor="start">Controls current to the cell</text>
+      </g>
+      <g>
+        <polyline class="ld-u" points="988,918 969,918 792,925"/>
+        <polyline class="ld" points="988,918 969,918 792,925"/>
+        <circle class="ld-dot" cx="792" cy="925" r="7"/>
+        <text class="ct" x="1002" y="928" text-anchor="start">Power light</text>
+        <text class="cd" x="1002" y="961" text-anchor="start">Shows when the unit is on</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Top view of the proposed board with simplified parts and the routing hidden. <a href="/assets/images/track-intercom/intercom-tour.png">Open the board image.</a></figcaption>
+</figure>
+
+<h2 id="how">How it works</h2>
+<p class="lead">I’m using an ESP32-WROVER with a TI audio codec. The codec takes in both mics and converts the two mixes back to audio. The ESP32 is where I plan to filter and mix the voices.</p>
+<section class="sheet" id="voice">
+  <div class="tb"><span class="no">01</span><h3>Who hears what</h3><span class="refs">Planned audio paths</span></div>
+  <figure class="sch">
+    <div class="scroll" role="region" tabindex="0" aria-label="Who hears what diagram">
+      <svg class="it-flow" viewBox="0 0 1000 228" role="img" aria-label="The driver microphone feeds the instructor’s earpieces. The instructor microphone feeds the driver’s earpieces. Each voice has its own filtering and each listener has a volume control." xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ti-voice-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker></defs>
+        <g text-anchor="middle" transform="translate(122 54)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Driver mic</text>
+          <text class="detail" y="20">Selected headset</text>
+        </g>
+        <path class="w" d="M228 54h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(374 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Voice filter</text>
+          <text class="detail" y="20">Driver wind setting</text>
+        </g>
+        <path class="w" d="M480 54h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(626 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Instructor mix</text>
+          <text class="detail" y="20">Instructor volume</text>
+        </g>
+        <path class="w" d="M732 54h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(878 54)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Instructor hears</text>
+          <text class="detail" y="20">Driver’s voice</text>
+        </g>
+        <g text-anchor="middle" transform="translate(122 170)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Instructor mic</text>
+          <text class="detail" y="20">Selected headset</text>
+        </g>
+        <path class="w" d="M228 170h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(374 170)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Voice filter</text>
+          <text class="detail" y="20">Instructor wind setting</text>
+        </g>
+        <path class="w" d="M480 170h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(626 170)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Driver mix</text>
+          <text class="detail" y="20">Driver volume</text>
+        </g>
+        <path class="w" d="M732 170h38" marker-end="url(#ti-voice-arrow)"/>
+        <g text-anchor="middle" transform="translate(878 170)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Driver hears</text>
+          <text class="detail" y="20">Instructor’s voice</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Follow the top row to see why the wind button for my mic affects what my instructor hears. Both rows share the same codec and processor.</figcaption>
+  </figure>
+</section>
+<section class="sheet" id="power">
+  <div class="tb"><span class="no">02</span><h3>Battery and charging</h3><span class="refs">Power path</span></div>
+  <figure class="sch">
+    <div class="scroll" role="region" tabindex="0" aria-label="Battery and charging diagram">
+      <svg class="it-flow" viewBox="0 0 1000 228" role="img" aria-label="USB-C feeds the charging circuit. The battery charges through that circuit and supplies the intercom when unplugged. The power switch sits between the charger and the audio and processor supplies." xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ti-power-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
+        <g text-anchor="middle" transform="translate(122 54)">
+          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">USB-C</text>
+          <text class="detail" y="20">Charging input</text>
+        </g>
+        <path class="w r" d="M228 54h38" marker-end="url(#ti-power-arrow)"/>
+        <g text-anchor="middle" transform="translate(374 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Charger</text>
+          <text class="detail" y="20">USB or battery</text>
+        </g>
+        <path class="w r" d="M480 54h38" marker-end="url(#ti-power-arrow)"/>
+        <g text-anchor="middle" transform="translate(626 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Power switch</text>
+          <text class="detail" y="20">On the case</text>
+        </g>
+        <path class="w r" d="M732 54h38" marker-end="url(#ti-power-arrow)"/>
+        <g text-anchor="middle" transform="translate(878 54)">
+          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Power supplies</text>
+          <text class="detail" y="20">Audio and processor</text>
+        </g>
+        <g text-anchor="middle" transform="translate(374 170)">
+          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Protected 18650</text>
+          <text class="detail" y="20">Temperature sensor</text>
+        </g>
+        <path class="w r" d="M374 95v34" marker-start="url(#ti-power-arrow)" marker-end="url(#ti-power-arrow)"/>
+      </svg>
+    </div>
+    <figcaption>I put the switch after the charger so I can turn the intercom off and leave it plugged in to charge. The charging circuit checks the pack temperature independently of the voice software.</figcaption>
+  </figure>
+</section>
+<section class="sheet" id="programming">
+  <div class="tb"><span class="no">03</span><h3>Updating the firmware</h3><span class="refs">Data path</span></div>
+  <figure class="sch">
+    <div class="scroll" role="region" tabindex="0" aria-label="Updating the firmware diagram">
+      <svg class="it-flow" viewBox="0 0 1000 116" role="img" aria-label="A computer sends a firmware update through a USB-C cable and the serial bridge to the processor." xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ti-programming-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker></defs>
+        <g text-anchor="middle" transform="translate(122 54)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Computer</text>
+          <text class="detail" y="20">Firmware update</text>
+        </g>
+        <path class="w" d="M228 54h38" marker-end="url(#ti-programming-arrow)"/>
+        <g text-anchor="middle" transform="translate(374 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">USB-C</text>
+          <text class="detail" y="20">Same connector</text>
+        </g>
+        <path class="w" d="M480 54h38" marker-end="url(#ti-programming-arrow)"/>
+        <g text-anchor="middle" transform="translate(626 54)">
+          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Serial bridge</text>
+          <text class="detail" y="20">Data connection</text>
+        </g>
+        <path class="w" d="M732 54h38" marker-end="url(#ti-programming-arrow)"/>
+        <g text-anchor="middle" transform="translate(878 54)">
+          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
+          <text class="ovt" y="-4">Processor</text>
+          <text class="detail" y="20">Loads the update</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>For updates I’ll switch the unit on and use a USB data cable. The serial bridge runs from the switched supply. I’ve kept the manual boot and reset buttons inside the case for recovery.</figcaption>
+  </figure>
+</section>
+
+<figure class="shot">
+  <a href="/assets/images/track-intercom/intercom-usb.jpg"><img src="/assets/images/track-intercom/intercom-usb.jpg" alt="Close-up render of the USB-C socket on the edge of the intercom board" width="1512" height="840" loading="lazy" decoding="async"></a>
+  <figcaption>One opening in the case. I’ll check both plug orientations with a data cable and a headset plugged into the jack next to it.</figcaption>
+</figure>
+
+<h2 id="interference">Looking for the phone buzz</h2>
+<p class="lead">I’ve heard a hum when I put my phone next to an intercom. For the wind I can work on the audio in software. The phone makes me look at what happens before the audio ever gets digitized.</p>
+<p>A headset cable can pick up radio energy. If the input circuit turns the bursts into an audible buzz, that buzz ends up in the recording along with the voice. <a href="https://www.analog.com/media/en/technical-documentation/application-notes/an-671.pdf">Analog Devices explains how that happens</a>. I still need to find out whether that’s what I’m hearing.</p>
+<h3>What a clean layout check missed</h3>
+<p>KiCad reported no clearance or connection errors. Then I projected the audio traces onto the copper underneath. The four long mic runs are about 26 to 30 mm each and have ground under them the whole way. The surprise was the driver’s volume knob. About 7 mm of its 10 mm trace runs past the edge of the ground plane. That’s the first trace I’d move.</p>
+<h3>How much difference can one connection make?</h3>
+<p>With a 200 Ω source in <a href="https://ngspice.sourceforge.io/shared.html">ngspice</a>, the microphone circuit lost just 0.06 dB at 1 kHz. To see how it might behave up in the phone bands, I ran a separate calculation. I put the same radio signal on both mic wires and changed just the assumed inductance of the filter capacitors and their connections.</p>
+<figure class="it-rf" aria-labelledby="it-rf-title">
+  <h3 id="it-rf-title">How much RF the mic filter keeps out</h3>
+  <p>Modeled attenuation · higher is better</p>
+  <svg viewBox="0 0 360 190" role="img" aria-label="At 2.6 GHz, common-mode attenuation falls from 23.2 dB to 11.1 dB when the assumed inductance rises from 0.25 to 1 nanohenry. The dashed reference is 20 dB.">
+    <g fill="none" stroke="#384748"><path d="M35 14H343M35 63H343M35 161H343"/></g>
+    <path d="M35 112H343" stroke="#e5efeb" stroke-dasharray="3 4" opacity=".85"/>
+    <g fill="currentColor" font-size="10">
+      <text x="4" y="17">60</text><text x="4" y="66">40</text><text x="4" y="115">20</text><text x="10" y="164">0</text>
+      <text x="35" y="181">700 MHz</text><text x="189" y="181" text-anchor="middle">1.65 GHz</text><text x="343" y="181" text-anchor="end">2.6 GHz</text>
+    </g>
+    <g fill="none" stroke-linejoin="round" stroke-width="2.6">
+      <polyline points="35.00,81.772 51.21,71.856 67.42,57.021 83.63,29.699 99.84,52.489 116.05,66.157 132.26,74.064 148.47,79.540 164.68,83.699 180.89,87.036 197.11,89.817 213.32,92.197 229.53,94.274 245.74,96.117 261.95,97.771 278.16,99.271 294.37,100.644 310.58,101.907 326.79,103.078 343.00,104.169" stroke="#4fd0b4"/>
+      <polyline points="35.00,94.249 51.21,101.765 67.42,106.918 83.63,110.819 99.84,113.948 116.05,116.554 132.26,118.782 148.47,120.723 164.68,122.439 180.89,123.973 197.11,125.356 213.32,126.613 229.53,127.761 245.74,128.814 261.95,129.786 278.16,130.685 294.37,131.519 310.58,132.296 326.79,133.020 343.00,133.696" stroke="#ff897c"/>
+    </g>
+    <g id="it-rf-cursor"><path d="M0 14V161" stroke="#e6ecea" opacity=".5" transform="translate(343 0)"/>
+      <circle cx="343" cy="104.16" r="3.8" fill="#4fd0b4"/><circle cx="343" cy="133.71" r="3.8" fill="#ff897c"/></g>
+  </svg>
+  <div class="it-legend"><span>0.25 nH <b>23.2 dB</b></span><span>1 nH <b>11.1 dB</b></span></div>
+  <div id="it-rf-control" hidden><label for="it-rf-freq">Check a frequency <output for="it-rf-freq">2600 MHz</output></label><input type="range" id="it-rf-freq" min="700" max="2600" value="2600" step="100"></div>
+  <figcaption>My goal is more than 20 dB across the band. The dashed line marks that goal. These are two examples with 50 Ω on each wire at both ends. I left out the choke and protection diodes to isolate the capacitor effect.</figcaption>
+</figure>
+<script>
+(function(){
+  var tour=document.querySelector('.pcn .tourfig .scroll');
+  if(tour && tour.clientWidth<tour.scrollWidth){
+    tour.scrollLeft=(tour.scrollWidth-tour.clientWidth)/2;
+    tour.parentElement.querySelector('.it-pan').hidden=false;
+  }
+  var slider=document.getElementById('it-rf-freq');
+  if (!slider) return;
+  var box=slider.closest('figure'), cursor=box.querySelector('#it-rf-cursor');
+  var curves=box.querySelectorAll('polyline'), marks=cursor.querySelectorAll('circle'), values=box.querySelectorAll('b');
+  function show(){
+    var index=(slider.valueAsNumber-700)/100;
+    var message=slider.value+' MHz';
+    box.querySelector('output').textContent=message;
+    for(var k=0;k<2;k++){
+      var pt=curves[k].points.getItem(index);
+      marks[k].setAttribute('cx',pt.x);
+      marks[k].setAttribute('cy',pt.y);
+      values[k].textContent=((161-pt.y)/2.45).toFixed(1)+' dB';
+      message+=', '+values[k].parentNode.textContent;
+    }
+    cursor.firstElementChild.setAttribute('transform','translate('+pt.x+' 0)');
+    slider.setAttribute('aria-valuetext', message);
+  }
+  show();
+  slider.addEventListener('input',show);
+  box.querySelector('#it-rf-control').hidden=false;
+})();
+</script>
+<p>At 2.6 GHz that one assumption changes the answer by 12 dB. Now I want to check the ground connection on each side of the mic pair as carefully as the parts I picked.</p>
+<h3>The other end of the headset cable</h3>
+<p>There’s a second route into the box through the earpieces. I used <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a> to follow each headphone connection back to the amplifier. I checked two points on each channel. The feedback inputs cleared 20 dB in both simulations, but the estimate moved by almost 15 dB when I made the simulation grid finer. I’m leaving that question open.</p>
+<p>The output pins are much closer electrically to the cable. Both models put them under 20 dB across the whole sweep. On the finer grid the weakest spots were about <strong>6 dB on the driver’s side and 5 dB on the instructor’s</strong>. Those are rough numbers from the board traces and resistors alone. I still have to add the effects of the protection parts, the helmet cable and the powered amplifier.</p>
+<p>That changes my bench test. I’ll record the raw microphone samples and the loaded headphone output at the same time. If I can hear a buzz on the output while the mic samples stay clean, I’ll know where to look next.</p>
+
+
+<h2 id="bench">What I’ll test first</h2>
+<p class="lead">I want more usable volume in both helmets. I don’t have a loudness number for this board yet.</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Check</th><th scope="col">What I want to find out</th></tr></thead>
+    <tbody>
+      <tr><td>Power</td><td>With a battery simulator, does charging stop when the temperature sensor is out of range or disconnected?</td></tr>
+      <tr><td>Audio</td><td>With both outputs driving dummy loads, where does the audio start to distort? Do I get a pop on startup or shutdown?</td></tr>
+      <tr><td>Phone</td><td>Does the hum follow the phone, the headset cable or the charger? I’ll repeat the test on battery power and USB.</td></tr>
+      <tr><td>Helmets</td><td>How loud is each earpiece at the same setting? I’ll measure that on a calibrated coupler before setting the limits for each headset.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="last">I’m keeping the board files and firmware private for now. The test I care about most is whether I can catch the whole instruction the first time, with the car at full throttle.</p>
+</div>
