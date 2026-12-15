@@ -12,7 +12,7 @@
   </video>
   <figcaption id="{{ include.id }}-caption">
     <span>{{ include.caption | escape }}</span>
-    <a href="{{ include.src | relative_url }}">1080p MP4 · 32 s</a>
+    <a href="{{ include.src | relative_url }}">1080p MP4 · {{ include.seconds | default: 32 }} s</a>
   </figcaption>
 </figure>
 <script>
