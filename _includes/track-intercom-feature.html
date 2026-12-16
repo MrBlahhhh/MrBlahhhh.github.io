@@ -33,8 +33,7 @@
 .pcn .it-case{display:grid;gap:18px 12px;margin:18px 0 24px}
 @media(min-width:760px){
   .pcn .it-chapters:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
-  .pcn .it-case{grid-template-columns:1fr 1fr}
-  .pcn .it-case figure:first-child{grid-column:1/-1}
+  .pcn .it-case{grid-template-columns:4fr 3fr}
 }
 .pcn .shot{margin:22px 0 0}
 .pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
@@ -82,11 +81,21 @@
  .pcn .it-map{width:150px}
  .pcn .it-key{grid-template-columns:1fr 1fr}
 }
-.pcn .it-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;background:var(--panel);border:1px solid var(--line2);padding:clamp(12px,3vw,22px);border-radius:14px}
-.pcn .it-results div{display:grid;gap:4px;font:600 14px var(--mono);color:var(--mute)}
-.pcn .it-results strong{color:var(--wire);font:600 clamp(23px,4vw,35px) var(--display)}
-.pcn .it-results figcaption{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:12px}
-.pcn .it-results span{font-size:13px;font-weight:400}
+.pcn .it-rf table{font-variant-numeric:tabular-nums}
+.pcn .it-rf th,.pcn .it-rf td{padding:10px 8px;vertical-align:middle}
+.pcn .it-rf td{white-space:nowrap;text-align:right;font:600 clamp(14px,2.6vw,21px) var(--mono);color:var(--wire)}
+.pcn .it-rf th[scope=row]{font:600 15px var(--text);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pcn .it-rf th[scope=col]:not(:first-child){text-align:right}
+.pcn .it-rf small{display:block;color:var(--mute);font:12px/1.5 var(--mono)}
+.pcn .it-rf tr.miss td,.pcn .it-rf tr.miss small{color:#ffab82}
+.pcn .it-rf th:last-child,.pcn .it-rf td:last-child{padding-right:14px}
+.pcn #oled{margin-top:18px}
+@media(max-width:540px){
+ .pcn .it-rf th,.pcn .it-rf td,.pcn .it-rf td:last-child,.pcn .it-rf th:last-child{padding:9px 4px;letter-spacing:0}
+ .pcn .it-rf th[scope=row]{font-size:13px}
+ .pcn .it-rf td{font-size:13px}
+ .pcn .it-rf small,.pcn .it-rf th[scope=col]{font-size:10px}
+}
 .pcn .shot figcaption,.pcn .board-film figcaption span,.pcn .sch figcaption{font-style:italic}
 .pcn h3.it-explore{margin:26px 0 10px}
 .pcn .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
@@ -165,48 +174,13 @@
 <div class="hero">
   <span class="k">Track hardware · Rev A</span>
   <h1>A two-seat track intercom</h1>
-  {% include board-film.html id="track-intercom" seconds="48"
-     src="/assets/images/track-intercom/wired-assembly.mp4"
-     poster="/assets/images/track-intercom/wired-exploded.jpg"
-     label="Exploded view of the intercom, four copper layers, components landing on both faces and the board joining the 3D-printed case"
-     caption="Rev A in 48 seconds. The light follows the copper in my board layout. See all three pieces of the case at 0:28." %}
-  <div class="it-chapters" role="group" aria-label="Play the assembly film from a chapter" hidden>
-    <button type="button" data-start="0"><span>0:00</span>Overview</button>
-    <button type="button" data-start="4.8"><span>0:05</span>Layers</button>
-    <button type="button" data-start="8.3"><span>0:08</span>Traces</button>
-    <button type="button" data-start="13.65"><span>0:14</span>Parts</button>
-    <button type="button" data-start="27.5"><span>0:28</span>Case</button>
-    <button type="button" data-start="35.2"><span>0:35</span>Assembly</button>
-  </div>
-  <script>
-  (() => {
-    const film = document.getElementById('track-intercom-film');
-    const chapters = document.querySelector('.pcn .it-chapters');
-    const buttons = Array.from(chapters.querySelectorAll('button'));
-    let current;
-    function highlight() {
-      const selected = buttons.filter(b => Number(b.dataset.start) <= film.currentTime).pop();
-      if (current === selected) return;
-      if (current) current.removeAttribute('aria-current');
-      current = selected;
-      if (current) current.setAttribute('aria-current', 'true');
-    }
-    for (const button of buttons) {
-      button.setAttribute('aria-controls', film.id);
-      button.addEventListener('click', () => {
-        film.currentTime = Number(button.dataset.start);
-        if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:'center'});
-        film.play().catch(() => {}); // Native controls still work if playback is restricted.
-      });
-    }
-    film.addEventListener('timeupdate', highlight);
-    highlight();
-    chapters.hidden = false;
-  })();
-  </script>
+<figure id="oled">
+  <a href="/assets/images/track-intercom/oled-front.jpg"><img src="/assets/images/track-intercom/oled-front.jpg" alt="Rev A case with the OLED below the driver controls and left of the two indicator lights" width="1800" height="1440" loading="eager" decoding="async"></a>
+  <figcaption>The little screen under the driver’s volume knob lets me check the battery, mute and both Bluetooth links. This is a CAD rendering with simulated readings.</figcaption>
+</figure>
   <p class="sub">I’m a track instructor, usually in the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
   <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call and I want to hear their reply.</p>
-  <p class="it-status"><strong>Rev A · December 16.</strong> I’ve updated the <a href="#schematic">schematics</a> and <a href="#parts">parts list</a> from the rerouted board. The film and case renders still show the earlier fit study. I’m holding the five-board order until I’ve checked the headsets, power and RF results.</p>
+  <p class="it-status"><strong>Rev A · December 16.</strong> I’ve updated the <a href="#schematic">schematics</a> and <a href="#parts">parts list</a> from the rerouted board. The <a href="#case">new lid and battery hatch</a> are a fit study. The board tour and film show the earlier layout. I’m holding the five-board order until I’ve checked the headsets, power and RF results.</p>
   <div class="stats">
     <div class="stat"><b>60 × 102 mm</b><span>Four-layer circuit board</span></div>
     <div class="stat"><b>4 jacks</b><span>IMSA and Trac-Com for each seat</span></div>
@@ -214,53 +188,50 @@
     <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#headsets">Headsets</a><a href="#case">3D-printed case</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#bench">Bench plans</a>
+    <a href="#headsets">Headsets</a><a href="#case">OLED &amp; battery</a><a href="#wireless">Pairing</a><a href="#i2c">100 kHz I²C</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#rf-results">RF results</a><a href="#bench">Bench plans</a><a href="#film">Earlier film</a>
   </nav>
 </div>
 
 <h2 id="headsets">A different helmet in the left seat</h2>
 <p class="lead">I know what’s on the end of my helmet cable. I don’t always know what my student will bring. If one of us has an IMSA plug and the other has a Trac-Com, I want us both to plug straight into the box.</p>
 <div class="grid2">
-  <div class="tile"><b>One switch per seat</b><p>Each person gets a female IMSA jack and a five-pin mini-XLR with male contacts. My Trac-Com cable has five sockets. A switch on the right selects one jack at a time for each seat.</p></div>
+  <div class="tile"><b>One switch per seat</b><p>Each person gets a female IMSA jack and a five-pin mini-XLR with male contacts. My helmet uses IMSA. My wife’s Trac-Com cable has five sockets. A switch on the right selects one jack at a time for each seat.</p></div>
   <div class="tile"><b>Two volume knobs</b><p>The upper knob is for my student. The lower one is mine. I put them at opposite ends of the case so I can tell them apart with gloves on.</p></div>
   <div class="tile"><b>Wind on one mic</b><p>If wind from the right window hits my mic, my student gets an earful. I gave each mic its own wind button so I can filter mine without touching theirs.</p></div>
   <div class="tile"><b>Phone audio</b><p>I’m planning Bluetooth for calls, music, navigation and track apps. I want the music to drop when either of us talks and the conversation to carry on if the phone disconnects.</p></div>
 </div>
 
-<h2 id="case">The 3D-printed case</h2>
-<p class="lead">I want to be able to lift the lid and take the whole board with it. That keeps the two volume knobs, four buttons and two lights lined up with the holes in the lid. I want to swap the battery through the back without disturbing any of those controls.</p>
+<h2 id="case">The OLED and the rear battery hatch</h2>
+<p class="lead">When I climb in next to a student, I want to see whether my phone and my helmet connected. Between sessions I want to swap the cell without taking the controls apart.</p>
 <div class="it-case">
-  <figure>
-    <a href="/assets/images/track-intercom/wired-shell.jpg"><img src="/assets/images/track-intercom/wired-shell.jpg" alt="Three separate case pieces from left to right, a jack panel with five openings, the empty rear tray and the labeled lid" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    <figcaption>My model measures 68 × 122 × 45 mm before the knobs. The removable left panel lets me try the plugs in a small test print before I print the whole enclosure.</figcaption>
-  </figure>
-  <figure>
-    <a href="/assets/images/track-intercom/wired-tray.jpg"><img src="/assets/images/track-intercom/wired-tray.jpg" alt="Open tray with the four headset sockets along one wall, a single 18650 pack in the middle and switch terminals opposite" width="1440" height="810" loading="lazy" decoding="async"></a>
-    <figcaption>The two selectors flank the power switch on the right wall. I’ll check the wire bends and battery restraint with the actual parts.</figcaption>
-  </figure>
-  <figure>
-    <a href="/assets/images/track-intercom/wired-lid.jpg"><img src="/assets/images/track-intercom/wired-lid.jpg" alt="Control lid above the green circuit board with two volume shafts facing up and the wired tray below" width="1440" height="810" loading="lazy" decoding="async"></a>
-    <figcaption>The board mounts to four posts under the lid. I need to connect the external Bluetooth antenna and the wiring before closing it up.</figcaption>
-  </figure>
+<figure>
+  <a href="/assets/images/track-intercom/oled-detail.jpg"><img src="/assets/images/track-intercom/oled-detail.jpg" alt="OLED example showing 76 percent, charging, mute, phone media, helmet voice and microphone activity" width="2160" height="1296" loading="lazy" decoding="async"></a>
+  <figcaption>The 27 × 9 mm window sits to the left of the lights. I rendered the four lines with the bench firmware’s font and sample data.</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/track-intercom/oled-hatch.jpg"><img src="/assets/images/track-intercom/oled-hatch.jpg" alt="The rear cover lifted away to show the removable 18650 and pull ribbon" width="1800" height="1440" loading="lazy" decoding="async"></a>
+  <figcaption>Four screws hold the hatch. The rim and door add 9 mm at the back. The holder and ribbon are illustrative.</figcaption>
+</figure>
 </div>
+<p>The display mounts in the lid. It and the fuel gauge connect to test pads on the board for this prototype. I still need to check the lens, cables and battery contacts against the actual parts.</p>
 <h3 class="it-explore">Where the cables go</h3>
-<p>The four headset jacks bolt to the left panel so the case takes the pull when someone unplugs a helmet. USB-C sits between the driver’s two jacks, closer to the lid. The model leaves just <strong>0.5 mm</strong> between the driver’s IMSA washer and the USB opening.</p>
+<p>The four headset jacks bolt to the left panel so the case takes the pull when someone unplugs a helmet. I’ll check the USB-C plug clearance with both helmets connected.</p>
 <p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board. The other runs from mine. Both use 2 mm JST-PH connectors.</p>
-<p>Above my mini-XLR, the model leaves <strong>1.5 mm</strong> at the first bend in the wires. I’ll fit one complete set of cables and close the lid before trimming the rest.</p>
-
-<h3 id="dash">A spare cell and a screen I can read at a glance</h3>
+<h3 id="dash">Where the percentage comes from</h3>
 <p>I want a charged spare waiting when I come in from a session. I’m trying a <a href="https://www.keyelco.com/product.cfm/product_id/13958">Keystone 1043P</a> spring holder for one protected button-top 18650. The rear hatch needs to keep the cell seated over curbs. I’ll unplug USB and turn the box off before swapping. I still need to prove the temperature sensor stays against the cell and that opening the hatch inhibits charging.</p>
 <p>The tricky part is knowing how much charge is left while USB is connected. TP6 sees half the system rail. A <a href="https://www.adafruit.com/product/5580">MAX17048</a> on the cell side gives me a separate estimate. I’m trying a <a href="https://www.adafruit.com/product/4440">128 × 32 OLED</a> so I can see which link is up before I head out.</p>
-<figure class="it-accessory"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/accessories.svg" width="840" height="420" style="width:100%;height:auto" loading="lazy" alt="Accessory wiring concept from J102 to a removable cell and gauge, with the gauge and display sharing the control bus at TP1 through TP4"><figcaption>Bench wiring concept. The gauge senses the cell in parallel. The holder carries the load. The screen example uses simulated readings. These external pieces are separate from the five PCB sheets.</figcaption></figure>
+<figure class="it-accessory"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/accessories.svg?v=panel4" width="840" height="420" style="width:100%;height:auto" loading="lazy" alt="Accessory wiring concept from J102 to a removable cell and gauge, with the gauge and display sharing the control bus at TP1 through TP4"><figcaption>Bench wiring concept. The gauge senses the cell in parallel. The holder carries the load. The screen example uses simulated readings. These external pieces are separate from the five PCB sheets.</figcaption></figure>
 <h3 id="wireless">Can I lose the cord in the right seat?</h3>
 <p>I use Track Encoder for spoken callouts. My phone needs to send those to the box as media while I talk to my student. The second link is for my <a href="https://www.hmsmotorsport.com/products/st-5000-for-use-w-helmet-connection-to-talk-through-discord-chat-a-chaser-harness-includes-a-ptt-function">Trac-Com ST5K Chaser</a> and IMSA helmet. I’m testing the box as a Bluetooth audio gateway so it can send my student’s voice to the Chaser and receive my mic back. The other seat keeps its wired five-pin Trac-Com or IMSA connection.</p>
+<p>In the bench firmware I hold CALL for two seconds to open a 60-second phone pairing window. After it closes, I hold my WIND button with CALL for two seconds to scan for the Chaser. The driver’s WIND button cycles the list. A tap on CALL selects the headset.</p>
+<p><strong>PHONE MEDIA</strong> means the box detected decoded audio. It can’t tell which app sent it. <strong>HELMET VOICE</strong> means the voice link is open. <strong>MIC ACTIVITY</strong> means samples came back. This test keeps the outputs muted, so I still have to prove two-way speech and Track Encoder playback together.</p>
 <p>A pairing icon won’t tell me whether my student can hear me. The <a href="https://www.hmsmotorsport.com/doc-share/trac-com-buyers-guide-2023-final.pdf#page=5">standard Chaser harness uses push-to-talk</a>. I need to check mic audio with my hands off the button, then check that a phone announcement doesn’t interrupt our conversation. I’ll keep my wired jack until both pass.</p>
 
 <h2 id="board">Two sides of a 60 × 102 mm board</h2>
 <p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
 <figure class="shot">
   <a href="/assets/images/track-intercom/wired-board.jpg"><img src="/assets/images/track-intercom/wired-board.jpg" alt="The green four-layer intercom board with the headset connectors, audio electronics and shielded ESP32 module" width="1800" height="1080" loading="lazy" decoding="async"></a>
-  <figcaption>The new board has 167 surface-mount placements on the electronics side and 18 on the control side. I’ll hand-solder the four 2 mm JST-PH headers and two pots.</figcaption>
+  <figcaption>This render shows the earlier layout. The rerouted board has 167 surface-mount placements on the electronics side and 18 on the control side. I’ll hand-solder the four 2 mm JST-PH headers and two pots.</figcaption>
 </figure>
 <h3 class="it-explore" id="populated">Both faces with the parts fitted</h3>
 <p>These renders and the tour show the earlier wired layout for orientation. Use the updated drawings below to check parts and connections.</p>
@@ -514,7 +485,7 @@
 
 <figure class="shot">
   <a href="/assets/images/track-intercom/wired-usb.jpg"><img src="/assets/images/track-intercom/wired-usb.jpg" alt="Close-up render of the USB-C socket on the edge of the intercom board" width="1800" height="1080" loading="lazy" decoding="async"></a>
-  <figcaption>One USB-C port handles charging and programming. I’ll try the data cable both ways with a headset plugged in beside it.</figcaption>
+  <figcaption>Earlier layout showing the shared charging and programming port. I’ll try the data cable both ways with a headset plugged in beside it.</figcaption>
 </figure>
 
 {% include track-intercom-review.html %}
@@ -529,12 +500,24 @@
 <p>Each mic pair goes through a common-mode choke. I put a BLM18HE601SN1D bead in each leg and a 100 pF capacitor from each leg to ground. I want to measure both legs together and then look at the difference between them. That’s the signal the codec hears.</p>
 <h3>Can the buzz get in through the earpieces?</h3>
 <p>The same cable that carries a voice out to a helmet can bring radio energy back to the amplifier. I modeled both earpiece connections in <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a>, including the small capacitors that divert RF to ground. I checked the output pin and the feedback input on each side.</p>
-<figure class="it-results">
-  <div>Driver<strong>8.50 dB</strong><span>Below the 20 dB goal</span></div>
-  <div>Instructor<strong>57.03 dB</strong><span>Result still unsettled</span></div>
-  <figcaption>Minimum modeled attenuation at the output pins on the finer mesh. I checked 191 frequencies from 700 MHz to 2.6 GHz. Higher attenuation means less RF gets through.</figcaption>
+<figure id="rf-results">
+<div class="tablewrap it-rf">
+  <table aria-label="Minimum modeled RF attenuation in decibels by mesh and amplifier pin">
+    <thead><tr><th scope="col">Cable to amplifier</th><th scope="col">Coarse · dB</th><th scope="col">Fine · dB</th></tr></thead>
+    <tbody>
+      {% for r in site.data.intercom_rf %}
+      <tr{% if r.misses > 0 %} class="miss"{% endif %}>
+        <th scope="row">{{ r.seat }} {{ r.path }}<small>{{ r.source }} → {{ r.pin }}</small><small>{% if r.misses > 0 %}Below goal at {{ r.misses }} points on fine mesh{% else %}Unresolved{% endif %}</small></th>
+        <td>{{ r.coarse }}</td><td>{{ r.fine }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<figcaption>Rev A · 191 frequencies from 700 MHz to 2.6 GHz. Higher attenuation means less radio energy reaches that pin. These figures tell me nothing about how loud speech sounds inside a helmet.</figcaption>
 </figure>
-<p>At the driver’s output, both meshes missed the goal at 2.6 GHz. The coarser run gave 8.17 dB. At my output it gave 31.04 dB, too far from 57.03 dB to trust either value. Both feedback paths also need more work. This study assumed 99.4 µm to the ground plane. I’ll rerun it once the shop confirms the stack for USB.</p>
+<p>Both meshes miss my 20 dB goal at the driver’s output. All four paths have their lowest modeled attenuation at 2.6 GHz. The other three stay above the goal, but the curves change too much with mesh size elsewhere in the band to call them passes.</p>
+<p>The model uses the rerouted copper with 99.4 µm to the ground plane. The stack I’m considering for USB has 116.4 µm. I’ll rerun the RF study when the shop confirms the stack.</p>
 <p>The calculations leave out the helmet lead, the powered amplifier and the real behavior of the protection parts. On the bench I’ll record the raw mic samples and the loaded headphone output at the same time. A buzz at the output with clean mic samples would point me toward the playback side.</p>
 
 <h2 id="bench">What I’ll test first</h2>
@@ -551,5 +534,46 @@
     </tbody>
   </table>
 </div>
+<h2 id="film">Earlier assembly study</h2>
+<p>This 48-second animation shows how the board fits into the original case. For the current display and swappable cell, see the <a href="#case">new case views</a>.</p>
+  {% include board-film.html id="track-intercom" seconds="48"
+     src="/assets/images/track-intercom/wired-assembly.mp4"
+     poster="/assets/images/track-intercom/wired-exploded.jpg"
+     label="Exploded view of the intercom, four copper layers, components landing on both faces and the board joining the 3D-printed case"
+     caption="Earlier assembly study. I made this before the reroute, the OLED window and the rear battery hatch." %}
+  <div class="it-chapters" role="group" aria-label="Play the assembly film from a chapter" hidden>
+    <button type="button" data-start="0"><span>0:00</span>Overview</button>
+    <button type="button" data-start="4.8"><span>0:05</span>Layers</button>
+    <button type="button" data-start="8.3"><span>0:08</span>Traces</button>
+    <button type="button" data-start="13.65"><span>0:14</span>Parts</button>
+    <button type="button" data-start="27.5"><span>0:28</span>Case</button>
+    <button type="button" data-start="35.2"><span>0:35</span>Assembly</button>
+  </div>
+  <script>
+  (() => {
+    const film = document.getElementById('track-intercom-film');
+    const chapters = document.querySelector('.pcn .it-chapters');
+    const buttons = Array.from(chapters.querySelectorAll('button'));
+    let current;
+    function highlight() {
+      const selected = buttons.filter(b => Number(b.dataset.start) <= film.currentTime).pop();
+      if (current === selected) return;
+      if (current) current.removeAttribute('aria-current');
+      current = selected;
+      if (current) current.setAttribute('aria-current', 'true');
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-controls', film.id);
+      button.addEventListener('click', () => {
+        film.currentTime = Number(button.dataset.start);
+        if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:'center'});
+        film.play().catch(() => {}); // Native controls still work if playback is restricted.
+      });
+    }
+    film.addEventListener('timeupdate', highlight);
+    highlight();
+    chapters.hidden = false;
+  })();
+  </script>
 <p class="last">I’m sharing the drawings and parts list for feedback. I’m keeping the editable board files and firmware private for now. My test from the right seat is simple. With my student at full throttle, can I give a cue once and hear their answer without either of us having to shout?</p>
 </div>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-label="Rev A external wiring study">
-<style>text{font:17px sans-serif;fill:#c8d6d6}.h{font:bold 19px monospace;fill:#76dfce}.t{font:bold 16px monospace;fill:#ff987f}.p{stroke:#ff987f}.s{stroke:#76dfce}path{stroke-width:2.5;fill:none}.o{font: bold 19px monospace;fill:#eafaff}</style>
+<style>text{font:17px sans-serif;fill:#c8d6d6}.h{font:bold 19px monospace;fill:#76dfce}.t{font:bold 16px monospace;fill:#ff987f}.p{stroke:#ff987f}.s{stroke:#76dfce}path{stroke-width:2.5;fill:none}.o{white-space:pre;font: bold 16px monospace;fill:#eafaff}</style>
 <rect width="840" height="420" rx="15" fill="#141b1d"/>
 <g fill="#1a292a" stroke="#547773">
 <rect x="22" y="55" width="224" height="127" rx="9"/>
@@ -20,5 +20,5 @@
 <text x="272" y="300" class="h">100 kHz I²C</text><text x="272" y="350">3.3 V + GND + SDA + SCL</text>
 <text x="581" y="270" class="h">OLED 128 × 32 · 0x3C</text>
 <rect x="580" y="283" width="224" height="92" fill="#080d0e" rx="5"/>
-<text x="592" y="309" class="o">76%   CHG   MUTE</text><text x="592" y="336" class="o">PHONE   MEDIA</text><text x="592" y="363" class="o">HELMET  PAIR</text>
+<text x="592" y="302" class="o">76%  CHG  MUTE</text><text x="592" y="322" class="o">PHONE   MEDIA</text><text x="592" y="342" class="o">HELMET  VOICE</text><text x="592" y="362" class="o">MIC ACTIVITY</text>
 </svg>
