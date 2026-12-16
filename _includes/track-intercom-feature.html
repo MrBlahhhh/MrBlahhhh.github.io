@@ -206,11 +206,11 @@
   </script>
   <p class="sub">I’m a track instructor, usually in the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
   <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call and I want to hear their reply.</p>
-  <p class="it-status"><strong>I’m preparing five prototypes.</strong> The film shows my board layout and a model of the case. I still need to print the housing, check the fit, finish the firmware and measure both audio outputs.</p>
+  <p class="it-status"><strong>Rev A · December 16.</strong> I’ve updated the <a href="#schematic">schematics</a> and <a href="#parts">parts list</a> from the rerouted board. The film and case renders still show the earlier fit study. I’m holding the five-board order until I’ve checked the headsets, power and RF results.</p>
   <div class="stats">
     <div class="stat"><b>60 × 102 mm</b><span>Four-layer circuit board</span></div>
     <div class="stat"><b>4 jacks</b><span>IMSA and Trac-Com for each seat</span></div>
-    <div class="stat"><b>1 × 18650</b><span>Protected pack with a temperature sensor</span></div>
+    <div class="stat"><b>1 × 18650</b><span>Replaceable protected cell</span></div>
     <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
@@ -228,7 +228,7 @@
 </div>
 
 <h2 id="case">The 3D-printed case</h2>
-<p class="lead">I want to be able to lift the lid and take the whole board with it. That keeps the two volume knobs, four buttons and two lights lined up with the holes in the lid. The battery stays in the tray.</p>
+<p class="lead">I want to be able to lift the lid and take the whole board with it. That keeps the two volume knobs, four buttons and two lights lined up with the holes in the lid. I want to swap the battery through the back without disturbing any of those controls.</p>
 <div class="it-case">
   <figure>
     <a href="/assets/images/track-intercom/wired-shell.jpg"><img src="/assets/images/track-intercom/wired-shell.jpg" alt="Three separate case pieces from left to right, a jack panel with five openings, the empty rear tray and the labeled lid" width="1920" height="1080" loading="lazy" decoding="async"></a>
@@ -248,22 +248,30 @@
 <p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board. The other runs from mine. Both use 2 mm JST-PH connectors.</p>
 <p>Above my mini-XLR, the model leaves <strong>1.5 mm</strong> at the first bend in the wires. I’ll fit one complete set of cables and close the lid before trimming the rest.</p>
 
+<h3 id="dash">A spare cell and a screen I can read at a glance</h3>
+<p>I want a charged spare waiting when I come in from a session. I’m trying a <a href="https://www.keyelco.com/product.cfm/product_id/13958">Keystone 1043P</a> spring holder for one protected button-top 18650. The rear hatch needs to keep the cell seated over curbs. I’ll unplug USB and turn the box off before swapping. I still need to prove the temperature sensor stays against the cell and that opening the hatch inhibits charging.</p>
+<p>The tricky part is knowing how much charge is left while USB is connected. TP6 sees half the system rail. A <a href="https://www.adafruit.com/product/5580">MAX17048</a> on the cell side gives me a separate estimate. I’m trying a <a href="https://www.adafruit.com/product/4440">128 × 32 OLED</a> so I can see which link is up before I head out.</p>
+<figure class="it-accessory"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/accessories.svg" width="840" height="420" style="width:100%;height:auto" loading="lazy" alt="Accessory wiring concept from J102 to a removable cell and gauge, with the gauge and display sharing the control bus at TP1 through TP4"><figcaption>Bench wiring concept. The gauge senses the cell in parallel. The holder carries the load. The screen example uses simulated readings. These external pieces are separate from the five PCB sheets.</figcaption></figure>
+<h3 id="wireless">Can I lose the cord in the right seat?</h3>
+<p>I use Track Encoder for spoken callouts. My phone needs to send those to the box as media while I talk to my student. The second link is for my <a href="https://www.hmsmotorsport.com/products/st-5000-for-use-w-helmet-connection-to-talk-through-discord-chat-a-chaser-harness-includes-a-ptt-function">Trac-Com ST5K Chaser</a> and IMSA helmet. I’m testing the box as a Bluetooth audio gateway so it can send my student’s voice to the Chaser and receive my mic back. The other seat keeps its wired five-pin Trac-Com or IMSA connection.</p>
+<p>A pairing icon won’t tell me whether my student can hear me. The <a href="https://www.hmsmotorsport.com/doc-share/trac-com-buyers-guide-2023-final.pdf#page=5">standard Chaser harness uses push-to-talk</a>. I need to check mic audio with my hands off the button, then check that a phone announcement doesn’t interrupt our conversation. I’ll keep my wired jack until both pass.</p>
+
 <h2 id="board">Two sides of a 60 × 102 mm board</h2>
 <p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
 <figure class="shot">
   <a href="/assets/images/track-intercom/wired-board.jpg"><img src="/assets/images/track-intercom/wired-board.jpg" alt="The green four-layer intercom board with the headset connectors, audio electronics and shielded ESP32 module" width="1800" height="1080" loading="lazy" decoding="async"></a>
-  <figcaption>Of the 180 parts on each board, 163 surface-mount parts go on the electronics side and 11 on the control side. I’ll hand-solder the four 2 mm JST-PH connectors and both volume controls.</figcaption>
+  <figcaption>The new board has 167 surface-mount placements on the electronics side and 18 on the control side. I’ll hand-solder the four 2 mm JST-PH headers and two pots.</figcaption>
 </figure>
 <h3 class="it-explore" id="populated">Both faces with the parts fitted</h3>
-<p>These are renders of the wired Rev A layout. I’ve added chip markings so you can identify the parts. The packages and solder joints are illustrative.</p>
+<p>These renders and the tour show the earlier wired layout for orientation. Use the updated drawings below to check parts and connections.</p>
 <div class="it-populated">
   <figure>
     <a href="/assets/images/track-intercom/wired-parts-electronics.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-electronics.jpg" alt="Populated electronics side with the codec at the top, the shielded ESP32 in the middle and USB-C at lower left" width="1600" height="2400" loading="lazy" decoding="async"></a>
-    <figcaption><strong>Electronics · 167 parts</strong> The two white plugs at the top left are J301 and J302. The small gold socket on the ESP32 takes the antenna cable.</figcaption>
+    <figcaption><strong>Electronics · fit study</strong> The two white plugs at the top left are J301 and J302. The small gold socket on the ESP32 takes the antenna cable.</figcaption>
   </figure>
   <figure>
     <a href="/assets/images/track-intercom/wired-parts-controls.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-controls.jpg" alt="Populated control side showing both volume shafts, four switches and the two indicator lights that face the lid" width="1600" height="2400" loading="lazy" decoding="async"></a>
-    <figcaption><strong>Controls · 13 parts</strong> The board mounts with this face toward the lid. My student’s volume control is at the top and mine is at the bottom. The Ryan shield at lower left is the same one I used on the pressure CAN board.</figcaption>
+    <figcaption><strong>Controls · fit study</strong> The board mounts with this face toward the lid. My student’s volume control is at the top and mine is at the bottom. The Ryan shield at lower left is the same one I used on the pressure CAN board.</figcaption>
   </figure>
 </div>
 <h3 class="it-explore">Board tour</h3>
@@ -285,8 +293,8 @@
       <div data-x="83.33" data-y="12.75"><b>Driver volume</b><p>If my student says I’m too quiet, I reach for the upper knob. It only changes the volume in their helmet.</p></div>
       <div data-x="50" data-y="12.75"><b>Driver wind</b><p>If I hear wind over my student’s voice, this is the button I’ll use. It filters the driver’s mic.</p></div>
       <div data-x="76.67" data-y="38.24"><b>Status lights</b><p>One light shows power. The other shows a mute request. I’ll check the actual output separately.</p></div>
-      <div data-x="50" data-y="50.98"><b>Phone</b><p>I put the call button between the two wind controls. Phone support is still on my firmware list.</p></div>
-      <div data-x="83.33" data-y="50.98"><b>Mute</b><p>One press requests mute for both seats. I’ve tested the button logic on a computer, including a button held down at startup.</p></div>
+      <div data-x="50" data-y="50.98"><b>Phone</b><p>I put the call button between the two wind controls. I’m using a long press to open a pairing window on the bench.</p></div>
+      <div data-x="83.33" data-y="50.98"><b>Mute</b><p>Pressing mute clears the hardware latch. I’ve tested the button logic on a computer, including a button held down at startup.</p></div>
       <div data-x="50" data-y="85.29"><b>Instructor wind</b><p>This button filters my mic. I’ll use it if my student hears wind coming from my side of the car.</p></div>
       <div data-x="83.33" data-y="80.39"><b>Instructor level</b><p>The lower knob sets how loud my student sounds in my helmet. Both knobs mount directly to the board.</p></div>
     </div>
@@ -466,7 +474,7 @@
         <path class="w r" d="M374 95v34" marker-start="url(#ti-power-arrow)" marker-end="url(#ti-power-arrow)"/>
       </svg>
     </div>
-    <figcaption>I put the switch after the charger so I can turn the intercom off and leave it plugged in to charge. The charging circuit checks the pack temperature independently of the voice software.</figcaption>
+    <figcaption>The switch sits after the charger. The temperature check runs independently of the voice software. The OLED runs from switched power, so it goes dark when the box is off.</figcaption>
   </figure>
 </section>
 <section class="sheet" id="programming">
@@ -515,66 +523,18 @@
 <p class="lead">I’ve heard a hum when I put my phone next to an intercom. For the wind I can work on the audio in software. The phone makes me look at what happens before the audio ever gets digitized.</p>
 <p>A headset cable can pick up radio energy. If the input circuit turns the bursts into an audible buzz, that buzz ends up in the recording along with the voice. <a href="https://www.analog.com/media/en/technical-documentation/application-notes/an-671.pdf">Analog Devices explains how that happens</a>. I still need to find out whether that’s what I’m hearing.</p>
 <h3>Where I’m looking for pickup</h3>
-<p>The four long microphone traces run about 24–34 mm, all above a continuous ground plane. The longest sensitive trace belongs to the driver’s volume knob. Its signal travels almost 58 mm to the first resistor, coming within a quarter millimeter of the edge of the ground plane.</p>
+<p>The closest point between SDA and the mic input is at the codec pads. I’m also checking how much interference gets into the volume inputs, because a moving volume setting could sound like an audio dropout.</p>
 <p>I’ll leave both knobs halfway up and log their readings while I charge the pack and transmit audio from a phone. I want to see whether the volume changes with nobody touching the controls.</p>
-<h3>How much difference can one connection make?</h3>
-<p>With a 200 Ω source in <a href="https://ngspice.sourceforge.io/shared.html">ngspice</a>, the microphone circuit lost just 0.06 dB at 1 kHz. To see how it might behave up in the phone bands, I ran a separate calculation. I put the same radio signal on both mic wires and changed just the assumed inductance of the filter capacitors and their connections.</p>
-<figure class="it-rf" aria-labelledby="it-rf-title">
-  <h3 id="it-rf-title">How much RF the mic filter keeps out</h3>
-  <p>Modeled attenuation · higher is better</p>
-  <svg viewBox="0 0 360 190" role="img" aria-label="At 2.6 GHz, common-mode attenuation falls from 23.2 dB to 11.1 dB when the assumed inductance rises from 0.25 to 1 nanohenry. The dashed reference is 20 dB.">
-    <g fill="none" stroke="#384748"><path d="M35 14H343M35 63H343M35 161H343"/></g>
-    <path d="M35 112H343" stroke="#e5efeb" stroke-dasharray="3 4" opacity=".85"/>
-    <g fill="currentColor" font-size="10">
-      <text x="4" y="17">60</text><text x="4" y="66">40</text><text x="4" y="115">20</text><text x="10" y="164">0</text>
-      <text x="35" y="181">700 MHz</text><text x="189" y="181" text-anchor="middle">1.65 GHz</text><text x="343" y="181" text-anchor="end">2.6 GHz</text>
-    </g>
-    <g fill="none" stroke-linejoin="round" stroke-width="2.6">
-      <polyline points="35.00,81.772 51.21,71.856 67.42,57.021 83.63,29.699 99.84,52.489 116.05,66.157 132.26,74.064 148.47,79.540 164.68,83.699 180.89,87.036 197.11,89.817 213.32,92.197 229.53,94.274 245.74,96.117 261.95,97.771 278.16,99.271 294.37,100.644 310.58,101.907 326.79,103.078 343.00,104.169" stroke="#4fd0b4"/>
-      <polyline points="35.00,94.249 51.21,101.765 67.42,106.918 83.63,110.819 99.84,113.948 116.05,116.554 132.26,118.782 148.47,120.723 164.68,122.439 180.89,123.973 197.11,125.356 213.32,126.613 229.53,127.761 245.74,128.814 261.95,129.786 278.16,130.685 294.37,131.519 310.58,132.296 326.79,133.020 343.00,133.696" stroke="#ff897c"/>
-    </g>
-    <g id="it-rf-cursor"><path d="M0 14V161" stroke="#e6ecea" opacity=".5" transform="translate(343 0)"/>
-      <circle cx="343" cy="104.16" r="3.8" fill="#4fd0b4"/><circle cx="343" cy="133.71" r="3.8" fill="#ff897c"/></g>
-  </svg>
-  <div class="it-legend"><span>0.25 nH <b>23.2 dB</b></span><span>1 nH <b>11.1 dB</b></span></div>
-  <div id="it-rf-control" hidden><label for="it-rf-freq">Check a frequency <output for="it-rf-freq">2600 MHz</output></label><input type="range" id="it-rf-freq" min="700" max="2600" value="2600" step="100"></div>
-  <figcaption>My goal is more than 20 dB across the band. The dashed line marks that goal. These are two examples with 50 Ω on each wire at both ends. I left out the choke and protection diodes to isolate the capacitor effect.</figcaption>
-</figure>
-<script>
-(function(){
-
-  var slider=document.getElementById('it-rf-freq');
-  if (!slider) return;
-  var box=slider.closest('figure'), cursor=box.querySelector('#it-rf-cursor');
-  var curves=box.querySelectorAll('polyline'), marks=cursor.querySelectorAll('circle'), values=box.querySelectorAll('b');
-  function show(){
-    var index=(slider.valueAsNumber-700)/100;
-    var message=slider.value+' MHz';
-    box.querySelector('output').textContent=message;
-    for(var k=0;k<2;k++){
-      var pt=curves[k].points.getItem(index);
-      marks[k].setAttribute('cx',pt.x);
-      marks[k].setAttribute('cy',pt.y);
-      values[k].textContent=((161-pt.y)/2.45).toFixed(1)+' dB';
-      message+=', '+values[k].parentNode.textContent;
-    }
-    cursor.firstElementChild.setAttribute('transform','translate('+pt.x+' 0)');
-    slider.setAttribute('aria-valuetext', message);
-  }
-  show();
-  slider.addEventListener('input',show);
-  box.querySelector('#it-rf-control').hidden=false;
-})();
-</script>
-<p>At 2.6 GHz that one assumption changes the answer by 12 dB. Now I want to check the ground connection on each side of the mic pair as carefully as the parts I picked.</p>
+<h3>At the microphone connector</h3>
+<p>Each mic pair goes through a common-mode choke. I put a BLM18HE601SN1D bead in each leg and a 100 pF capacitor from each leg to ground. I want to measure both legs together and then look at the difference between them. That’s the signal the codec hears.</p>
 <h3>Can the buzz get in through the earpieces?</h3>
 <p>The same cable that carries a voice out to a helmet can bring radio energy back to the amplifier. I modeled both earpiece connections in <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a>, including the small capacitors that divert RF to ground. I checked the output pin and the feedback input on each side.</p>
 <figure class="it-results">
-  <div>Driver<strong>21.1 dB</strong><span>1.1 dB above goal</span></div>
-  <div>Instructor<strong>27.6 dB</strong><span>7.6 dB above goal</span></div>
-  <figcaption>Smallest modeled loss from each headset connector to its amplifier output pin across three calculations. I checked 191 frequencies from 700 MHz to 2.6 GHz. Higher loss means less RF gets through.</figcaption>
+  <div>Driver<strong>8.50 dB</strong><span>Below the 20 dB goal</span></div>
+  <div>Instructor<strong>57.03 dB</strong><span>Result still unsettled</span></div>
+  <figcaption>Minimum modeled attenuation at the output pins on the finer mesh. I checked 191 frequencies from 700 MHz to 2.6 GHz. Higher attenuation means less RF gets through.</figcaption>
 </figure>
-<p>All four paths cleared 20 dB at the sampled frequencies. The driver’s side has very little room to spare. When I made the simulation grid finer, the driver’s weakest point moved from 2.6 GHz all the way down to 700 MHz. I don’t trust that 1.1 dB margin yet.</p>
+<p>At the driver’s output, both meshes missed the goal at 2.6 GHz. The coarser run gave 8.17 dB. At my output it gave 31.04 dB, too far from 57.03 dB to trust either value. Both feedback paths also need more work. This study assumed 99.4 µm to the ground plane. I’ll rerun it once the shop confirms the stack for USB.</p>
 <p>The calculations leave out the helmet lead, the powered amplifier and the real behavior of the protection parts. On the bench I’ll record the raw mic samples and the loaded headphone output at the same time. A buzz at the output with clean mic samples would point me toward the playback side.</p>
 
 <h2 id="bench">What I’ll test first</h2>

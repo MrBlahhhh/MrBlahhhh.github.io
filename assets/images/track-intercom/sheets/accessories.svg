@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-label="Rev A external wiring study">
+<style>text{font:17px sans-serif;fill:#c8d6d6}.h{font:bold 19px monospace;fill:#76dfce}.t{font:bold 16px monospace;fill:#ff987f}.p{stroke:#ff987f}.s{stroke:#76dfce}path{stroke-width:2.5;fill:none}.o{font: bold 19px monospace;fill:#eafaff}</style>
+<rect width="840" height="420" rx="15" fill="#141b1d"/>
+<g fill="#1a292a" stroke="#547773">
+<rect x="22" y="55" width="224" height="127" rx="9"/>
+<rect x="316" y="55" width="212" height="127" rx="9"/>
+<rect x="594" y="55" width="224" height="127" rx="9"/>
+<rect x="22" y="260" width="224" height="130" rx="9"/>
+<rect x="566" y="244" width="252" height="146" rx="9"/>
+</g>
+<text x="24" y="33" class="t">01   /   CELL AND TEMPERATURE</text>
+<text x="38" y="86" class="h">KEYSTONE 1043P</text><text x="38" y="114">Protected 18650</text><text x="38" y="142">10 kΩ NTC through</text><text x="38" y="164">hatch interlock</text>
+<path class="p" d="M246 82H316M246 115H316M246 154H316M528 82H594M528 115H594"/>
+<text x="336" y="85" class="h">J102  /  1  VBAT</text><text x="336" y="120" class="h">        2  GND</text><text x="336" y="158" class="h">        3  NTC</text>
+<text x="610" y="88" class="h">MAX17048</text><text x="610" y="119">Cell sense + return</text><text x="610" y="155">Fuel gauge · 0x36</text>
+<text x="24" y="230" class="t">02   /   SWITCHED DISPLAY BUS</text>
+<text x="40" y="292" class="h">REV A  /  TP1–4</text><text x="40" y="326">1  GND    ·    2  3V3</text><text x="40" y="361">3  SDA    ·    4  SCL</text>
+<path class="s" d="M246 319H566M478 319V209H705V182"/>
+<circle cx="478" cy="319" r="5" fill="#76dfce"/>
+<text x="272" y="300" class="h">100 kHz I²C</text><text x="272" y="350">3.3 V + GND + SDA + SCL</text>
+<text x="581" y="270" class="h">OLED 128 × 32 · 0x3C</text>
+<rect x="580" y="283" width="224" height="92" fill="#080d0e" rx="5"/>
+<text x="592" y="309" class="o">76%   CHG   MUTE</text><text x="592" y="336" class="o">PHONE   MEDIA</text><text x="592" y="363" class="o">HELMET  PAIR</text>
+</svg>

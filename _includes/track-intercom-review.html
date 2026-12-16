@@ -19,7 +19,7 @@
 </div>
 
 <h2 id="schematic">Schematic</h2>
-<p class="lead">I’d start at <a class="it-ref" data-ref="J302" href="#sch-headsets">J302</a>, where my mic enters the board. My voice goes through the codec and the ESP32. It comes back through the driver’s half of <a class="it-ref" data-ref="U301" href="#sch-headsets">U301</a> and leaves on <a class="it-ref" data-ref="J301" href="#sch-headsets">J301</a> for the left seat.</p>
+<p class="lead">For the wired setup I’d start at <a class="it-ref" data-ref="J302" href="#sch-headsets">J302</a>, where my mic enters the board. My voice goes through the codec and the ESP32. It comes back through the driver’s half of <a class="it-ref" data-ref="U301" href="#sch-headsets">U301</a> and leaves on <a class="it-ref" data-ref="J301" href="#sch-headsets">J301</a> for the left seat.</p>
 <figure class="it-drawing" id="sch-overview">
   <a class="it-open" href="/assets/images/track-intercom/sheets/overview.svg"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/overview.svg" width="1200" height="660" loading="lazy" decoding="async" alt="System map linking the ESP32, USB interface, power supplies, codec and two headset connections"><span>Enlarge map</span></a>
 </figure>
@@ -41,21 +41,18 @@
 
 <aside class="it-questions" aria-labelledby="it-feedback">
   <h3 id="it-feedback">Where I’d like a second opinion</h3>
-  <p>I’m comparing this layout with the rules I wrote for the pressure CAN board. These are the measurements I’d like to review before fabrication. The board views here show the updated silkscreen. I haven’t changed the copper.</p>
-  <p><strong>Headroom.</strong> I’m starting with equal 12 kΩ input and feedback resistors. How much of the swing at <a class="it-ref" href="#sch-headsets" data-ref="U301">U301</a> will I give up across those 100 Ω output resistors with a real helmet plugged in? I’ll measure on both sides of <a class="it-ref" href="#sch-headsets" data-ref="R323">R323</a> with a dummy load first.</p>
-  <p><strong>Turn-off.</strong> If one of the ±5 V rails falls before the other, will the clamp pull <a class="it-ref" href="#sch-control" data-ref="TP5">TP5</a> low soon enough to keep a pop out of the earpieces? I’ll scope the enable signal and both outputs together.</p>
-  <p><strong>USB routing.</strong> With the USB-C plug turned one way, D− runs through two vias while D+ stays on the top layer. The copper lengths look almost identical until I count the trip through the board and back. That adds about 3.2 mm to D−. I’d like feedback on that crossover near <a class="it-ref" href="#sch-power" data-ref="J101">J101</a>.</p>
-  <p><strong>Static discharge.</strong> Each of the 11 protection diodes has a single ground via 0.85 mm from its pad. My pressure CAN design rules call for two short returns or a ground pour. I’d like a second opinion on the return paths at the <a class="it-ref" href="#sch-usb" data-ref="D401">USB port</a> and <a class="it-ref" href="#sch-headsets" data-ref="D301">headset inputs</a>.</p>
-  <p><strong>Mic pickup.</strong> At the codec <a class="it-ref" href="#sch-codec" data-ref="U201">U201</a>, the closest gap between the SDA trace and one mic trace is 0.42 mm. I aimed for 0.50 mm. I’ll listen for clicks while I send commands to the codec with both mics quiet.</p>
-  <p><strong>Volume controls.</strong> The filter capacitors <a class="it-ref" href="#sch-control" data-ref="C4">C4</a> and <a class="it-ref" href="#sch-control" data-ref="C5">C5</a> sit about 14 mm from the ESP32 inputs. The battery monitor’s <a class="it-ref" href="#sch-power" data-ref="C114">C114</a> is nearly 28 mm from its input. I’ll log all three readings with the knobs still, then start a Bluetooth stream and look for changes.</p>
+  <p><strong>Can both seats hear the call?</strong> On each channel I have 12 kΩ at the input and 39 kΩ in feedback. That gives a gain magnitude of 3.25. A 0.707 V RMS sine from the codec would ask <a class="it-ref" href="#sch-headsets" data-ref="U301">U301</a> for 2.30 V RMS. At 32 Ω that takes about 102 mA peak per channel. I’ll measure where the output clips with both seats loaded, then compare the helmets on the same acoustic coupler. The wireless receiver has its own amplifier and needs its own test.</p>
+  <p><strong>Does mute hold?</strong> The button clears <a class="it-ref" href="#sch-control" data-ref="U2">U2</a> even if the processor gets stuck. I’ll scope both outputs and <a class="it-ref" href="#sch-control" data-ref="TP5">TP5</a> as each audio rail falls and recovers. I’m particularly interested in a partial supply failure.</p>
+  <p><strong>Which USB stack?</strong> I get 3.62 mm on both lines in one plug orientation and 7.30 mm in the other, with no data vias. On <a href="https://jlcpcb.com/impedance">JLC04161H-2116</a> my 0.20 mm traces with a 0.30 mm gap model at 90.4–91.4 Ω differential. The longest straight paired section clear of pads is only 0.55 mm. I’ll confirm the stack and test both orientations at <a class="it-ref" href="#sch-power" data-ref="J101">J101</a>.</p>
+  <p><strong>Can I hear the display?</strong> The codec driver runs at 100 kHz with 2 kΩ pull-ups. I want to compare quiet mic recordings with the bus idle, during repeated reads and while the OLED refreshes. I’ll probe <a class="it-ref" href="#sch-control" data-ref="TP3">SDA</a> and <a class="it-ref" href="#sch-control" data-ref="TP4">SCL</a> before trying series resistors. Slowing the clock alone doesn’t tame a sharp edge.</p>
 </aside>
 
 <h2 id="parts">Parts lists</h2>
-<p class="lead">One intercom takes 174 factory placements and six parts I’ll solder by hand. I’ve separated the hardware that goes in the case. Quantities here are for one unit.</p>
+<p class="lead">One intercom takes 185 surface-mount placements and six parts I’ll solder by hand. I’ve separated the hardware that goes in the case. Quantities here are for one unit. A specification without a part number still needs sourcing. The external list includes the proposed display, battery hardware and optional wireless kit.</p>
 <div class="it-catalog">
   <div class="it-filter" hidden>
     <label for="it-find">Find a part</label>
-    <input type="search" id="it-find" placeholder="U301, OPA1622, 12 kΩ…" autocomplete="off" spellcheck="false">
+    <input type="search" id="it-find" placeholder="U301, 1043P, MAX17048…" autocomplete="off" spellcheck="false">
     <button type="button" id="it-reset">Clear</button>
     <output for="it-find" aria-live="polite"></output>
   </div>
@@ -89,9 +86,9 @@
     </table>
   </details>
 </div>
-<p class="it-drawing-help">The five empty positions are J2 and the four optional mic bias resistors. TP1 through TP7 are copper test pads. Neither group counts toward the 180 fitted parts.</p>
-<h2 id="cost">What five boards cost</h2>
-<p>JLCPCB quoted me <strong>$74.62 per board</strong> with parts mounted on both sides. Splitting the estimated shipping five ways brings that to <strong>$80.53 each</strong>.</p>
+<p class="it-drawing-help">The five empty positions are J2 and the four optional mic bias resistors. TP1 through TP7 are copper test pads. Neither group counts toward the 191 fitted parts.</p>
+<h2 id="cost">What the earlier five-board quote covered</h2>
+<p>Before this reroute, JLCPCB quoted me <strong>$74.62 per board</strong> with parts mounted on both sides. Splitting the estimated shipping five ways brings that to <strong>$80.53 each</strong>.</p>
 <div class="tablewrap it-price">
   <table aria-label="JLCPCB quote in US dollars">
     <thead><tr><th scope="col">Rev A quote</th><th scope="col">Five boards</th></tr></thead>
@@ -103,7 +100,7 @@
     <tfoot><tr><th scope="row">Estimated subtotal</th><td>$402.67</td></tr></tfoot>
   </table>
 </div>
-<p class="it-drawing-help">That’s the quote for the boards. I still have to add the four headers, two pots, battery, antenna, panel hardware, wiring, printed case and any tax.</p>
+<p class="it-drawing-help">I’ll need a new quote for this circuit and stack. The old price excludes the screen, fuel gauge and wireless kit. I still have to add the four headers, two pots, battery, antenna, panel hardware, wiring, printed case and any tax.</p>
 
 <dialog class="it-viewer" aria-labelledby="it-sheet-title">
   <div class="it-bar">

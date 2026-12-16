@@ -20,8 +20,8 @@ svg.it-map-svg{background:#141b1d;color:#e6ecea}
 <rect width="288" height="224" class="board" rx="11"/>
 <text x="20" y="34" text-anchor="start" class="chip">05   USB PROGRAMMING</text>
 <text x="20" y="76" text-anchor="start" class="heading">CP2102N</text>
-<text x="20" y="110" text-anchor="start" class="small">Serial data, automatic boot</text>
-<text x="20" y="134" text-anchor="start" class="small">and reset control</text>
+<text x="20" y="110" text-anchor="start" class="small">D+ and D− on top copper</text>
+<text x="20" y="134" text-anchor="start" class="small">Automatic boot and reset</text>
 <rect x="20" y="161" width="248" height="1" fill="#40524f"/>
 <text x="20" y="195" text-anchor="start" class="label">U401 · Q401 · Q402</text>
 </g>
@@ -29,8 +29,8 @@ svg.it-map-svg{background:#141b1d;color:#e6ecea}
 <rect width="288" height="224" class="board" rx="11"/>
 <text x="20" y="34" text-anchor="start" class="chip">01   CONTROL</text>
 <text x="20" y="76" text-anchor="start" class="heading">ESP32-WROVER-IE</text>
-<text x="20" y="110" text-anchor="start" class="small">Speech processing, phone</text>
-<text x="20" y="134" text-anchor="start" class="small">audio and both seat controls</text>
+<text x="20" y="110" text-anchor="start" class="small">Audio, phone and controls</text>
+<text x="20" y="134" text-anchor="start" class="small">Hardware mute latch and gate</text>
 <rect x="20" y="161" width="248" height="1" fill="#40524f"/>
 <text x="20" y="195" text-anchor="start" class="label">U1 · RV1 · RV2 · SW1–6</text>
 </g>
@@ -38,10 +38,10 @@ svg.it-map-svg{background:#141b1d;color:#e6ecea}
 <rect width="288" height="224" class="board" rx="11"/>
 <text x="20" y="34" text-anchor="start" class="chip supply">02   POWER</text>
 <text x="20" y="76" text-anchor="start" class="heading">BQ24074</text>
-<text x="20" y="110" text-anchor="start" class="small">Charge control, input limit</text>
-<text x="20" y="134" text-anchor="start" class="small">and switched power rails</text>
+<text x="20" y="110" text-anchor="start" class="small">Cell sensing and USB limit</text>
+<text x="20" y="134" text-anchor="start" class="small">2.5 V reference for CC pins</text>
 <rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">J101 · J102 · J103</text>
+<text x="20" y="195" text-anchor="start" class="label">U101–106 · J101–103</text>
 </g>
 <g data-sheet="codec" transform="translate(456 404)">
 <rect width="288" height="224" class="board" rx="11"/>
@@ -56,8 +56,8 @@ svg.it-map-svg{background:#141b1d;color:#e6ecea}
 <rect width="288" height="224" class="board" rx="11"/>
 <text x="20" y="34" text-anchor="start" class="chip">04   HEADSETS</text>
 <text x="20" y="76" text-anchor="start" class="heading">OPA1622</text>
-<text x="20" y="110" text-anchor="start" class="small">Filtered mic pairs and one</text>
-<text x="20" y="134" text-anchor="start" class="small">earpiece output per seat</text>
+<text x="20" y="110" text-anchor="start" class="small">Mic and output ferrites</text>
+<text x="20" y="134" text-anchor="start" class="small">39 kΩ feedback per seat</text>
 <rect x="20" y="161" width="248" height="1" fill="#40524f"/>
 <text x="20" y="195" text-anchor="start" class="label">U301 · J301 · J302</text>
 </g>
@@ -66,7 +66,7 @@ svg.it-map-svg{background:#141b1d;color:#e6ecea}
 <path class="power" d="M882 155H744m10 -6l-10 6 10 6"/>
 <text x="813" y="141" text-anchor="middle" class="wire supply">3.3 V</text>
 <path class="signal" d="M600 256V404m-6 -10l6 10 6 -10M594 266l6 -10 6 10"/>
-<text x="617" y="335" text-anchor="start" class="wire">I²C and I²S</text>
+<text x="617" y="335" text-anchor="start" class="wire">100 kHz I²C + I²S</text>
 <path class="power" d="M1026 256V404m-6 -10l6 10 6 -10"/>
 <text x="1043" y="335" text-anchor="start" class="wire supply">±5 V</text>
 <path class="signal" d="M882 480H744m10 -6l-10 6 10 6"/>

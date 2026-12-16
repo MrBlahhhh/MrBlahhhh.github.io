@@ -1,7 +1,7 @@
 ---
 title: "Building a two-seat track intercom"
 date: 2026-12-15 00:00:00 -0500
-last_modified_at: 2026-12-15 18:06:04 -0500
+last_modified_at: 2026-12-16 08:00:00 -0500
 categories: car tech
 tags: [track, esp32, bluetooth, audio, pcb, kicad, electronics]
 cover: /assets/images/track-intercom/wired-housing.jpg
