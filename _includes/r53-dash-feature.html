@@ -49,7 +49,7 @@
 <div class="rd">
 
 <div class="hero">
-  <span class="k">Bridge 392 · Screen 0.1.7</span>
+  <span class="k">Bridge 393 · Screen 0.1.8</span>
   <h1>A wired touchscreen for my R53 bridge</h1>
   <p class="sub">One USB-C cable carries power and live data from the K-line and CAN bridge to a round touchscreen. I can follow a pull on the graph, mark it in the SD log and choose which engine data to read next.</p>
   <div class="stats">
@@ -135,7 +135,21 @@
 </ul>
 <p>For each board, choose <b>Review &amp; flash</b>. <b>Update</b> keeps saved settings on a compatible installation. <b>Fresh install</b> erases the board and its settings.</p>
 
+<h2 id="bluetooth">Bluetooth instead of the cable</h2>
+<p class="lead">The screen can also reach the K-line and CAN board over Bluetooth. It shows the same pages and runs off any USB supply, so it can sit where a cable from the board won’t reach.</p>
+<p>The board needs bridge firmware <b>390</b> or later, in either build: plain, or the one that drives a wired screen. The screen needs firmware <b>0.1.4</b> or later in its Bluetooth build. Update both together.</p>
+<ul class="tight">
+  <li><b>Flash the screen.</b> Plug it into the computer by itself and open the <a href="https://mrblahhhh.github.io/flasher/#r53">R53 web flasher</a>. Select your exact Waveshare model, then the <b>Bluetooth</b> variant.</li>
+  <li><b>Power it in the car.</b> Any USB supply will do. Nothing connects it to the board.</li>
+  <li><b>Let it pair.</b> With the key on, the screen says <b>Searching</b>, then pairs with the board by itself. There’s no PIN. From then on it reconnects to that board whenever the key comes on.</li>
+  <li><b>Add a second screen.</b> Turn the key off and on. Within 60 seconds, open <b>Display → Pair</b> on the second screen and confirm.</li>
+  <li><b>Move a screen to another board.</b> Restart the board you want, then open <b>Display → Pair</b> within 60 seconds and confirm. The screen forgets its old board and searches again.</li>
+</ul>
+<p>The board takes two Bluetooth screens and keeps its third connection for the phone, so R53 Logger still connects. A Bluetooth screen gets 10 readings a second where the cable carries 20. While the phone is logging hard, the board serves the phone first and a screen can drop to two readings a second.</p>
+<p>A screen that isn’t paired still shows everything. Presets, New log and Mark answer <b>Pair this screen first</b> until it is.</p>
+
 <h2 id="status">What I’ve tested</h2>
-<p>R53 build <b>25</b> on the flasher pairs bridge firmware <b>392</b> with screen firmware <b>0.1.7</b>. Both round LCD builds compile and I’ve checked the layouts in the firmware preview. Touch response, graph refresh and bezel clearance still need checking on the hardware. I’d keep a known working build on any bridge I rely on until then.</p>
+<p>R53 build <b>26</b> on the flasher pairs bridge firmware <b>393</b> with screen firmware <b>0.1.8</b>. Both round LCD builds compile and I’ve checked the layouts in the firmware preview. Touch response, graph refresh and bezel clearance still need checking on the hardware. I’d keep a known working build on any bridge I rely on until then.</p>
+<p>Bluetooth to the K-line and CAN board is the newest part. It has had one short bench run, which showed dropouts I’m still working on, and the 2.1 and 2.8C Bluetooth builds haven’t run against the board yet. Use the cable where the screen has to be dependable.</p>
 
 </div>

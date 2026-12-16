@@ -1,6 +1,7 @@
 ---
 title: "Live gauges and SD logging on the MINI R53"
 date: 2026-11-17 12:00:00 -0500
+last_modified_at: 2026-12-16 15:40:00 -0500
 categories: car tech
 tags: [mini, r53, esp32, esp32-s3, k-line, can-bus, datalogger, sd-card, lvgl, waveshare, dash-screen]
 cover: /assets/images/r53-dash-screen/cover.jpg
