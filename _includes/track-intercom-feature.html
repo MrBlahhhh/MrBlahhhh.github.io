@@ -188,7 +188,7 @@
     <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#headsets">Headsets</a><a href="#case">OLED &amp; battery</a><a href="#wireless">Pairing</a><a href="#i2c">100 kHz I²C</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#rf-results">RF results</a><a href="#bench">Bench plans</a><a href="#film">Earlier film</a>
+    <a href="#headsets">Headsets</a><a href="#case">OLED &amp; battery</a><a href="#wireless">Pairing</a><a href="#esp32">Why ESP32</a><a href="#i2c">100 kHz I²C</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#rf-results">RF results</a><a href="#bench">Bench plans</a><a href="#film">Earlier film</a>
   </nav>
 </div>
 
@@ -226,6 +226,17 @@
 <p>In the bench firmware I hold CALL for two seconds to open a 60-second phone pairing window. After it closes, I hold my WIND button with CALL for two seconds to scan for the Chaser. The driver’s WIND button cycles the list. A tap on CALL selects the headset.</p>
 <p><strong>PHONE MEDIA</strong> means the box detected decoded audio. It can’t tell which app sent it. <strong>HELMET VOICE</strong> means the voice link is open. <strong>MIC ACTIVITY</strong> means samples came back. This test keeps the outputs muted, so I still have to prove two-way speech and Track Encoder playback together.</p>
 <p>A pairing icon won’t tell me whether my student can hear me. The <a href="https://www.hmsmotorsport.com/doc-share/trac-com-buyers-guide-2023-final.pdf#page=5">standard Chaser harness uses push-to-talk</a>. I need to check mic audio with my hands off the button, then check that a phone announcement doesn’t interrupt our conversation. I’ll keep my wired jack until both pass.</p>
+<h3 id="esp32">Why I’m staying with the ESP32</h3>
+<p>The phone media and the Chaser both need Classic Bluetooth, and the original ESP32 is the only chip in Espressif’s range that still has it. One radio and two cores handle both voices, the phone, the helmet link and the app. I looked at splitting the job: an STM32 for the audio and a TI CC2564C as a separate Bluetooth controller.</p>
+<p>The catch is the Bluetooth module. <a href="https://www.ti.com/product/CC2564MODN">TI’s CC2564 modules</a> don’t contain a CC2564C at all. Both versions carry the older CC2564B, and TI lists them as not recommended for new designs, with <a href="https://e2e.ti.com/support/wireless-connectivity/bluetooth-group/bluetooth/f/bluetooth-forum/677710/cc2564modn-ti-module-with-a-cc2564c">no CC2564C module planned</a>. The one my board house can place, the CC2564MODN, had 11 in stock when I checked, and they may not come back. The real CC2564C modules are Panasonic parts with 32-week lead times or reel-only ordering. The bare chip is in stock, but then I’d be designing the RF section myself.</p>
+<p>What else would change on the STM32 version:</p>
+<ul>
+  <li><strong>Parts.</strong> A 1.8 V level translator and its own 1.8 V regulator, since the module’s I/O is 1.8 V only. Two crystals, because the module won’t start without a 32.768 kHz clock.</li>
+  <li><strong>Stack.</strong> <a href="https://github.com/bluekitchen/btstack/blob/master/LICENSE">BTstack</a>, whose licence allows personal non-commercial use.</li>
+  <li><strong>Unproven.</strong> Wideband voice to the Chaser (mSBC) on the older B chip, and whether the firmware fits in 512 KB per update slot.</li>
+  <li><strong>Programming.</strong> USB DFU and SWD replace the CP2102N, so there’s no USB serial console unless the firmware adds one.</li>
+</ul>
+<p>I’m keeping the ESP32 for Rev A. If phone audio, the helmet link and the app don’t get along on one radio when I test the board, the STM32 split is the fallback.</p>
 
 <h2 id="board">Two sides of a 60 × 102 mm board</h2>
 <p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
