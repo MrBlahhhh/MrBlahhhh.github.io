@@ -21,7 +21,7 @@ Post: `_posts/2026-12-15-track-intercom.md`. Page: `_includes/track-intercom-fea
 6. `#chips` The chips table.
 7. `#power` Power and runtime. Power tree diagram, cell-fed boost, supervisor, standby, runtime table.
 8. `#headsets` The helmets I measured. Measurement table, open speakers.
-9. `#breakaway` IMSA plus a magnetic breakaway. Why, hold target, adapter cables, pin diagram, flip explanation, IMSA lead table.
+9. `#breakaway` IMSA plus a magnetic breakaway. Why, the bought round four-contact connector, port and plug renders, port and plug sections, adapter leads and the IMSA converter, pin-map diagram of both faces, where the shield goes, IMSA converter table. Renders and sections are drawn from the design, nothing printed.
 10. `#setup` Setting it up.
 11. `#app` The Android app. Four demo screenshots.
 12. `#status` What's modelled and what's measured, bench checks.
@@ -33,7 +33,7 @@ Add these when the Rev B files land, in this order, and drop the status line's "
 
 - After `#chips`: a board tour (both faces, numbered parts), the Rev B schematics and the board renders.
 - After `#power`: the enclosure with the screen window, the battery hatch and the trimmer access.
-- In `#breakaway`: the receptacle board, the plug and the pogo connector drawings, and the confirmed five-pin adapter map.
+- In `#breakaway`: the IMSA converter housing render, and the confirmed five-pin adapter map.
 - After `#setup`: the assembly film, its video hosted off the repo.
 - `#screen` and `#app`: swap the mockups for firmware screen renders and the app shots for the updated app.
 

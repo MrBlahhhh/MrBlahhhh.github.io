@@ -11,7 +11,7 @@ IMAGES = SITE / "assets/images/track-intercom"
 
 SECTIONS = ["box", "flow", "screen", "audio", "chips", "power", "headsets",
             "breakaway", "setup", "app", "status", "sources"]
-DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 1}
+DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use.
 BANNED = ["OLED", "OPA1622", "TPS65133", "TB5M", "mini-XLR", "STM32", "CC2564", "Rev A",
           "full stop", "—",
@@ -78,7 +78,7 @@ class IntercomTest(unittest.TestCase):
             self.assertTrue(img.get("alt"), src)
             self.assertTrue(img.get("width") and img.get("height"), src)
             used.add(Path(src).name)
-        self.assertEqual(len(self.page.imgs), 8)
+        self.assertEqual(len(self.page.imgs), 12)
         for href in self.page.hrefs:
             if href.startswith("/assets/"):
                 self.assertTrue((SITE / href.lstrip("/")).is_file(), href)
