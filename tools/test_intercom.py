@@ -1,56 +1,112 @@
-"""Keep Rev A part links, assembly counts and the public schematics in sync."""
-from collections import Counter
-import json
+"""Keep the track intercom page, its images and its wording in step."""
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import unittest
-from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parents[1]
-DRAWINGS = SITE / "assets/images/track-intercom/sheets"
-DATA = json.loads((SITE / "_data/intercom.json").read_text(encoding="utf-8"))
+PAGE = SITE / "_includes/track-intercom-feature.html"
+POST = SITE / "_posts/2026-12-15-track-intercom.md"
+IMAGES = SITE / "assets/images/track-intercom"
+
+SECTIONS = ["box", "flow", "screen", "audio", "chips", "power", "headsets",
+            "breakaway", "setup", "app", "status", "sources"]
+DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 1}
+# Earlier-design parts and words the page doesn't use.
+BANNED = ["OLED", "OPA1622", "TPS65133", "TB5M", "mini-XLR", "STM32", "CC2564", "Rev A",
+          "full stop", "—",
+          "furthermore", "moreover", "therefore", "additionally", "in addition", "consequently",
+          "tapestry", "testament", "ecosystem", "pivotal", "elevate", "seamless", "beacon", "delve"]
+# No script names, project folder names or repo links.
+PRIVATE = [r"\b\w+\.py\b", r"\bRev-[A-Z]-\w+", r"github\.com/"]
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.hrefs, self.imgs, self.h2, self.svgs, self.figs = [], [], [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "a" and "href" in a:
+            self.hrefs.append(a["href"])
+        if tag == "img":
+            self.imgs.append(a)
+        if tag == "h2":
+            self.h2.append(a.get("id"))
+        if tag == "svg":
+            self.svgs.append(a.get("class"))
+        if tag == "figure" and a.get("id", "").startswith("dg-"):
+            self.figs.append(a["id"][3:])
 
 
 class IntercomTest(unittest.TestCase):
-    def test_parts_and_drawings(self):
-        locations = {}
-        counts = Counter()
-        self.assertEqual(len(DATA["sheets"]), 5)
-        for sheet in DATA["sheets"]:
-            name = sheet["id"]
-            xml = ElementTree.parse(DRAWINGS / (name + ".svg"))
-            drawn = [e.attrib["data-ref"] for e in xml.iter() if "data-ref" in e.attrib]
-            listed = []
-            for item in sheet["items"]:
-                fitted = item["fit"] in ("Hand fit", "SMT")
-                self.assertEqual(item["qty"], len(item["refs"]) if fitted else 0)
-                for ref in item["refs"]:
-                    self.assertNotIn(ref, locations)
-                    listed.append(ref)
-                    locations[ref] = (name, item["mpn"])
-                    counts[item["fit"]] += 1
-                    if fitted:
-                        counts[item["side"]] += 1
-            self.assertCountEqual(drawn, listed, name)
-            self.assertEqual(sum(i["qty"] for i in sheet["items"]), sheet["count"])
-        self.assertEqual(counts, {"SMT": 174, "Hand fit": 6, "Test pad": 7,
-                                  "Leave empty": 5, "Electronics": 167, "Controls": 13})
-        self.assertCountEqual([c["ref"] for c in DATA["chips"]],
-                              [r for r in locations if r.startswith(("U", "X"))])
-        for chip in DATA["chips"]:
-            self.assertTrue(chip["mpn"])
-            self.assertEqual(locations[chip["ref"]], (chip["sheet"], chip["mpn"]))
-        template = (SITE / "_includes/track-intercom-review.html").read_text(encoding="utf-8")
-        for tag in re.findall(r'<a [^>]*data-ref="[A-Z]+[0-9]+"[^>]*>', template):
-            ref = re.search(r'data-ref="([^"]+)"', tag)[1]
-            self.assertIn(f'href="#sch-{locations[ref][0]}"', tag)
+    @classmethod
+    def setUpClass(cls):
+        cls.html = PAGE.read_text(encoding="utf-8")
+        cls.page = Page()
+        cls.page.feed(cls.html)
 
-    def test_standalone_drawings(self):
-        self.assertEqual(len(list(DRAWINGS.glob("*.svg"))), 6)
-        for path in DRAWINGS.glob("*.svg"):
-            for el in ElementTree.parse(path).iter():
-                self.assertNotIn(el.tag.split("}")[-1], ("script", "foreignObject", "image"))
-                for key, value in el.attrib.items():
-                    self.assertFalse(key.lower().startswith("on"))
-                    if key.split("}")[-1] == "href":
-                        self.assertTrue(value.startswith("#"))
+    def test_sections_in_order(self):
+        self.assertEqual(self.page.h2, SECTIONS)
+
+    def test_anchors_resolve(self):
+        ids = set(self.page.ids)
+        self.assertEqual(len(ids), len(self.page.ids), "duplicate ids")
+        local = [h[1:] for h in self.page.hrefs if h.startswith("#")]
+        self.assertEqual(len(local), 12)
+        for target in local:
+            self.assertIn(target, ids)
+
+    def test_diagrams(self):
+        self.assertEqual(self.page.figs, list(DIAGRAMS))
+        self.assertEqual(len(self.page.svgs), sum(DIAGRAMS.values()))
+        for name, count in DIAGRAMS.items():
+            block = re.search(rf'<figure class="dg" id="dg-{name}">(.*?)</figure>', self.html, re.S)[1]
+            self.assertEqual(block.count("<svg"), count, name)
+            self.assertNotIn("<image", block)
+            self.assertNotIn("<script", block)
+
+    def test_images_exist_and_none_orphaned(self):
+        used = set()
+        for img in self.page.imgs:
+            src = img["src"]
+            self.assertTrue(src.startswith("/assets/images/track-intercom/"), src)
+            self.assertTrue((SITE / src.lstrip("/")).is_file(), src)
+            self.assertTrue(img.get("alt"), src)
+            self.assertTrue(img.get("width") and img.get("height"), src)
+            used.add(Path(src).name)
+        self.assertEqual(len(self.page.imgs), 8)
+        for href in self.page.hrefs:
+            if href.startswith("/assets/"):
+                self.assertTrue((SITE / href.lstrip("/")).is_file(), href)
+        post = POST.read_text(encoding="utf-8")
+        cover = re.search(r"^cover: (\S+)", post, re.M)[1]
+        self.assertTrue((SITE / cover.lstrip("/")).is_file())
+        used.add(Path(cover).name)
+        on_disk = {p.name for p in IMAGES.iterdir()}
+        self.assertEqual(on_disk, used, "unused or missing intercom images")
+
+    def test_demo_and_mockup_captions(self):
+        apps = re.findall(r'<figure>\s*<a href="/assets/images/track-intercom/app-.*?</figure>', self.html, re.S)
+        self.assertEqual(len(apps), 4)
+        for fig in apps:
+            self.assertIn("Demo data", fig)
+        screens = re.findall(r'<figure[^>]*>\s*<a href="/assets/images/track-intercom/screen-.*?</figure>', self.html, re.S)
+        self.assertEqual(len(screens), 4)
+        for fig in screens:
+            self.assertRegex(fig, r"[Mm]ockup")
+
+    def test_wording(self):
+        text = self.html + POST.read_text(encoding="utf-8")
+        for word in BANNED:
+            self.assertNotIn(word.lower(), text.lower(), word)
+        for pattern in PRIVATE:
+            self.assertNotRegex(text, pattern)
+        self.assertNotRegex(text, r"\$\d")
+
+
+if __name__ == "__main__":
+    unittest.main()

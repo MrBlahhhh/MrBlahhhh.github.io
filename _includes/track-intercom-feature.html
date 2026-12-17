@@ -1,19 +1,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <style>
 .pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--line:rgba(230,236,234,.11);
-  --line2:rgba(230,236,234,.24);--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--acc:#ff7b6c;
+  --line2:rgba(230,236,234,.24);--drv:#3fc7b4;--ins:#f2603f;--pw:#ffba80;--ct:#9db4ff;--body:#1a2321;--rail:#ff7b6c;--wire:#4fd0b4;
   --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;
-  background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(255,123,108,.13),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);
+  background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);
   border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
 .pcn *{box-sizing:border-box}
 .pcn a{color:var(--wire)}
-.pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:48px 0 8px;color:var(--ink);border:0;text-wrap:balance}
-.pcn h3{font:600 20px/1.25 var(--display);margin:0;color:var(--ink);text-wrap:balance}
-.pcn p{margin:0 0 12px;max-width:70ch}
+.pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:52px 0 8px;color:var(--ink);border:0;text-wrap:balance;scroll-margin-top:5rem}
+.pcn h3{font:600 20px/1.25 var(--display);margin:26px 0 8px;color:var(--ink);text-wrap:balance}
+.pcn p,.pcn li{max-width:70ch}
+.pcn p{margin:0 0 12px}
+.pcn ul,.pcn ol{margin:0 0 14px;padding-left:1.3em}
+.pcn li{margin:0 0 6px}
 .pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
-.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0;color:var(--ink);letter-spacing:.005em}
+.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
 .pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
 .pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
 .pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -21,570 +24,369 @@
 .pcn .stat span{color:var(--mute);font-size:13px}
 .pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
 .pcn figure{margin:0;min-width:0}
-.pcn figure img{display:block;width:100%;height:auto;border-radius:14px}
-.pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch}
-.pcn .board-film{margin:20px 0 12px}
-.pcn .board-film figcaption{max-width:none}
-.pcn .it-chapters:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:22px}
-.pcn .it-chapters button{appearance:none;min-height:48px;letter-spacing:normal;text-transform:none;cursor:pointer;padding:7px 2px;background:var(--card);border:1px solid var(--line2);border-radius:9px;font:600 14px/1.4 var(--text);color:var(--ink)}
-.pcn .it-chapters button span{display:block;font:500 12px/1.5 var(--mono);color:var(--wire)}
-.pcn .it-chapters button:hover,.pcn .it-chapters button[aria-current]{border-color:var(--wire);background:#153834}
-.pcn .it-chapters button:focus-visible{outline:3px solid #ffba80;outline-offset:2px}
-.pcn .it-case{display:grid;gap:18px 12px;margin:18px 0 24px}
-@media(min-width:760px){
-  .pcn .it-chapters:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
-  .pcn .it-case{grid-template-columns:4fr 3fr}
-}
-.pcn .shot{margin:22px 0 0}
-.pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
+.pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
+.pcn .px img{image-rendering:pixelated}
+.pcn .shot{margin:20px 0 8px}
+.pcn .shot.px{max-width:640px}
+.pcn .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
+.pcn .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn .apps figure{max-width:340px}
+.pcn .apps figcaption{font-size:13.5px}
+.pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin:16px 0 18px}
 .pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
 .pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
-.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.pcn .tourfig{margin-top:22px;border:1px solid var(--line2);background:var(--panel);border-radius:16px;padding:clamp(10px,2.3vw,22px);container-type:inline-size}
-.pcn .tourfig [hidden]{display:none}
-.pcn .tourfig button{appearance:none;cursor:pointer;letter-spacing:normal;color:var(--ink);margin:0;background:none;border:0;font:500 15px/1.25 var(--text);text-transform:none}
-.pcn .tourfig button:focus-visible{outline:3px solid #ffba80;outline-offset:2px}
-.pcn .it-sides{display:flex;padding:4px;background:#0a1011;border:1px solid var(--line);border-radius:12px;max-width:420px;margin:0 auto 16px}
-.pcn .it-sides button{flex:1;border-radius:8px;min-height:42px;padding:6px 10px;font-weight:600}
-.pcn .it-sides button[aria-pressed=true]{background:var(--wire);color:#0b211d}
-.pcn .it-side{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);align-items:center;gap:clamp(12px,4cqi,36px)}
-.pcn .it-map{position:relative;margin:auto;width:min(92%,285px);background:radial-gradient(ellipse,#253732,transparent 70%)}
-.pcn .it-map svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 9px #0005)}
-.pcn .it-key{display:grid;gap:5px;min-width:0}
-.pcn .it-key p{margin:4px 0 14px;color:var(--mute);font-size:14px}
-.pcn .it-key>button{display:flex;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;text-align:left;gap:12px;background:#10181a}
-.pcn .it-key>button:hover{border-color:var(--wire)}
-.pcn .it-key>button[aria-pressed=true]{border-color:var(--wire);color:var(--wire);background:#1a3331}
-.pcn .it-key small{font:600 13px var(--mono);color:var(--mute)}
-.pcn .it-key [aria-pressed=true] small{color:inherit}
-.pcn .it-map .it-pin{position:absolute;z-index:1;border-radius:50%;display:grid;place-items:center;padding:0;transform:translate(-50%,-50%);width:clamp(24px,5cqi,34px);aspect-ratio:1;font:700 clamp(12px,2.25cqi,16px) var(--mono);background:#0b1417ed;border:2px solid #e9f3ef;box-shadow:0 1px 5px #0009}
-.pcn .it-pin[aria-pressed=true]{z-index:2;background:#70f2cf;color:#091d1d;border-color:#0a2a27;box-shadow:0 0 0 4px #86f9d868,0 2px 6px #0009}
-.pcn .it-readout{border-top:1px solid var(--line2);margin:17px 0 0;padding:16px 0 0;min-height:102px}
-.pcn .it-readout strong{display:block;font:600 20px/1.25 var(--display);margin-bottom:5px;color:var(--wire)}
-.pcn .it-readout p{font-size:16px;line-height:1.5;max-width:74ch;margin:0}
-.pcn .it-side-name{font:600 18px var(--display);color:var(--wire)}
-.pcn .tourfig figcaption{border-top:1px solid var(--line);margin-top:14px;padding:12px 0 0;max-width:none}
-@container (max-width:530px){
- .pcn .it-side{gap:10px;grid-template-columns:46% minmax(0,1fr)}
- .pcn .it-map{width:98%}
- .pcn .it-key{gap:3px}
- .pcn .it-key>button{padding:4px 5px;gap:5px;min-height:42px;font-size:clamp(12px,4.2cqi,15px)}
- .pcn .it-key small{font-size:11px}
- .pcn .it-sides button{font-size:14px}
- .pcn .it-readout{min-height:154px}
- .pcn .it-readout p{font-size:15px}
- .pcn .it-map .it-pin{width:24px}
-}
-@container (max-width:275px){
- .pcn .it-side{grid-template-columns:1fr}
- .pcn .it-map{width:150px}
- .pcn .it-key{grid-template-columns:1fr 1fr}
-}
-.pcn .it-rf table{font-variant-numeric:tabular-nums}
-.pcn .it-rf th,.pcn .it-rf td{padding:10px 8px;vertical-align:middle}
-.pcn .it-rf td{white-space:nowrap;text-align:right;font:600 clamp(14px,2.6vw,21px) var(--mono);color:var(--wire)}
-.pcn .it-rf th[scope=row]{font:600 15px var(--text);letter-spacing:0;text-transform:none;color:var(--ink)}
-.pcn .it-rf th[scope=col]:not(:first-child){text-align:right}
-.pcn .it-rf small{display:block;color:var(--mute);font:12px/1.5 var(--mono)}
-.pcn .it-rf tr.miss td,.pcn .it-rf tr.miss small{color:#ffab82}
-.pcn .it-rf th:last-child,.pcn .it-rf td:last-child{padding-right:14px}
-.pcn #oled{margin-top:18px}
-@media(max-width:540px){
- .pcn .it-rf th,.pcn .it-rf td,.pcn .it-rf td:last-child,.pcn .it-rf th:last-child{padding:9px 4px;letter-spacing:0}
- .pcn .it-rf th[scope=row]{font-size:13px}
- .pcn .it-rf td{font-size:13px}
- .pcn .it-rf small,.pcn .it-rf th[scope=col]{font-size:10px}
-}
-.pcn .shot figcaption,.pcn .board-film figcaption span,.pcn .sch figcaption{font-style:italic}
-.pcn h3.it-explore{margin:26px 0 10px}
-.pcn .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
-.pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
 .pcn .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
-.pcn th,.pcn td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.pcn th,.pcn td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
 .pcn th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
-.pcn td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.pcn td:first-child{font-family:var(--mono);font-size:13.5px}
+.pcn td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pcn tr:last-child td{border-bottom:none}
-.pcn .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--mute);align-items:center;margin:6px 0 14px}
-.pcn .legend svg{vertical-align:middle;margin-right:6px}
-.pcn .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px}
-.pcn .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
-.pcn .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
-.pcn .refs{font:12px var(--mono);color:var(--mute);text-align:right}
-.pcn figure.sch{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
-.pcn figure.sch .scroll{padding:12px 10px 4px}
-.pcn figure.sch svg{display:block;width:100%;height:auto}
-.pcn figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line)}
-.pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pcn table{overflow-wrap:break-word}
+@media (max-width:640px){
+ .pcn .tablewrap table,.pcn .tablewrap tbody,.pcn .tablewrap tr,.pcn .tablewrap td{display:block;width:auto}
+ .pcn .tablewrap thead{display:none}
+ .pcn .tablewrap tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+ .pcn .tablewrap tr:last-child{border-bottom:none}
+ .pcn .tablewrap td{border:0;padding:2px 0;white-space:normal}
+ .pcn .tablewrap td:first-child{font:600 15px var(--display);margin-bottom:2px}
+ .pcn .tablewrap td[data-label]:not(:first-child)::before{content:attr(data-label) " · ";font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+}
+.pcn .tcap{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 18px;max-width:80ch}
+.pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
 .pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
-.pcn .last{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
-@media (max-width:640px){.pcn .tb{grid-template-columns:auto 1fr}.pcn .refs{grid-column:1/-1;text-align:left}}
-
-.pcn .sch svg text{font-family:var(--mono)}
-.pcn .sch .w{fill:none;stroke:var(--wire);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.pcn .sch .w.r{stroke:var(--rail);stroke-width:2.3}
-.pcn .sch .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.pcn .sch .s.thin{stroke-width:1.2}
-.pcn .sch .b{fill:var(--body);stroke:var(--ink);stroke-width:1.6}
-.pcn .sch .f{fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
-.pcn .sch .ic{stroke-width:1.8}
-.pcn .sch .dot{fill:var(--wire)} .pcn .sch .dot.r{fill:var(--rail)}
-.pcn .sch .tag{fill:var(--panel);stroke:var(--wire);stroke-width:1.4} .pcn .sch .tag.r{stroke:var(--rail)}
-.pcn .sch .mk{fill:var(--wire)} .pcn .sch .mk.r{fill:var(--rail)}
-.pcn .sch .ref{font-size:12px;font-weight:600;fill:var(--ink)}
-.pcn .sch .val{font-size:11px;fill:var(--mute)}
-.pcn .sch .pn{font-size:9.5px;fill:var(--mute)}
-.pcn .sch .pnm{font-size:11px;fill:var(--ink)}
-.pcn .sch .icref{font-size:12px;font-weight:700;fill:var(--ink)}
-.pcn .sch .icname{font-size:13px;font-weight:600;fill:var(--ink)}
-.pcn .sch .net{font-size:11px;fill:var(--wire);font-weight:500}
-.pcn .sch .rail,.pcn .sch .tagt.r{font-size:11.5px;font-weight:700;fill:var(--rail)}
-.pcn .sch .tagt{font-size:11px;font-weight:600;fill:var(--wire)}
-.pcn .sch .note{font-size:11px;fill:var(--mute);font-style:italic}
-.pcn .sch .ovt{font:600 14px var(--display);fill:var(--ink)}
-.pcn .sch .ovlink:hover .ovbox,.pcn .sch .ovlink:focus-visible .ovbox{stroke:var(--wire);stroke-width:2.4}
-.pcn .scroll:focus-visible,.pcn .jump a:focus-visible{outline:2px solid var(--wire);outline-offset:2px}
-.pcn .scroll{overscroll-behavior-inline:contain}
-.pcn .sheet,.pcn h2{scroll-margin-top:5rem}
-.pcn .sch svg.it-flow{min-width:740px}
-.pcn .sch .it-flow .ovt{font-size:20px}
-.pcn .sch .it-flow .detail{font:400 16px var(--text);fill:var(--mute)}
-.pcn .sch .it-flow .w{stroke-width:2.5}
-.pcn .sch .it-flow .b{stroke:var(--line2)}
-.pcn .sch .it-flow .accent{stroke:var(--wire)}
-.pcn .sch .it-flow .charge{stroke:var(--rail)}
 .pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--rail);padding:3px 0 3px 14px}
+.pcn .zones{list-style:none;padding:0;display:grid;gap:6px;margin:12px 0 0}
+.pcn .zones li{display:flex;gap:10px;align-items:baseline;margin:0}
+.pcn .zones b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0b1417;border:2px solid var(--ink);font:700 13px var(--mono)}
+.pcn .screenrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;align-items:start;margin:18px 0 8px}
+.pcn .src li{font-size:15px;color:var(--mute)}
+.pcn .src a{word-break:break-word}
 
-.pcn .it-rf{border:1px solid var(--line2);border-radius:16px;padding:clamp(12px,3vw,24px);background:var(--panel);margin:24px auto;max-width:720px}
-.pcn .it-rf p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.pcn .it-rf svg{display:block;width:100%;height:auto;margin:16px 0 10px;color:var(--ink);font-family:var(--mono)}
-.pcn .it-legend{display:flex;gap:8px;justify-content:space-evenly;font:500 14px var(--mono)}
-.pcn .it-legend span{flex:1;padding:8px;background:#101719;color:var(--wire);border-radius:8px;text-align:center}
-.pcn .it-legend span+span{color:#ff897c}
-.pcn .it-legend b{display:block;font-size:clamp(15px,2.6vw,22px)}
-.pcn #it-rf-control{padding-top:16px;color:var(--ink);font:500 14px var(--text)}
-.pcn #it-rf-control label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
-.pcn #it-rf-control output{font-family:var(--mono);color:var(--ink)}
-.pcn #it-rf-freq{width:100%;height:34px;accent-color:var(--wire);cursor:pointer;display:block;margin:0}
-.pcn #interference~h3{margin-top:24px}
+.pcn .dg{margin:20px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px clamp(8px,2vw,18px) 12px;container-type:inline-size}
+.pcn .dg svg{display:block;width:100%;height:auto;margin:0 auto}
+.pcn .dg svg.wide{max-width:960px}
+.pcn .dg svg.tall{display:none;max-width:420px}
+.pcn .dg svg.one{max-width:560px}
+@container (max-width:600px){.pcn .dg svg.wide{display:none}.pcn .dg svg.tall{display:block}}
+.pcn .dg figcaption{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;max-width:none}
+.pcn .dg text{font-family:var(--text);fill:var(--ink)}
+.pcn .dg .t1{font-family:var(--display);font-weight:600}
+.pcn .dg .t2{fill:var(--mute)}
+.pcn .dg .lb{fill:var(--mute)}
+.pcn .dg .hd{font-family:var(--mono);font-weight:600;fill:var(--mute);letter-spacing:.06em}
+.pcn .dg .bx{fill:var(--body);stroke:var(--line2);stroke-width:1.5}
+.pcn .dg .bx.acc{stroke:var(--wire);stroke-width:2}
+.pcn .dg .bx.hi{stroke:var(--ink);stroke-width:2}
+.pcn .dg .bx.pw{stroke:var(--pw);stroke-width:2}
+.pcn .dg .bx.ct{stroke:var(--ct);stroke-width:2}
+.pcn .dg .bx.drv{stroke:var(--drv);stroke-width:2}
+.pcn .dg .bx.ins{stroke:var(--ins);stroke-width:2}
+.pcn .dg .bx.h.drv{fill:var(--drv)} .pcn .dg .bx.h.ins{fill:var(--ins)}
+.pcn .dg text.t1.h{fill:#0b1417}
+.pcn .dg .bx.src{fill:#10181a}
+.pcn .dg .bx.cell{fill:#10181a}
+.pcn .dg .bx.cell.drv{fill:rgba(63,199,180,.16)} .pcn .dg .bx.cell.ins{fill:rgba(242,96,63,.16)}
+.pcn .dg .t1.ct{fill:var(--ct)} .pcn .dg .t1.drv{fill:var(--drv)} .pcn .dg .t1.pw{fill:var(--pw)}
+.pcn .dg .ln{fill:none;stroke:var(--wire);stroke-width:2.2;stroke-linejoin:round}
+.pcn .dg .ln.pw{stroke:var(--pw);stroke-width:2.6}
+.pcn .dg .ln.ct{stroke:var(--ct)}
+.pcn .dg .ln.dash{stroke-dasharray:6 5}
+.pcn .dg .mk{fill:var(--wire)} .pcn .dg .mk.pw{fill:var(--pw)} .pcn .dg .mk.ct{fill:var(--ct)}
+.pcn .dg .pwl{fill:var(--pw);font-family:var(--mono);font-weight:600}
+.pcn .dg .lane{fill:#10181a;stroke:var(--line2);stroke-dasharray:4 4}
+.pcn .dg .pin{stroke-width:2.5;fill:#10181a}
+.pcn .dg .pin.mic{stroke:var(--drv)} .pcn .dg .pin.spk{stroke:var(--pw)} .pcn .dg .pin.sh{stroke:var(--mute)}
+.pcn .dg .pl{font-family:var(--mono);font-weight:700}
+.pcn .dg .panel{fill:#1d2124;stroke:var(--line2);stroke-width:1.5}
+.pcn .dg .zone{fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.pcn .dg .zone.status{stroke:var(--ink)} .pcn .dg .zone.drv{stroke:var(--drv)} .pcn .dg .zone.ins{stroke:var(--ins)} .pcn .dg .zone.co{stroke:var(--mute)}
+.pcn .dg .znum{fill:#0b1417;stroke:var(--ink);stroke-width:1.5}
+.pcn .dg .zt{font-family:var(--mono);font-weight:700}
+.pcn .dg .bar.drv{fill:var(--drv)} .pcn .dg .bar.ins{fill:var(--ins)} .pcn .dg .bar.off{fill:#3c4044}
 </style>
 <div class="pcn">
 
 <div class="hero">
-  <span class="k">Track hardware · Rev A</span>
+  <span class="k">Track hardware · Rev B</span>
   <h1>A two-seat track intercom</h1>
-<figure id="oled">
-  <a href="/assets/images/track-intercom/oled-front.jpg"><img src="/assets/images/track-intercom/oled-front.jpg" alt="Rev A case with the OLED below the driver controls and left of the two indicator lights" width="1800" height="1440" loading="eager" decoding="async"></a>
-  <figcaption>The little screen under the driver’s volume knob lets me check the battery, mute and both Bluetooth links. This is a CAD rendering with simulated readings.</figcaption>
-</figure>
-  <p class="sub">I’m a track instructor, usually in the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
-  <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call and I want to hear their reply.</p>
-  <p class="it-status"><strong>Rev A · December 16.</strong> I’ve updated the <a href="#schematic">schematics</a> and <a href="#parts">parts list</a> from the rerouted board. The <a href="#case">new lid and battery hatch</a> are a fit study. The board tour and film show the earlier layout. I’m holding the five-board order until I’ve checked the headsets, power and RF results.</p>
+  <figure class="shot px">
+    <a href="/assets/images/track-intercom/screen-live.png"><img src="/assets/images/track-intercom/screen-live.png" alt="Live screen: battery 78 percent, phone and helmet linked, LIVE, driver and instructor level bars, and a Track Encoder callout reading T5 brake at 3" width="960" height="720" loading="eager" decoding="async"></a>
+    <figcaption>The live screen on the 2.0-inch panel. It’s a mockup drawn at the panel’s real 320 × 240 pixels, and every value on it is made up.</figcaption>
+  </figure>
+  <p class="sub">I teach from the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
+  <p class="sub">I’m also hearing impaired, and my hearing aids don’t fit under a helmet. Both of us wear open helmet speakers, never sealed earpieces, so the box has to be loud enough to carry over the engine on its own.</p>
+  <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call, and I want to hear their reply.</p>
+  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The board, the case and the breakaway hardware go up here once they’re drawn.</p>
   <div class="stats">
-    <div class="stat"><b>60 × 102 mm</b><span>Four-layer circuit board</span></div>
-    <div class="stat"><b>4 jacks</b><span>IMSA and Trac-Com for each seat</span></div>
-    <div class="stat"><b>1 × 18650</b><span>Replaceable protected cell</span></div>
-    <div class="stat"><b>USB-C</b><span>One port for charging and updates</span></div>
+    <div class="stat"><b>2.0 in</b><span>IPS colour screen, 320 × 240</span></div>
+    <div class="stat"><b>0.7–1.8 W</b><span>Per seat at the top setting, modelled</span></div>
+    <div class="stat"><b>13–16 h</b><span>Typical talk on one 18650, modelled</span></div>
+    <div class="stat"><b>No buttons</b><span>Boots silent, goes live by itself</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#headsets">Headsets</a><a href="#case">OLED &amp; battery</a><a href="#wireless">Pairing</a><a href="#esp32">Why ESP32</a><a href="#i2c">100 kHz I²C</a><a href="#board">Board tour</a><a href="#voice">Audio</a><a href="#power">Power</a><a href="#programming">Programming</a><a href="#chips">Chip numbers</a><a href="#schematic">Schematic</a><a href="#parts">Parts lists</a><a href="#cost">Board cost</a><a href="#interference">Phone buzz</a><a href="#rf-results">RF results</a><a href="#bench">Bench plans</a><a href="#film">Earlier film</a>
+    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#power">Power</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
   </nav>
 </div>
 
-<h2 id="headsets">A different helmet in the left seat</h2>
-<p class="lead">I know what’s on the end of my helmet cable. I don’t always know what my student will bring. If one of us has an IMSA plug and the other has a Trac-Com, I want us both to plug straight into the box.</p>
+<h2 id="box">Two seats, one box</h2>
+<p class="lead">We each plug a headset into the box. It carries my voice to my student and theirs back to me, and it mixes in my phone.</p>
 <div class="grid2">
-  <div class="tile"><b>One switch per seat</b><p>Each person gets a female IMSA jack and a five-pin mini-XLR with male contacts. My helmet uses IMSA. My wife’s Trac-Com cable has five sockets. A switch on the right selects one jack at a time for each seat.</p></div>
-  <div class="tile"><b>Two volume knobs</b><p>The upper knob is for my student. The lower one is mine. I put them at opposite ends of the case so I can tell them apart with gloves on.</p></div>
-  <div class="tile"><b>Wind on one mic</b><p>If wind from the right window hits my mic, my student gets an earful. I gave each mic its own wind button so I can filter mine without touching theirs.</p></div>
-  <div class="tile"><b>Phone audio</b><p>I’m planning Bluetooth for calls, music, navigation and track apps. I want the music to drop when either of us talks and the conversation to carry on if the phone disconnects.</p></div>
+  <div class="tile"><b>Two wired seats</b><p>Each seat has an IMSA jack and a magnetic breakaway, with a switch that picks which one is live. The wired intercom works with no phone at all.</p></div>
+  <div class="tile"><b>Two knobs, two WIND keys</b><p>The upper knob sets what my student hears and the lower one sets what I hear. A tap on a seat’s WIND key steps that mic’s filter: off, 150 Hz, 300 Hz.</p></div>
+  <div class="tile"><b>Phone audio</b><p>My phone sends Track Encoder callouts and music over Bluetooth. It drops under speech, and the seats keep talking if the phone goes away.</p></div>
+  <div class="tile"><b>A ceiling behind the hatch</b><p>Two sealed trimmers, D MAX and I MAX, set the top of each knob in hardware. Nothing in the app or the firmware can go past them.</p></div>
 </div>
+<p>The box can also be the Bluetooth audio gateway for my <a href="https://www.hmsmotorsport.com/products/st-5000-for-use-w-helmet-connection-to-talk-through-discord-chat-a-chaser-harness-includes-a-ptt-function">Trac-Com ST5K Chaser</a>, so my seat can go cordless. The Chaser harness ships with push-to-talk. I still have to prove my mic gets through hands-free and that a phone callout doesn’t interrupt us, so I’ll keep the wire until both pass.</p>
+<figure class="dg" id="dg-routing">
+  <div class="dgw"><svg class="wide" viewBox="0 0 900 330" role="img" aria-label="Who hears what. The driver&#x27;s mic goes to the instructor&#x27;s earpiece at the instructor&#x27;s knob level. The instructor&#x27;s mic goes to the driver&#x27;s earpiece at the driver&#x27;s knob level. Each person hears their own voice only as sidetone. Phone audio goes to each seat where it&#x27;s switched on, ducked under speech." xmlns="http://www.w3.org/2000/svg"><defs><marker id="rtw-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="rtw-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="rtw-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx drv h" x="310.0" y="16.0" width="270" height="44.0" rx="9"/><text class="t1 drv h" x="445.0" y="42.5" font-size="17">Driver hears</text><rect class="bx ins h" x="600.0" y="16.0" width="270" height="44.0" rx="9"/><text class="t1 ins h" x="735.0" y="42.5" font-size="17">Instructor hears</text><rect class="bx src" x="20.0" y="83.0" width="220" height="74.0" rx="9"/><text class="t1 src" x="130.0" y="108.6" font-size="16">Driver mic</text><text class="t2" x="130.0" y="132.2" font-size="13.5">after WIND D</text><rect class="bx cell " x="310.0" y="83.0" width="270" height="74.0" rx="9"/><text class="t1 cell " x="445.0" y="107.8" font-size="15">Own voice,</text><text class="t2" x="445.0" y="131.3" font-size="13.5">sidetone setting</text><rect class="bx cell ins" x="600.0" y="83.0" width="270" height="74.0" rx="9"/><text class="t1 cell ins" x="735.0" y="107.8" font-size="15">Driver’s voice,</text><text class="t2" x="735.0" y="131.3" font-size="13.5">my knob</text><rect class="bx src" x="20.0" y="175.0" width="220" height="74.0" rx="9"/><text class="t1 src" x="130.0" y="200.6" font-size="16">Instructor mic</text><text class="t2" x="130.0" y="224.2" font-size="13.5">after WIND I</text><rect class="bx cell drv" x="310.0" y="175.0" width="270" height="74.0" rx="9"/><text class="t1 cell drv" x="445.0" y="199.8" font-size="15">My voice,</text><text class="t2" x="445.0" y="223.3" font-size="13.5">driver’s knob</text><rect class="bx cell " x="600.0" y="175.0" width="270" height="74.0" rx="9"/><text class="t1 cell " x="735.0" y="199.8" font-size="15">Own voice,</text><text class="t2" x="735.0" y="223.3" font-size="13.5">sidetone setting</text><rect class="bx src" x="20.0" y="267.0" width="220" height="74.0" rx="9"/><text class="t1 src" x="130.0" y="292.6" font-size="16">Phone audio</text><text class="t2" x="130.0" y="316.2" font-size="13.5">Track Encoder, music</text><rect class="bx cell " x="310.0" y="267.0" width="270" height="74.0" rx="9"/><text class="t1 cell " x="445.0" y="291.8" font-size="15">If on for the seat,</text><text class="t2" x="445.0" y="315.3" font-size="13.5">ducked under speech</text><rect class="bx cell " x="600.0" y="267.0" width="270" height="74.0" rx="9"/><text class="t1 cell " x="735.0" y="291.8" font-size="15">If on for the seat,</text><text class="t2" x="735.0" y="315.3" font-size="13.5">ducked under speech</text></g></svg><svg class="tall" viewBox="0 0 320 578" role="img" aria-label="Who hears what. The driver&#x27;s mic goes to the instructor&#x27;s earpiece at the instructor&#x27;s knob level. The instructor&#x27;s mic goes to the driver&#x27;s earpiece at the driver&#x27;s knob level. Each person hears their own voice only as sidetone. Phone audio goes to each seat where it&#x27;s switched on, ducked under speech." xmlns="http://www.w3.org/2000/svg"><defs><marker id="rtn-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="rtn-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="rtn-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx drv h" x="15.0" y="6.0" width="290" height="40.0" rx="9"/><text class="t1 drv h" x="160.0" y="32.5" font-size="17">Driver hears</text><rect class="bx cell " x="15.0" y="57.0" width="290" height="66.0" rx="9"/><text class="t1 cell " x="160.0" y="81.8" font-size="15">Driver mic: Own voice</text><text class="t2" x="160.0" y="106.0" font-size="14">sidetone setting</text><rect class="bx cell drv" x="15.0" y="131.0" width="290" height="66.0" rx="9"/><text class="t1 cell drv" x="160.0" y="155.8" font-size="15">Instructor mic: My voice</text><text class="t2" x="160.0" y="179.9" font-size="14">driver’s knob</text><rect class="bx cell " x="15.0" y="205.0" width="290" height="66.0" rx="9"/><text class="t1 cell " x="160.0" y="229.8" font-size="15">Phone audio: If on for the seat</text><text class="t2" x="160.0" y="253.9" font-size="14">ducked under speech</text><rect class="bx ins h" x="15.0" y="292.0" width="290" height="40.0" rx="9"/><text class="t1 ins h" x="160.0" y="318.4" font-size="17">Instructor hears</text><rect class="bx cell ins" x="15.0" y="343.0" width="290" height="66.0" rx="9"/><text class="t1 cell ins" x="160.0" y="367.8" font-size="15">Driver mic: Driver’s voice</text><text class="t2" x="160.0" y="391.9" font-size="14">my knob</text><rect class="bx cell " x="15.0" y="417.0" width="290" height="66.0" rx="9"/><text class="t1 cell " x="160.0" y="441.8" font-size="15">Instructor mic: Own voice</text><text class="t2" x="160.0" y="465.9" font-size="14">sidetone setting</text><rect class="bx cell " x="15.0" y="491.0" width="290" height="66.0" rx="9"/><text class="t1 cell " x="160.0" y="515.8" font-size="15">Phone audio: If on for the seat</text><text class="t2" x="160.0" y="540.0" font-size="14">ducked under speech</text></g></svg></div>
+  <figcaption>The cross-seat voices are the ones that matter. My student hears me at the level of their knob, and I hear them at mine. Each mic goes through its own WIND filter first. My seat can be the wire or the wireless helmet link.</figcaption>
+</figure>
 
-<h2 id="case">The OLED and the rear battery hatch</h2>
-<p class="lead">When I climb in next to a student, I want to see whether my phone and my helmet connected. Between sessions I want to swap the cell without taking the controls apart.</p>
-<div class="it-case">
-<figure>
-  <a href="/assets/images/track-intercom/oled-detail.jpg"><img src="/assets/images/track-intercom/oled-detail.jpg" alt="OLED example showing 76 percent, charging, mute, phone media, helmet voice and microphone activity" width="2160" height="1296" loading="lazy" decoding="async"></a>
-  <figcaption>The 27 × 9 mm window sits to the left of the lights. I rendered the four lines with the bench firmware’s font and sample data.</figcaption>
+<h2 id="flow">No buttons to forget</h2>
+<p class="lead">The first version had a mute button and a call button. I took both off. There’s nothing on the box I can leave in the wrong state at the start of a session.</p>
+<p>I switch it on and it boots silent while it checks itself: the codec is set up and clocking, the audio task is on time, the battery is fine and no update is pending. Once it’s been ready for half a second without a break, it goes live and the level ramps up from minimum.</p>
+<p>A fault silences it at once. That covers a codec or clock problem, stalled audio, a critically low cell, a missed control poll, and a firmware update or the trial boot after one. It ramps back up half a second after the last of them clears. The app can’t mute it or force it live. It only shows which state the box is in and why.</p>
+<p>Pairing works the same way. For 60 seconds after every power-on the box takes a new phone. After that only phones it already knows can connect, so having the box in my hands is the gate. The wireless helmet pairs from the app whenever I want.</p>
+<figure class="dg" id="dg-flow">
+  <div class="dgw"><svg class="wide" viewBox="0 0 900 250" role="img" aria-label="Power-on flow. At power-on the box is silent, checks itself and opens a 60 second phone pairing window. Once it&#x27;s been ready for 500 ms it goes live and ramps up from minimum. A fault, a low cell or an update makes it silent at once. When that clears it ramps back up after 500 ms." xmlns="http://www.w3.org/2000/svg"><defs><marker id="flw-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="flw-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="flw-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx acc" x="15.0" y="51.0" width="170" height="78.0" rx="9"/><text class="t1 acc" x="100.0" y="76.6" font-size="16">Power on</text><text class="t2" x="100.0" y="100.1" font-size="13.5">Switch on the case</text><rect class="bx ct" x="310.0" y="51.0" width="220" height="78.0" rx="9"/><text class="t1 ct" x="420.0" y="76.6" font-size="16">SILENT</text><text class="t2" x="420.0" y="100.1" font-size="13.5">Self-check runs,</text><text class="t2" x="420.0" y="117.7" font-size="13.5">pairing opens for 60 s</text><rect class="bx drv" x="650.0" y="51.0" width="220" height="78.0" rx="9"/><text class="t1 drv" x="760.0" y="76.6" font-size="16">LIVE</text><text class="t2" x="760.0" y="100.1" font-size="13.5">Level ramps up</text><text class="t2" x="760.0" y="117.7" font-size="13.5">from minimum</text><path class="ln sg" d="M185.0 90H308.0" marker-end="url(#flw-sg)"/><path class="ln sg" d="M530.0 78H648.0" marker-end="url(#flw-sg)"/><text class="lb" x="590.0" y="64.0" font-size="13" text-anchor="middle">ready for 500 ms</text><path class="ln ct" d="M650.0 108H532.0" marker-end="url(#flw-ct)"/><text class="lb" x="590.0" y="130.0" font-size="13" text-anchor="middle">fault, low cell,</text><text class="lb" x="590.0" y="147.0" font-size="13" text-anchor="middle">update: at once</text><rect class="lane" x="310.0" y="190" width="560.0" height="34" rx="8"/><text class="lb" x="324.0" y="212.0" font-size="13" text-anchor="start">Phone pairing window: the first 60 s after every power-on. Helmets pair from the app.</text></g></svg><svg class="tall" viewBox="0 0 320 440" role="img" aria-label="Power-on flow. At power-on the box is silent, checks itself and opens a 60 second phone pairing window. Once it&#x27;s been ready for 500 ms it goes live and ramps up from minimum. A fault, a low cell or an update makes it silent at once. When that clears it ramps back up after 500 ms." xmlns="http://www.w3.org/2000/svg"><defs><marker id="fln-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="fln-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="fln-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx acc" x="40.0" y="7.0" width="220" height="66.0" rx="9"/><text class="t1 acc" x="150.0" y="32.6" font-size="16">Power on</text><text class="t2" x="150.0" y="56.8" font-size="14">Switch on the case</text><rect class="bx ct" x="40.0" y="118.0" width="220" height="84.0" rx="9"/><text class="t1 ct" x="150.0" y="143.6" font-size="16">SILENT</text><text class="t2" x="150.0" y="167.8" font-size="14">Self-check runs,</text><text class="t2" x="150.0" y="186.0" font-size="14">pairing opens for 60 s</text><rect class="bx drv" x="40.0" y="268.0" width="220" height="84.0" rx="9"/><text class="t1 drv" x="150.0" y="293.6" font-size="16">LIVE</text><text class="t2" x="150.0" y="317.8" font-size="14">Level ramps up</text><text class="t2" x="150.0" y="336.0" font-size="14">from minimum</text><path class="ln sg" d="M150 73.0V116.0" marker-end="url(#fln-sg)"/><path class="ln sg" d="M120 202.0V266.0" marker-end="url(#fln-sg)"/><text class="lb" x="112.0" y="240.0" font-size="13" text-anchor="end">ready 500 ms</text><path class="ln ct" d="M180 268.0V204.0" marker-end="url(#fln-ct)"/><text class="lb" x="188.0" y="231.0" font-size="13" text-anchor="start">fault, low</text><text class="lb" x="188.0" y="248.0" font-size="13" text-anchor="start">cell, update</text><rect class="lane" x="15" y="372" width="290" height="58" rx="8"/><text class="lb" x="28.0" y="395.0" font-size="13.5" text-anchor="start">Phone pairing: first 60 s after</text><text class="lb" x="28.0" y="415.0" font-size="13.5" text-anchor="start">every power-on. Helmets: the app.</text></g></svg></div>
+  <figcaption>There’s nothing to press. The box decides when it’s safe to play, and nothing in the app can make it silent or live.</figcaption>
 </figure>
-<figure>
-  <a href="/assets/images/track-intercom/oled-hatch.jpg"><img src="/assets/images/track-intercom/oled-hatch.jpg" alt="The rear cover lifted away to show the removable 18650 and pull ribbon" width="1800" height="1440" loading="lazy" decoding="async"></a>
-  <figcaption>Four screws hold the hatch. The rim and door add 9 mm at the back. The holder and ribbon are illustrative.</figcaption>
+
+<h2 id="screen">The 2.0-inch screen</h2>
+<p class="lead">When I climb in next to a student I want to see at arm’s length that my phone and helmet are connected and that both mics are getting through.</p>
+<p>The panel is an HS20HS072RX: a bare 2.0-inch IPS panel, 320 × 240 in landscape, on an ST7789 controller. It’s 51.8 × 36.2 × 2.05 mm with a 40.8 × 30.6 mm active area, and it plugs into the board on a 12-pin 0.5 mm flex tail with a gold flip-top connector. IPS matters here because I read it from the passenger seat at an angle. It’s rated from −20 to +70 °C.</p>
+<p>The ESP32 drives it over SPI at 40 MHz. The level bars redraw 20 times a second and the status line once a second, from two small line buffers with no frame buffer, so the display never holds up the audio.</p>
+<figure class="shot px">
+  <a href="/assets/images/track-intercom/screen-live-levels.gif"><img src="/assets/images/track-intercom/screen-live-levels.gif" alt="Animated live screen with the driver and instructor level bars moving as two people talk" width="640" height="480" loading="lazy" decoding="async"></a>
+  <figcaption>The live screen with the bars moving the way they would during a conversation. Mockup with made-up levels.</figcaption>
 </figure>
+<div class="two">
+  <figure class="px">
+    <a href="/assets/images/track-intercom/screen-pairing.png"><img src="/assets/images/track-intercom/screen-pairing.png" alt="Pairing screen: 42 seconds left on a countdown ring, PAIRING OPEN, the box name to pick in the app, links down and SILENT" width="960" height="720" loading="lazy" decoding="async"></a>
+    <figcaption>Power-on pairing. The ring counts down the 60-second phone window and the box name is the one to pick in the app. Mockup.</figcaption>
+  </figure>
+  <figure class="px">
+    <a href="/assets/images/track-intercom/screen-fault.png"><img src="/assets/images/track-intercom/screen-fault.png" alt="Low battery screen: cell 3.05 volts, audio off below 3.07 volts, plug in USB-C or swap the cell" width="960" height="720" loading="lazy" decoding="async"></a>
+    <figcaption>A low-cell fault. It says why the box went silent, what to do and that audio comes back by itself. Mockup.</figcaption>
+  </figure>
 </div>
-<p>The display mounts in the lid. It and the fuel gauge connect to test pads on the board for this prototype. I still need to check the lens, cables and battery contacts against the actual parts.</p>
-<h3 class="it-explore">Where the cables go</h3>
-<p>The four headset jacks bolt to the left panel so the case takes the pull when someone unplugs a helmet. I’ll check the USB-C plug clearance with both helmets connected.</p>
-<p>Inside, I can cut one 40 cm prewired cable in half and get two leads with a plug already crimped on each. One runs from the driver’s selector to the board. The other runs from mine. Both use 2 mm JST-PH connectors.</p>
-<h3 id="dash">Where the percentage comes from</h3>
-<p>I want a charged spare waiting when I come in from a session. I’m trying a <a href="https://www.keyelco.com/product.cfm/product_id/13958">Keystone 1043P</a> spring holder for one protected button-top 18650. The rear hatch needs to keep the cell seated over curbs. I’ll unplug USB and turn the box off before swapping. I still need to prove the temperature sensor stays against the cell and that opening the hatch inhibits charging.</p>
-<p>The tricky part is knowing how much charge is left while USB is connected. TP6 sees half the system rail. A <a href="https://www.adafruit.com/product/5580">MAX17048</a> on the cell side gives me a separate estimate. I’m trying a <a href="https://www.adafruit.com/product/4440">128 × 32 OLED</a> so I can see which link is up before I head out.</p>
-<figure class="it-accessory"><img class="lightbox-ignore" src="/assets/images/track-intercom/sheets/accessories.svg?v=panel4" width="840" height="420" style="width:100%;height:auto" loading="lazy" alt="Accessory wiring concept from J102 to a removable cell and gauge, with the gauge and display sharing the control bus at TP1 through TP4"><figcaption>Bench wiring concept. The gauge senses the cell in parallel. The holder carries the load. The screen example uses simulated readings. These external pieces are separate from the five PCB sheets.</figcaption></figure>
-<h3 id="wireless">Can I lose the cord in the right seat?</h3>
-<p>I use Track Encoder for spoken callouts. My phone needs to send those to the box as media while I talk to my student. The second link is for my <a href="https://www.hmsmotorsport.com/products/st-5000-for-use-w-helmet-connection-to-talk-through-discord-chat-a-chaser-harness-includes-a-ptt-function">Trac-Com ST5K Chaser</a> and IMSA helmet. I’m testing the box as a Bluetooth audio gateway so it can send my student’s voice to the Chaser and receive my mic back. The other seat keeps its wired five-pin Trac-Com or IMSA connection.</p>
-<p>In the bench firmware I hold CALL for two seconds to open a 60-second phone pairing window. After it closes, I hold my WIND button with CALL for two seconds to scan for the Chaser. The driver’s WIND button cycles the list. A tap on CALL selects the headset.</p>
-<p><strong>PHONE MEDIA</strong> means the box detected decoded audio. It can’t tell which app sent it. <strong>HELMET VOICE</strong> means the voice link is open. <strong>MIC ACTIVITY</strong> means samples came back. This test keeps the outputs muted, so I still have to prove two-way speech and Track Encoder playback together.</p>
-<p>A pairing icon won’t tell me whether my student can hear me. The <a href="https://www.hmsmotorsport.com/doc-share/trac-com-buyers-guide-2023-final.pdf#page=5">standard Chaser harness uses push-to-talk</a>. I need to check mic audio with my hands off the button, then check that a phone announcement doesn’t interrupt our conversation. I’ll keep my wired jack until both pass.</p>
-<h3 id="esp32">Why I’m staying with the ESP32</h3>
-<p>The phone media and the Chaser both need Classic Bluetooth, and the original ESP32 is the only chip in Espressif’s range that still has it. One radio and two cores handle both voices, the phone, the helmet link and the app. I looked at splitting the job: an STM32 for the audio and a TI CC2564C as a separate Bluetooth controller.</p>
-<p>The catch is the Bluetooth module. <a href="https://www.ti.com/product/CC2564MODN">TI’s CC2564 modules</a> don’t contain a CC2564C at all. Both versions carry the older CC2564B, and TI lists them as not recommended for new designs, with <a href="https://e2e.ti.com/support/wireless-connectivity/bluetooth-group/bluetooth/f/bluetooth-forum/677710/cc2564modn-ti-module-with-a-cc2564c">no CC2564C module planned</a>. The one my board house can place, the CC2564MODN, had 11 in stock when I checked, and they may not come back. The real CC2564C modules are Panasonic parts with 32-week lead times or reel-only ordering. The bare chip is in stock, but then I’d be designing the RF section myself.</p>
-<p>What else would change on the STM32 version:</p>
+<div class="screenrow">
+<figure class="dg" id="dg-screen">
+  <div class="dgw"><svg class="one" viewBox="0 0 340 260" role="img" aria-label="Live screen layout at 320 by 240 pixels: 1 status strip, 2 driver name, wind setting and level bar, 3 instructor name, wind setting and level bar, 4 Track Encoder callout with lap time and delta." xmlns="http://www.w3.org/2000/svg"><defs><marker id="scw-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="scw-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="scw-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="panel" x="10" y="10" width="320" height="240" rx="4"/><rect class="zone status" x="13" y="12" width="314" height="22" rx="3"/><circle class="znum" cx="28" cy="23.0" r="10"/><text class="zt" x="28.0" y="28.0" font-size="13" text-anchor="middle">1</text><rect class="zone drv" x="13" y="40" width="314" height="58" rx="3"/><circle class="znum" cx="28" cy="69.0" r="10"/><text class="zt" x="28.0" y="74.0" font-size="13" text-anchor="middle">2</text><rect class="zone ins" x="13" y="104" width="314" height="70" rx="3"/><circle class="znum" cx="28" cy="139.0" r="10"/><text class="zt" x="28.0" y="144.0" font-size="13" text-anchor="middle">3</text><rect class="zone co" x="13" y="180" width="314" height="68" rx="3"/><circle class="znum" cx="28" cy="214.0" r="10"/><text class="zt" x="28.0" y="219.0" font-size="13" text-anchor="middle">4</text><rect class="bar drv" x="40" y="62" width="140" height="16"/><rect class="bar off" x="182" y="62" width="140" height="16"/><rect class="bar ins" x="40" y="140" width="95" height="16"/><rect class="bar off" x="137" y="140" width="185" height="16"/></g></svg></div>
+  <figcaption>The live screen’s four zones. The level bars are 32 pixels tall so I can read them at arm’s length.</figcaption>
+</figure>
+<ol class="zones">
+  <li><b>1</b><span>Status strip: battery percent, phone link, helmet link, and LIVE or SILENT.</span></li>
+  <li><b>2</b><span>Driver: the seat name, its WIND setting and a 32-pixel level bar with a peak tick.</span></li>
+  <li><b>3</b><span>Instructor: the same for my seat, in orange.</span></li>
+  <li><b>4</b><span>The last Track Encoder callout, with the lap time and delta.</span></li>
+</ol>
+</div>
+<h3>Backlight</h3>
+<p>The backlight is four white LEDs on one 22 Ω resistor, switched by PWM at about 25 kHz, well above the audio band. The firmware scales the duty from the cell voltage so the brightness holds as the cell runs down.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Mode</th><th scope="col">Average current</th><th scope="col">When</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Mode">Day</td><td data-label="Average current" class="n">25 mA</td><td data-label="When">Daylight. Held down to a 3.55 V cell, then it runs flat out</td></tr>
+    <tr><td data-label="Mode">Dim</td><td data-label="Average current" class="n">6 mA</td><td data-label="When">Dusk, the garage, the pairing screen at night</td></tr>
+    <tr><td data-label="Mode">Off</td><td data-label="Average current" class="n">0</td><td data-label="When">Backlight off, the LIVE light stays</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">The datasheet doesn’t give luminance, so I won’t know whether Day is bright enough in a sunny car until a panel is on the bench. The resistor is sized so a stuck-on switch stays under the LEDs’ 80 mA rating on USB.</p>
+
+<h2 id="audio">Class-D audio</h2>
+<p class="lead">Loud comes first. The headphone amp I started with ran out of current into these helmets, so each seat now gets a bridged class-D output on its own 4.92 V boost rail.</p>
+<figure class="dg" id="dg-signal">
+  <div class="dgw"><svg class="wide" viewBox="0 0 900 268" role="img" aria-label="Signal path for one seat: headset mic, mic input filter, codec ADC, ESP32 DSP, codec DAC, maximum trimmer, MAX98306 class-D amplifier, output filter, seat selector, then the earpiece on the IMSA jack or the magnetic breakaway." xmlns="http://www.w3.org/2000/svg"><defs><marker id="sgw-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="sgw-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="sgw-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx acc" x="15.0" y="22.0" width="150" height="96.0" rx="9"/><text class="t1 acc" x="90.0" y="47.6" font-size="16">Headset mic</text><text class="t2" x="90.0" y="71.2" font-size="13.5">Dynamic capsule,</text><text class="t2" x="90.0" y="88.7" font-size="13.5">about 150 Ω</text><rect class="bx " x="195.0" y="22.0" width="150" height="96.0" rx="9"/><text class="t1 " x="270.0" y="47.6" font-size="16">Mic input</text><text class="t2" x="270.0" y="71.2" font-size="13.5">Choke, beads,</text><text class="t2" x="270.0" y="88.7" font-size="13.5">100 pF, ESD</text><rect class="bx " x="375.0" y="22.0" width="150" height="96.0" rx="9"/><text class="t1 " x="450.0" y="47.6" font-size="16">Codec ADC</text><text class="t2" x="450.0" y="71.2" font-size="13.5">TLV320AIC3104,</text><text class="t2" x="450.0" y="88.7" font-size="13.5">both mics</text><rect class="bx hi" x="555.0" y="22.0" width="150" height="96.0" rx="9"/><text class="t1 hi" x="630.0" y="47.6" font-size="16">ESP32 DSP</text><text class="t2" x="630.0" y="71.2" font-size="13.5">Wind filter, mix,</text><text class="t2" x="630.0" y="88.7" font-size="13.5">ducking, limiter</text><rect class="bx " x="735.0" y="22.0" width="150" height="96.0" rx="9"/><text class="t1 " x="810.0" y="47.6" font-size="16">Codec DAC</text><text class="t2" x="810.0" y="71.2" font-size="13.5">Differential out,</text><text class="t2" x="810.0" y="88.7" font-size="13.5">0 dB line level</text><rect class="bx " x="735.0" y="157.0" width="150" height="96.0" rx="9"/><text class="t1 " x="810.0" y="182.6" font-size="16">MAX trimmer</text><text class="t2" x="810.0" y="206.2" font-size="13.5">5.1 kΩ legs, 20 kΩ</text><text class="t2" x="810.0" y="223.7" font-size="13.5">trimmer shunt</text><rect class="bx hi" x="555.0" y="157.0" width="150" height="96.0" rx="9"/><text class="t1 hi" x="630.0" y="182.6" font-size="16">MAX98306</text><text class="t2" x="630.0" y="206.2" font-size="13.5">Bridged class D,</text><text class="t2" x="630.0" y="223.7" font-size="13.5">12 dB, 4.92 V</text><rect class="bx " x="375.0" y="157.0" width="150" height="96.0" rx="9"/><text class="t1 " x="450.0" y="182.6" font-size="16">Output filter</text><text class="t2" x="450.0" y="206.2" font-size="13.5">15 µH + 2.2 µF,</text><text class="t2" x="450.0" y="223.7" font-size="13.5">bead, 100 pF, ESD</text><rect class="bx " x="195.0" y="157.0" width="150" height="96.0" rx="9"/><text class="t1 " x="270.0" y="182.6" font-size="16">Seat selector</text><text class="t2" x="270.0" y="206.2" font-size="13.5">4PDT switch,</text><text class="t2" x="270.0" y="223.7" font-size="13.5">one jack live</text><rect class="bx acc" x="15.0" y="157.0" width="150" height="96.0" rx="9"/><text class="t1 acc" x="90.0" y="182.6" font-size="16">Earpiece</text><text class="t2" x="90.0" y="206.2" font-size="13.5">IMSA jack or</text><text class="t2" x="90.0" y="223.7" font-size="13.5">magnetic breakaway</text><path class="ln sg" d="M165.0 70H193.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M345.0 70H373.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M525.0 70H553.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M705.0 70H733.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M810.0 118.0V155.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M735.0 205H707.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M555.0 205H527.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M375.0 205H347.0" marker-end="url(#sgw-sg)"/><path class="ln sg" d="M195.0 205H167.0" marker-end="url(#sgw-sg)"/></g></svg><svg class="tall" viewBox="0 0 320 958" role="img" aria-label="Signal path for one seat: headset mic, mic input filter, codec ADC, ESP32 DSP, codec DAC, maximum trimmer, MAX98306 class-D amplifier, output filter, seat selector, then the earpiece on the IMSA jack or the magnetic breakaway." xmlns="http://www.w3.org/2000/svg"><defs><marker id="sgn-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="sgn-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="sgn-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx acc" x="25.0" y="8.0" width="270" height="74.4" rx="9"/><text class="t1 acc" x="160.0" y="33.6" font-size="16">Headset mic</text><text class="t2" x="160.0" y="57.8" font-size="14">Dynamic capsule,</text><text class="t2" x="160.0" y="76.0" font-size="14">about 150 Ω</text><rect class="bx " x="25.0" y="104.4" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="130.0" font-size="16">Mic input</text><text class="t2" x="160.0" y="154.2" font-size="14">Choke, beads,</text><text class="t2" x="160.0" y="172.4" font-size="14">100 pF, ESD</text><path class="ln sg" d="M160 82.4V102.4" marker-end="url(#sgn-sg)"/><rect class="bx " x="25.0" y="200.8" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="226.4" font-size="16">Codec ADC</text><text class="t2" x="160.0" y="250.6" font-size="14">TLV320AIC3104,</text><text class="t2" x="160.0" y="268.8" font-size="14">both mics</text><path class="ln sg" d="M160 178.8V198.8" marker-end="url(#sgn-sg)"/><rect class="bx hi" x="25.0" y="297.2" width="270" height="74.4" rx="9"/><text class="t1 hi" x="160.0" y="322.8" font-size="16">ESP32 DSP</text><text class="t2" x="160.0" y="347.0" font-size="14">Wind filter, mix,</text><text class="t2" x="160.0" y="365.2" font-size="14">ducking, limiter</text><path class="ln sg" d="M160 275.2V295.2" marker-end="url(#sgn-sg)"/><rect class="bx " x="25.0" y="393.6" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="419.2" font-size="16">Codec DAC</text><text class="t2" x="160.0" y="443.4" font-size="14">Differential out,</text><text class="t2" x="160.0" y="461.6" font-size="14">0 dB line level</text><path class="ln sg" d="M160 371.6V391.6" marker-end="url(#sgn-sg)"/><rect class="bx " x="25.0" y="490.0" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="515.6" font-size="16">MAX trimmer</text><text class="t2" x="160.0" y="539.8" font-size="14">5.1 kΩ legs, 20 kΩ</text><text class="t2" x="160.0" y="558.0" font-size="14">trimmer shunt</text><path class="ln sg" d="M160 468.0V488.0" marker-end="url(#sgn-sg)"/><rect class="bx hi" x="25.0" y="586.4" width="270" height="74.4" rx="9"/><text class="t1 hi" x="160.0" y="612.0" font-size="16">MAX98306</text><text class="t2" x="160.0" y="636.2" font-size="14">Bridged class D,</text><text class="t2" x="160.0" y="654.4" font-size="14">12 dB, 4.92 V</text><path class="ln sg" d="M160 564.4V584.4" marker-end="url(#sgn-sg)"/><rect class="bx " x="25.0" y="682.8" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="708.4" font-size="16">Output filter</text><text class="t2" x="160.0" y="732.6" font-size="14">15 µH + 2.2 µF,</text><text class="t2" x="160.0" y="750.8" font-size="14">bead, 100 pF, ESD</text><path class="ln sg" d="M160 660.8V680.8" marker-end="url(#sgn-sg)"/><rect class="bx " x="25.0" y="779.2" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="804.8" font-size="16">Seat selector</text><text class="t2" x="160.0" y="829.0" font-size="14">4PDT switch,</text><text class="t2" x="160.0" y="847.2" font-size="14">one jack live</text><path class="ln sg" d="M160 757.2V777.2" marker-end="url(#sgn-sg)"/><rect class="bx acc" x="25.0" y="875.6" width="270" height="74.4" rx="9"/><text class="t1 acc" x="160.0" y="901.2" font-size="16">Earpiece</text><text class="t2" x="160.0" y="925.4" font-size="14">IMSA jack or</text><text class="t2" x="160.0" y="943.6" font-size="14">magnetic breakaway</text><path class="ln sg" d="M160 853.6V873.6" marker-end="url(#sgn-sg)"/></g></svg></div>
+  <figcaption>One seat’s path, mic to earpiece. The other seat has its own copy: the codec and the amplifier are stereo parts, left channel for the driver and right for me. Phone audio and the wireless helmet link come in over Bluetooth and join the mix in the ESP32.</figcaption>
+</figure>
+<p>A TLV320AIC3104 codec samples both mics. Its differential line outputs give 1.414 V RMS at full scale. In between, the ESP32 runs the voice processing: a 20 Hz DC blocker, each seat’s wind high-pass (off, 150 or 300 Hz, second order), a speech detector for ducking, the mix and a limiter.</p>
+<p>The amplifier is a MAX98306, one stereo part with the left channel for my student and the right for me. I picked it over the other candidates for four reasons:</p>
 <ul>
-  <li><strong>Parts.</strong> A 1.8 V level translator and its own 1.8 V regulator, since the module’s I/O is 1.8 V only. Two crystals, because the module won’t start without a 32.768 kHz clock.</li>
-  <li><strong>Stack.</strong> <a href="https://github.com/bluekitchen/btstack/blob/master/LICENSE">BTstack</a>, whose licence allows personal non-commercial use.</li>
-  <li><strong>Unproven.</strong> Wideband voice to the Chaser (mSBC) on the older B chip, and whether the firmware fits in 512 KB per update slot.</li>
-  <li><strong>Programming.</strong> USB DFU and SWD replace the CP2102N, so there’s no USB serial console unless the firmware adds one.</li>
+  <li>It was the only candidate specified below 3.2 Ω: 3 W into 3 Ω plus 22 µH at 5 V. My wife’s helmet is 3.6 Ω.</li>
+  <li>It runs to 5.5 V, so a 4.92 V boost rail sits comfortably inside its range.</li>
+  <li>Its gain is set by one pin, tied for 12 dB. Nothing on a bus can raise it.</li>
+  <li>It switches with spread spectrum around 320 kHz and limits its own edge rates, which suits a long helmet cord running next to a mic pair.</li>
 </ul>
-<p>I’m keeping the ESP32 for Rev A. If phone audio, the helmet link and the app don’t get along on one radio when I test the board, the STM32 split is the fallback.</p>
+<p>Its 3 A current limit drops the outputs for about 100 µs and retries. The trade is that one fault takes both seats down together.</p>
+<h3>Setting the maximum</h3>
+<p>Each seat’s ceiling is a 20 kΩ sealed cermet trimmer in series with 1.8 kΩ, as a shunt across the pair after two 5.1 kΩ legs. At the top, codec full scale drives the amplifier to the boost rail’s clip into all three headsets I’ve measured. At the bottom it’s 12.8 dB lower. A lifted wiper goes to the top setting and no further. Once a seat is set I’ll put a dot of torque seal across the trimmer so vibration can’t creep it and I can see if anyone’s moved it.</p>
+<h3>The output filter</h3>
+<p>From the amplifier pad outward, each output gets 10 pF, a 15 µH and 2.2 µF LC filter with its corner at 27.7 kHz, a GHz ferrite bead, then 100 pF and an ESD clamp at the connector. The LC filter takes the 320 kHz switching about 42 dB down before it reaches a 1 to 2 m cord beside the mic pair. In the model, speech from 300 Hz to 8 kHz stays within 0.6 dB at every load. The bead and the small capacitors are there for phone RF at 2.6 GHz, where the inductors don’t help.</p>
+<p>Both earpiece wires are driven now. Each sits at about half the 4.92 V rail with audio on top, and the speaker only sees the difference. That’s fine for speakers that float, and all three of my headsets do. A headset or adapter with a speaker wire tied to ground would short that output, and one tied to its mic would feed the seat back on itself.</p>
+<p>On the way in, each mic pair goes through a common-mode choke, a ferrite bead and 100 pF per leg, and ESD clamps. All three headsets have dynamic mics, so the bias supply stays off.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Headset</th><th scope="col">Speaker, measured</th><th scope="col">At the top, modelled</th><th scope="col">Power, modelled</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Headset">My IMSA helmet</td><td data-label="Speaker, measured" class="n">14 Ω</td><td data-label="At the top, modelled" class="n">3.17 V RMS</td><td data-label="Power, modelled" class="n">718 mW</td></tr>
+    <tr><td data-label="Headset">Trac-Com student boom</td><td data-label="Speaker, measured" class="n">6.9 Ω</td><td data-label="At the top, modelled" class="n">2.90 V RMS</td><td data-label="Power, modelled" class="n">1.22 W</td></tr>
+    <tr><td data-label="Headset">My wife’s Trac-Com helmet</td><td data-label="Speaker, measured" class="n">3.6 Ω</td><td data-label="At the top, modelled" class="n">2.52 V RMS</td><td data-label="Power, modelled" class="n">1.76 W</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">Modelled with a sine at codec full scale, both seats driven, a 3.6 V cell and the trimmers at the top. The boost holds these from a full cell down to the 3.07 V cut-off. Nobody publishes sensitivity for these helmet speakers and it spans about 21 dB in my model, so these are electrical levels, not loudness at the ear.</p>
 
-<h2 id="board">Two sides of a 60 × 102 mm board</h2>
-<p class="lead">I put the knobs, four pushbuttons and two lights on the face under the lid. The processor, audio circuits and power supplies sit on the other side. That leaves room underneath for the battery and the backs of the headset jacks.</p>
-<figure class="shot">
-  <a href="/assets/images/track-intercom/wired-board.jpg"><img src="/assets/images/track-intercom/wired-board.jpg" alt="The green four-layer intercom board with the headset connectors, audio electronics and shielded ESP32 module" width="1800" height="1080" loading="lazy" decoding="async"></a>
-  <figcaption>This render shows the earlier layout. The rerouted board has 167 surface-mount placements on the electronics side and 18 on the control side. I’ll hand-solder the four 2 mm JST-PH headers and two pots.</figcaption>
+<h2 id="chips">The chips</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">What matters here</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Part">ESP32-WROVER-IE-N16R8</td><td data-label="Job">Processor and radio</td><td data-label="What matters here">16 MB flash, 8 MB PSRAM, external antenna. Classic Bluetooth for the phone and helmet, BLE for the app</td></tr>
+    <tr><td data-label="Part">TLV320AIC3104</td><td data-label="Job">Audio codec</td><td data-label="What matters here">Both mics in, two differential line outs, 12.288 MHz clock</td></tr>
+    <tr><td data-label="Part">MAX98306</td><td data-label="Job">Class-D amplifier</td><td data-label="What matters here">Stereo, bridged, 2.6 to 5.5 V, 12 dB from one pin, 3 A limit, 2 mA quiescent, 3 × 3 mm</td></tr>
+    <tr><td data-label="Part">TPS61023</td><td data-label="Job">Amplifier boost</td><td data-label="What matters here">Cell to 4.92 V on a 1 µH inductor, 94 % from 3.6 V (TI’s figure), output trip at 5.5 to 6.0 V under the amp’s 6 V limit</td></tr>
+    <tr><td data-label="Part">TPS3808G33</td><td data-label="Job">Cell supervisor</td><td data-label="What matters here">Trips at 3.07 V ±1 %, holds 20 ms after recovery, 2.4 µA</td></tr>
+    <tr><td data-label="Part">SN74LVC1G175, SN74LVC1G08</td><td data-label="Job">Amplifier interlock</td><td data-label="What matters here">A flip-flop and an AND gate. After any fault the firmware has to re-arm the amp on purpose</td></tr>
+    <tr><td data-label="Part">BQ24074</td><td data-label="Job">Charger and power path</td><td data-label="What matters here">USB-C in at 450 mA, runs the 3.3 V side and charges the cell</td></tr>
+    <tr><td data-label="Part">TPS63001</td><td data-label="Job">3.3 V rail</td><td data-label="What matters here">Buck-boost, so 3.3 V holds across the whole cell range</td></tr>
+    <tr><td data-label="Part">TLV75518P</td><td data-label="Job">Codec core</td><td data-label="What matters here">1.8 V regulator</td></tr>
+    <tr><td data-label="Part">CP2102N</td><td data-label="Job">USB bridge</td><td data-label="What matters here">Firmware loading and recovery from a computer</td></tr>
+    <tr><td data-label="Part">HS20HS072RX</td><td data-label="Job">Screen</td><td data-label="What matters here">2.0-inch IPS, 320 × 240, ST7789, 12-pin flex</td></tr>
+    <tr><td data-label="Part">Hirose FH12-12S-0.5SH</td><td data-label="Job">Screen connector</td><td data-label="What matters here">12 pins at 0.5 mm, flip-top, gold contacts for vibration</td></tr>
+    <tr><td data-label="Part">Bourns 3314J-1-203E</td><td data-label="Job">Maximum trimmers</td><td data-label="What matters here">20 kΩ, 4 mm, sealed cermet, set-and-forget</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="power">Power and runtime</h2>
+<p class="lead">One protected 18650 runs the box. It swaps out behind the battery hatch, so I can have a charged spare waiting when I come in from a session.</p>
+<figure class="dg" id="dg-power">
+  <div class="dgw"><svg class="wide" viewBox="0 0 900 350" role="img" aria-label="Power tree. USB-C feeds the BQ24074 charger and power path. Its output goes through the power switch to the TPS63001 3.3 V converter for the ESP32, codec, USB bridge and screen logic. The 18650 cell charges through the BQ24074 and also feeds the TPS61023 boost directly through a 5 A fuse, making 4.92 V for the MAX98306. A TPS3808 watches the cell and, below 3.07 V, clears the interlock that drives the boost enable and the amplifier shutdown pin." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pww-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="pww-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="pww-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><rect class="bx pw" x="15.0" y="19.0" width="150" height="82.0" rx="9"/><text class="t1 pw" x="90.0" y="44.6" font-size="16">USB-C</text><text class="t2" x="90.0" y="68.2" font-size="13.5">5 V in,</text><text class="t2" x="90.0" y="85.7" font-size="13.5">1.5 A fuse</text><rect class="bx pw" x="195.0" y="19.0" width="150" height="82.0" rx="9"/><text class="t1 pw" x="270.0" y="44.6" font-size="16">BQ24074</text><text class="t2" x="270.0" y="68.2" font-size="13.5">Charger and</text><text class="t2" x="270.0" y="85.7" font-size="13.5">power path</text><rect class="bx " x="375.0" y="19.0" width="150" height="82.0" rx="9"/><text class="t1 " x="450.0" y="44.6" font-size="16">Power switch</text><text class="t2" x="450.0" y="68.2" font-size="13.5">On the case</text><rect class="bx " x="555.0" y="19.0" width="150" height="82.0" rx="9"/><text class="t1 " x="630.0" y="44.6" font-size="16">TPS63001</text><text class="t2" x="630.0" y="68.2" font-size="13.5">3.3 V</text><text class="t2" x="630.0" y="85.7" font-size="13.5">buck-boost</text><rect class="bx " x="735.0" y="19.0" width="150" height="82.0" rx="9"/><text class="t1 " x="810.0" y="44.6" font-size="16">3.3 V loads</text><text class="t2" x="810.0" y="68.2" font-size="13.5">ESP32, codec,</text><text class="t2" x="810.0" y="85.7" font-size="13.5">USB bridge, screen</text><rect class="bx pw" x="195.0" y="139.0" width="150" height="82.0" rx="9"/><text class="t1 pw" x="270.0" y="164.6" font-size="16">18650 cell</text><text class="t2" x="270.0" y="188.2" font-size="13.5">Protected,</text><text class="t2" x="270.0" y="205.7" font-size="13.5">3.35 Ah, 5 A</text><rect class="bx " x="375.0" y="139.0" width="150" height="82.0" rx="9"/><text class="t1 " x="450.0" y="164.6" font-size="16">Fuse</text><text class="t2" x="450.0" y="188.2" font-size="13.5">5 A, ahead</text><text class="t2" x="450.0" y="205.7" font-size="13.5">of the boost</text><rect class="bx " x="555.0" y="139.0" width="150" height="82.0" rx="9"/><text class="t1 " x="630.0" y="164.6" font-size="16">TPS61023</text><text class="t2" x="630.0" y="188.2" font-size="13.5">Boost to</text><text class="t2" x="630.0" y="205.7" font-size="13.5">4.92 V</text><rect class="bx hi" x="735.0" y="139.0" width="150" height="82.0" rx="9"/><text class="t1 hi" x="810.0" y="164.6" font-size="16">MAX98306</text><text class="t2" x="810.0" y="188.2" font-size="13.5">PVDD for</text><text class="t2" x="810.0" y="205.7" font-size="13.5">both seats</text><rect class="bx ct" x="195.0" y="255.0" width="150" height="82.0" rx="9"/><text class="t1 ct" x="270.0" y="280.6" font-size="16">TPS3808</text><text class="t2" x="270.0" y="304.2" font-size="13.5">Watches the cell,</text><text class="t2" x="270.0" y="321.7" font-size="13.5">trips at 3.07 V</text><rect class="bx ct" x="375.0" y="255.0" width="150" height="82.0" rx="9"/><text class="t1 ct" x="450.0" y="280.6" font-size="16">Interlock</text><text class="t2" x="450.0" y="304.2" font-size="13.5">Flip-flop and</text><text class="t2" x="450.0" y="321.7" font-size="13.5">AND gate</text><rect class="bx ct" x="555.0" y="255.0" width="150" height="82.0" rx="9"/><text class="t1 ct" x="630.0" y="280.6" font-size="16">AMP_EN</text><text class="t2" x="630.0" y="304.2" font-size="13.5">Boost enable and</text><text class="t2" x="630.0" y="321.7" font-size="13.5">amp shutdown</text><path class="ln pw" d="M165.0 60.0H193.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M345.0 60.0H373.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M525.0 60.0H553.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M705.0 60.0H733.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M345.0 180.0H373.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M525.0 180.0H553.0" marker-end="url(#pww-pw)"/><path class="ln pw" d="M705.0 180.0H733.0" marker-end="url(#pww-pw)"/><path class="ln ct" d="M345.0 296.0H373.0" marker-end="url(#pww-ct)"/><path class="ln ct" d="M525.0 296.0H553.0" marker-end="url(#pww-ct)"/><path class="ln pw" d="M270.0 103.0V137.0" marker-start="url(#pww-pw)" marker-end="url(#pww-pw)"/><text class="lb" x="278.0" y="125.0" font-size="12.5" text-anchor="start">charge</text><path class="ln ct dash" d="M270.0 221.0V253.0" marker-end="url(#pww-ct)"/><text class="lb" x="278.0" y="243.0" font-size="12.5" text-anchor="start">senses</text><path class="ln ct" d="M630.0 255.0V223.0" marker-end="url(#pww-ct)"/><path class="ln ct" d="M705.0 296.0H810.0V223.0" marker-end="url(#pww-ct)"/><path class="ln pw" d="M20 170H70" marker-end="url(#pww-pw)"/><text class="lb" x="80.0" y="175.0" font-size="13" text-anchor="start">Power</text><path class="ln ct" d="M20 200H70" marker-end="url(#pww-ct)"/><text class="lb" x="80.0" y="205.0" font-size="13" text-anchor="start">Control</text></g></svg><svg class="tall" viewBox="0 0 320 1065" role="img" aria-label="Power tree. USB-C feeds the BQ24074 charger and power path. Its output goes through the power switch to the TPS63001 3.3 V converter for the ESP32, codec, USB bridge and screen logic. The 18650 cell charges through the BQ24074 and also feeds the TPS61023 boost directly through a 5 A fuse, making 4.92 V for the MAX98306. A TPS3808 watches the cell and, below 3.07 V, clears the interlock that drives the boost enable and the amplifier shutdown pin." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pwn-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="pwn-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="pwn-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><text class="hd" x="25.0" y="22.0" font-size="13" text-anchor="start">LOGIC RAIL</text><rect class="bx pw" x="25.0" y="34.0" width="270" height="56.2" rx="9"/><text class="t1 pw" x="160.0" y="59.6" font-size="16">USB-C</text><text class="t2" x="160.0" y="83.8" font-size="14">5 V in, 1.5 A fuse</text><rect class="bx pw" x="25.0" y="110.2" width="270" height="74.4" rx="9"/><text class="t1 pw" x="160.0" y="135.8" font-size="16">BQ24074</text><text class="t2" x="160.0" y="160.0" font-size="14">Charger and power path,</text><text class="t2" x="160.0" y="178.2" font-size="14">charges the cell</text><path class="ln pw" d="M160 90.2V108.2" marker-end="url(#pwn-pw)"/><rect class="bx " x="25.0" y="204.6" width="270" height="56.2" rx="9"/><text class="t1 " x="160.0" y="230.2" font-size="16">Power switch</text><text class="t2" x="160.0" y="254.4" font-size="14">On the case</text><path class="ln pw" d="M160 184.6V202.6" marker-end="url(#pwn-pw)"/><rect class="bx " x="25.0" y="280.8" width="270" height="56.2" rx="9"/><text class="t1 " x="160.0" y="306.4" font-size="16">TPS63001</text><text class="t2" x="160.0" y="330.6" font-size="14">3.3 V buck-boost</text><path class="ln pw" d="M160 260.8V278.8" marker-end="url(#pwn-pw)"/><rect class="bx " x="25.0" y="357.0" width="270" height="74.4" rx="9"/><text class="t1 " x="160.0" y="382.6" font-size="16">3.3 V loads</text><text class="t2" x="160.0" y="406.8" font-size="14">ESP32, codec,</text><text class="t2" x="160.0" y="425.0" font-size="14">USB bridge, screen</text><path class="ln pw" d="M160 337.0V355.0" marker-end="url(#pwn-pw)"/><text class="hd" x="25.0" y="467.4" font-size="13" text-anchor="start">AMPLIFIER RAIL</text><rect class="bx pw" x="25.0" y="479.4" width="270" height="56.2" rx="9"/><text class="t1 pw" x="160.0" y="505.0" font-size="16">18650 cell</text><text class="t2" x="160.0" y="529.2" font-size="14">Protected, 3.35 Ah, 5 A</text><rect class="bx " x="25.0" y="555.6" width="270" height="56.2" rx="9"/><text class="t1 " x="160.0" y="581.2" font-size="16">Fuse</text><text class="t2" x="160.0" y="605.4" font-size="14">5 A, ahead of the boost</text><path class="ln pw" d="M160 535.6V553.6" marker-end="url(#pwn-pw)"/><rect class="bx " x="25.0" y="631.8" width="270" height="56.2" rx="9"/><text class="t1 " x="160.0" y="657.4" font-size="16">TPS61023</text><text class="t2" x="160.0" y="681.6" font-size="14">Boost to 4.92 V</text><path class="ln pw" d="M160 611.8V629.8" marker-end="url(#pwn-pw)"/><rect class="bx hi" x="25.0" y="708.0" width="270" height="56.2" rx="9"/><text class="t1 hi" x="160.0" y="733.6" font-size="16">MAX98306</text><text class="t2" x="160.0" y="757.8" font-size="14">PVDD for both seats</text><path class="ln pw" d="M160 688.0V706.0" marker-end="url(#pwn-pw)"/><text class="hd" x="25.0" y="800.2" font-size="13" text-anchor="start">LOW-CELL CUT</text><rect class="bx ct" x="25.0" y="812.2" width="270" height="74.4" rx="9"/><text class="t1 ct" x="160.0" y="837.8" font-size="16">TPS3808</text><text class="t2" x="160.0" y="862.0" font-size="14">Watches the cell,</text><text class="t2" x="160.0" y="880.2" font-size="14">trips at 3.07 V</text><rect class="bx ct" x="25.0" y="906.6" width="270" height="56.2" rx="9"/><text class="t1 ct" x="160.0" y="932.2" font-size="16">Interlock</text><text class="t2" x="160.0" y="956.4" font-size="14">Flip-flop and AND gate</text><path class="ln ct" d="M160 886.6V904.6" marker-end="url(#pwn-ct)"/><rect class="bx ct" x="25.0" y="982.8" width="270" height="74.4" rx="9"/><text class="t1 ct" x="160.0" y="1008.4" font-size="16">AMP_EN</text><text class="t2" x="160.0" y="1032.6" font-size="14">Boost enable and</text><text class="t2" x="160.0" y="1050.8" font-size="14">amp shutdown</text><path class="ln ct" d="M160 962.8V980.8" marker-end="url(#pwn-ct)"/></g></svg></div>
+  <figcaption>The boost runs straight off the cell, so the charger only carries the 3.3 V side. The supervisor and interlock cut the amplifier in hardware, whatever the firmware is doing. The screen backlight runs from the charger’s output through a 22 Ω resistor and a PWM switch.</figcaption>
 </figure>
-<h3 class="it-explore" id="populated">Both faces with the parts fitted</h3>
-<p>These renders and the tour show the earlier wired layout for orientation. Use the updated drawings below to check parts and connections.</p>
-<div class="it-populated">
+<p>The boost for the amplifier runs straight off the cell through a 5 A fuse, ahead of the charger. That keeps the amplifier’s peaks out of the charger’s short-circuit detection: the charger only carries the 3.3 V side, about 0.2 A at peak, while the boost can pull about 2.2 A from the cell with my helmet and my wife’s both at full output (modelled).</p>
+<p>The supervisor watches the cell. Below 3.07 V it clears the interlock, which drops the boost and the amplifier within gate delays, whatever the firmware is doing. The firmware warns and goes silent a little earlier, so the supervisor is the backstop rather than the first thing I see. After a dip the amplifier only comes back when the firmware re-arms it from minimum level.</p>
+<p>With the power switch off, the 3.3 V side is cut and a pull-down holds the boost off, which disconnects its input from its output. The modelled standing drain is about 12 µA. USB-C gives the charger 450 mA. Loud playback can take more than that from the cell, so it can still run down while plugged in. The battery percentage comes from a fuel gauge on the cell.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Both seats on</th><th scope="col">Day</th><th scope="col">Dim</th><th scope="col">Off</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Both seats on">Idle, silent, Bluetooth idle</td><td data-label="Day" class="n">22.7 h</td><td data-label="Dim" class="n">26.5 h</td><td data-label="Off" class="n">28.0 h</td></tr>
+    <tr><td data-label="Both seats on">Talking, my helmet and the 3.6 Ω helmet</td><td data-label="Day" class="n">13.4 h</td><td data-label="Dim" class="n">14.6 h</td><td data-label="Off" class="n">15.1 h</td></tr>
+    <tr><td data-label="Both seats on">Talking, two 14 Ω helmets</td><td data-label="Day" class="n">14.4 h</td><td data-label="Dim" class="n">15.8 h</td><td data-label="Off" class="n">16.3 h</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">Modelled for a 3.35 Ah cell at 3.6 V with 90 % usable, by backlight setting. “Talking” is both seats speaking continuously with peaks 6 dB under the clip, which is pessimistic. A full-scale sine into my helmet and the 3.6 Ω one together would empty it in about 2.5 h.</p>
+
+<h2 id="headsets">The helmets I measured</h2>
+<p class="lead">I don’t always know what my student will bring. I measured the three headsets I do know with a meter, nothing powered.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Headset</th><th scope="col">Speaker</th><th scope="col">Mic</th><th scope="col">Speaker to mic</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Headset">My IMSA helmet</td><td data-label="Speaker">14 Ω, likely a 16 Ω load</td><td data-label="Mic">146 Ω, dynamic</td><td data-label="Speaker to mic">1.8 and 2.2 MΩ, isolated</td></tr>
+    <tr><td data-label="Headset">Trac-Com student boom, through an IMSA adapter</td><td data-label="Speaker">6.9 Ω, an 8 Ω load</td><td data-label="Mic">150 Ω both ways, dynamic</td><td data-label="Speaker to mic">Open</td></tr>
+    <tr><td data-label="Headset">My wife’s five-pin Trac-Com helmet</td><td data-label="Speaker">3.6 Ω, two speakers in parallel</td><td data-label="Mic">Dynamic</td><td data-label="Speaker to mic">Not connected</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">Measured December 16 with a multimeter. These are the only measurements on this page.</p>
+<p>All three have dynamic mics, so they need no bias, and speaker pairs that float clear of the mic pair. That’s what lets a bridged class-D output drive any of them. My wife’s helmet is the heaviest load and it stays wired as it is: 3.6 Ω is still above the 3 Ω the MAX98306 is specified for.</p>
+<p>Every one of these is an open speaker sitting off the ear inside a helmet, and that’s what the box is built for. I won’t use it with sealed in-ear pieces. Still to check: whether my helmet has one speaker or two, and the pin map of the five-pin adapter.</p>
+
+<h2 id="breakaway">IMSA plus a magnetic breakaway</h2>
+<p class="lead">I’ve climbed out of the car still plugged in, and the cord yanked my hand and my head. An IMSA plug takes 6 to 10 lb to pull out of its jack, about 27 to 44 N. That’s what’s been landing on my neck.</p>
+<p>So each seat gets two connectors on the box wall: an IMSA jack and a magnetic breakaway. A 4PDT switch per seat picks which one is live. Only one connector is ever live on a seat, so grit on an empty magnetic port can’t short a seat that’s in use. I’ll still power down before moving a switch.</p>
+<p>The breakaway is a small receptacle board with five spring pins, made alongside the main board and fixed in the box wall. The magnets are in the box and the plug carries steel. It has to hold at least as hard as a MagSafe 2, which measured about 8.9 N straight out and 15.6 N along the port in one published test, and let go well before an IMSA plug would. The cord itself loads the joint very little: a 1.5 m two-pair cord puts under 1 N on it on a hard kerb strike by my estimate, so a light snag holds and climbing out pulls it free. Helicopter crews learned the same lesson the hard way. The NTSB issued a safety alert after helmet cords wired straight to the airframe held pilots in two accidents.</p>
+<p>The five-pin Trac-Com socket is gone. My wife’s five-pin helmet and the student boom reach the box through adapter cables I build, five-pin on one end and the magnetic plug on the other. My own helmet can still go straight into the IMSA jack, but then it doesn’t break away, so I’m building an IMSA-to-magnetic lead for it too.</p>
+<div class="screenrow">
+<figure class="dg" id="dg-pins">
+  <div class="dgw"><svg class="one" viewBox="0 0 360 300" role="img" aria-label="Breakaway pin map. Five pins in a symmetric row: 1 mic plus, 2 speaker plus, 3 mic shield drain, 4 speaker minus, 5 mic minus. Turned over, pin 1 meets mic minus, pin 2 speaker minus, pin 3 the shield, pin 4 speaker plus, pin 5 mic plus. Each pair only swaps polarity." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pnw-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk sg" d="M0 0L10 5L0 10Z"/></marker><marker id="pnw-pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk pw" d="M0 0L10 5L0 10Z"/></marker><marker id="pnw-ct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk ct" d="M0 0L10 5L0 10Z"/></marker></defs><g text-anchor="middle"><text class="hd" x="60.0" y="24.0" font-size="14" text-anchor="middle">1</text><text class="hd" x="120.0" y="24.0" font-size="14" text-anchor="middle">2</text><text class="hd" x="180.0" y="24.0" font-size="14" text-anchor="middle">3</text><text class="hd" x="240.0" y="24.0" font-size="14" text-anchor="middle">4</text><text class="hd" x="300.0" y="24.0" font-size="14" text-anchor="middle">5</text><text class="hd" x="30.0" y="54.0" font-size="13" text-anchor="start">Box receptacle</text><circle class="pin mic" cx="60" cy="88" r="21"/><text class="pl" x="60.0" y="94.0" font-size="15" text-anchor="middle">M+</text><circle class="pin spk" cx="120" cy="88" r="21"/><text class="pl" x="120.0" y="94.0" font-size="15" text-anchor="middle">S+</text><circle class="pin sh" cx="180" cy="88" r="21"/><text class="pl" x="180.0" y="94.0" font-size="15" text-anchor="middle">SH</text><circle class="pin spk" cx="240" cy="88" r="21"/><text class="pl" x="240.0" y="94.0" font-size="15" text-anchor="middle">S−</text><circle class="pin mic" cx="300" cy="88" r="21"/><text class="pl" x="300.0" y="94.0" font-size="15" text-anchor="middle">M−</text><text class="hd" x="30.0" y="140.0" font-size="13" text-anchor="start">Plug, one way up</text><circle class="pin mic" cx="60" cy="174" r="21"/><text class="pl" x="60.0" y="180.0" font-size="15" text-anchor="middle">M+</text><circle class="pin spk" cx="120" cy="174" r="21"/><text class="pl" x="120.0" y="180.0" font-size="15" text-anchor="middle">S+</text><circle class="pin sh" cx="180" cy="174" r="21"/><text class="pl" x="180.0" y="180.0" font-size="15" text-anchor="middle">SH</text><circle class="pin spk" cx="240" cy="174" r="21"/><text class="pl" x="240.0" y="180.0" font-size="15" text-anchor="middle">S−</text><circle class="pin mic" cx="300" cy="174" r="21"/><text class="pl" x="300.0" y="180.0" font-size="15" text-anchor="middle">M−</text><text class="hd" x="30.0" y="226.0" font-size="13" text-anchor="start">Plug, turned over</text><circle class="pin mic" cx="60" cy="260" r="21"/><text class="pl" x="60.0" y="266.0" font-size="15" text-anchor="middle">M−</text><circle class="pin spk" cx="120" cy="260" r="21"/><text class="pl" x="120.0" y="266.0" font-size="15" text-anchor="middle">S−</text><circle class="pin sh" cx="180" cy="260" r="21"/><text class="pl" x="180.0" y="266.0" font-size="15" text-anchor="middle">SH</text><circle class="pin spk" cx="240" cy="260" r="21"/><text class="pl" x="240.0" y="266.0" font-size="15" text-anchor="middle">S+</text><circle class="pin mic" cx="300" cy="260" r="21"/><text class="pl" x="300.0" y="266.0" font-size="15" text-anchor="middle">M+</text></g></svg></div>
+  <figcaption>The five pins sit in a mirror-image row, so a plug turned over puts each pin on its mirror. Mic stays on mic and speaker on speaker, and only the polarity inside each pair swaps. M is the mic pair, S the speaker pair and SH the mic shield drain, which maps to itself.</figcaption>
+</figure>
+<div>
+<h3 id="flip">Why a flipped plug is fine</h3>
+<p>The plug goes on either way up. Each pair sits on mirror-image pins, so turning the plug over swaps the polarity inside a pair and nothing else.</p>
+<ul>
+  <li><strong>Speaker.</strong> Both outputs sit at half the rail and the speaker floats, so a swap only inverts the audio. My wife’s two speakers flip together and stay in phase.</li>
+  <li><strong>Mic.</strong> A dynamic capsule into a differential input just inverts.</li>
+  <li><strong>Sidetone.</strong> Mic and speaker flip together, so my own voice in my ear keeps its phase.</li>
+  <li><strong>Not with an electret.</strong> Its bias is polarised, and turned over it would go quiet. The bias supply stays off on both seats.</li>
+</ul>
+</div>
+</div>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">IMSA contact</th><th scope="col">Signal</th><th scope="col">Breakaway pin</th></tr></thead>
+  <tbody>
+    <tr><td data-label="IMSA contact">1, tip</td><td data-label="Signal">Mic −</td><td data-label="Breakaway pin" class="n">5</td></tr>
+    <tr><td data-label="IMSA contact">2</td><td data-label="Signal">Speaker +</td><td data-label="Breakaway pin" class="n">2</td></tr>
+    <tr><td data-label="IMSA contact">3</td><td data-label="Signal">Mic +</td><td data-label="Breakaway pin" class="n">1</td></tr>
+    <tr><td data-label="IMSA contact">4</td><td data-label="Signal">Speaker −</td><td data-label="Breakaway pin" class="n">4</td></tr>
+    <tr><td data-label="IMSA contact">Mic pair shield</td><td data-label="Signal">Drain</td><td data-label="Breakaway pin" class="n">3</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">Wiring for my IMSA-to-breakaway lead, two shielded twisted pairs. The IMSA contacts follow the published map and agree with my meter readings. I haven’t confirmed the five-pin Trac-Com end yet; I’ll buzz out the adapter before wiring it.</p>
+
+<h2 id="setup">Setting it up</h2>
+<p class="lead">This is how I’ve laid out a session. I’ll revise it after the first bench run.</p>
+<ol>
+  <li>Charge the cell over USB-C, or swap in a charged spare behind the battery hatch with the box off.</li>
+  <li>With the box off, set each seat’s switch to the connector in use: IMSA or the breakaway. Then plug in both headsets.</li>
+  <li>Switch on. The screen shows PAIRING OPEN with a 60-second countdown, and the box stays SILENT while it checks itself.</li>
+  <li>The first time, connect the app to the box name on the screen inside that minute. After that the phone reconnects by itself.</li>
+  <li>For the wireless helmet, put it in pairing mode and pick it from the app’s helmet scan. That works any time.</li>
+  <li>Wait for LIVE. Set each knob, and tap a seat’s WIND key if wind is getting into that mic.</li>
+  <li>The first time with a new helmet, set that seat’s maximum. With the box off, take out the hatch screws and the cell, turn D MAX or I MAX (clockwise is louder), refit the cell and listen with that seat’s knob all the way up. Start low and work up, then put a dot of torque seal across the trimmer.</li>
+</ol>
+
+<h2 id="app">The Android app</h2>
+<p class="lead">Setup, pairing, headset profiles, settings, diagnostics and firmware updates live on my phone. The wired intercom works with the app closed.</p>
+<p>The app talks to the box over Bluetooth LE. A setting only shows as applied once the box reads it back. Each seat takes a headset profile: the plug, the earpiece type (open helmet speakers or a single-ear boom), a level cap under the trimmer, mic gain, the wind filter at power-on, clarity, sidetone, a compressor and phone audio. Nothing in the app raises a seat’s ceiling, and nothing in it makes the box silent or live.</p>
+<p>Firmware updates arrive as signed bundles. The box checks the signature, the hardware and the version before it takes one, stays silent through the update, and rolls back if the new firmware doesn’t come up cleanly.</p>
+<div class="apps">
   <figure>
-    <a href="/assets/images/track-intercom/wired-parts-electronics.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-electronics.jpg" alt="Populated electronics side with the codec at the top, the shielded ESP32 in the middle and USB-C at lower left" width="1600" height="2400" loading="lazy" decoding="async"></a>
-    <figcaption><strong>Electronics · fit study</strong> The two white plugs at the top left are J301 and J302. The small gold socket on the ESP32 takes the antenna cable.</figcaption>
+    <a href="/assets/images/track-intercom/app-connect.jpg"><img src="/assets/images/track-intercom/app-connect.jpg" alt="Connect screen: the wired intercom works without the phone, find the box, and the demo switch" width="720" height="1606" loading="lazy" decoding="async"></a>
+    <figcaption>Connect. Demo data on the emulator.</figcaption>
   </figure>
   <figure>
-    <a href="/assets/images/track-intercom/wired-parts-controls.jpg"><img class="lightbox-ignore" src="/assets/images/track-intercom/wired-parts-controls.jpg" alt="Populated control side showing both volume shafts, four switches and the two indicator lights that face the lid" width="1600" height="2400" loading="lazy" decoding="async"></a>
-    <figcaption><strong>Controls · fit study</strong> The board mounts with this face toward the lid. My student’s volume control is at the top and mine is at the bottom. The Ryan shield at lower left is the same one I used on the pressure CAN board.</figcaption>
+    <a href="/assets/images/track-intercom/app-pairing.jpg"><img src="/assets/images/track-intercom/app-pairing.jpg" alt="Pairing screen: switch the box on and pair within 60 seconds, then scan for the Chaser helmet" width="720" height="1606" loading="lazy" decoding="async"></a>
+    <figcaption>Pairing, with the phone window open. Demo data.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/app-seats.jpg"><img src="/assets/images/track-intercom/app-seats.jpg" alt="Seat screen: earpiece type, level cap, mic gain, wind filter, clarity, sidetone and compressor" width="720" height="1606" loading="lazy" decoding="async"></a>
+    <figcaption>A seat’s settings. Demo data.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/app-settings.jpg"><img src="/assets/images/track-intercom/app-settings.jpg" alt="Settings screen: ducking, duck depth, duck hold, speech threshold and screen brightness" width="720" height="1606" loading="lazy" decoding="async"></a>
+    <figcaption>Mix, ducking and display settings. Demo data.</figcaption>
   </figure>
 </div>
-<h3 class="it-explore">Board tour</h3>
-<p>The two outside layers carry the routed traces. The inner layers are the ground and 3.3 V planes. I used the copper from my KiCad layout for the animation and chose the timing to make the paths easy to follow.</p>
-<p>I’ve laid out both faces below. The USB-C port stays on the left as you flip the board over.</p>
-<figure class="tourfig" aria-label="Interactive tour of the track intercom">
-  <div class="it-sides" role="group" aria-label="Board side" hidden>
-    <button type="button" aria-controls="it-controls">Controls</button>
-    <button type="button" aria-controls="it-electronics">Electronics</button>
-  </div>
-  <div class="it-side" id="it-controls" role="group" aria-label="Controls">
-    <div class="it-map">
-      <svg viewBox="0 0 720 1224" role="img" aria-label="The two knobs and four buttons sit on the same face as the power and mute lights." xmlns="http://www.w3.org/2000/svg">
-        <image href="/assets/images/track-intercom/wired-controls.png" width="720" height="1224"/>
-      </svg>
-    </div>
-    <div class="it-key">
-      <span class="it-side-name">Controls</span>
-      <div data-x="83.33" data-y="12.75"><b>Driver volume</b><p>If my student says I’m too quiet, I reach for the upper knob. It only changes the volume in their helmet.</p></div>
-      <div data-x="50" data-y="12.75"><b>Driver wind</b><p>If I hear wind over my student’s voice, this is the button I’ll use. It filters the driver’s mic.</p></div>
-      <div data-x="76.67" data-y="38.24"><b>Status lights</b><p>One light shows power. The other shows a mute request. I’ll check the actual output separately.</p></div>
-      <div data-x="50" data-y="50.98"><b>Phone</b><p>I put the call button between the two wind controls. I’m using a long press to open a pairing window on the bench.</p></div>
-      <div data-x="83.33" data-y="50.98"><b>Mute</b><p>Pressing mute clears the hardware latch. I’ve tested the button logic on a computer, including a button held down at startup.</p></div>
-      <div data-x="50" data-y="85.29"><b>Instructor wind</b><p>This button filters my mic. I’ll use it if my student hears wind coming from my side of the car.</p></div>
-      <div data-x="83.33" data-y="80.39"><b>Instructor level</b><p>The lower knob sets how loud my student sounds in my helmet. Both knobs mount directly to the board.</p></div>
-    </div>
-  </div>
-  <div class="it-side" id="it-electronics" role="group" aria-label="Electronics">
-    <div class="it-map">
-      <svg viewBox="0 0 720 1224" role="img" aria-label="Two headset plugs on the left, the audio circuits and processor in the middle, and USB-C at the lower left." xmlns="http://www.w3.org/2000/svg">
-        <image href="/assets/images/track-intercom/wired-electronics.png" width="720" height="1224"/>
-      </svg>
-    </div>
-    <div class="it-key">
-      <span class="it-side-name">Electronics</span>
-      <div data-x="7.83" data-y="13.24"><b>Driver plug</b><p>The four wires carry a microphone pair and an earpiece pair. A selector on the case connects the driver’s choice of jack.</p></div>
-      <div data-x="7.83" data-y="26.96"><b>Instructor plug</b><p>This lead runs to my selector. I can switch between IMSA and Trac-Com without changing my student’s connection.</p></div>
-      <div data-x="56.67" data-y="17.65"><b>Audio codec</b><p>The codec samples both mics and converts the two mixes back to analog audio. A nearby clock sets the timing.</p></div>
-      <div data-x="24.33" data-y="43.53"><b>Headphone amp</b><p>The two outputs drive separate headsets. I’m starting with a conservative output level for the first tests on dummy loads.</p></div>
-      <div data-x="66.67" data-y="48.53"><b>ESP32</b><p>The module under the shield will mix both voices and handle Bluetooth. The two seats need to keep talking if the phone drops out.</p></div>
-      <div data-x="38.33" data-y="64.71"><b>Battery plug</b><p>Two contacts carry power. The third connects the temperature sensor on the protected 18650 pack to the charging circuit.</p></div>
-      <div data-x="6.13" data-y="84.31"><b>USB-C</b><p>This port charges the pack. With the power switch on, a USB data cable also connects the computer to the serial bridge.</p></div>
-    </div>
-  </div>
-  <div class="it-readout" aria-live="polite" aria-atomic="true" hidden><strong></strong><p></p></div>
-  <figcaption><span class="it-hint" hidden>Pick a side, then tap a number or a label. </span>Open the <a href="/assets/images/track-intercom/wired-controls.png">control side</a> or <a href="/assets/images/track-intercom/wired-electronics.png">electronics side</a> at full size.</figcaption>
-</figure>
-<script>
-(() => {
-  const tour = document.currentScript.previousElementSibling;
-  const switcher = tour.querySelector('.it-sides');
-  const tabs = Array.from(switcher.querySelectorAll('button'));
-  const readout = tour.querySelector('.it-readout');
-  const faces = tabs.map(tab => {
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    const map = panel.querySelector('.it-map');
-    panel.querySelector('.it-side-name').hidden = true;
-    const locations = Array.from(panel.querySelectorAll('.it-key [data-x]'), (row, i) => {
-      const title = row.querySelector('b').textContent;
-      const detail = row.querySelector('p').textContent;
-      const label = document.createElement('button');
-      const pin = document.createElement('button');
-      pin.type = label.type = 'button';
-      const number = document.createElement('small');
-      number.textContent = ('0' + (i + 1)).slice(-2);
-      number.setAttribute('aria-hidden', 'true');
-      label.append(number, title);
-      pin.className = 'it-pin';
-      pin.textContent = i + 1;
-      pin.style.left = row.dataset.x + '%';
-      pin.style.top = row.dataset.y + '%';
-      pin.setAttribute('aria-label', title);
-      pin.tabIndex = -1;
-      map.append(pin);
-      row.replaceWith(label);
-      return {label, pin, title, detail};
-    });
-    let current = 0;
-    function select(index) {
-      current = index;
-      locations.forEach(({label, pin}, i) => {
-        label.setAttribute('aria-pressed', i === current);
-        pin.setAttribute('aria-pressed', i === current);
-      });
-      readout.querySelector('strong').textContent = locations[current].title;
-      readout.querySelector('p').textContent = locations[current].detail;
-    }
-    locations.forEach(({label, pin}, i) => {
-      label.addEventListener('click', () => select(i));
-      pin.addEventListener('click', () => select(i));
-    });
-    return {panel, show: () => select(current)};
-  });
-  function changeSide(active) {
-    faces.forEach(({panel}, index) => {
-      tabs[index].setAttribute('aria-pressed', index === active);
-      panel.hidden = index !== active;
-    });
-    faces[active].show();
-  }
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => changeSide(i)));
-  changeSide(0);
-  switcher.hidden = readout.hidden = tour.querySelector('.it-hint').hidden = false;
-})();
-</script>
+<p class="tcap">All four come from the Android emulator in the app’s demo mode. The box and every value are made up, and the app hasn’t talked to a real box yet.</p>
 
-<h2 id="how">How it works</h2>
-<p class="lead">A TI audio codec turns both microphone signals into digital samples. I’ll use the ESP32-WROVER to filter and mix the voices, then send the two mixes back through the codec to a headphone amplifier.</p>
-<section class="sheet" id="voice">
-  <div class="tb"><span class="no">01</span><h3>Who hears what</h3><span class="refs">Planned audio paths</span></div>
-  <figure class="sch">
-    <div class="scroll" role="region" tabindex="0" aria-label="Who hears what diagram">
-      <svg class="it-flow" viewBox="0 0 1000 228" role="img" aria-label="The driver microphone feeds the instructor’s earpieces. The instructor microphone feeds the driver’s earpieces. Each voice has its own filtering and each listener has a volume control." xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ti-voice-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker></defs>
-        <g text-anchor="middle" transform="translate(122 54)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Driver mic</text>
-          <text class="detail" y="20">Selected headset</text>
-        </g>
-        <path class="w" d="M228 54h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(374 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Voice filter</text>
-          <text class="detail" y="20">Driver wind setting</text>
-        </g>
-        <path class="w" d="M480 54h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(626 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Instructor mix</text>
-          <text class="detail" y="20">Instructor volume</text>
-        </g>
-        <path class="w" d="M732 54h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(878 54)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Instructor hears</text>
-          <text class="detail" y="20">Driver’s voice</text>
-        </g>
-        <g text-anchor="middle" transform="translate(122 170)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Instructor mic</text>
-          <text class="detail" y="20">Selected headset</text>
-        </g>
-        <path class="w" d="M228 170h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(374 170)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Voice filter</text>
-          <text class="detail" y="20">Instructor wind setting</text>
-        </g>
-        <path class="w" d="M480 170h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(626 170)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Driver mix</text>
-          <text class="detail" y="20">Driver volume</text>
-        </g>
-        <path class="w" d="M732 170h38" marker-end="url(#ti-voice-arrow)"/>
-        <g text-anchor="middle" transform="translate(878 170)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Driver hears</text>
-          <text class="detail" y="20">Instructor’s voice</text>
-        </g>
-      </svg>
-    </div>
-    <figcaption>Follow my voice along the bottom row. My wind button filters my mic, and the driver’s volume knob sets how loud I sound in my student’s helmet. The top row carries their reply back to me.</figcaption>
-  </figure>
-</section>
-<section class="sheet" id="power">
-  <div class="tb"><span class="no">02</span><h3>Battery and charging</h3><span class="refs">Power path</span></div>
-  <figure class="sch">
-    <div class="scroll" role="region" tabindex="0" aria-label="Battery and charging diagram">
-      <svg class="it-flow" viewBox="0 0 1000 228" role="img" aria-label="USB-C feeds the charging circuit. The battery charges through that circuit and supplies the intercom when unplugged. The power switch sits between the charger and the audio and processor supplies." xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ti-power-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
-        <g text-anchor="middle" transform="translate(122 54)">
-          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">USB-C</text>
-          <text class="detail" y="20">Charging input</text>
-        </g>
-        <path class="w r" d="M228 54h38" marker-end="url(#ti-power-arrow)"/>
-        <g text-anchor="middle" transform="translate(374 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Charger</text>
-          <text class="detail" y="20">USB or battery</text>
-        </g>
-        <path class="w r" d="M480 54h38" marker-end="url(#ti-power-arrow)"/>
-        <g text-anchor="middle" transform="translate(626 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Power switch</text>
-          <text class="detail" y="20">On the case</text>
-        </g>
-        <path class="w r" d="M732 54h38" marker-end="url(#ti-power-arrow)"/>
-        <g text-anchor="middle" transform="translate(878 54)">
-          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Power supplies</text>
-          <text class="detail" y="20">Audio and processor</text>
-        </g>
-        <g text-anchor="middle" transform="translate(374 170)">
-          <rect class="b charge" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Protected 18650</text>
-          <text class="detail" y="20">Temperature sensor</text>
-        </g>
-        <path class="w r" d="M374 95v34" marker-start="url(#ti-power-arrow)" marker-end="url(#ti-power-arrow)"/>
-      </svg>
-    </div>
-    <figcaption>The switch sits after the charger. The temperature check runs independently of the voice software. The OLED runs from switched power, so it goes dark when the box is off.</figcaption>
-  </figure>
-</section>
-<section class="sheet" id="programming">
-  <div class="tb"><span class="no">03</span><h3>Updating the firmware</h3><span class="refs">Data path</span></div>
-  <figure class="sch">
-    <div class="scroll" role="region" tabindex="0" aria-label="Updating the firmware diagram">
-      <svg class="it-flow" viewBox="0 0 1000 116" role="img" aria-label="A computer sends a firmware update through a USB-C cable and the serial bridge to the processor." xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ti-programming-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker></defs>
-        <g text-anchor="middle" transform="translate(122 54)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Computer</text>
-          <text class="detail" y="20">Firmware update</text>
-        </g>
-        <path class="w" d="M228 54h38" marker-end="url(#ti-programming-arrow)"/>
-        <g text-anchor="middle" transform="translate(374 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">USB-C</text>
-          <text class="detail" y="20">Same connector</text>
-        </g>
-        <path class="w" d="M480 54h38" marker-end="url(#ti-programming-arrow)"/>
-        <g text-anchor="middle" transform="translate(626 54)">
-          <rect class="b" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Serial bridge</text>
-          <text class="detail" y="20">Data connection</text>
-        </g>
-        <path class="w" d="M732 54h38" marker-end="url(#ti-programming-arrow)"/>
-        <g text-anchor="middle" transform="translate(878 54)">
-          <rect class="b accent" x="-105" y="-38" width="210" height="76" rx="10"/>
-          <text class="ovt" y="-4">Processor</text>
-          <text class="detail" y="20">Loads the update</text>
-        </g>
-      </svg>
-    </div>
-    <figcaption>For firmware updates I’ll switch the unit on and use a USB data cable. That powers the serial bridge. The internal boot and reset buttons let me start the loader manually. The separate programming header stays unpopulated.</figcaption>
-  </figure>
-</section>
+<h2 id="status">What’s modelled and what’s measured</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Item</th><th scope="col">Where it stands</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Item">Headset resistances</td><td data-label="Where it stands">Measured with my meter, December 16</td></tr>
+    <tr><td data-label="Item">Output voltage and power</td><td data-label="Where it stands">Modelled from datasheet figures</td></tr>
+    <tr><td data-label="Item">Runtime</td><td data-label="Where it stands">Modelled</td></tr>
+    <tr><td data-label="Item">Output filter response</td><td data-label="Where it stands">Modelled</td></tr>
+    <tr><td data-label="Item">Screen brightness</td><td data-label="Where it stands">Unknown. The panel’s datasheet leaves luminance blank</td></tr>
+    <tr><td data-label="Item">Firmware</td><td data-label="Where it stands">Runs in a simulator on my PC, not on hardware</td></tr>
+    <tr><td data-label="Item">App</td><td data-label="Where it stands">Tested against a pretend box and the firmware simulator</td></tr>
+    <tr><td data-label="Item">Board, case, breakaway</td><td data-label="Where it stands">Being drawn. Nothing built</td></tr>
+  </tbody>
+</table></div>
+<h3>What I’ll check first on the bench</h3>
+<ul>
+  <li><strong>The amp with its filter.</strong> The MAX98306 datasheet only shows it without an output filter. I’ll look at idle current and ringing with nothing plugged in, then each headset. If it misbehaves, the pads can take a bead and 1 nF instead.</li>
+  <li><strong>The cell-fed boost.</strong> Is it really off with the switch open, does a charge on USB finish once the audio stops, and does the battery connector stay cool at full output into my helmet and the 3.6 Ω one?</li>
+  <li><strong>The screen.</strong> Whether Day is readable in a bright car, and which ST7789 variant actually arrives, since the datasheet names two.</li>
+  <li><strong>Phone RF.</strong> I’ll rerun the RF model on the new copper before ordering, then put a transmitting phone next to the cords on the bench.</li>
+  <li><strong>The helmets.</strong> Speaker sensitivity on a coupler before anyone wears one at the top setting.</li>
+</ul>
 
-<figure class="shot">
-  <a href="/assets/images/track-intercom/wired-usb.jpg"><img src="/assets/images/track-intercom/wired-usb.jpg" alt="Close-up render of the USB-C socket on the edge of the intercom board" width="1800" height="1080" loading="lazy" decoding="async"></a>
-  <figcaption>Earlier layout showing the shared charging and programming port. I’ll try the data cable both ways with a headset plugged in beside it.</figcaption>
-</figure>
-
-{% include track-intercom-review.html %}
-
-<h2 id="interference">Looking for the phone buzz</h2>
-<p class="lead">I’ve heard a hum when I put my phone next to an intercom. For the wind I can work on the audio in software. The phone makes me look at what happens before the audio ever gets digitized.</p>
-<p>A headset cable can pick up radio energy. If the input circuit turns the bursts into an audible buzz, that buzz ends up in the recording along with the voice. <a href="https://www.analog.com/media/en/technical-documentation/application-notes/an-671.pdf">Analog Devices explains how that happens</a>. I still need to find out whether that’s what I’m hearing.</p>
-<h3>Where I’m looking for pickup</h3>
-<p>The closest point between SDA and the mic input is at the codec pads. I’m also checking how much interference gets into the volume inputs, because a moving volume setting could sound like an audio dropout.</p>
-<p>I’ll leave both knobs halfway up and log their readings while I charge the pack and transmit audio from a phone. I want to see whether the volume changes with nobody touching the controls.</p>
-<h3>At the microphone connector</h3>
-<p>Each mic pair goes through a common-mode choke. I put a BLM18HE601SN1D bead in each leg and a 100 pF capacitor from each leg to ground. I want to measure both legs together and then look at the difference between them. That’s the signal the codec hears.</p>
-<h3>Can the buzz get in through the earpieces?</h3>
-<p>The same cable that carries a voice out to a helmet can bring radio energy back to the amplifier. I modeled both earpiece connections in <a href="https://github.com/lowprocess/kicad2ems">kicad2ems</a>, including the small capacitors that divert RF to ground. I checked the output pin and the feedback input on each side.</p>
-<figure id="rf-results">
-<div class="tablewrap it-rf">
-  <table aria-label="Minimum modeled RF attenuation in decibels by mesh and amplifier pin">
-    <thead><tr><th scope="col">Cable to amplifier</th><th scope="col">Coarse · dB</th><th scope="col">Fine · dB</th></tr></thead>
-    <tbody>
-      {% for r in site.data.intercom_rf %}
-      <tr{% if r.misses > 0 %} class="miss"{% endif %}>
-        <th scope="row">{{ r.seat }} {{ r.path }}<small>{{ r.source }} → {{ r.pin }}</small><small>{% if r.misses > 0 %}Below goal at {{ r.misses }} points on fine mesh{% else %}Unresolved{% endif %}</small></th>
-        <td>{{ r.coarse }}</td><td>{{ r.fine }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-<figcaption>Rev A · 191 frequencies from 700 MHz to 2.6 GHz. Higher attenuation means less radio energy reaches that pin. These figures tell me nothing about how loud speech sounds inside a helmet.</figcaption>
-</figure>
-<p>Both meshes miss my 20 dB goal at the driver’s output. All four paths have their lowest modeled attenuation at 2.6 GHz. The other three stay above the goal, but the curves change too much with mesh size elsewhere in the band to call them passes.</p>
-<p>The model uses the rerouted copper with 99.4 µm to the ground plane. The stack I’m considering for USB has 116.4 µm. I’ll rerun the RF study when the shop confirms the stack.</p>
-<p>The calculations leave out the helmet lead, the powered amplifier and the real behavior of the protection parts. On the bench I’ll record the raw mic samples and the loaded headphone output at the same time. A buzz at the output with clean mic samples would point me toward the playback side.</p>
-
-<h2 id="bench">What I’ll test first</h2>
-<p class="lead">The first pair of “ears” will be two resistors on the bench. I’m starting with a deliberately low output level so I can check the amplifier before I put a helmet on.</p>
-<div class="tablewrap">
-  <table>
-    <thead><tr><th scope="col">Check</th><th scope="col">What I want to find out</th></tr></thead>
-    <tbody>
-      <tr><td>Power</td><td>With a battery simulator, does charging stop when the temperature sensor is out of range or disconnected?</td></tr>
-      <tr><td>Audio</td><td>At what level does speech start to distort with both outputs loaded? Does either channel pop when I switch the power on or off?</td></tr>
-      <tr><td>Mute</td><td>If one amplifier supply sags and recovers, does either output come back on? I’ll watch the enable signal and both outputs together.</td></tr>
-      <tr><td>Phone</td><td>Does the hum follow the phone, the headset cable or the charger? I’ll repeat the test on battery power and USB.</td></tr>
-      <tr><td>Helmets</td><td>How loud is each earpiece at the same setting? I’ll measure that on a calibrated coupler before setting the limits for each headset.</td></tr>
-    </tbody>
-  </table>
-</div>
-<h2 id="film">Earlier assembly study</h2>
-<p>This 48-second animation shows how the board fits into the original case. For the current display and swappable cell, see the <a href="#case">new case views</a>.</p>
-  {% include board-film.html id="track-intercom" seconds="48"
-     src="/assets/images/track-intercom/wired-assembly.mp4"
-     poster="/assets/images/track-intercom/wired-exploded.jpg"
-     label="Exploded view of the intercom, four copper layers, components landing on both faces and the board joining the 3D-printed case"
-     caption="Earlier assembly study. I made this before the reroute, the OLED window and the rear battery hatch." %}
-  <div class="it-chapters" role="group" aria-label="Play the assembly film from a chapter" hidden>
-    <button type="button" data-start="0"><span>0:00</span>Overview</button>
-    <button type="button" data-start="4.8"><span>0:05</span>Layers</button>
-    <button type="button" data-start="8.3"><span>0:08</span>Traces</button>
-    <button type="button" data-start="13.65"><span>0:14</span>Parts</button>
-    <button type="button" data-start="27.5"><span>0:28</span>Case</button>
-    <button type="button" data-start="35.2"><span>0:35</span>Assembly</button>
-  </div>
-  <script>
-  (() => {
-    const film = document.getElementById('track-intercom-film');
-    const chapters = document.querySelector('.pcn .it-chapters');
-    const buttons = Array.from(chapters.querySelectorAll('button'));
-    let current;
-    function highlight() {
-      const selected = buttons.filter(b => Number(b.dataset.start) <= film.currentTime).pop();
-      if (current === selected) return;
-      if (current) current.removeAttribute('aria-current');
-      current = selected;
-      if (current) current.setAttribute('aria-current', 'true');
-    }
-    for (const button of buttons) {
-      button.setAttribute('aria-controls', film.id);
-      button.addEventListener('click', () => {
-        film.currentTime = Number(button.dataset.start);
-        if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:'center'});
-        film.play().catch(() => {}); // Native controls still work if playback is restricted.
-      });
-    }
-    film.addEventListener('timeupdate', highlight);
-    highlight();
-    chapters.hidden = false;
-  })();
-  </script>
-<p class="last">I’m sharing the drawings and parts list for feedback. I’m keeping the editable board files and firmware private for now. My test from the right seat is simple. With my student at full throttle, can I give a cue once and hear their answer without either of us having to shout?</p>
+<h2 id="sources">Sources</h2>
+<ul class="src">
+  <li><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98306.pdf">MAX98306 datasheet</a> (Analog Devices): supply range, 3 Ω load, gain pin, current limit, spread-spectrum switching.</li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/tps61023.pdf">TPS61023 datasheet</a> (TI): boost efficiency, output overvoltage trip, input disconnect in shutdown.</li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/tps3808.pdf">TPS3808 datasheet</a> (TI): threshold, hysteresis and hold time.</li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf">TLV320AIC3104 datasheet</a> (TI): differential line-out full scale.</li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 datasheet</a> (TI): charge current, power path and termination.</li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/tpa2005d1.pdf">TPA2005D1 datasheet</a> (TI), pages 15 and 16: when a filterless class-D output needs an LC filter for long speaker leads, and how to size it.</li>
+  <li><a href="https://www.bourns.com/docs/Product-Datasheets/3314.pdf">Bourns 3314 datasheet</a>: the sealed trimmer’s tolerance, travel and seal.</li>
+  <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf">ESP32-WROVER-IE datasheet</a> (Espressif): the module’s flash, PSRAM and antenna.</li>
+  <li><a href="https://www.lcsc.com/product-detail/C5329582.html">HS20HS072RX listing and datasheet</a>: panel outline, flex pinout, backlight rating and temperature range.</li>
+  <li><a href="https://connectors.nexus.com/item/telephone-plugs-and-jacks/telephone-plugs/tp-101">NEXUS TP-101</a> and <a href="https://connectorselectrical.emilspec.com/MIL-DTL-9177-2/page4.html">MIL-DTL-9177/2</a>: the IMSA plug’s 6 to 10 lb withdrawal force.</li>
+  <li><a href="https://royrapoport.blogspot.com/2013/02/comparing-separation-resistance-between.html">Roy Rapoport’s MagSafe pull test</a>: the MagSafe 2 hold figures.</li>
+  <li><a href="https://www.ntsb.gov/Advocacy/safety-alerts/Documents/SA-068.pdf">NTSB safety alert SA-068</a>: helmet cords that held helicopter pilots in their seats.</li>
+</ul>
 </div>
