@@ -9,7 +9,7 @@ PAGE = SITE / "_includes/track-intercom-feature.html"
 POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
-SECTIONS = ["box", "flow", "screen", "audio", "chips", "schematics", "power", "case", "headsets",
+SECTIONS = ["box", "flow", "screen", "audio", "chips", "schematics", "board", "power", "case", "headsets",
             "breakaway", "setup", "app", "status", "sources"]
 DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use.
@@ -56,7 +56,7 @@ class IntercomTest(unittest.TestCase):
         ids = set(self.page.ids)
         self.assertEqual(len(ids), len(self.page.ids), "duplicate ids")
         local = [h[1:] for h in self.page.hrefs if h.startswith("#")]
-        self.assertEqual(len(local), 44)
+        self.assertEqual(len(local), 45)
         for target in local:
             self.assertIn(target, ids)
 
@@ -79,7 +79,7 @@ class IntercomTest(unittest.TestCase):
             self.assertTrue(img.get("alt"), src)
             self.assertTrue(img.get("width") and img.get("height"), src)
             used.add(Path(src).name)
-        self.assertEqual(len(self.page.imgs), 21)
+        self.assertEqual(len(self.page.imgs), 23)
         for href in self.page.hrefs:
             if href.startswith("/assets/"):
                 self.assertTrue((SITE / href.lstrip("/")).is_file(), href)

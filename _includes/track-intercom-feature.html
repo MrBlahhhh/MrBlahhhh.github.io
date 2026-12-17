@@ -166,7 +166,7 @@
   <p class="sub">I teach from the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
   <p class="sub">I’m also hearing impaired, and my hearing aids don’t fit under a helmet. Both of us wear open helmet speakers, never sealed earpieces, so the box has to be loud enough to carry over the engine on its own.</p>
   <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call, and I want to hear their reply.</p>
-  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The schematics, the case and the breakaway hardware are drawn. The routed board goes up here once it passes its checks.</p>
+  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. The board is routed and checked, and the schematics, the case and the breakaway hardware are drawn.</p>
   <div class="stats">
     <div class="stat"><b>2.0 in</b><span>IPS colour screen, 320 × 240</span></div>
     <div class="stat"><b>0.7–1.8 W</b><span>Per seat at the top setting, modelled</span></div>
@@ -174,7 +174,7 @@
     <div class="stat"><b>No buttons</b><span>Boots silent, goes live by itself</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#schematics">Schematics</a><a href="#power">Power</a><a href="#case">Case</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
+    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#schematics">Schematics</a><a href="#board">Board</a><a href="#power">Power</a><a href="#case">Case</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
   </nav>
 </div>
 
@@ -2591,6 +2591,21 @@
 </svg></div><figcaption>J301 is the driver’s harness header and J302 mine. Pins 1 to 4 run to the four poles of the seat’s 4PDT selector. Throw A goes to the IMSA jack and throw B to the magnetic breakaway, so only one connector on a seat is ever live. The breakaway is a round 4-contact magnetic connector: the mic pair takes the centre and the inner ring, away from the edge where grit collects, and the speaker pair the two outer rings. The shield drain on pin 5 skips the selector and rides on the breakaway’s metal shells. Pin 3 is the amplifier’s negative output, not ground. Everything right of the board edge is harness wiring, drawn dashed; the IMSA contact numbers follow the published map.</figcaption></figure></section>
 
 
+<h2 id="board">The board</h2>
+<p class="lead">60 × 102 mm, four layers, routed and through its checks. The knobs, WIND keys, lights and the screen connector face the lid. Everything else, including the two MAX trimmers, faces the battery hatch.</p>
+<div class="two">
+  <figure>
+    <a href="/assets/images/track-intercom/board-top.jpg"><img src="/assets/images/track-intercom/board-top.jpg" alt="Battery side of the Rev B board: both seat connectors top left, the codec, the four output filter inductors and the amplifier, the ESP32 module, the boost, the charger and USB-C at the bottom left, the two maximum trimmers on the right" width="1000" height="1643" loading="lazy" decoding="async"></a>
+    <figcaption>Battery side. Seat connectors and mic filters top left, the codec at the top, the four output inductors and the MAX98306 left of the ESP32, the boost and the two MAX trimmers on the right, charging and USB at the bottom. Render.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/board-bottom.jpg"><img src="/assets/images/track-intercom/board-bottom.jpg" alt="Lid side of the Rev B board: the two volume pots, the WIND keys, the PWR and LIVE lights, the amplifier interlock gates, and the screen's flex connector with its backlight switch" width="1000" height="1643" loading="lazy" decoding="async"></a>
+    <figcaption>Lid side. The volume pots, WIND keys and the two lights line up with the lid; the screen’s flex connector and its backlight switch sit under the panel. The interlock gates are in the middle. Render, drawn looking through the board, so the text reads backwards.</figcaption>
+  </figure>
+</div>
+<p>The layout keeps the noisy parts away from the quiet ones. The class-D outputs run on the top layer with no vias and stay 12.5 mm from the mic traces, the switching nodes of both converters are short top-layer pads with no other top-layer copper under their coils, and the mic inputs are 40 mm from the boost’s switch node. The design-rule check is clean with nothing unconnected, and the D MAX and I MAX trimmers now sit where a screwdriver reaches them from the hatch.</p>
+<p>One check missed its target. I model how much of a nearby phone’s signal gets from each earpiece wire back into the amplifier, and the goal is 20 dB of loss everywhere from 700 to 2600 MHz. Three of the four outputs clear it by 40 dB or more. The driver’s positive output comes in at 15 dB around 1950 MHz, and the small capacitor at the amplifier pad looks like the cause: take it out of the model and that path clears 25 dB. The other three outputs are near-mirror copies and sit 50 dB or more higher, so I suspect the model as much as the board. A transmitting phone next to the cords on the bench will settle it before I order.</p>
+
 <h2 id="power">Power and runtime</h2>
 <p class="lead">One protected 18650 runs the box. It swaps out behind the battery hatch, so I can have a charged spare waiting when I come in from a session.</p>
 <figure class="dg" id="dg-power">
@@ -2775,7 +2790,8 @@
     <tr><td data-label="Item">App</td><td data-label="Where it stands">Tested against a pretend box and the firmware simulator</td></tr>
     <tr><td data-label="Item">Breakaway</td><td data-label="Where it stands">Drawn around a bought connector. Not bought or printed yet</td></tr>
     <tr><td data-label="Item">Case</td><td data-label="Where it stands">Drawn and fit-checked in the model, print files slice. Not printed</td></tr>
-    <tr><td data-label="Item">Board</td><td data-label="Where it stands">Being routed. Nothing built</td></tr>
+    <tr><td data-label="Item">Board</td><td data-label="Where it stands">Routed, design-rule check clean. Not ordered</td></tr>
+    <tr><td data-label="Item">Phone RF on the board</td><td data-label="Where it stands">Modelled. Three outputs pass, the driver’s positive output misses at 1950 MHz</td></tr>
   </tbody>
 </table></div>
 <h3>What I’ll check first on the bench</h3>
@@ -2783,7 +2799,7 @@
   <li><strong>The amp with its filter.</strong> The MAX98306 datasheet only shows it without an output filter. I’ll look at idle current and ringing with nothing plugged in, then each headset. If it misbehaves, the pads can take a bead and 1 nF instead.</li>
   <li><strong>The cell-fed boost.</strong> Is it really off with the switch open, does a charge on USB finish once the audio stops, and does the battery connector stay cool at full output into my helmet and the 3.6 Ω one?</li>
   <li><strong>The screen.</strong> Whether Day is readable in a bright car, and which ST7789 variant actually arrives, since the datasheet names two.</li>
-  <li><strong>Phone RF.</strong> I’ll rerun the RF model on the new copper before ordering, then put a transmitting phone next to the cords on the bench.</li>
+  <li><strong>Phone RF.</strong> The model on the routed copper flags the driver’s positive output around 1950 MHz. A transmitting phone next to the cords on the bench, that output first, before I order.</li>
   <li><strong>The helmets.</strong> Speaker sensitivity on a coupler before anyone wears one at the top setting.</li>
 </ul>
 
