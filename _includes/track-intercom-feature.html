@@ -166,7 +166,7 @@
   <p class="sub">I teach from the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
   <p class="sub">I’m also hearing impaired, and my hearing aids don’t fit under a helmet. Both of us wear open helmet speakers, never sealed earpieces, so the box has to be loud enough to carry over the engine on its own.</p>
   <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call, and I want to hear their reply.</p>
-  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The schematics and the breakaway hardware are drawn. The routed board and the case go up here as each one is finished.</p>
+  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The schematics, the case and the breakaway hardware are drawn. The routed board goes up here once it passes its checks.</p>
   <div class="stats">
     <div class="stat"><b>2.0 in</b><span>IPS colour screen, 320 × 240</span></div>
     <div class="stat"><b>0.7–1.8 W</b><span>Per seat at the top setting, modelled</span></div>
@@ -174,7 +174,7 @@
     <div class="stat"><b>No buttons</b><span>Boots silent, goes live by itself</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#schematics">Schematics</a><a href="#power">Power</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
+    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#schematics">Schematics</a><a href="#power">Power</a><a href="#case">Case</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
   </nav>
 </div>
 
@@ -2610,6 +2610,39 @@
 </table></div>
 <p class="tcap">Modelled for a 3.35 Ah cell at 3.6 V with 90 % usable, by backlight setting. “Talking” is both seats speaking continuously with peaks 6 dB under the clip, which is pessimistic. A full-scale sine into my helmet and the 3.6 Ω one together would empty it in about 2.5 h.</p>
 
+<h2 id="case">The case</h2>
+<p class="lead">Printed in ASA. The screen sits in the middle of the lid between the two seats’ knobs, and each seat’s IMSA jack and magnetic port sit side by side on the left wall.</p>
+<figure class="shot">
+  <a href="/assets/images/track-intercom/case-front.jpg"><img src="/assets/images/track-intercom/case-front.jpg" alt="Render of the Rev B box: black printed case, driver knob and WIND key at the top, the 2.0-inch screen in the middle, PWR and LIVE lights, instructor knob and WIND key at the bottom, IMSA jacks and magnetic ports on the left wall" width="1600" height="1120" loading="lazy" decoding="async"></a>
+  <figcaption>The Rev B box. Render; nothing has been printed yet.</figcaption>
+</figure>
+<div class="two">
+  <figure>
+    <a href="/assets/images/track-intercom/case-lid.jpg"><img src="/assets/images/track-intercom/case-lid.jpg" alt="Lid face: TRACK INTERCOM, driver volume and WIND, the screen showing both level bars and a Track Encoder callout, PWR and LIVE lights, instructor volume and WIND, IMSA / MAGNETIC" width="1400" height="2000" loading="lazy" decoding="async"></a>
+    <figcaption>The lid square on. The screen shows the live page with made-up levels.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/case-ports.jpg"><img src="/assets/images/track-intercom/case-ports.jpg" alt="The left wall: driver IMSA jack, driver magnetic port in its bezel, instructor IMSA jack, instructor magnetic port in its bezel, with the USB-C opening above the driver port" width="1600" height="1120" loading="lazy" decoding="async"></a>
+    <figcaption>The left wall. Each seat has its IMSA jack with its magnetic port right beside it; the USB-C opening is above the driver’s port.</figcaption>
+  </figure>
+</div>
+<p>The screen goes in from inside. A 0.75 mm clear polycarbonate lens sits in a recess on the inside of the lid, the panel sits on the lens, and a printed retainer holds both, open at one end so the flex tail can fold down to its connector on the board. The window is 42.0 × 31.8 mm, just bigger than the panel’s active area.</p>
+<div class="two">
+  <figure>
+    <a href="/assets/images/track-intercom/case-section-screen.jpg"><img src="/assets/images/track-intercom/case-section-screen.jpg" alt="Section through the lid: lid window, clear lens, the screen panel, the retainer on the far side, and the flex tail folding down to its connector on the board" width="1600" height="880" loading="lazy" decoding="async"></a>
+    <figcaption>Section through the screen: lid, lens, panel and retainer, with the flex tail folding down to the board.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/track-intercom/case-section-port.jpg"><img src="/assets/images/track-intercom/case-section-port.jpg" alt="Section through the driver's magnetic port with a cable plug attached: the plug body, the two connector halves meeting steel to steel, the bezel and the clamp plate inside the wall" width="1600" height="1040" loading="lazy" decoding="async"></a>
+    <figcaption>Section through the driver’s port with a plug attached. Only the two steel rims touch.</figcaption>
+  </figure>
+</div>
+<figure class="shot">
+  <a href="/assets/images/track-intercom/case-exploded.jpg"><img src="/assets/images/track-intercom/case-exploded.jpg" alt="Exploded view: knobs and WIND caps, lid, screen and retainer, the board, the box with its jack strip, IMSA jacks and magnetic port bezels, and the battery hatch with the 18650" width="1600" height="1120" loading="lazy" decoding="async"></a>
+  <figcaption>Exploded: knobs, lid, screen, board, box, jack strip with the IMSA jacks and magnetic ports, and the battery hatch.</figcaption>
+</figure>
+<p>The model checks every part against the case and against each other, and lists every gap under a millimetre for me to look at. It also caught one thing that has to change on the board: the screwdriver path to D MAX and I MAX ran straight through the instructor’s IMSA jack, so the two trimmers are moving to a clear corner under the hatch before I order. All three print files slice cleanly, about 4¾ hours and 84 g for the whole case.</p>
+
 <h2 id="headsets">The helmets I measured</h2>
 <p class="lead">I don’t always know what my student will bring. I measured the three headsets I do know with a meter, nothing powered.</p>
 <div class="tablewrap"><table>
@@ -2741,7 +2774,8 @@
     <tr><td data-label="Item">Firmware</td><td data-label="Where it stands">Runs in a simulator on my PC, not on hardware</td></tr>
     <tr><td data-label="Item">App</td><td data-label="Where it stands">Tested against a pretend box and the firmware simulator</td></tr>
     <tr><td data-label="Item">Breakaway</td><td data-label="Where it stands">Drawn around a bought connector. Not bought or printed yet</td></tr>
-    <tr><td data-label="Item">Board, case</td><td data-label="Where it stands">Being drawn. Nothing built</td></tr>
+    <tr><td data-label="Item">Case</td><td data-label="Where it stands">Drawn and fit-checked in the model, print files slice. Not printed</td></tr>
+    <tr><td data-label="Item">Board</td><td data-label="Where it stands">Being routed. Nothing built</td></tr>
   </tbody>
 </table></div>
 <h3>What I’ll check first on the bench</h3>
