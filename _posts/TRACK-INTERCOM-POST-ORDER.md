@@ -22,7 +22,7 @@ Post: `_posts/2026-12-15-track-intercom.md`. Page: `_includes/track-intercom-fea
 6a. `#schematics` Drawn sheets in the house style: a clickable block overview, then one sheet per function with real references, values and pin numbers, every connection checked against the board netlist. The instructor's mic input is listed as identical to the driver's. Redraw them whenever the schematic changes.
 6b. `#board` The board. Red renders of both faces (the lid side is drawn looking through the board), layout separations from the board's own checks, and the RF model's one miss on the driver's positive output.
 7. `#power` Power and runtime. Power tree diagram, cell-fed boost, supervisor, standby, runtime table.
-7a. `#case` The case. Front three-quarter render, lid face, left wall with both IMSA jacks and magnetic ports, screen section, port section with a plug attached, exploded view. All renders of the model; the screen in them shows the live page with made-up levels.
+7a. `#case` The case. Front three-quarter render, lid face, left wall with both IMSA jacks and magnetic ports, screen section, port section with a plug attached, the hatch laid beside the box with both trimmer holes, exploded view. All renders of the model; the screen in them shows the live page with made-up levels.
 8. `#headsets` The helmets I measured. Measurement table, open speakers.
 9. `#breakaway` IMSA plus a magnetic breakaway. Why, the bought round four-contact connector, port and plug renders, port and plug sections, adapter leads and the IMSA converter, pin-map diagram of both faces, where the shield goes, IMSA converter table. Renders and sections are drawn from the design, nothing printed.
 10. `#setup` Setting it up.
@@ -34,7 +34,7 @@ Post: `_posts/2026-12-15-track-intercom.md`. Page: `_includes/track-intercom-fea
 
 Add these when the Rev B files land, in this order, and drop the status line's "go up here once they're drawn" sentence when the last one is in:
 
-- In `#case`: rerender once the trimmers move, and a hatch view showing D MAX and I MAX.
+
 - In `#breakaway`: the IMSA converter housing render, and the confirmed five-pin adapter map.
 - After `#setup`: the assembly film, its video hosted off the repo.
 - `#screen` and `#app`: swap the mockups for firmware screen renders and the app shots for the updated app.

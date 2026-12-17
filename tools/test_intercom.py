@@ -79,7 +79,7 @@ class IntercomTest(unittest.TestCase):
             self.assertTrue(img.get("alt"), src)
             self.assertTrue(img.get("width") and img.get("height"), src)
             used.add(Path(src).name)
-        self.assertEqual(len(self.page.imgs), 23)
+        self.assertEqual(len(self.page.imgs), 24)
         for href in self.page.hrefs:
             if href.startswith("/assets/"):
                 self.assertTrue((SITE / href.lstrip("/")).is_file(), href)
