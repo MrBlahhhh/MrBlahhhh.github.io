@@ -3,7 +3,8 @@
      chili red, cream. Presets, modules, quick codings and services must match the app; keep them in step. Flashing is
      paid add-ons (engine $50, transmission $50, steering $25; Matt, 2026-12-08). Engine (ECU) and transmission (TCU) flashing are beta:
      say so wherever they appear. The engine flash and GP3 steering ran on Matt's F56; don't claim a transmission
-     flash on a car. Updated 2026-12-08 for build 281. -->
+     flash on a car. Updated 2026-12-08 for build 281. Sport tune options section added 2026-12-17 for build 305: boost is
+     Sport only on automatic and manual; keep the per-mode tags in step with the app. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 .f5x{--ink:#F2EDE4;--mute:#B8B2A8;--acc:#A61E22;--acc-hi:#E0383E;--acc-soft:rgba(166,30,34,.18);--line:rgba(242,237,228,.1);--line2:rgba(242,237,228,.22);--card:rgba(32,34,38,.72);--ok:#4ade80;--warn:#fbbf24;--gp3:#38bdf8;
@@ -118,7 +119,7 @@
     <div class="stat"><b>11</b><span>modules it codes</span></div>
     <div class="stat"><b>14</b><span>service tools</span></div>
   </div>
-  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">Prices · what you need</a><a class="btn ghost" href="#flashing">ECU and TCU flashing (beta)</a><a class="btn ghost" href="#gp3">GP3 steering flash</a><a class="btn ghost" href="#rpa">TPMS to wheel speeds</a></div>
+  <div class="ctas"><a class="btn" href="#get-it">Join the testers</a><a class="btn ghost" href="#price">Prices · what you need</a><a class="btn ghost" href="#flashing">ECU and TCU flashing (beta)</a><a class="btn ghost" href="#sport">Sport tune options (beta)</a><a class="btn ghost" href="#gp3">GP3 steering flash</a><a class="btn ghost" href="#rpa">TPMS to wheel speeds</a></div>
 </div>
 
 <h2 id="what-it-does">What it does</h2>
@@ -243,6 +244,19 @@
 <p>The same idea for the six-speed automatic: back up the gearbox, then write a calibration for the software it already runs. It checks your exact module, software and file before it writes, and puts the gearbox's coding back when it's done.</p>
 </div>
 </div>
+
+<h2 id="sport">Sport tune options (beta)</h2>
+<p class="lead">Under Engine ECU → Sport options, F5X Code builds a new tune from your car's own factory file, lists every change for you to check, then flashes it with the engine add-on. It covers every B46 Cooper S on the engine software it left the factory with; a car updated to the March 2019 engine software can only take factory files. Built and checked offline against all eighteen factory files. Not driven yet.</p>
+
+<div class="grid3">
+  <div class="tile"><span class="tag ok">Sport only</span><b>Boost, 14 to 18 psi</b><p>The slider raises the torque the engine asks for in Sport, and the turbo makes the boost that torque needs, up to the number you pick, which is also the boost ceiling. The extra torque builds in from 2,250 rpm and is all there by 3,750, so there's no hit down low. Higher boost brings richer fuel at full throttle (λ 0.850 at 14 psi down to 0.800 at 18) and up to 2° less spark, only at loads Sport reaches. Mid and Green keep their factory torque, pedal feel and boost, on automatic and manual cars. Set the Manual gearbox switch to match the car.</p></div>
+  <div class="tile"><span class="tag">Automatic</span><b>The gearbox has its own limit</b><p>The factory automatic's tune holds engine torque to 300 Nm in 3rd to 6th gear, 280 to 300 Nm in 2nd and 250 Nm in 1st, whatever the engine asks for. On a factory transmission tune most of the extra torque and boost won't arrive. Raise the gearbox's limit with the transmission flash first. The app says so under the slider.</p></div>
+  <div class="tile"><span class="tag">Each mode you pick</span><b>Pedal response</b><p>Pick a curve for Green, Mid and Sport separately: Eco, Linear, Track, Sport or Sport+, or keep stock. A graph shows the factory and new response at ten road speeds. Automatic and manual cars.</p></div>
+  <div class="tile"><span class="tag ok">Sport only</span><b>Pops and bangs</b><p>How long the exhaust crackles after you lift off in Sport, 0.5 to 1.5 seconds. The factory setting is 1.0. How loud it is depends on the exhaust.</p></div>
+  <div class="tile"><span class="tag">Automatic, every mode</span><b>Power cut during a gear change</b><p>During each shift the gearbox asks the engine for less torque for a moment. Spark cut keeps the fuel on and fires late instead, which is louder. Factory keeps BMW's own cut.</p></div>
+  <div class="tile"><span class="tag">Automatic, Sport</span><b>Sport torque limit</b><p>Caps engine torque in gears 2 to 6 in Sport, so the gearbox takes less. It only ever lowers the factory limit.</p></div>
+</div>
+<p class="note">Two extras act in every drive mode, and the screen says so: a richer full-throttle mixture you type in yourself, and a switch for slightly later spark at four heavy-load points. Both can only make the tune richer or the spark later than the boost setting already does.</p>
 
 <h2 id="gp3">JCW GP3 steering on a standard F56</h2>
 <p class="lead">On 19 November the app flashed BMW's John Cooper Works GP3 power steering profile into the steering rack on my 2015 F56, from the phone, over the ENET cable.</p>
