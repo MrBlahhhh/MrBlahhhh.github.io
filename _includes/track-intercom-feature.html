@@ -112,6 +112,47 @@
 .pcn .dg .znum{fill:#0b1417;stroke:var(--ink);stroke-width:1.5}
 .pcn .dg .zt{font-family:var(--mono);font-weight:700}
 .pcn .dg .bar.drv{fill:var(--drv)} .pcn .dg .bar.ins{fill:var(--ins)} .pcn .dg .bar.off{fill:#3c4044}
+/* Schematic sheets. Paste into the page's style block; the page already has .pcn, .lead and .jump. */
+.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pcn .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--mute);align-items:center;margin:6px 0 14px}
+.pcn .legend.sch{margin:6px 0 14px}
+.pcn .legend svg{vertical-align:middle;margin-right:6px}
+.pcn .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px}
+.pcn .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.pcn .tb h3{margin:0}
+.pcn .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.pcn .refs{font:12px var(--mono);color:var(--mute);text-align:right}
+.pcn .tb:has(.refs.long){grid-template-columns:auto 1fr}
+.pcn .refs.long{grid-column:1/-1;text-align:left}
+.pcn figure.sch{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.pcn figure.sch .scroll{padding:12px 10px 4px}
+.pcn figure.sch svg{display:block;width:100%;height:auto}
+.pcn figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);max-width:none}
+@media (max-width:640px){.pcn .tb{grid-template-columns:auto 1fr}.pcn .refs{grid-column:1/-1;text-align:left}}
+.pcn .sch svg text{font-family:var(--mono)}
+.pcn .sch .w{fill:none;stroke:var(--wire);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.pcn .sch .w.r{stroke:var(--rail);stroke-width:2.3}
+.pcn .sch .w.off{stroke-dasharray:6 4}
+.pcn .sch .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.pcn .sch .s.thin{stroke-width:1.2}
+.pcn .sch .b{fill:var(--body);stroke:var(--ink);stroke-width:1.6}
+.pcn .sch .f{fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.pcn .sch .ic{stroke-width:1.8}
+.pcn .sch .dot{fill:var(--wire)} .pcn .sch .dot.r{fill:var(--rail)}
+.pcn .sch .tag{fill:var(--panel);stroke:var(--wire);stroke-width:1.4} .pcn .sch .tag.r{stroke:var(--rail)}
+.pcn .sch .mk{fill:var(--wire)} .pcn .sch .mk.r{fill:var(--rail)}
+.pcn .sch .ref{font-size:12px;font-weight:600;fill:var(--ink)}
+.pcn .sch .val{font-size:11px;fill:var(--mute)}
+.pcn .sch .pn{font-size:9.5px;fill:var(--mute)}
+.pcn .sch .pnm{font-size:11px;fill:var(--ink)}
+.pcn .sch .icref{font-size:12px;font-weight:700;fill:var(--ink)}
+.pcn .sch .icname{font-size:13px;font-weight:600;fill:var(--ink)}
+.pcn .sch .net{font-size:11px;fill:var(--wire);font-weight:500}
+.pcn .sch .rail,.pcn .sch .tagt.r{font-size:11.5px;font-weight:700;fill:var(--rail)}
+.pcn .sch .tagt{font-size:11px;font-weight:600;fill:var(--wire)}
+.pcn .sch .note{font-size:11px;fill:var(--mute);font-style:italic}
+.pcn .sch .ovt{font:600 14px var(--display);fill:var(--ink)}
+.pcn .sch .ovlink:hover .ovbox,.pcn .sch .ovlink:focus-visible .ovbox{stroke:var(--wire);stroke-width:2.4}
 </style>
 <div class="pcn">
 
@@ -125,7 +166,7 @@
   <p class="sub">I teach from the right seat. If my student has to ask me to repeat “turn in now,” we’re already past “now.”</p>
   <p class="sub">I’m also hearing impaired, and my hearing aids don’t fit under a helmet. Both of us wear open helmet speakers, never sealed earpieces, so the box has to be loud enough to carry over the engine on its own.</p>
   <p class="sub">I use a <a href="https://speedcomracing.com/products/scc-2mpi-two-person-intercom">Speedcom</a> at the track and I liked the <a href="https://www.hmsmotorsport.com/products/traccom-version-4-intercom">Trac-Com V4</a> I tried. Speech was clear on the V4, but even at full volume the engine could drown it out. I want my student to hear the whole call, and I want to hear their reply.</p>
-  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The breakaway hardware is drawn. The board, its schematics and the case go up here as each one is finished.</p>
+  <p class="it-status"><strong>Rev B · December 17.</strong> This is a paper design. Nothing has been built or bench-tested. The only measurements on this page are my own meter readings of three headsets; every other figure comes from a datasheet or a model, and the modelled ones say so. I’m laying out the board now. The schematics and the breakaway hardware are drawn. The routed board and the case go up here as each one is finished.</p>
   <div class="stats">
     <div class="stat"><b>2.0 in</b><span>IPS colour screen, 320 × 240</span></div>
     <div class="stat"><b>0.7–1.8 W</b><span>Per seat at the top setting, modelled</span></div>
@@ -133,7 +174,7 @@
     <div class="stat"><b>No buttons</b><span>Boots silent, goes live by itself</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#power">Power</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
+    <a href="#box">What it does</a><a href="#flow">No buttons</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#schematics">Schematics</a><a href="#power">Power</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
   </nav>
 </div>
 
@@ -253,6 +294,2302 @@
     <tr><td data-label="Part">Bourns 3314J-1-203E</td><td data-label="Job">Maximum trimmers</td><td data-label="What matters here">20 kΩ, 4 mm, sealed cermet, set-and-forget</td></tr>
   </tbody>
 </table></div>
+
+<h2 id="schematics">The schematics</h2>
+<p class="lead">Drawn by function, one sheet per block, with the board’s real part references, values and pin numbers. Every connection on these sheets was checked against the board’s netlist. Click a block in the overview to jump to its sheet.</p>
+<div class="legend sch"><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w r"/></svg>power rail</span><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w"/></svg>signal</span><span><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" class="w"/><line x1="17" y1="7" x2="17" y2="14" class="w"/><circle cx="17" cy="7" r="3" class="dot"/></svg>joined</span><span><svg width="40" height="18" aria-hidden="true"><polygon class="tag" points="2,9 8,2 38,2 38,16 8,16"/></svg>continues on another sheet</span><span><svg width="34" height="16" aria-hidden="true"><line x1="2" y1="8" x2="32" y2="8" class="w"/><rect x="14" y="2" width="6" height="12" style="fill:var(--panel)"/><path class="w" d="M17 0V2A6 6 0 0 1 17 14V16"/></svg>crosses, not joined</span><span><svg width="20" height="16" aria-hidden="true"><circle cx="10" cy="8" r="4.5" class="b"/></svg>test pad</span><span><svg width="20" height="16" aria-hidden="true"><path class="s thin" d="M6 4l8 8m0 -8l-8 8"/></svg>pin left open</span><span><svg width="34" height="12" aria-hidden="true"><rect x="5" y="1" width="24" height="10" class="b" style="stroke-dasharray:3 3"/></svg>not fitted</span><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w off"/></svg>harness wiring</span></div>
+<section class="sheet" id="sch-overview"><div class="tb"><span class="no">0</span><h3>Overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1060 470" role="img" aria-label="Block diagram: USB-C feeds the charger, which feeds the power switch and the 3.3 V buck-boost for the logic; cable current detection and the pack temperature window set the charger; the cell charges through the charger and feeds the amplifier boost and the cell supervisor directly; the supervisor and the ESP32 drive the interlock, which enables the boost and the amplifier; the USB bridge talks to the ESP32, which runs the screen and reads the knobs and keys and talks to the codec; audio runs from the seats through the mic inputs, the codec, the trimmers and amplifier and the LC filters back to the seats" style="min-width:820px">
+<defs><marker id="sch-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="sch-ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
+<polyline class="w r" points="200,47 253,47" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="227.5" y="41" text-anchor="middle">VBUS</text>
+<polyline class="w r" points="405,57 458,57" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="432.5" y="51" text-anchor="middle">OUT</text>
+<polyline class="w r" points="610,57 663,57" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="637.5" y="51" text-anchor="middle">VSYS</text>
+<polyline class="w r" points="815,57 910,57" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="827" y="51">3V3</text>
+<text class="note" x="916" y="61.0">to the logic</text>
+<polyline class="w" points="110,84 110,138" marker-end="url(#sch-ar)"/>
+<text class="net" x="118" y="118">CC1 CC2</text>
+<polyline class="w" points="200,167 235,167 235,69 253,69" marker-end="url(#sch-ar)"/>
+<text class="net" x="229" y="106" text-anchor="end">EN1 EN2</text>
+<polyline class="w" points="340,140 340,86" marker-end="url(#sch-ar)"/>
+<text class="net" x="348" y="118">CE_N</text>
+<polyline class="w" points="460,167 407,167" marker-end="url(#sch-ar)"/>
+<text class="net" x="432.5" y="161" text-anchor="middle">NTC</text>
+<polyline class="w r" points="385,84 385,112 520,112 520,138" marker-end="url(#sch-ar-r)" marker-start="url(#sch-ar-r)"/>
+<text class="rail" x="528" y="106">VBAT</text>
+<polyline class="w r" points="610,167 663,167" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="637.5" y="161" text-anchor="middle">VBAT</text>
+<polyline class="w r" points="580,140 580,122 955,122 955,138" marker-end="url(#sch-ar-r)"/>
+<polyline class="w" points="40,65 26,65 26,277 48,277" marker-end="url(#sch-ar)"/>
+<text class="net" x="32" y="224">D+ D−</text>
+<polyline class="w" points="200,277 253,277" marker-end="url(#sch-ar)" marker-start="url(#sch-ar)"/>
+<text class="net" x="227.5" y="271" text-anchor="middle">UART</text>
+<polyline class="w" points="460,265 407,265" marker-end="url(#sch-ar)"/>
+<polyline class="w" points="955,194 955,248" marker-end="url(#sch-ar)"/>
+<text class="net" x="963" y="220">VSYS_OK</text>
+<polyline class="w" points="405,289 421,289 421,320 900,320 900,306" marker-end="url(#sch-ar)"/>
+<text class="net" x="737" y="316">PLAY_REQ</text>
+<polyline class="w" points="870,277 790,277 790,196" marker-end="url(#sch-ar)"/>
+<text class="net" x="796" y="271">AMP_EN</text>
+<polyline class="w" points="1010,304 1010,330 805,330 805,358" marker-end="url(#sch-ar)"/>
+<text class="net" x="1016" y="326">SHDN</text>
+<polyline class="w r" points="725,194 725,358" marker-end="url(#sch-ar-r)"/>
+<text class="rail" x="719" y="280" text-anchor="end">PVDD</text>
+<polyline class="w" points="365,304 365,338 520,338 520,358" marker-end="url(#sch-ar)" marker-start="url(#sch-ar)"/>
+<text class="net" x="526" y="350">I²S, I²C</text>
+<polyline class="w" points="200,387 253,387" marker-end="url(#sch-ar)"/>
+<text class="net" x="227.5" y="381" text-anchor="middle">mic</text>
+<polyline class="w" points="405,387 458,387" marker-end="url(#sch-ar)"/>
+<text class="net" x="432.5" y="381" text-anchor="middle">LINE1</text>
+<polyline class="w" points="610,387 663,387" marker-end="url(#sch-ar)"/>
+<text class="net" x="637.5" y="381" text-anchor="middle">LO±</text>
+<polyline class="w" points="815,387 868,387" marker-end="url(#sch-ar)"/>
+<text class="net" x="842.5" y="381" text-anchor="middle">OUT±</text>
+<polyline class="w" points="955,414 955,438 135,438 135,416" marker-end="url(#sch-ar)"/>
+<text class="net" x="545" y="432" text-anchor="middle">to the earpieces</text>
+<rect x="722" y="314" width="6" height="12" style="fill:var(--panel)"/><path class="w" d="M717 320H733"/><path class="w r" d="M725 314A6 6 0 0 1 725 326"/>
+<a href="#sch-chg" class="ovlink"><rect class="b ic ovbox" x="50" y="30" width="150" height="54" rx="4"/><text class="ovt" x="60" y="53">USB-C</text><text class="val" x="60" y="71">J101</text></a>
+<a href="#sch-chg" class="ovlink"><rect class="b ic ovbox" x="255" y="30" width="150" height="54" rx="4"/><text class="ovt" x="265" y="53">Charger</text><text class="val" x="265" y="71">U101 BQ24074</text></a>
+<a href="#sch-chg" class="ovlink"><rect class="b ic ovbox" x="460" y="30" width="150" height="54" rx="4"/><text class="ovt" x="470" y="53">Power switch</text><text class="val" x="470" y="71">J103</text></a>
+<a href="#sch-3v3" class="ovlink"><rect class="b ic ovbox" x="665" y="30" width="150" height="54" rx="4"/><text class="ovt" x="675" y="53">3.3 V buck-boost</text><text class="val" x="675" y="71">U102 TPS63001</text></a>
+<a href="#sch-cc" class="ovlink"><rect class="b ic ovbox" x="50" y="140" width="150" height="54" rx="4"/><text class="ovt" x="60" y="163">Cable current</text><text class="val" x="60" y="181">U105 · U106</text></a>
+<a href="#sch-cc" class="ovlink"><rect class="b ic ovbox" x="255" y="140" width="150" height="54" rx="4"/><text class="ovt" x="265" y="163">Pack temperature</text><text class="val" x="265" y="181">U104 · Q101 · Q102</text></a>
+<a href="#sch-chg" class="ovlink"><rect class="b ic ovbox" x="460" y="140" width="150" height="54" rx="4"/><text class="ovt" x="470" y="163">18650 cell</text><text class="val" x="470" y="181">J102</text></a>
+<a href="#sch-boost" class="ovlink"><rect class="b ic ovbox" x="665" y="140" width="150" height="54" rx="4"/><text class="ovt" x="675" y="163">Amp boost</text><text class="val" x="675" y="181">F102 · U6 TPS61023</text></a>
+<a href="#sch-boost" class="ovlink"><rect class="b ic ovbox" x="870" y="140" width="150" height="54" rx="4"/><text class="ovt" x="880" y="163">Cell supervisor</text><text class="val" x="880" y="181">U5 TPS3808G33</text></a>
+<a href="#sch-usb" class="ovlink"><rect class="b ic ovbox" x="50" y="250" width="150" height="54" rx="4"/><text class="ovt" x="60" y="273">USB bridge</text><text class="val" x="60" y="291">U401 CP2102N</text></a>
+<a href="#sch-mcu" class="ovlink"><rect class="b ic ovbox" x="255" y="250" width="150" height="54" rx="4"/><text class="ovt" x="265" y="273">ESP32 and screen</text><text class="val" x="265" y="291">U1 · J4</text></a>
+<a href="#sch-ctl" class="ovlink"><rect class="b ic ovbox" x="460" y="250" width="150" height="54" rx="4"/><text class="ovt" x="470" y="273">Knobs, keys, lights</text><text class="val" x="470" y="291">RV1 · RV2 · SW1–SW4</text></a>
+<a href="#sch-lock" class="ovlink"><rect class="b ic ovbox" x="870" y="250" width="150" height="54" rx="4"/><text class="ovt" x="880" y="273">Interlock</text><text class="val" x="880" y="291">U2 · U3</text></a>
+<a href="#sch-seat" class="ovlink"><rect class="b ic ovbox" x="50" y="360" width="150" height="54" rx="4"/><text class="ovt" x="60" y="383">Seats</text><text class="val" x="60" y="401">J301 · J302</text></a>
+<a href="#sch-mic" class="ovlink"><rect class="b ic ovbox" x="255" y="360" width="150" height="54" rx="4"/><text class="ovt" x="265" y="383">Mic inputs</text><text class="val" x="265" y="401">L301 · L302</text></a>
+<a href="#sch-codec" class="ovlink"><rect class="b ic ovbox" x="460" y="360" width="150" height="54" rx="4"/><text class="ovt" x="470" y="383">Codec</text><text class="val" x="470" y="401">U201 TLV320AIC3104</text></a>
+<a href="#sch-amp" class="ovlink"><rect class="b ic ovbox" x="665" y="360" width="150" height="54" rx="4"/><text class="ovt" x="675" y="383">Trimmers and amp</text><text class="val" x="675" y="401">RV3 · RV4 · U301</text></a>
+<a href="#sch-amp" class="ovlink"><rect class="b ic ovbox" x="870" y="360" width="150" height="54" rx="4"/><text class="ovt" x="880" y="383">LC filters</text><text class="val" x="880" y="401">L303–L314</text></a>
+</svg></div><figcaption>USB-C runs the box and charges the cell through the BQ24074. The power switch sits after the charger, so the 3.3 V side is off with the switch, while the amplifier’s boost runs straight off the cell behind its own fuse. The ESP32 can only turn the amplifier on through the interlock, and the cell supervisor can turn it off whatever the firmware does. Audio goes round the bottom row: each seat’s mic into the codec, the mix out through the trimmers and the MAX98306, and the LC filters back to the same seat.</figcaption></figure></section>
+<nav class="jump" aria-label="Schematic sheets"><a href="#sch-mcu">1 · ESP32-WROVER and the screen</a><a href="#sch-ctl">2 · Knobs, WIND keys, lights and the service port</a><a href="#sch-lock">3 · Amplifier interlock</a><a href="#sch-chg">4 · USB-C and the charger</a><a href="#sch-cc">5 · Cable current and pack temperature</a><a href="#sch-3v3">6 · 3.3 V buck-boost and battery sense</a><a href="#sch-boost">7 · Amplifier boost and the cell supervisor</a><a href="#sch-codec">8 · Codec, its clock and its 1.8 V core</a><a href="#sch-mic">9 · One seat’s mic input</a><a href="#sch-amp">10 · Trimmers, the MAX98306 and the output filters</a><a href="#sch-usb">11 · USB programming and reset</a><a href="#sch-seat">12 · Seat connectors and the off-board wiring</a></nav>
+<section class="sheet" id="sch-mcu"><div class="tb"><span class="no">1</span><h3>ESP32-WROVER and the screen</h3><span class="refs">U1 · C2 · C3 · C6 · C7 · C343 · C344 · J4 · R354–R356 · Q5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1020 575" role="img" aria-label="ESP32-WROVER-IE U1 with its 3.3 V decoupling, the signals that leave for the other sheets, the 12-pin screen flex J4 on SPI with reset on EN, and the backlight: VSYS through the panel LEDs and R354 22 ohm to Q5, gate from GPIO12 through R356 with R355 to ground" style="min-width:820px">
+<polyline class="w" points="312,160 298,160"/>
+<polyline class="w" points="312,184 298,184"/>
+<polyline class="w" points="312,208 298,208"/>
+<polyline class="w" points="312,232 298,232"/>
+<polyline class="w" points="312,256 298,256"/>
+<polyline class="w" points="312,280 298,280"/>
+<polyline class="w" points="312,304 298,304"/>
+<polyline class="w" points="312,328 298,328"/>
+<polyline class="w" points="312,352 298,352"/>
+<polyline class="w" points="312,376 298,376"/>
+<polyline class="w" points="312,400 298,400"/>
+<polyline class="w" points="312,424 298,424"/>
+<polyline class="w" points="312,448 298,448"/>
+<polyline class="w" points="568,160 582,160"/>
+<polyline class="w" points="568,184 582,184"/>
+<polyline class="w" points="568,328 582,328"/>
+<polyline class="w" points="568,352 582,352"/>
+<polyline class="w" points="568,376 582,376"/>
+<polyline class="w" points="568,400 582,400"/>
+<polyline class="w" points="568,424 582,424"/>
+<polyline class="w r" points="400,60 910,60 910,232 888,232"/>
+<polyline class="w r" points="440,118 440,60"/>
+<polyline class="w" points="568,208 712,208"/>
+<polyline class="w" points="568,232 712,232"/>
+<polyline class="w" points="568,256 712,256"/>
+<polyline class="w" points="568,280 712,280"/>
+<polyline class="w" points="712,184 698,184"/>
+<polyline class="w" points="712,304 698,304"/>
+<polyline class="w r" points="888,208 910,208"/>
+<polyline class="w r" points="888,256 902,256"/>
+<polyline class="w" points="888,304 900,304"/>
+<polyline class="w" points="888,280 955,280 955,330"/>
+<polyline class="w" points="955,370 955,423"/>
+<polyline class="w" points="568,448 800,448"/>
+<polyline class="w" points="840,448 930,448"/>
+<polyline class="w" points="895,448 895,468"/>
+<rect class="b ic" x="330" y="136" width="220" height="384" rx="3"/>
+<path class="s" d="M312 160L330 160"/>
+<path class="s" d="M312 184L330 184"/>
+<path class="s" d="M312 208L330 208"/>
+<path class="s" d="M312 232L330 232"/>
+<path class="s" d="M312 256L330 256"/>
+<path class="s" d="M312 280L330 280"/>
+<path class="s" d="M312 304L330 304"/>
+<path class="s" d="M312 328L330 328"/>
+<path class="s" d="M312 352L330 352"/>
+<path class="s" d="M312 376L330 376"/>
+<path class="s" d="M312 400L330 400"/>
+<path class="s" d="M312 424L330 424"/>
+<path class="s" d="M312 448L330 448"/>
+<path class="s" d="M568 160L550 160"/>
+<path class="s" d="M568 184L550 184"/>
+<path class="s" d="M568 208L550 208"/>
+<path class="s" d="M568 232L550 232"/>
+<path class="s" d="M568 256L550 256"/>
+<path class="s" d="M568 280L550 280"/>
+<path class="s" d="M568 328L550 328"/>
+<path class="s" d="M568 352L550 352"/>
+<path class="s" d="M568 376L550 376"/>
+<path class="s" d="M568 400L550 400"/>
+<path class="s" d="M568 424L550 424"/>
+<path class="s" d="M568 448L550 448"/>
+<path class="s" d="M568 496L550 496"/>
+<path class="s thin" d="M564 492l8 8m0 -8l-8 8"/>
+<path class="s" d="M440 118L440 136"/>
+<path class="s" d="M440 538L440 520"/>
+<polygon class="tag" points="298,160 291,152 267.8,152 267.8,168 291,168"/>
+<polygon class="tag" points="298,184 291,176 254.6,176 254.6,192 291,192"/>
+<polygon class="tag" points="298,208 291,200 261.2,200 261.2,216 291,216"/>
+<polygon class="tag" points="298,232 291,224 261.2,224 261.2,240 291,240"/>
+<polygon class="tag" points="298,256 291,248 254.6,248 254.6,264 291,264"/>
+<polygon class="tag" points="298,280 291,272 254.6,272 254.6,288 291,288"/>
+<polygon class="tag" points="298,304 291,296 228.2,296 228.2,312 291,312"/>
+<polygon class="tag" points="298,328 291,320 228.2,320 228.2,336 291,336"/>
+<polygon class="tag" points="298,352 291,344 234.8,344 234.8,360 291,360"/>
+<polygon class="tag" points="298,376 291,368 228.2,368 228.2,384 291,384"/>
+<polygon class="tag" points="298,400 291,392 234.8,392 234.8,408 291,408"/>
+<polygon class="tag" points="298,424 291,416 221.6,416 221.6,432 291,432"/>
+<polygon class="tag" points="298,448 291,440 228.2,440 228.2,456 291,456"/>
+<polygon class="tag" points="582,160 589,152 618.8,152 618.8,168 589,168"/>
+<polygon class="tag" points="582,184 589,176 618.8,176 618.8,192 589,192"/>
+<polygon class="tag" points="582,328 589,320 671.6,320 671.6,336 589,336"/>
+<polygon class="tag" points="582,352 589,344 638.6,344 638.6,360 589,360"/>
+<polygon class="tag" points="582,376 589,368 651.8,368 651.8,384 589,384"/>
+<polygon class="tag" points="582,400 589,392 665,392 665,408 589,408"/>
+<polygon class="tag" points="582,424 589,416 651.8,416 651.8,432 589,432"/>
+<path class="w r" d="M400 60V48M391 48H409"/>
+<g transform="translate(490 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M490 100V108M482 108H498M485 112H495M488 116H492"/>
+<g transform="translate(545 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M545 100V108M537 108H553M540 112H550M543 116H547"/>
+<g transform="translate(600 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M600 100V108M592 108H608M595 112H605M598 116H602"/>
+<g transform="translate(655 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M655 100V108M647 108H663M650 112H660M653 116H657"/>
+<g transform="translate(775 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M775 100V108M767 108H783M770 112H780M773 116H777"/>
+<g transform="translate(830 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M830 100V108M822 108H838M825 112H835M828 116H832"/>
+<path class="s" d="M440 538V546M432 546H448M435 550H445M438 554H442"/>
+<rect class="b ic" x="730" y="168" width="140" height="148" rx="3"/>
+<path class="s" d="M712 184L730 184"/>
+<path class="s" d="M712 208L730 208"/>
+<path class="s" d="M712 232L730 232"/>
+<path class="s" d="M712 256L730 256"/>
+<path class="s" d="M712 280L730 280"/>
+<path class="s" d="M712 304L730 304"/>
+<path class="s" d="M888 184L870 184"/>
+<path class="s thin" d="M884 180l8 8m0 -8l-8 8"/>
+<path class="s" d="M888 208L870 208"/>
+<path class="s" d="M888 232L870 232"/>
+<path class="s" d="M888 256L870 256"/>
+<path class="s" d="M888 280L870 280"/>
+<path class="s" d="M888 304L870 304"/>
+<path class="s" d="M698 184V192M690 192H706M693 196H703M696 200H700"/>
+<polygon class="tag" points="698,304 691,296 667.8,296 667.8,312 691,312"/>
+<polygon class="tag r" points="902,256 909,248 946.6,248 946.6,264 909,264"/>
+<path class="s" d="M900 304V312M892 312H908M895 316H905M898 320H902"/>
+<g transform="translate(955 350) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M930 448H946M946 438V458M951 436V443M951 445V451M951 453V460M951 439H955V423M951 457H955V473M951 448H955V457"/><polygon class="f" points="951,448 956,445 956,451"/>
+<path class="s" d="M955 473V481M947 481H963M950 485H960M953 489H957"/>
+<g transform="translate(820 448) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(895 488) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M895 508V516M887 516H903M890 520H900M893 524H897"/>
+<circle class="dot r" cx="440" cy="60" r="3"/>
+<circle class="dot r" cx="910" cy="208" r="3"/>
+<circle class="dot" cx="895" cy="448" r="3"/>
+<circle class="dot" cx="568" cy="496" r="3"/>
+<circle class="dot" cx="440" cy="538" r="3"/>
+<circle class="dot r" cx="490" cy="60" r="3"/>
+<circle class="dot r" cx="545" cy="60" r="3"/>
+<circle class="dot r" cx="600" cy="60" r="3"/>
+<circle class="dot r" cx="655" cy="60" r="3"/>
+<circle class="dot r" cx="775" cy="60" r="3"/>
+<circle class="dot r" cx="830" cy="60" r="3"/>
+<text class="pn" x="321" y="156" text-anchor="middle">3</text>
+<text class="pnm" x="335" y="164">EN</text>
+<text class="pn" x="321" y="180" text-anchor="middle">25</text>
+<text class="pnm" x="335" y="188">IO0</text>
+<text class="pn" x="321" y="204" text-anchor="middle">35</text>
+<text class="pnm" x="335" y="212">TXD0</text>
+<text class="pn" x="321" y="228" text-anchor="middle">34</text>
+<text class="pnm" x="335" y="236">RXD0</text>
+<text class="pn" x="321" y="252" text-anchor="middle">6</text>
+<text class="pnm" x="335" y="260">IO34</text>
+<text class="pn" x="321" y="276" text-anchor="middle">7</text>
+<text class="pnm" x="335" y="284">IO35</text>
+<text class="pn" x="321" y="300" text-anchor="middle">31</text>
+<text class="pnm" x="335" y="308">IO19</text>
+<text class="pn" x="321" y="324" text-anchor="middle">33</text>
+<text class="pnm" x="335" y="332">IO21</text>
+<text class="pn" x="321" y="348" text-anchor="middle">36</text>
+<text class="pnm" x="335" y="356">IO22</text>
+<text class="pn" x="321" y="372" text-anchor="middle">16</text>
+<text class="pnm" x="335" y="380">IO13</text>
+<text class="pn" x="321" y="396" text-anchor="middle">37</text>
+<text class="pnm" x="335" y="404">IO23</text>
+<text class="pn" x="321" y="420" text-anchor="middle">4</text>
+<text class="pnm" x="335" y="428">IO36</text>
+<text class="pn" x="321" y="444" text-anchor="middle">5</text>
+<text class="pnm" x="335" y="452">IO39</text>
+<text class="pn" x="559" y="156" text-anchor="middle">12</text>
+<text class="pnm" x="545" y="164" text-anchor="end">IO27</text>
+<text class="pn" x="559" y="180" text-anchor="middle">13</text>
+<text class="pnm" x="545" y="188" text-anchor="end">IO14</text>
+<text class="pn" x="559" y="204" text-anchor="middle">23</text>
+<text class="pnm" x="545" y="212" text-anchor="end">IO15</text>
+<text class="pn" x="559" y="228" text-anchor="middle">24</text>
+<text class="pnm" x="545" y="236" text-anchor="end">IO2</text>
+<text class="pn" x="559" y="252" text-anchor="middle">30</text>
+<text class="pnm" x="545" y="260" text-anchor="end">IO18</text>
+<text class="pn" x="559" y="276" text-anchor="middle">29</text>
+<text class="pnm" x="545" y="284" text-anchor="end">IO5</text>
+<text class="pn" x="559" y="324" text-anchor="middle">26</text>
+<text class="pnm" x="545" y="332" text-anchor="end">IO4</text>
+<text class="pn" x="559" y="348" text-anchor="middle">10</text>
+<text class="pnm" x="545" y="356" text-anchor="end">IO25</text>
+<text class="pn" x="559" y="372" text-anchor="middle">11</text>
+<text class="pnm" x="545" y="380" text-anchor="end">IO26</text>
+<text class="pn" x="559" y="396" text-anchor="middle">8</text>
+<text class="pnm" x="545" y="404" text-anchor="end">IO32</text>
+<text class="pn" x="559" y="420" text-anchor="middle">9</text>
+<text class="pnm" x="545" y="428" text-anchor="end">IO33</text>
+<text class="pn" x="559" y="444" text-anchor="middle">14</text>
+<text class="pnm" x="545" y="452" text-anchor="end">IO12</text>
+<text class="pn" x="559" y="492" text-anchor="middle"></text>
+<text class="pnm" x="545" y="500" text-anchor="end">17–22,27,28,32 NC</text>
+<text class="pn" x="444" y="128">2</text>
+<text class="pnm" x="440" y="150" text-anchor="middle">VDD</text>
+<text class="pn" x="444" y="534">1,15,38,39</text>
+<text class="pnm" x="440" y="514" text-anchor="middle">GND</text>
+<text class="icref" x="440" y="320" text-anchor="middle">U1</text>
+<text class="icname" x="440" y="335" text-anchor="middle">ESP32-WROVER-IE</text>
+<text class="val" x="440" y="350" text-anchor="middle">16 MB flash</text>
+<text class="val" x="440" y="365" text-anchor="middle">8 MB PSRAM</text>
+<text class="tagt" x="287" y="164" text-anchor="end">EN</text>
+<text class="note" x="261.8" y="164" text-anchor="end">sheets 2, 11</text>
+<text class="tagt" x="287" y="188" text-anchor="end">BOOT</text>
+<text class="note" x="248.6" y="188" text-anchor="end">sheets 2, 11</text>
+<text class="tagt" x="287" y="212" text-anchor="end">TX0</text>
+<text class="note" x="255.2" y="212" text-anchor="end">sheets 2, 11</text>
+<text class="tagt" x="287" y="236" text-anchor="end">RX0</text>
+<text class="note" x="255.2" y="236" text-anchor="end">sheets 2, 11</text>
+<text class="tagt" x="287" y="260" text-anchor="end">VOLD</text>
+<text class="note" x="248.6" y="260" text-anchor="end">sheet 2</text>
+<text class="tagt" x="287" y="284" text-anchor="end">VOLI</text>
+<text class="note" x="248.6" y="284" text-anchor="end">sheet 2</text>
+<text class="tagt" x="287" y="308" text-anchor="end">WIND_D_N</text>
+<text class="note" x="222.2" y="308" text-anchor="end">sheet 2</text>
+<text class="tagt" x="287" y="332" text-anchor="end">WIND_I_N</text>
+<text class="note" x="222.2" y="332" text-anchor="end">sheet 2</text>
+<text class="tagt" x="287" y="356" text-anchor="end">LED_CTL</text>
+<text class="note" x="228.8" y="356" text-anchor="end">sheet 2</text>
+<text class="tagt" x="287" y="380" text-anchor="end">PLAY_REQ</text>
+<text class="note" x="222.2" y="380" text-anchor="end">sheet 3</text>
+<text class="tagt" x="287" y="404" text-anchor="end">VSYS_OK</text>
+<text class="note" x="228.8" y="404" text-anchor="end">sheet 3</text>
+<text class="tagt" x="287" y="428" text-anchor="end">BAT_SENSE</text>
+<text class="note" x="215.6" y="428" text-anchor="end">sheet 6</text>
+<text class="tagt" x="287" y="452" text-anchor="end">CHARGE_N</text>
+<text class="note" x="222.2" y="452" text-anchor="end">sheet 4</text>
+<text class="tagt" x="593" y="164">SDA</text>
+<text class="note" x="624.8" y="164">sheet 7</text>
+<text class="tagt" x="593" y="188">SCL</text>
+<text class="note" x="624.8" y="188">sheet 7</text>
+<text class="tagt" x="593" y="332">CODEC_RST_N</text>
+<text class="note" x="677.6" y="332">sheet 7</text>
+<text class="tagt" x="593" y="356">I2S_LR</text>
+<text class="note" x="644.6" y="356">sheet 7</text>
+<text class="tagt" x="593" y="380">I2S_BCLK</text>
+<text class="note" x="657.8" y="380">sheet 7</text>
+<text class="tagt" x="593" y="404">I2S_TO_ESP</text>
+<text class="note" x="671" y="404">sheet 7</text>
+<text class="tagt" x="593" y="428">TX_AUDIO</text>
+<text class="note" x="657.8" y="428">sheet 7</text>
+<text class="rail" x="400" y="43" text-anchor="middle">3V3</text>
+<text class="ref" x="502" y="77">C2</text>
+<text class="val" x="502" y="90">100nF</text>
+<text class="ref" x="557" y="77">C3</text>
+<text class="val" x="557" y="90">22µF</text>
+<text class="ref" x="612" y="77">C6</text>
+<text class="val" x="612" y="90">100nF</text>
+<text class="ref" x="667" y="77">C7</text>
+<text class="val" x="667" y="90">100nF</text>
+<text class="ref" x="787" y="77">C343</text>
+<text class="val" x="787" y="90">1µF</text>
+<text class="ref" x="842" y="77">C344</text>
+<text class="val" x="842" y="90">100nF</text>
+<text class="pn" x="721" y="180" text-anchor="middle">1</text>
+<text class="pnm" x="735" y="188">GND</text>
+<text class="pn" x="721" y="204" text-anchor="middle">2</text>
+<text class="pnm" x="735" y="212">CS</text>
+<text class="pn" x="721" y="228" text-anchor="middle">3</text>
+<text class="pnm" x="735" y="236">RS</text>
+<text class="pn" x="721" y="252" text-anchor="middle">4</text>
+<text class="pnm" x="735" y="260">SCL</text>
+<text class="pn" x="721" y="276" text-anchor="middle">5</text>
+<text class="pnm" x="735" y="284">SDA</text>
+<text class="pn" x="721" y="300" text-anchor="middle">6</text>
+<text class="pnm" x="735" y="308">RESET</text>
+<text class="pn" x="879" y="180" text-anchor="middle">7</text>
+<text class="pnm" x="865" y="188" text-anchor="end">NC</text>
+<text class="pn" x="879" y="204" text-anchor="middle">8</text>
+<text class="pnm" x="865" y="212" text-anchor="end">IOVCC</text>
+<text class="pn" x="879" y="228" text-anchor="middle">9</text>
+<text class="pnm" x="865" y="236" text-anchor="end">VCI</text>
+<text class="pn" x="879" y="252" text-anchor="middle">10</text>
+<text class="pnm" x="865" y="260" text-anchor="end">LEDA</text>
+<text class="pn" x="879" y="276" text-anchor="middle">11</text>
+<text class="pnm" x="865" y="284" text-anchor="end">LEDK</text>
+<text class="pn" x="879" y="300" text-anchor="middle">12</text>
+<text class="pnm" x="865" y="308" text-anchor="end">GND</text>
+<text class="icref" x="800" y="338" text-anchor="middle">J4</text>
+<text class="icname" x="800" y="353" text-anchor="middle">SCREEN</text>
+<text class="val" x="800" y="368" text-anchor="middle">12-pin flex</text>
+<text class="tagt" x="687" y="308" text-anchor="end">EN</text>
+<text class="tagt r" x="913" y="260">VSYS</text>
+<text class="note" x="952.6" y="260">sheet 4</text>
+<text class="ref" x="967" y="347">R354</text>
+<text class="val" x="967" y="360">22 Ω</text>
+<text class="ref" x="965" y="445">Q5</text>
+<text class="val" x="965" y="458">2N7002</text>
+<text class="ref" x="820" y="421" text-anchor="middle">R356</text>
+<text class="val" x="820" y="434" text-anchor="middle">1k</text>
+<text class="ref" x="883" y="485" text-anchor="end">R355</text>
+<text class="val" x="883" y="498" text-anchor="end">100k</text>
+</svg></div><figcaption>U1 is the ESP32-WROVER-IE: 16 MB of flash, 8 MB of PSRAM and an external antenna. The screen’s 12-pin flex plugs into J4 and runs on SPI. Its SCL and SDA pins are the SPI clock and data, not I²C. The panel’s reset is the module’s EN, so the panel stays in reset until the ESP32 runs. The backlight runs from VSYS through the panel’s LEDs and R354 to Q5, which GPIO12 switches with PWM. R355 holds the gate low, so the panel boots dark and the GPIO12 strap reads low. Pins 27 and 28 are GPIO16 and 17, kept for the PSRAM.</figcaption></figure></section>
+<section class="sheet" id="sch-ctl"><div class="tb"><span class="no">2</span><h3>Knobs, WIND keys, lights and the service port</h3><span class="refs long">RV1 · RV2 · R1 · R2 · R4–R6 · R8 · C1 · C4 · C5 · SW1–SW4 · D1 · D2 · J2</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1030 475" role="img" aria-label="The two panel knobs RV1 and RV2 with RC filters into VOLD and VOLI, the WIND keys SW3 and SW4 to ground, the power light D1 from 3.3 V and the status light D2 from LED_CTL, and the service port J2 with the RESET and BOOT keys, their pull-ups and the EN capacitor" style="min-width:820px">
+<polyline class="w" points="145,100 180,100"/>
+<polyline class="w" points="220,100 300,100"/>
+<polyline class="w" points="145,230 180,230"/>
+<polyline class="w" points="220,230 300,230"/>
+<polyline class="w" points="120,325 120,310 200,310"/>
+<polyline class="w" points="120,410 120,395 200,395"/>
+<polyline class="w" points="520,110 520,130"/>
+<polyline class="w" points="720,70 720,55 760,55"/>
+<polyline class="w" points="720,110 720,130"/>
+<polyline class="w" points="452,348 438,348"/>
+<polyline class="w" points="578,324 592,324"/>
+<polyline class="w" points="578,348 592,348"/>
+<polyline class="w" points="578,300 900,300"/>
+<polyline class="w" points="578,396 900,396"/>
+<path class="s" d="M120 80V88M120 112V120M145 100H129"/><rect class="b" x="115" y="88" width="10" height="24"/><polygon class="f" points="126,100 132,96 132,104"/>
+<path class="w r" d="M120 80V68M111 68H129"/>
+<path class="s" d="M120 120V128M112 128H128M115 132H125M118 136H122"/>
+<g transform="translate(200 100) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(255 120) rotate(270)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M255 140V148M247 148H263M250 152H260M253 156H257"/>
+<polygon class="tag" points="300,100 307,92 343.4,92 343.4,108 307,108"/>
+<path class="s" d="M120 210V218M120 242V250M145 230H129"/><rect class="b" x="115" y="218" width="10" height="24"/><polygon class="f" points="126,230 132,226 132,234"/>
+<path class="w r" d="M120 210V198M111 198H129"/>
+<path class="s" d="M120 250V258M112 258H128M115 262H125M118 266H122"/>
+<g transform="translate(200 230) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(255 250) rotate(270)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M255 270V278M247 278H263M250 282H260M253 286H257"/>
+<polygon class="tag" points="300,230 307,222 343.4,222 343.4,238 307,238"/>
+<g transform="translate(120 345) rotate(270)"><path class="s" d="M-20 0H-10M10 0H20M-12 -9H12M0 -9V-15"/><circle class="b" cx="-8" cy="0" r="2"/><circle class="b" cx="8" cy="0" r="2"/></g>
+<polygon class="tag" points="200,310 207,302 269.8,302 269.8,318 207,318"/>
+<path class="s" d="M120 365V373M112 373H128M115 377H125M118 381H122"/>
+<g transform="translate(120 430) rotate(270)"><path class="s" d="M-20 0H-10M10 0H20M-12 -9H12M0 -9V-15"/><circle class="b" cx="-8" cy="0" r="2"/><circle class="b" cx="8" cy="0" r="2"/></g>
+<polygon class="tag" points="200,395 207,387 269.8,387 269.8,403 207,403"/>
+<path class="s" d="M120 450V458M112 458H128M115 462H125M118 466H122"/>
+<g transform="translate(520 90) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M520 70V58M511 58H529"/>
+<g transform="translate(520 150) rotate(90)"><path class="s" d="M-20 0H-7M5 0H20M5 -7V7"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s thin" d="M-1 -10L4 -16M4 -10L9 -16"/><path class="f" d="M4 -16l-3.2 .6 2.4 2.2zM9 -16l-3.2 .6 2.4 2.2z"/></g>
+<path class="s" d="M520 170V178M512 178H528M515 182H525M518 186H522"/>
+<g transform="translate(720 90) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="760,55 767,47 823.2,47 823.2,63 767,63"/>
+<g transform="translate(720 150) rotate(90)"><path class="s" d="M-20 0H-7M5 0H20M5 -7V7"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s thin" d="M-1 -10L4 -16M4 -10L9 -16"/><path class="f" d="M4 -16l-3.2 .6 2.4 2.2zM9 -16l-3.2 .6 2.4 2.2z"/></g>
+<path class="s" d="M720 170V178M712 178H728M715 182H725M718 186H722"/>
+<rect class="b ic" x="470" y="276" width="90" height="136" rx="3"/>
+<path class="s" d="M452 348L470 348"/>
+<path class="s" d="M578 300L560 300"/>
+<path class="s" d="M578 324L560 324"/>
+<path class="s" d="M578 348L560 348"/>
+<path class="s" d="M578 396L560 396"/>
+<path class="s" d="M438 348V356M430 356H446M433 360H443M436 364H440"/>
+<polygon class="tag" points="592,324 599,316 628.8,316 628.8,332 599,332"/>
+<polygon class="tag" points="592,348 599,340 628.8,340 628.8,356 599,356"/>
+<g transform="translate(740 280) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M740 260V248M731 248H749"/>
+<g transform="translate(800 320) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M800 340V348M792 348H808M795 352H805M798 356H802"/>
+<g transform="translate(860 320) rotate(270)"><path class="s" d="M-20 0H-10M10 0H20M-12 -9H12M0 -9V-15"/><circle class="b" cx="-8" cy="0" r="2"/><circle class="b" cx="8" cy="0" r="2"/></g>
+<path class="s" d="M860 340V348M852 348H868M855 352H865M858 356H862"/>
+<polygon class="tag" points="900,300 907,292 930.2,292 930.2,308 907,308"/>
+<g transform="translate(740 376) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M740 356V344M731 344H749"/>
+<g transform="translate(860 416) rotate(270)"><path class="s" d="M-20 0H-10M10 0H20M-12 -9H12M0 -9V-15"/><circle class="b" cx="-8" cy="0" r="2"/><circle class="b" cx="8" cy="0" r="2"/></g>
+<path class="s" d="M860 436V444M852 444H868M855 448H865M858 452H862"/>
+<polygon class="tag" points="900,396 907,388 943.4,388 943.4,404 907,404"/>
+<circle class="dot" cx="255" cy="100" r="3"/>
+<circle class="dot" cx="255" cy="230" r="3"/>
+<circle class="dot" cx="740" cy="300" r="3"/>
+<circle class="dot" cx="800" cy="300" r="3"/>
+<circle class="dot" cx="860" cy="300" r="3"/>
+<circle class="dot" cx="740" cy="396" r="3"/>
+<circle class="dot" cx="860" cy="396" r="3"/>
+<text class="ref" x="108" y="97" text-anchor="end">RV1</text>
+<text class="val" x="108" y="110" text-anchor="end">10k</text>
+<text class="val" x="108" y="123" text-anchor="end">linear</text>
+<text class="rail" x="120" y="63" text-anchor="middle">3V3</text>
+<text class="ref" x="200" y="73" text-anchor="middle">R4</text>
+<text class="val" x="200" y="86" text-anchor="middle">1k</text>
+<text class="ref" x="267" y="117">C4</text>
+<text class="val" x="267" y="130">100nF</text>
+<text class="tagt" x="311" y="104">VOLD</text>
+<text class="note" x="349.4" y="104">sheet 1</text>
+<text class="ref" x="108" y="227" text-anchor="end">RV2</text>
+<text class="val" x="108" y="240" text-anchor="end">10k</text>
+<text class="val" x="108" y="253" text-anchor="end">linear</text>
+<text class="rail" x="120" y="193" text-anchor="middle">3V3</text>
+<text class="ref" x="200" y="203" text-anchor="middle">R5</text>
+<text class="val" x="200" y="216" text-anchor="middle">1k</text>
+<text class="ref" x="267" y="247">C5</text>
+<text class="val" x="267" y="260">100nF</text>
+<text class="tagt" x="311" y="234">VOLI</text>
+<text class="note" x="349.4" y="234">sheet 1</text>
+<text class="ref" x="142" y="346">SW3</text>
+<text class="val" x="142" y="359">WIND D</text>
+<text class="tagt" x="211" y="314">WIND_D_N</text>
+<text class="note" x="275.8" y="314">sheet 1</text>
+<text class="ref" x="142" y="431">SW4</text>
+<text class="val" x="142" y="444">WIND I</text>
+<text class="tagt" x="211" y="399">WIND_I_N</text>
+<text class="note" x="275.8" y="399">sheet 1</text>
+<text class="ref" x="532" y="87">R8</text>
+<text class="val" x="532" y="100">1k</text>
+<text class="rail" x="520" y="53" text-anchor="middle">3V3</text>
+<text class="ref" x="542" y="147">D1</text>
+<text class="val" x="542" y="160">POWER green</text>
+<text class="ref" x="732" y="87">R6</text>
+<text class="val" x="732" y="100">2.2k</text>
+<text class="tagt" x="771" y="59">LED_CTL</text>
+<text class="note" x="829.2" y="59">sheet 1</text>
+<text class="ref" x="742" y="147">D2</text>
+<text class="val" x="742" y="160">STATUS green</text>
+<text class="pn" x="461" y="344" text-anchor="middle">1</text>
+<text class="pnm" x="475" y="352">GND</text>
+<text class="pn" x="569" y="296" text-anchor="middle">5</text>
+<text class="pnm" x="555" y="304" text-anchor="end">EN</text>
+<text class="pn" x="569" y="320" text-anchor="middle">2</text>
+<text class="pnm" x="555" y="328" text-anchor="end">TX</text>
+<text class="pn" x="569" y="344" text-anchor="middle">3</text>
+<text class="pnm" x="555" y="352" text-anchor="end">RX</text>
+<text class="pn" x="569" y="392" text-anchor="middle">4</text>
+<text class="pnm" x="555" y="400" text-anchor="end">GPIO0</text>
+<text class="icref" x="515" y="432" text-anchor="middle">J2</text>
+<text class="icname" x="515" y="447" text-anchor="middle">SERVICE</text>
+<text class="val" x="515" y="462" text-anchor="middle">3.3 V UART</text>
+<text class="tagt" x="603" y="328">TX0</text>
+<text class="note" x="634.8" y="328">sheets 1, 11</text>
+<text class="tagt" x="603" y="352">RX0</text>
+<text class="note" x="634.8" y="352">sheets 1, 11</text>
+<text class="ref" x="752" y="277">R1</text>
+<text class="val" x="752" y="290">10k</text>
+<text class="rail" x="740" y="243" text-anchor="middle">3V3</text>
+<text class="ref" x="812" y="317">C1</text>
+<text class="val" x="812" y="330">1µF</text>
+<text class="ref" x="880" y="317">SW2</text>
+<text class="val" x="880" y="330">RESET</text>
+<text class="tagt" x="911" y="304">EN</text>
+<text class="note" x="936.2" y="304">sheets 1, 11</text>
+<text class="ref" x="752" y="373">R2</text>
+<text class="val" x="752" y="386">10k</text>
+<text class="rail" x="740" y="339" text-anchor="middle">3V3</text>
+<text class="ref" x="880" y="413">SW1</text>
+<text class="val" x="880" y="426">BOOT</text>
+<text class="tagt" x="911" y="400">BOOT</text>
+<text class="note" x="949.4" y="400">sheets 1, 11</text>
+</svg></div><figcaption>RV1 and RV2 are the panel knobs, read by the ESP32 as voltages: RV1 on VOLD is the driver’s level and RV2 on VOLI is mine. R4/C4 and R5/C5 filter the wipers. Each WIND key pulls its GPIO to ground against the ESP32’s internal pull-up. D1 is lit whenever the 3.3 V rail is up, and D2 is the firmware’s status light. SW1 and SW2 are service keys under the lid. J2 is a 3.3 V serial port on the same UART as the USB bridge, with BOOT and EN on it so an adapter can put the ESP32 into download mode.</figcaption></figure></section>
+<section class="sheet" id="sch-lock"><div class="tb"><span class="no">3</span><h3>Amplifier interlock</h3><span class="refs">U2 · U3 · R7 · R9 · R341 · R342 · R353 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="Interlock: PLAY_REQ from the ESP32 clocks the 74LVC1G175 flip-flop U2, whose D is tied high and whose clear is VSYS_OK from the cell supervisor; the AND gate U3 combines PLAY_REQ with Q to make AMP_EN, which drives the boost enable and, through R342 with R341 to ground, the amplifier SHDN pin" style="min-width:820px">
+<polyline class="w r" points="220,60 580,60"/>
+<polyline class="w r" points="330,82 330,60"/>
+<polyline class="w r" points="420,82 420,60"/>
+<polyline class="w" points="170,124 282,124"/>
+<polyline class="w r" points="245,60 245,64"/>
+<polyline class="w" points="245,104 245,124"/>
+<polyline class="w" points="170,148 282,148"/>
+<polyline class="w" points="275,148 275,268 502,268"/>
+<polyline class="w" points="468,148 480,148 480,244 502,244"/>
+<polyline class="w r" points="580,202 580,60"/>
+<polyline class="w" points="658,256 880,256"/>
+<polyline class="w" points="780,296 780,320 880,320"/>
+<polyline class="w" points="860,320 860,292"/>
+<path class="w r" d="M220 60V48M211 48H229"/>
+<rect class="b ic" x="300" y="100" width="150" height="96" rx="3"/>
+<path class="s" d="M282 124L300 124"/>
+<path class="s" d="M282 148L300 148"/>
+<path class="s" d="M468 148L450 148"/>
+<path class="s" d="M330 82L330 100"/>
+<path class="s" d="M420 82L420 100"/>
+<path class="s" d="M375 214L375 196"/>
+<path class="s" d="M375 214V222M367 222H383M370 226H380M373 230H377"/>
+<polygon class="tag" points="170,124 163,116 106.8,116 106.8,132 163,132"/>
+<g transform="translate(245 84) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="170,148 163,140 100.2,140 100.2,156 163,156"/>
+<g transform="translate(205 168) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M205 188V196M197 196H213M200 200H210M203 204H207"/>
+<rect class="b ic" x="520" y="220" width="120" height="72" rx="3"/>
+<path class="s" d="M502 244L520 244"/>
+<path class="s" d="M502 268L520 268"/>
+<path class="s" d="M658 256L640 256"/>
+<path class="s" d="M580 202L580 220"/>
+<path class="s" d="M580 310L580 292"/>
+<path class="s" d="M580 310V318M572 318H588M575 322H585M578 326H582"/>
+<g transform="translate(700 276) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M700 296V304M692 304H708M695 308H705M698 312H702"/>
+<g transform="translate(780 276) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(820 340) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M820 360V368M812 368H828M815 372H825M818 376H822"/>
+<circle class="b" cx="860" cy="292" r="4.5"/>
+<polygon class="tag" points="880,256 887,248 936.6,248 936.6,264 887,264"/>
+<polygon class="tag" points="880,320 887,312 936.6,312 936.6,328 887,328"/>
+<circle class="dot r" cx="330" cy="60" r="3"/>
+<circle class="dot r" cx="420" cy="60" r="3"/>
+<circle class="dot r" cx="245" cy="60" r="3"/>
+<circle class="dot" cx="245" cy="124" r="3"/>
+<circle class="dot" cx="275" cy="148" r="3"/>
+<circle class="dot" cx="860" cy="320" r="3"/>
+<circle class="dot" cx="205" cy="148" r="3"/>
+<circle class="dot" cx="700" cy="256" r="3"/>
+<circle class="dot" cx="780" cy="256" r="3"/>
+<circle class="dot" cx="820" cy="320" r="3"/>
+<text class="rail" x="220" y="43" text-anchor="middle">3V3</text>
+<text class="pn" x="291" y="120" text-anchor="middle">6</text>
+<text class="pnm" x="305" y="128"><tspan text-decoration="overline">CLR</tspan></text>
+<text class="pn" x="291" y="144" text-anchor="middle">1</text>
+<text class="pnm" x="305" y="152">CLK</text>
+<text class="pn" x="459" y="144" text-anchor="middle">4</text>
+<text class="pnm" x="445" y="152" text-anchor="end">Q</text>
+<text class="pn" x="334" y="92">3</text>
+<text class="pnm" x="330" y="114" text-anchor="middle">D</text>
+<text class="pn" x="424" y="92">5</text>
+<text class="pnm" x="420" y="114" text-anchor="middle">VCC</text>
+<text class="pn" x="379" y="210">2</text>
+<text class="pnm" x="375" y="190" text-anchor="middle">GND</text>
+<text class="icref" x="375" y="140" text-anchor="middle">U2</text>
+<text class="icname" x="375" y="155" text-anchor="middle">74LVC1G175</text>
+<text class="val" x="375" y="170" text-anchor="middle">D flip-flop</text>
+<text class="tagt" x="159" y="128" text-anchor="end">VSYS_OK</text>
+<text class="note" x="100.8" y="128" text-anchor="end">sheet 7</text>
+<text class="ref" x="257" y="81">R7</text>
+<text class="val" x="257" y="94">10k</text>
+<text class="tagt" x="159" y="152" text-anchor="end">PLAY_REQ</text>
+<text class="note" x="94.2" y="152" text-anchor="end">sheet 1</text>
+<text class="ref" x="217" y="165">R9</text>
+<text class="val" x="217" y="178">4.7k</text>
+<text class="pn" x="511" y="240" text-anchor="middle">2</text>
+<text class="pnm" x="525" y="248">B</text>
+<text class="pn" x="511" y="264" text-anchor="middle">1</text>
+<text class="pnm" x="525" y="272">A</text>
+<text class="pn" x="649" y="252" text-anchor="middle">4</text>
+<text class="pnm" x="635" y="260" text-anchor="end">Y</text>
+<text class="pn" x="584" y="212">5</text>
+<text class="pnm" x="580" y="234" text-anchor="middle">VCC</text>
+<text class="pn" x="584" y="306">3</text>
+<text class="pnm" x="580" y="286" text-anchor="middle">GND</text>
+<text class="icref" x="580" y="248" text-anchor="middle">U3</text>
+<text class="icname" x="580" y="263" text-anchor="middle">74LVC1G08</text>
+<text class="ref" x="712" y="273">R353</text>
+<text class="val" x="712" y="286">100k</text>
+<text class="ref" x="792" y="273">R342</text>
+<text class="val" x="792" y="286">4.7k</text>
+<text class="ref" x="832" y="337">R341</text>
+<text class="val" x="832" y="350">10k</text>
+<text class="ref" x="869" y="296">TP5</text>
+<text class="tagt" x="891" y="260">AMP_EN</text>
+<text class="note" x="942.6" y="260">sheet 7</text>
+<text class="tagt" x="891" y="324">AMP_SD</text>
+<text class="note" x="942.6" y="324">sheet 10</text>
+<text class="note" x="300" y="300">Q sets on a PLAY_REQ rising edge</text>
+<text class="note" x="300" y="314">and clears while VSYS_OK is low</text>
+</svg></div><figcaption>The amplifier only runs while AMP_EN is high, and that takes two things at once: PLAY_REQ high from the ESP32, and U2’s Q set. U2 sets Q on a rising edge of PLAY_REQ, and VSYS_OK going low clears it. So after a low cell, or at power-up, the amp stays off until the firmware takes PLAY_REQ low and back high on purpose. AMP_EN enables the boost directly and reaches the MAX98306’s SHDN pin through R342. R9, R353 and R341 hold everything off while the ESP32 boots.</figcaption></figure></section>
+<section class="sheet" id="sch-chg"><div class="tb"><span class="no">4</span><h3>USB-C and the charger</h3><span class="refs long">J101–J103 · D101–D103 · F101 · C101–C105 · R101 · R102 · R108–R111 · U101</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1100 440" role="img" aria-label="USB-C J101 with 5.1 kilohm pull-downs and ESD clamps on CC1 and CC2, a clamp on VBUS, the 1.5 A polyfuse F101, and the BQ24074 charger U101 with its program resistors; its output feeds the power switch J103 to VSYS, and its BAT pins the protected cell on J102" style="min-width:820px">
+<polyline class="w" points="218,340 232,340"/>
+<polyline class="w" points="218,360 232,360"/>
+<polyline class="w r" points="218,100 310,100"/>
+<polyline class="w r" points="285,100 285,50 300,50"/>
+<polyline class="w r" points="350,100 542,100"/>
+<polyline class="w" points="218,200 470,200"/>
+<polyline class="w" points="218,280 470,280"/>
+<polyline class="w r" points="542,100 542,100"/>
+<polyline class="w" points="600,58 600,40"/>
+<polyline class="w" points="650,58 650,40 665,40"/>
+<polyline class="w" points="700,58 715,58"/>
+<polyline class="w r" points="908,100 960,100"/>
+<polyline class="w r" points="960,100 960,100"/>
+<polyline class="w" points="908,172 922,172"/>
+<polyline class="w r" points="908,220 1050,220"/>
+<polyline class="w r" points="990,220 990,276"/>
+<polyline class="w" points="1005,362 1005,390 1020,390"/>
+<rect class="b ic" x="60" y="76" width="140" height="340" rx="3"/>
+<path class="s" d="M42 220L60 220"/>
+<path class="s thin" d="M38 216l8 8m0 -8l-8 8"/>
+<path class="s" d="M42 240L60 240"/>
+<path class="s thin" d="M38 236l8 8m0 -8l-8 8"/>
+<path class="s" d="M218 100L200 100"/>
+<path class="s" d="M218 200L200 200"/>
+<path class="s" d="M218 280L200 280"/>
+<path class="s" d="M218 340L200 340"/>
+<path class="s" d="M218 360L200 360"/>
+<path class="s" d="M218 400L200 400"/>
+<path class="s" d="M218 400V408M210 408H226M213 412H223M216 416H220"/>
+<polygon class="tag" points="232,340 239,332 301.8,332 301.8,348 239,348"/>
+<polygon class="tag" points="232,360 239,352 301.8,352 301.8,368 239,368"/>
+<g transform="translate(245 120) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M245 140V148M237 148H253M240 152H250M243 156H247"/>
+<polygon class="tag r" points="300,50 307,42 372.2,42 372.2,58 307,58"/>
+<g transform="translate(330 100) rotate(0)"><rect class="b" x="-12" y="-5" width="24" height="10"/><path class="s" d="M-20 0H20"/></g>
+<g transform="translate(385 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M385 140V148M377 148H393M380 152H390M383 156H387"/>
+<g transform="translate(440 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M440 140V148M432 148H448M435 152H445M438 156H442"/>
+<g transform="translate(495 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M495 140V148M487 148H503M490 152H500M493 156H497"/>
+<g transform="translate(260 220) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M260 240V248M252 248H268M255 252H265M258 256H262"/>
+<g transform="translate(330 220) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M330 240V248M322 248H338M325 252H335M328 256H332"/>
+<polygon class="tag" points="470,200 477,192 506.8,192 506.8,208 477,208"/>
+<g transform="translate(260 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M260 320V328M252 328H268M255 332H265M258 336H262"/>
+<g transform="translate(330 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M330 320V328M322 328H338M325 332H335M328 336H332"/>
+<polygon class="tag" points="470,280 477,272 506.8,272 506.8,288 477,288"/>
+<rect class="b ic" x="560" y="76" width="330" height="186" rx="3"/>
+<path class="s" d="M542 100L560 100"/>
+<path class="s" d="M908 100L890 100"/>
+<path class="s" d="M908 124L890 124"/>
+<path class="s thin" d="M904 120l8 8m0 -8l-8 8"/>
+<path class="s" d="M908 172L890 172"/>
+<path class="s" d="M908 220L890 220"/>
+<path class="s" d="M600 58L600 76"/>
+<path class="s" d="M650 58L650 76"/>
+<path class="s" d="M700 58L700 76"/>
+<path class="s" d="M585 280L585 262"/>
+<path class="s" d="M640 280L640 262"/>
+<path class="s" d="M695 280L695 262"/>
+<path class="s" d="M750 280L750 262"/>
+<path class="s" d="M805 280L805 262"/>
+<path class="s thin" d="M801 276l8 8m0 -8l-8 8"/>
+<path class="s" d="M860 280L860 262"/>
+<polygon class="tag" points="600,40 593,32 556.6,32 556.6,48 593,48"/>
+<polygon class="tag" points="665,40 672,32 701.8,32 701.8,48 672,48"/>
+<polygon class="tag" points="715,58 722,50 751.8,50 751.8,66 722,66"/>
+<g transform="translate(585 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M585 320V328M577 328H593M580 332H590M583 336H587"/>
+<g transform="translate(640 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M640 320V328M632 328H648M635 332H645M638 336H642"/>
+<g transform="translate(695 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M695 320V328M687 328H703M690 332H700M693 336H697"/>
+<g transform="translate(750 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M750 320V328M742 328H758M745 332H755M748 336H752"/>
+<path class="s" d="M860 280V288M852 288H868M855 292H865M858 296H862"/>
+<g transform="translate(935 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M935 140V148M927 148H943M930 152H940M933 156H937"/>
+<rect class="b ic" x="978" y="76" width="50" height="48" rx="3"/>
+<path class="s" d="M960 100L978 100"/>
+<path class="s" d="M1046 100L1028 100"/>
+<polygon class="tag r" points="1046,100 1053,92 1090.6,92 1090.6,108 1053,108"/>
+<polygon class="tag" points="922,172 929,164 991.8,164 991.8,180 929,180"/>
+<polygon class="tag r" points="1050,220 1057,212 1094.6,212 1094.6,228 1057,228"/>
+<g transform="translate(935 240) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M935 260V268M927 268H943M930 272H940M933 276H937"/>
+<rect class="b ic" x="955" y="294" width="70" height="50" rx="3"/>
+<path class="s" d="M990 276L990 294"/>
+<path class="s" d="M975 362L975 344"/>
+<path class="s" d="M1005 362L1005 344"/>
+<path class="s" d="M975 362V370M967 370H983M970 374H980M973 378H977"/>
+<polygon class="tag" points="1020,390 1027,382 1089.8,382 1089.8,398 1027,398"/>
+<circle class="dot" cx="218" cy="340" r="3"/>
+<circle class="dot" cx="218" cy="360" r="3"/>
+<circle class="dot r" cx="218" cy="100" r="3"/>
+<circle class="dot r" cx="285" cy="100" r="3"/>
+<circle class="dot r" cx="542" cy="100" r="3"/>
+<circle class="dot r" cx="908" cy="100" r="3"/>
+<circle class="dot r" cx="960" cy="100" r="3"/>
+<circle class="dot r" cx="908" cy="220" r="3"/>
+<circle class="dot r" cx="990" cy="220" r="3"/>
+<circle class="dot" cx="218" cy="400" r="3"/>
+<circle class="dot r" cx="245" cy="100" r="3"/>
+<circle class="dot r" cx="385" cy="100" r="3"/>
+<circle class="dot r" cx="440" cy="100" r="3"/>
+<circle class="dot r" cx="495" cy="100" r="3"/>
+<circle class="dot" cx="260" cy="200" r="3"/>
+<circle class="dot" cx="330" cy="200" r="3"/>
+<circle class="dot" cx="260" cy="280" r="3"/>
+<circle class="dot" cx="330" cy="280" r="3"/>
+<circle class="dot" cx="860" cy="280" r="3"/>
+<circle class="dot r" cx="935" cy="100" r="3"/>
+<circle class="dot r" cx="935" cy="220" r="3"/>
+<text class="pn" x="51" y="216" text-anchor="middle">A8</text>
+<text class="pnm" x="65" y="224">SBU1</text>
+<text class="pn" x="51" y="236" text-anchor="middle">B8</text>
+<text class="pnm" x="65" y="244">SBU2</text>
+<text class="pn" x="209" y="96" text-anchor="middle"></text>
+<text class="pnm" x="195" y="104" text-anchor="end">A4,A9,B4,B9 VBUS</text>
+<text class="pn" x="209" y="196" text-anchor="middle">A5</text>
+<text class="pnm" x="195" y="204" text-anchor="end">CC1</text>
+<text class="pn" x="209" y="276" text-anchor="middle">B5</text>
+<text class="pnm" x="195" y="284" text-anchor="end">CC2</text>
+<text class="pn" x="209" y="336" text-anchor="middle">A6,B6</text>
+<text class="pnm" x="195" y="344" text-anchor="end">D+</text>
+<text class="pn" x="209" y="356" text-anchor="middle">A7,B7</text>
+<text class="pnm" x="195" y="364" text-anchor="end">D−</text>
+<text class="pn" x="209" y="396" text-anchor="middle"></text>
+<text class="pnm" x="195" y="404" text-anchor="end">A1,A12,B1,B12,SH GND</text>
+<text class="icref" x="130" y="238" text-anchor="middle">J101</text>
+<text class="icname" x="130" y="253" text-anchor="middle">USB-C</text>
+<text class="val" x="130" y="268" text-anchor="middle">5 V + data</text>
+<text class="tagt" x="243" y="344">USB_DP_J</text>
+<text class="note" x="307.8" y="344">sheet 11</text>
+<text class="tagt" x="243" y="364">USB_DM_J</text>
+<text class="note" x="307.8" y="364">sheet 11</text>
+<text class="ref" x="257" y="117">D101</text>
+<text class="val" x="257" y="130">PESD5V0S1BA</text>
+<text class="tagt r" x="311" y="54">VBUS_RAW</text>
+<text class="note" x="378.2" y="54">sheet 11</text>
+<text class="ref" x="330" y="73" text-anchor="middle">F101</text>
+<text class="val" x="330" y="86" text-anchor="middle">PPTC 1.5A</text>
+<text class="ref" x="397" y="117">C101</text>
+<text class="val" x="397" y="130">100nF</text>
+<text class="ref" x="452" y="117">C102</text>
+<text class="val" x="452" y="130">1µF</text>
+<text class="ref" x="507" y="117">C105</text>
+<text class="val" x="507" y="130">100nF</text>
+<text class="ref" x="272" y="217">R101</text>
+<text class="val" x="272" y="230">5.1k</text>
+<text class="ref" x="342" y="217">D102</text>
+<text class="val" x="342" y="230">PESD5V0S1BA</text>
+<text class="tagt" x="481" y="204">CC1</text>
+<text class="note" x="512.8" y="204">sheet 5</text>
+<text class="ref" x="272" y="297">R102</text>
+<text class="val" x="272" y="310">5.1k</text>
+<text class="ref" x="342" y="297">D103</text>
+<text class="val" x="342" y="310">PESD5V0S1BA</text>
+<text class="tagt" x="481" y="284">CC2</text>
+<text class="note" x="512.8" y="284">sheet 5</text>
+<text class="pn" x="551" y="96" text-anchor="middle">13</text>
+<text class="pnm" x="565" y="104">IN</text>
+<text class="pn" x="899" y="96" text-anchor="middle">10,11</text>
+<text class="pnm" x="885" y="104" text-anchor="end">OUT</text>
+<text class="pn" x="899" y="120" text-anchor="middle">7</text>
+<text class="pnm" x="885" y="128" text-anchor="end">PGOOD_N</text>
+<text class="pn" x="899" y="168" text-anchor="middle">9</text>
+<text class="pnm" x="885" y="176" text-anchor="end">CHG_N</text>
+<text class="pn" x="899" y="216" text-anchor="middle">2,3</text>
+<text class="pnm" x="885" y="224" text-anchor="end">BAT</text>
+<text class="pn" x="604" y="68">4</text>
+<text class="pnm" x="600" y="90" text-anchor="middle">CE_N</text>
+<text class="pn" x="654" y="68">5</text>
+<text class="pnm" x="650" y="90" text-anchor="middle">EN2</text>
+<text class="pn" x="704" y="68">6</text>
+<text class="pnm" x="700" y="90" text-anchor="middle">EN1</text>
+<text class="pn" x="589" y="276">12</text>
+<text class="pnm" x="585" y="256" text-anchor="middle">ILIM</text>
+<text class="pn" x="644" y="276">16</text>
+<text class="pnm" x="640" y="256" text-anchor="middle">ISET</text>
+<text class="pn" x="699" y="276">14</text>
+<text class="pnm" x="695" y="256" text-anchor="middle">TMR</text>
+<text class="pn" x="754" y="276">1</text>
+<text class="pnm" x="750" y="256" text-anchor="middle">TS</text>
+<text class="pn" x="809" y="276">15</text>
+<text class="pnm" x="805" y="256" text-anchor="middle">ITERM</text>
+<text class="pn" x="864" y="276">8,17</text>
+<text class="pnm" x="860" y="256" text-anchor="middle">VSS</text>
+<text class="icref" x="725" y="161" text-anchor="middle">U101</text>
+<text class="icname" x="725" y="176" text-anchor="middle">BQ24074</text>
+<text class="val" x="725" y="191" text-anchor="middle">charger and</text>
+<text class="val" x="725" y="206" text-anchor="middle">power path</text>
+<text class="tagt" x="589" y="44" text-anchor="end">CE_N</text>
+<text class="tagt" x="676" y="44">EN2</text>
+<text class="tagt" x="726" y="62">EN1</text>
+<text class="note" x="760" y="44">CE_N, EN1, EN2: sheet 5</text>
+<text class="ref" x="597" y="297">R110</text>
+<text class="val" x="597" y="310">1.80k</text>
+<text class="ref" x="652" y="297">R108</text>
+<text class="val" x="652" y="310">1.27k</text>
+<text class="ref" x="707" y="297">R109</text>
+<text class="val" x="707" y="310">68k</text>
+<text class="ref" x="762" y="297">R111</text>
+<text class="val" x="762" y="310">10k</text>
+<text class="ref" x="947" y="117">C104</text>
+<text class="val" x="947" y="130">10µF</text>
+<text class="pn" x="969" y="96" text-anchor="middle">1</text>
+<text class="pnm" x="983" y="104"></text>
+<text class="pn" x="1037" y="96" text-anchor="middle">2</text>
+<text class="pnm" x="1023" y="104" text-anchor="end"></text>
+<text class="icref" x="1003" y="50" text-anchor="middle">J103</text>
+<text class="icname" x="1003" y="65" text-anchor="middle">SWITCH</text>
+<text class="tagt r" x="1057" y="104">VSYS</text>
+<text class="note" x="1095" y="140" text-anchor="end">sheets 1, 6</text>
+<text class="tagt" x="933" y="176">CHARGE_N</text>
+<text class="note" x="997.8" y="176">sheet 6</text>
+<text class="tagt r" x="1061" y="224">VBAT</text>
+<text class="note" x="1095" y="248" text-anchor="end">sheet 7</text>
+<text class="ref" x="947" y="237">C103</text>
+<text class="val" x="947" y="250">10µF</text>
+<text class="pn" x="994" y="286">1</text>
+<text class="pnm" x="990" y="308" text-anchor="middle">BAT+</text>
+<text class="pn" x="979" y="358">2</text>
+<text class="pnm" x="975" y="338" text-anchor="middle">BAT-</text>
+<text class="pn" x="1009" y="358">3</text>
+<text class="pnm" x="1005" y="338" text-anchor="middle">NTC</text>
+<text class="icref" x="1035" y="316">J102</text>
+<text class="icname" x="1035" y="331">1S CELL</text>
+<text class="val" x="1035" y="346">protected</text>
+<text class="tagt" x="1031" y="394">PACK_NTC</text>
+<text class="note" x="1020" y="418">sheet 5</text>
+</svg></div><figcaption>J101 has 5.1 kΩ pull-downs on both CC pins, so any USB-C charger gives it 5 V. D101 to D103 clamp ESD, and F101, a 1.5 A polyfuse, follows the VBUS clamp. The BQ24074 runs the box from USB and charges the cell at the same time. R108 sets the charge current, R110 the higher input limit and R109 the safety timer. TS sees a fixed 10 kΩ, which parks the chip’s own thermistor input; the pack’s thermistor gates CE_N through the window on sheet 5 instead, and EN1 and EN2 come from the cable detection there. ITERM is open for the default termination. J103 is the latching power switch between the charger’s output and the rest of the box.</figcaption></figure></section>
+<section class="sheet" id="sch-cc"><div class="tb"><span class="no">5</span><h3>Cable current and pack temperature</h3><span class="refs long">R103–R107 · R113–R120 · R124 · R125 · U104–U106 · D104 · D105 · Q101–Q103</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 940 580" role="img" aria-label="Top: CC1 and CC2 through 100 kilohm into the TLV7012 comparator U105 against a reference from the LM4040 U106 and a divider; either output high pulls EN2 up through D104 or D105, and Q103 inverts EN2 onto EN1. Bottom: the pack NTC divider R113 against two reference dividers into the TLV7012 U104; both outputs high turn on Q101 and Q102 in series and pull CE_N low to allow charging" style="min-width:820px">
+<polyline class="w r" points="340,40 480,40"/>
+<polyline class="w r" points="340,80 240,80"/>
+<polyline class="w" points="340,120 340,164"/>
+<polyline class="w" points="340,120 290,120"/>
+<polyline class="w" points="340,140 382,140"/>
+<polyline class="w" points="340,164 382,164"/>
+<polyline class="w r" points="480,40 480,98"/>
+<polyline class="w" points="110,188 150,188"/>
+<polyline class="w" points="190,188 382,188"/>
+<polyline class="w" points="110,212 150,212"/>
+<polyline class="w" points="190,212 382,212"/>
+<polyline class="w" points="578,164 605,164"/>
+<polyline class="w" points="645,164 680,164"/>
+<polyline class="w" points="578,188 605,188"/>
+<polyline class="w" points="645,188 680,188"/>
+<polyline class="w" points="680,164 680,300 800,300"/>
+<polyline class="w" points="680,250 650,250"/>
+<polyline class="w" points="680,230 715,230"/>
+<polyline class="w" points="740,130 740,205"/>
+<polyline class="w" points="740,160 800,160"/>
+<polyline class="w r" points="100,350 740,350"/>
+<polyline class="w r" points="340,350 340,370"/>
+<polyline class="w" points="340,410 340,430 382,430"/>
+<polyline class="w" points="330,430 340,430"/>
+<polyline class="w r" points="220,350 220,370"/>
+<polyline class="w" points="220,410 220,454 382,454"/>
+<polyline class="w" points="370,454 370,478 382,478"/>
+<polyline class="w" points="220,454 180,454"/>
+<polyline class="w r" points="270,502 256,502"/>
+<polyline class="w" points="310,502 382,502"/>
+<polyline class="w r" points="480,350 480,388"/>
+<polyline class="w" points="578,430 715,430"/>
+<polyline class="w" points="578,502 715,502"/>
+<polyline class="w" points="740,455 740,477"/>
+<polyline class="w" points="740,390 740,405"/>
+<polyline class="w" points="740,398 800,398"/>
+<path class="w r" d="M340 40V28M331 28H349"/>
+<g transform="translate(340 60) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(240 100) rotate(270)"><path class="s" d="M-20 0H-7M5 0H20M8 -9L5 -7V7L2 9"/><polygon class="f" points="-7,-7 -7,7 5,0"/></g>
+<path class="s" d="M240 120V128M232 128H248M235 132H245M238 136H242"/>
+<g transform="translate(340 100) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(290 140) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M290 160V168M282 168H298M285 172H295M288 176H292"/>
+<rect class="b ic" x="400" y="116" width="160" height="120" rx="3"/>
+<path class="s" d="M382 140L400 140"/>
+<path class="s" d="M382 164L400 164"/>
+<path class="s" d="M382 188L400 188"/>
+<path class="s" d="M382 212L400 212"/>
+<path class="s" d="M578 164L560 164"/>
+<path class="s" d="M578 188L560 188"/>
+<path class="s" d="M480 98L480 116"/>
+<path class="s" d="M480 254L480 236"/>
+<path class="s" d="M480 254V262M472 262H488M475 266H485M478 270H482"/>
+<polygon class="tag" points="110,188 103,180 73.2,180 73.2,196 103,196"/>
+<g transform="translate(170 188) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="110,212 103,204 73.2,204 73.2,220 103,220"/>
+<g transform="translate(170 212) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(625 164) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20M5 -7V7"/><polygon class="f" points="-7,-7 -7,7 5,0"/></g>
+<g transform="translate(625 188) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20M5 -7V7"/><polygon class="f" points="-7,-7 -7,7 5,0"/></g>
+<polygon class="tag" points="800,300 807,292 836.8,292 836.8,308 807,308"/>
+<g transform="translate(650 270) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M650 290V298M642 298H658M645 302H655M648 306H652"/>
+<path class="s" d="M715 230H731M731 220V240M736 218V225M736 227V233M736 235V242M736 221H740V205M736 239H740V255M736 230H740V239"/><polygon class="f" points="736,230 741,227 741,233"/>
+<path class="s" d="M740 255V263M732 263H748M735 267H745M738 271H742"/>
+<g transform="translate(740 110) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M740 90V78M731 78H749"/>
+<polygon class="tag" points="800,160 807,152 836.8,152 836.8,168 807,168"/>
+<path class="w r" d="M100 350V338M91 338H109"/>
+<g transform="translate(340 390) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(310 430) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M290 430V438M282 438H298M285 442H295M288 446H292"/>
+<g transform="translate(220 390) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="180,454 173,446 110.2,446 110.2,462 173,462"/>
+<g transform="translate(290 502) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag r" points="256,502 249,494 190.7,494 190.7,510 249,510"/>
+<g transform="translate(340 522) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M340 542V550M332 550H348M335 554H345M338 558H342"/>
+<rect class="b ic" x="400" y="406" width="160" height="120" rx="3"/>
+<path class="s" d="M382 430L400 430"/>
+<path class="s" d="M382 454L400 454"/>
+<path class="s" d="M382 478L400 478"/>
+<path class="s" d="M382 502L400 502"/>
+<path class="s" d="M578 430L560 430"/>
+<path class="s" d="M578 502L560 502"/>
+<path class="s" d="M480 388L480 406"/>
+<path class="s" d="M480 544L480 526"/>
+<path class="s" d="M480 544V552M472 552H488M475 556H485M478 560H482"/>
+<path class="s" d="M715 430H731M731 420V440M736 418V425M736 427V433M736 435V442M736 421H740V405M736 439H740V455M736 430H740V439"/><polygon class="f" points="736,430 741,427 741,433"/>
+<path class="s" d="M715 502H731M731 492V512M736 490V497M736 499V505M736 507V514M736 493H740V477M736 511H740V527M736 502H740V511"/><polygon class="f" points="736,502 741,499 741,505"/>
+<g transform="translate(640 450) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M640 470V478M632 478H648M635 482H645M638 486H642"/>
+<g transform="translate(660 522) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M660 542V550M652 550H668M655 554H665M658 558H662"/>
+<path class="s" d="M740 527V535M732 535H748M735 539H745M738 543H742"/>
+<g transform="translate(740 370) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="800,398 807,390 843.4,390 843.4,406 807,406"/>
+<circle class="dot r" cx="340" cy="40" r="3"/>
+<circle class="dot r" cx="340" cy="80" r="3"/>
+<circle class="dot" cx="340" cy="120" r="3"/>
+<circle class="dot" cx="340" cy="140" r="3"/>
+<circle class="dot" cx="680" cy="188" r="3"/>
+<circle class="dot" cx="680" cy="250" r="3"/>
+<circle class="dot" cx="680" cy="230" r="3"/>
+<circle class="dot" cx="740" cy="160" r="3"/>
+<circle class="dot r" cx="340" cy="350" r="3"/>
+<circle class="dot" cx="340" cy="430" r="3"/>
+<circle class="dot r" cx="220" cy="350" r="3"/>
+<circle class="dot" cx="220" cy="454" r="3"/>
+<circle class="dot" cx="370" cy="454" r="3"/>
+<circle class="dot r" cx="480" cy="350" r="3"/>
+<circle class="dot" cx="740" cy="398" r="3"/>
+<circle class="dot" cx="340" cy="502" r="3"/>
+<circle class="dot" cx="640" cy="430" r="3"/>
+<circle class="dot" cx="660" cy="502" r="3"/>
+<text class="rail" x="340" y="23" text-anchor="middle">VBUS_IN</text>
+<text class="ref" x="352" y="57">R105</text>
+<text class="val" x="352" y="70">6.8k</text>
+<text class="ref" x="228" y="97" text-anchor="end">U106</text>
+<text class="val" x="228" y="110" text-anchor="end">LM4040A-2.5</text>
+<text class="note" x="228" y="123" text-anchor="end">pin 3 open</text>
+<text class="ref" x="352" y="97">R125</text>
+<text class="val" x="352" y="110">28.4k</text>
+<text class="ref" x="278" y="137" text-anchor="end">R106</text>
+<text class="val" x="278" y="150" text-anchor="end">10k</text>
+<text class="pn" x="391" y="136" text-anchor="middle">2</text>
+<text class="pnm" x="405" y="144">INA-</text>
+<text class="pn" x="391" y="160" text-anchor="middle">6</text>
+<text class="pnm" x="405" y="168">INB-</text>
+<text class="pn" x="391" y="184" text-anchor="middle">3</text>
+<text class="pnm" x="405" y="192">INA+</text>
+<text class="pn" x="391" y="208" text-anchor="middle">5</text>
+<text class="pnm" x="405" y="216">INB+</text>
+<text class="pn" x="569" y="160" text-anchor="middle">1</text>
+<text class="pnm" x="555" y="168" text-anchor="end">OUTA</text>
+<text class="pn" x="569" y="184" text-anchor="middle">7</text>
+<text class="pnm" x="555" y="192" text-anchor="end">OUTB</text>
+<text class="pn" x="484" y="108">8</text>
+<text class="pnm" x="480" y="130" text-anchor="middle">VCC</text>
+<text class="pn" x="484" y="250">4</text>
+<text class="pnm" x="480" y="230" text-anchor="middle">GND</text>
+<text class="icref" x="480" y="168" text-anchor="middle">U105</text>
+<text class="icname" x="480" y="183" text-anchor="middle">TLV7012</text>
+<text class="val" x="480" y="198" text-anchor="middle">comparators</text>
+<text class="tagt" x="99" y="192" text-anchor="end">CC1</text>
+<text class="note" x="67.2" y="192" text-anchor="end">sheet 4</text>
+<text class="ref" x="170" y="161" text-anchor="middle">R103</text>
+<text class="val" x="170" y="174" text-anchor="middle">100k</text>
+<text class="tagt" x="99" y="216" text-anchor="end">CC2</text>
+<text class="note" x="67.2" y="216" text-anchor="end">sheet 4</text>
+<text class="ref" x="170" y="235" text-anchor="middle">R104</text>
+<text class="val" x="170" y="248" text-anchor="middle">100k</text>
+<text class="ref" x="580.6" y="148">D104</text>
+<text class="val" x="616.6" y="148">1N4148WS</text>
+<text class="ref" x="580.6" y="213">D105</text>
+<text class="val" x="616.6" y="213">1N4148WS</text>
+<text class="tagt" x="811" y="304">EN2</text>
+<text class="note" x="842.8" y="304">U101, sheet 4</text>
+<text class="ref" x="638" y="267" text-anchor="end">R107</text>
+<text class="val" x="638" y="280" text-anchor="end">47k</text>
+<text class="ref" x="750" y="227">Q103</text>
+<text class="val" x="750" y="240">2N7002</text>
+<text class="ref" x="752" y="107">R124</text>
+<text class="val" x="752" y="120">100k</text>
+<text class="rail" x="740" y="73" text-anchor="middle">SYS_OUT</text>
+<text class="tagt" x="811" y="164">EN1</text>
+<text class="note" x="842.8" y="164">U101, sheet 4</text>
+<text class="rail" x="100" y="333" text-anchor="middle">VBUS_IN</text>
+<text class="ref" x="352" y="387">R114</text>
+<text class="val" x="352" y="400">10k</text>
+<text class="ref" x="231" y="416">R115</text>
+<text class="val" x="267" y="416">5.62k</text>
+<text class="ref" x="208" y="387" text-anchor="end">R113</text>
+<text class="val" x="208" y="400" text-anchor="end">10k</text>
+<text class="tagt" x="169" y="458" text-anchor="end">PACK_NTC</text>
+<text class="note" x="104.2" y="458" text-anchor="end">sheet 4</text>
+<text class="note" x="176" y="482" text-anchor="end">pack NTC: 10 kΩ, B3435</text>
+<text class="ref" x="290" y="525" text-anchor="middle">R116</text>
+<text class="val" x="290" y="538" text-anchor="middle">10k</text>
+<text class="tagt r" x="245" y="506" text-anchor="end">VBUS_IN</text>
+<text class="ref" x="352" y="519">R117</text>
+<text class="val" x="352" y="532">22.1k</text>
+<text class="pn" x="391" y="426" text-anchor="middle">2</text>
+<text class="pnm" x="405" y="434">INA-</text>
+<text class="pn" x="391" y="450" text-anchor="middle">3</text>
+<text class="pnm" x="405" y="458">INA+</text>
+<text class="pn" x="391" y="474" text-anchor="middle">6</text>
+<text class="pnm" x="405" y="482">INB-</text>
+<text class="pn" x="391" y="498" text-anchor="middle">5</text>
+<text class="pnm" x="405" y="506">INB+</text>
+<text class="pn" x="569" y="426" text-anchor="middle">1</text>
+<text class="pnm" x="555" y="434" text-anchor="end">OUTA</text>
+<text class="pn" x="569" y="498" text-anchor="middle">7</text>
+<text class="pnm" x="555" y="506" text-anchor="end">OUTB</text>
+<text class="pn" x="484" y="398">8</text>
+<text class="pnm" x="480" y="420" text-anchor="middle">VCC</text>
+<text class="pn" x="484" y="540">4</text>
+<text class="pnm" x="480" y="520" text-anchor="middle">GND</text>
+<text class="icref" x="480" y="458" text-anchor="middle">U104</text>
+<text class="icname" x="480" y="473" text-anchor="middle">TLV7012</text>
+<text class="val" x="480" y="488" text-anchor="middle">window</text>
+<text class="ref" x="750" y="427">Q101</text>
+<text class="val" x="750" y="440">2N7002</text>
+<text class="ref" x="750" y="499">Q102</text>
+<text class="val" x="750" y="512">2N7002</text>
+<text class="ref" x="652" y="447">R119</text>
+<text class="val" x="652" y="460">100k</text>
+<text class="ref" x="672" y="519">R120</text>
+<text class="val" x="672" y="532">100k</text>
+<text class="ref" x="752" y="367">R118</text>
+<text class="val" x="752" y="380">10k</text>
+<text class="tagt" x="811" y="402">CE_N</text>
+<text class="note" x="849.4" y="402">U101, sheet 4</text>
+<text class="net" x="584" y="424">HOT_OK</text>
+<text class="net" x="584" y="496">COLD_OK</text>
+</svg></div><figcaption>Top: U105 compares each CC pin with 0.651 V from U106 and a divider. A USB-C source that offers 1.5 A or 3 A lifts CC above that against the 5.1 kΩ pull-down; the default USB level stays below it. Either comparator then pulls EN2 high through its diode and Q103 pulls EN1 low, which puts the charger on its R110 input limit. With nothing detected R124 holds EN1 high and the charger stays at the USB 500 mA setting. Bottom: the pack thermistor and two reference dividers all hang off VBUS, so the window doesn’t move with the supply. CE_N only goes low, allowing a charge, while Q101 and Q102 are both on: the cell between about 6 and 41 °C for the 10 kΩ, B3435 thermistor in the pack. An open or shorted thermistor stops the charge.</figcaption></figure></section>
+<section class="sheet" id="sch-3v3"><div class="tb"><span class="no">6</span><h3>3.3 V buck-boost and battery sense</h3><span class="refs long">C106–C109 · C114 · R112 · R121–R123 · U102 · L101 · TP1 · TP2 · TP6 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 980 440" role="img" aria-label="TPS63001 buck-boost U102 from VSYS with L101, input and output capacitors, VINA filtered by R121 and C109, making the 3.3 V rail; VSYS halved by R122 and R123 into BAT_SENSE; the charger status line CHARGE_N pulled up by R112; test pads on 3.3 V, ground, BAT_SENSE and CHARGE_N" style="min-width:820px">
+<polyline class="w r" points="110,100 382,100"/>
+<polyline class="w r" points="240,140 240,196 382,196"/>
+<polyline class="w r" points="360,100 360,148 382,148"/>
+<polyline class="w r" points="360,124 382,124"/>
+<polyline class="w" points="460,58 460,40 480,40"/>
+<polyline class="w" points="520,40 540,40 540,58"/>
+<polyline class="w r" points="618,100 840,100"/>
+<polyline class="w r" points="618,124 640,124 640,100"/>
+<polyline class="w r" points="780,100 780,76"/>
+<polyline class="w" points="500,238 570,238"/>
+<polyline class="w" points="150,340 150,360 330,360"/>
+<polyline class="w" points="280,360 280,336"/>
+<polyline class="w" points="700,360 840,360"/>
+<polyline class="w" points="800,360 800,384"/>
+<polygon class="tag r" points="110,100 103,92 65.4,92 65.4,108 103,108"/>
+<g transform="translate(160 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M160 140V148M152 148H168M155 152H165M158 156H162"/>
+<g transform="translate(240 120) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(300 216) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M300 236V244M292 244H308M295 248H305M298 252H302"/>
+<rect class="b ic" x="400" y="76" width="200" height="144" rx="3"/>
+<path class="s" d="M382 100L400 100"/>
+<path class="s" d="M382 124L400 124"/>
+<path class="s" d="M382 148L400 148"/>
+<path class="s" d="M382 196L400 196"/>
+<path class="s" d="M618 100L600 100"/>
+<path class="s" d="M618 124L600 124"/>
+<path class="s" d="M460 58L460 76"/>
+<path class="s" d="M540 58L540 76"/>
+<path class="s" d="M500 238L500 220"/>
+<g transform="translate(500 40) rotate(180)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<g transform="translate(680 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M680 140V148M672 148H688M675 152H685M678 156H682"/>
+<g transform="translate(730 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M730 140V148M722 148H738M725 152H735M728 156H732"/>
+<circle class="b" cx="780" cy="76" r="4.5"/>
+<polygon class="tag r" points="840,100 847,92 877.7,92 877.7,108 847,108"/>
+<path class="s" d="M500 238V246M492 246H508M495 250H505M498 254H502"/>
+<circle class="b" cx="570" cy="238" r="4.5"/>
+<g transform="translate(150 320) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M150 300V288M141 288H159"/>
+<g transform="translate(150 380) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M150 400V408M142 408H158M145 412H155M148 416H152"/>
+<g transform="translate(220 380) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M220 400V408M212 408H228M215 412H225M218 416H222"/>
+<circle class="b" cx="280" cy="336" r="4.5"/>
+<polygon class="tag" points="330,360 337,352 406.4,352 406.4,368 337,368"/>
+<polygon class="tag" points="700,360 693,352 630.2,352 630.2,368 693,368"/>
+<g transform="translate(760 340) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M760 320V308M751 308H769"/>
+<circle class="b" cx="800" cy="384" r="4.5"/>
+<polygon class="tag" points="840,360 847,352 909.8,352 909.8,368 847,368"/>
+<circle class="dot r" cx="360" cy="100" r="3"/>
+<circle class="dot r" cx="360" cy="124" r="3"/>
+<circle class="dot r" cx="640" cy="100" r="3"/>
+<circle class="dot r" cx="780" cy="100" r="3"/>
+<circle class="dot" cx="500" cy="238" r="3"/>
+<circle class="dot" cx="150" cy="360" r="3"/>
+<circle class="dot" cx="280" cy="360" r="3"/>
+<circle class="dot" cx="800" cy="360" r="3"/>
+<circle class="dot r" cx="160" cy="100" r="3"/>
+<circle class="dot r" cx="240" cy="100" r="3"/>
+<circle class="dot r" cx="300" cy="196" r="3"/>
+<circle class="dot r" cx="680" cy="100" r="3"/>
+<circle class="dot r" cx="730" cy="100" r="3"/>
+<circle class="dot" cx="220" cy="360" r="3"/>
+<circle class="dot" cx="760" cy="360" r="3"/>
+<text class="tagt r" x="99" y="104" text-anchor="end">VSYS</text>
+<text class="note" x="59.4" y="104" text-anchor="end">sheet 4</text>
+<text class="ref" x="172" y="117">C106</text>
+<text class="val" x="172" y="130">10µF</text>
+<text class="ref" x="252" y="117">R121</text>
+<text class="val" x="252" y="130">100 Ω</text>
+<text class="ref" x="312" y="213">C109</text>
+<text class="val" x="312" y="226">100nF</text>
+<text class="pn" x="391" y="96" text-anchor="middle">5</text>
+<text class="pnm" x="405" y="104">VIN</text>
+<text class="pn" x="391" y="120" text-anchor="middle">6</text>
+<text class="pnm" x="405" y="128">EN</text>
+<text class="pn" x="391" y="144" text-anchor="middle">7</text>
+<text class="pnm" x="405" y="152">PS_SYNC</text>
+<text class="pn" x="391" y="192" text-anchor="middle">8</text>
+<text class="pnm" x="405" y="200">VINA</text>
+<text class="pn" x="609" y="96" text-anchor="middle">1</text>
+<text class="pnm" x="595" y="104" text-anchor="end">VOUT</text>
+<text class="pn" x="609" y="120" text-anchor="middle">10</text>
+<text class="pnm" x="595" y="128" text-anchor="end">FB</text>
+<text class="pn" x="464" y="68">4</text>
+<text class="pnm" x="460" y="90" text-anchor="middle">L1</text>
+<text class="pn" x="544" y="68">2</text>
+<text class="pnm" x="540" y="90" text-anchor="middle">L2</text>
+<text class="pn" x="504" y="234">3,9,11</text>
+<text class="pnm" x="500" y="214" text-anchor="middle">PGND</text>
+<text class="icref" x="500" y="140" text-anchor="middle">U102</text>
+<text class="icname" x="500" y="155" text-anchor="middle">TPS63001</text>
+<text class="val" x="500" y="170" text-anchor="middle">buck-boost</text>
+<text class="ref" x="462.2" y="24">L101</text>
+<text class="val" x="498.2" y="24">2.2 µH</text>
+<text class="ref" x="692" y="117">C107</text>
+<text class="val" x="692" y="130">10µF</text>
+<text class="ref" x="742" y="117">C108</text>
+<text class="val" x="742" y="130">10µF</text>
+<text class="ref" x="789" y="80">TP2</text>
+<text class="tagt r" x="851" y="104">3V3</text>
+<text class="note" x="883.7" y="104">to every sheet</text>
+<text class="ref" x="579" y="242">TP1</text>
+<text class="ref" x="162" y="317">R122</text>
+<text class="val" x="162" y="330">100k</text>
+<text class="rail" x="150" y="283" text-anchor="middle">VSYS</text>
+<text class="ref" x="138" y="377" text-anchor="end">R123</text>
+<text class="val" x="138" y="390" text-anchor="end">100k</text>
+<text class="ref" x="232" y="377">C114</text>
+<text class="val" x="232" y="390">100nF</text>
+<text class="ref" x="289" y="340">TP6</text>
+<text class="tagt" x="341" y="364">BAT_SENSE</text>
+<text class="note" x="412.4" y="364">U1 IO36, sheet 1</text>
+<text class="note" x="330" y="392">BAT_SENSE = VSYS / 2</text>
+<text class="tagt" x="689" y="364" text-anchor="end">CHARGE_N</text>
+<text class="note" x="624.2" y="364" text-anchor="end">sheet 4</text>
+<text class="ref" x="748" y="337" text-anchor="end">R112</text>
+<text class="val" x="748" y="350" text-anchor="end">10k</text>
+<text class="rail" x="760" y="303" text-anchor="middle">3V3</text>
+<text class="ref" x="809" y="388">TP7</text>
+<text class="tagt" x="851" y="364">CHARGE_N</text>
+<text class="note" x="915.8" y="364">sheet 1</text>
+</svg></div><figcaption>U102 bucks or boosts VSYS to 3.3 V, so the rail holds from a full cell down to a flat one and on USB. EN and PS/SYNC sit on VSYS: it runs whenever the power switch is on, in fixed-frequency PWM. R121 and C109 filter its control supply. BAT_SENSE is VSYS halved, which is the cell voltage only with USB unplugged, because VSYS follows the charger’s output. R112 pulls up the charger’s open-drain status for GPIO39.</figcaption></figure></section>
+<section class="sheet" id="sch-boost"><div class="tb"><span class="no">7</span><h3>Amplifier boost and the cell supervisor</h3><span class="refs">F102 · C340–C342 · C345 · C346 · L305 · U5 · U6 · R350–R352 · TP8</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 470" role="img" aria-label="The cell through the 5 A fuse F102 to the TPS61023 boost U6 with its 1 microhenry inductor, switched by AMP_EN, making PVDD at 4.92 V set by R350 to R352, with 47 microfarad output caps; below it the TPS3808G33 supervisor U5 on the cell drives VSYS_OK" style="min-width:820px">
+<polyline class="w r" points="115,60 140,60"/>
+<polyline class="w r" points="180,60 300,60 300,124 402,124"/>
+<polyline class="w r" points="300,100 340,100"/>
+<polyline class="w" points="380,100 402,100"/>
+<polyline class="w" points="402,148 388,148"/>
+<polyline class="w r" points="558,100 890,100"/>
+<polyline class="w" points="740,140 740,145"/>
+<polyline class="w" points="740,185 740,200"/>
+<polyline class="w" points="558,148 580,148 580,200 740,200"/>
+<polyline class="w r" points="860,100 860,76"/>
+<polyline class="w r" points="115,320 382,320"/>
+<polyline class="w r" points="360,320 360,344 382,344"/>
+<polyline class="w" points="558,320 572,320"/>
+<polygon class="tag r" points="115,60 108,52 70.4,52 70.4,68 108,68"/>
+<g transform="translate(160 60) rotate(0)"><rect class="b" x="-12" y="-5" width="24" height="10"/><path class="s" d="M-20 0H20"/></g>
+<g transform="translate(200 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M200 100V108M192 108H208M195 112H205M198 116H202"/>
+<g transform="translate(255 80) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M255 100V108M247 108H263M250 112H260M253 116H257"/>
+<g transform="translate(360 100) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<rect class="b ic" x="420" y="76" width="120" height="96" rx="3"/>
+<path class="s" d="M402 100L420 100"/>
+<path class="s" d="M402 124L420 124"/>
+<path class="s" d="M402 148L420 148"/>
+<path class="s" d="M558 100L540 100"/>
+<path class="s" d="M558 148L540 148"/>
+<path class="s" d="M480 190L480 172"/>
+<polygon class="tag" points="388,148 381,140 331.4,140 331.4,156 381,156"/>
+<path class="s" d="M480 190V198M472 198H488M475 202H485M478 206H482"/>
+<g transform="translate(610 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M610 140V148M602 148H618M605 152H615M608 156H612"/>
+<g transform="translate(660 120) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M660 140V148M652 148H668M655 152H665M658 156H662"/>
+<g transform="translate(740 120) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(740 165) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(740 220) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M740 240V248M732 248H748M735 252H745M738 256H742"/>
+<circle class="b" cx="860" cy="76" r="4.5"/>
+<polygon class="tag r" points="890,100 897,92 934.6,92 934.6,108 897,108"/>
+<polygon class="tag r" points="115,320 108,312 70.4,312 70.4,328 108,328"/>
+<g transform="translate(250 340) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M250 360V368M242 368H258M245 372H255M248 376H252"/>
+<rect class="b ic" x="400" y="296" width="140" height="120" rx="3"/>
+<path class="s" d="M382 320L400 320"/>
+<path class="s" d="M382 344L400 344"/>
+<path class="s" d="M382 368L400 368"/>
+<path class="s thin" d="M378 364l8 8m0 -8l-8 8"/>
+<path class="s" d="M382 392L400 392"/>
+<path class="s thin" d="M378 388l8 8m0 -8l-8 8"/>
+<path class="s" d="M558 320L540 320"/>
+<path class="s" d="M470 434L470 416"/>
+<path class="s" d="M470 434V442M462 442H478M465 446H475M468 450H472"/>
+<polygon class="tag" points="572,320 579,312 635.2,312 635.2,328 579,328"/>
+<circle class="dot r" cx="300" cy="100" r="3"/>
+<circle class="dot" cx="740" cy="200" r="3"/>
+<circle class="dot r" cx="860" cy="100" r="3"/>
+<circle class="dot r" cx="360" cy="320" r="3"/>
+<circle class="dot r" cx="200" cy="60" r="3"/>
+<circle class="dot r" cx="255" cy="60" r="3"/>
+<circle class="dot r" cx="610" cy="100" r="3"/>
+<circle class="dot r" cx="660" cy="100" r="3"/>
+<circle class="dot r" cx="740" cy="100" r="3"/>
+<circle class="dot r" cx="250" cy="320" r="3"/>
+<text class="tagt r" x="104" y="64" text-anchor="end">VBAT</text>
+<text class="note" x="64.4" y="64" text-anchor="end">sheet 4</text>
+<text class="ref" x="160" y="33" text-anchor="middle">F102</text>
+<text class="val" x="160" y="46" text-anchor="middle">5A fuse</text>
+<text class="ref" x="212" y="77">C342</text>
+<text class="val" x="212" y="90">10µF</text>
+<text class="ref" x="267" y="77">C346</text>
+<text class="val" x="267" y="90">100nF</text>
+<text class="ref" x="328.8" y="88">L305</text>
+<text class="val" x="364.8" y="88">1 µH</text>
+<text class="pn" x="411" y="96" text-anchor="middle">5</text>
+<text class="pnm" x="425" y="104">SW</text>
+<text class="pn" x="411" y="120" text-anchor="middle">3</text>
+<text class="pnm" x="425" y="128">VIN</text>
+<text class="pn" x="411" y="144" text-anchor="middle">2</text>
+<text class="pnm" x="425" y="152">EN</text>
+<text class="pn" x="549" y="96" text-anchor="middle">6</text>
+<text class="pnm" x="535" y="104" text-anchor="end">VOUT</text>
+<text class="pn" x="549" y="144" text-anchor="middle">1</text>
+<text class="pnm" x="535" y="152" text-anchor="end">FB</text>
+<text class="pn" x="484" y="186">4</text>
+<text class="pnm" x="480" y="166" text-anchor="middle">GND</text>
+<text class="icref" x="480" y="116" text-anchor="middle">U6</text>
+<text class="icname" x="480" y="131" text-anchor="middle">TPS61023</text>
+<text class="val" x="480" y="146" text-anchor="middle">boost</text>
+<text class="tagt" x="377" y="152" text-anchor="end">AMP_EN</text>
+<text class="note" x="325.4" y="152" text-anchor="end">sheet 3</text>
+<text class="ref" x="622" y="117">C340</text>
+<text class="val" x="622" y="130">47µF</text>
+<text class="ref" x="672" y="117">C341</text>
+<text class="val" x="672" y="130">47µF</text>
+<text class="ref" x="752" y="117">R350</text>
+<text class="val" x="752" y="130">47k</text>
+<text class="ref" x="752" y="162">R351</text>
+<text class="val" x="752" y="175">2k</text>
+<text class="ref" x="752" y="217">R352</text>
+<text class="val" x="752" y="230">6.8k</text>
+<text class="ref" x="869" y="80">TP8</text>
+<text class="tagt r" x="901" y="104">PVDD</text>
+<text class="note" x="940.6" y="104">sheet 10</text>
+<text class="rail" x="800" y="94" text-anchor="middle">4.92 V</text>
+<text class="note" x="790" y="220">0.6 V × (1 + 47k + 2k</text>
+<text class="note" x="790" y="234">/ 6.8k) = 4.92 V</text>
+<text class="tagt r" x="104" y="324" text-anchor="end">VBAT</text>
+<text class="note" x="64.4" y="324" text-anchor="end">sheet 4</text>
+<text class="ref" x="262" y="337">C345</text>
+<text class="val" x="262" y="350">100nF</text>
+<text class="pn" x="391" y="316" text-anchor="middle">6</text>
+<text class="pnm" x="405" y="324">VDD</text>
+<text class="pn" x="391" y="340" text-anchor="middle">5</text>
+<text class="pnm" x="405" y="348">SENSE</text>
+<text class="pn" x="391" y="364" text-anchor="middle">3</text>
+<text class="pnm" x="405" y="372">MR</text>
+<text class="pn" x="391" y="388" text-anchor="middle">4</text>
+<text class="pnm" x="405" y="396">CT</text>
+<text class="pn" x="549" y="316" text-anchor="middle">1</text>
+<text class="pnm" x="535" y="324" text-anchor="end">RESET</text>
+<text class="pn" x="474" y="430">2</text>
+<text class="pnm" x="470" y="410" text-anchor="middle">GND</text>
+<text class="icref" x="470" y="348" text-anchor="middle">U5</text>
+<text class="icname" x="470" y="363" text-anchor="middle">TPS3808G33</text>
+<text class="val" x="470" y="378" text-anchor="middle">supervisor</text>
+<text class="tagt" x="583" y="324">VSYS_OK</text>
+<text class="note" x="641.2" y="324">sheets 1, 3</text>
+<text class="note" x="576" y="360">falls below 3.07 V on the cell,</text>
+<text class="note" x="576" y="374">holds 20 ms after it recovers</text>
+</svg></div><figcaption>The amplifier’s supply runs straight off the cell, ahead of the charger: J102 pin 1, the 5 A fuse F102, then the TPS61023. AMP_EN switches it, and with EN low it disconnects its input from its output. R350 to R352 set PVDD to 4.92 V, inside the MAX98306’s 5.5 V. C340 sits at the boost and C341 at the amplifier. U5 watches the cell itself. Below 3.07 V its open-drain RESET pulls VSYS_OK low, which clears the interlock on sheet 3 within gate delays. MR and CT are left open, which gives the fixed 20 ms hold after the cell recovers.</figcaption></figure></section>
+<section class="sheet" id="sch-codec"><div class="tb"><span class="no">8</span><h3>Codec, its clock and its 1.8 V core</h3><span class="refs long">U201 · U202 · X201 · C201–C209 · C214–C216 · R3 · R201–R207 · TP3 · TP4 · FB201</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 690" role="img" aria-label="TLV320AIC3104 codec U201: 12.288 MHz oscillator X201 into MCLK through R201, I2S lines to the ESP32 through 33 ohm resistors, I2C with 2 kilohm pull-ups and test pads, reset with a pull-down, the two differential mic inputs and the two differential line outputs, and below it the supplies: 3.3 V, the filtered analog rail through FB201, and the TLV75518P 1.8 V core regulator U202" style="min-width:820px">
+<polyline class="w r" points="620,132 620,112 670,112 670,132"/>
+<polyline class="w r" points="192,150 180,150 180,174 192,174"/>
+<polyline class="w r" points="180,174 150,174"/>
+<polyline class="w" points="308,180 360,180"/>
+<polyline class="w" points="400,180 452,180"/>
+<polyline class="w" points="330,210 360,210"/>
+<polyline class="w" points="400,210 452,210"/>
+<polyline class="w" points="330,240 360,240"/>
+<polyline class="w" points="400,240 452,240"/>
+<polyline class="w" points="330,270 360,270"/>
+<polyline class="w" points="400,270 452,270"/>
+<polyline class="w" points="330,300 360,300"/>
+<polyline class="w" points="400,300 452,300"/>
+<polyline class="w" points="452,360 330,360"/>
+<polyline class="w r" points="420,320 400,320"/>
+<polyline class="w" points="380,360 380,340"/>
+<polyline class="w" points="452,390 330,390"/>
+<polyline class="w r" points="420,430 400,430"/>
+<polyline class="w" points="380,390 380,410"/>
+<polyline class="w" points="452,450 330,450"/>
+<polyline class="w" points="728,180 742,180"/>
+<polyline class="w" points="728,210 742,210"/>
+<polyline class="w" points="728,240 742,240"/>
+<polyline class="w" points="728,270 742,270"/>
+<polyline class="w" points="728,330 742,330"/>
+<polyline class="w" points="728,360 742,360"/>
+<polyline class="w" points="728,390 742,390"/>
+<polyline class="w" points="728,420 742,420"/>
+<polyline class="w r" points="50,600 180,600"/>
+<polyline class="w r" points="220,600 642,600"/>
+<polyline class="w r" points="610,600 610,624 642,624"/>
+<polyline class="w r" points="778,600 920,600"/>
+<rect class="b ic" x="470" y="150" width="240" height="380" rx="3"/>
+<path class="s" d="M452 180L470 180"/>
+<path class="s" d="M452 210L470 210"/>
+<path class="s" d="M452 240L470 240"/>
+<path class="s" d="M452 270L470 270"/>
+<path class="s" d="M452 300L470 300"/>
+<path class="s" d="M452 360L470 360"/>
+<path class="s" d="M452 390L470 390"/>
+<path class="s" d="M452 450L470 450"/>
+<path class="s" d="M728 180L710 180"/>
+<path class="s" d="M728 210L710 210"/>
+<path class="s" d="M728 240L710 240"/>
+<path class="s" d="M728 270L710 270"/>
+<path class="s" d="M728 330L710 330"/>
+<path class="s" d="M728 360L710 360"/>
+<path class="s" d="M728 390L710 390"/>
+<path class="s" d="M728 420L710 420"/>
+<path class="s" d="M728 480L710 480"/>
+<path class="s thin" d="M724 476l8 8m0 -8l-8 8"/>
+<path class="s" d="M728 510L710 510"/>
+<path class="s thin" d="M724 506l8 8m0 -8l-8 8"/>
+<path class="s" d="M520 132L520 150"/>
+<path class="s" d="M570 132L570 150"/>
+<path class="s" d="M620 132L620 150"/>
+<path class="s" d="M670 132L670 150"/>
+<path class="s" d="M590 548L590 530"/>
+<path class="w r" d="M520 132V120M511 120H529"/>
+<path class="w r" d="M570 132V120M561 120H579"/>
+<path class="w r" d="M645 112V100M636 100H654"/>
+<path class="s" d="M590 548V556M582 556H598M585 560H595M588 564H592"/>
+<rect class="b ic" x="210" y="130" width="80" height="66" rx="3"/>
+<path class="s" d="M192 150L210 150"/>
+<path class="s" d="M192 174L210 174"/>
+<path class="s" d="M308 180L290 180"/>
+<path class="s" d="M250 214L250 196"/>
+<path class="w r" d="M180 150V138M171 138H189"/>
+<g transform="translate(150 194) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M150 214V222M142 222H158M145 226H155M148 230H152"/>
+<path class="s" d="M250 214V222M242 222H258M245 226H255M248 230H252"/>
+<g transform="translate(380 180) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(380 210) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="330,210 323,202 260.2,202 260.2,218 323,218"/>
+<g transform="translate(380 240) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="330,240 323,232 273.4,232 273.4,248 323,248"/>
+<g transform="translate(380 270) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="330,270 323,262 260.2,262 260.2,278 323,278"/>
+<g transform="translate(380 300) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="330,300 323,292 247,292 247,308 323,308"/>
+<polygon class="tag" points="330,360 323,352 293.2,352 293.2,368 323,368"/>
+<g transform="translate(420 340) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag r" points="400,320 393,312 362.3,312 362.3,328 393,328"/>
+<circle class="b" cx="380" cy="340" r="4.5"/>
+<polygon class="tag" points="330,390 323,382 293.2,382 293.2,398 323,398"/>
+<g transform="translate(420 410) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag r" points="400,430 393,422 362.3,422 362.3,438 393,438"/>
+<circle class="b" cx="380" cy="410" r="4.5"/>
+<polygon class="tag" points="330,450 323,442 240.4,442 240.4,458 323,458"/>
+<g transform="translate(420 470) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M420 490V498M412 498H428M415 502H425M418 506H422"/>
+<polygon class="tag" points="742,180 749,172 825,172 825,188 749,188"/>
+<polygon class="tag" points="742,210 749,202 825,202 825,218 749,218"/>
+<polygon class="tag" points="742,240 749,232 825,232 825,248 749,248"/>
+<polygon class="tag" points="742,270 749,262 825,262 825,278 749,278"/>
+<polygon class="tag" points="742,330 749,322 798.6,322 798.6,338 749,338"/>
+<polygon class="tag" points="742,360 749,352 805.2,352 805.2,368 749,368"/>
+<polygon class="tag" points="742,390 749,382 798.6,382 798.6,398 749,398"/>
+<polygon class="tag" points="742,420 749,412 805.2,412 805.2,428 749,428"/>
+<path class="w r" d="M50 600V588M41 588H59"/>
+<g transform="translate(75 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M75 640V648M67 648H83M70 652H80M73 656H77"/>
+<g transform="translate(135 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M135 640V648M127 648H143M130 652H140M133 656H137"/>
+<g transform="translate(200 600) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(255 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M255 640V648M247 648H263M250 652H260M253 656H257"/>
+<g transform="translate(315 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M315 640V648M307 648H323M310 652H320M313 656H317"/>
+<g transform="translate(375 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M375 640V648M367 648H383M370 652H380M373 656H377"/>
+<g transform="translate(435 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M435 640V648M427 648H443M430 652H440M433 656H437"/>
+<g transform="translate(495 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M495 640V648M487 648H503M490 652H500M493 656H497"/>
+<g transform="translate(555 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M555 640V648M547 648H563M550 652H560M553 656H557"/>
+<rect class="b ic" x="660" y="580" width="100" height="64" rx="3"/>
+<path class="s" d="M642 600L660 600"/>
+<path class="s" d="M642 624L660 624"/>
+<path class="s" d="M778 600L760 600"/>
+<path class="s" d="M778 624L760 624"/>
+<path class="s thin" d="M774 620l8 8m0 -8l-8 8"/>
+<path class="s" d="M710 662L710 644"/>
+<path class="s" d="M710 662V670M702 670H718M705 674H715M708 678H712"/>
+<g transform="translate(800 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M800 640V648M792 648H808M795 652H805M798 656H802"/>
+<g transform="translate(860 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M860 640V648M852 648H868M855 652H865M858 656H862"/>
+<g transform="translate(920 620) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M920 640V648M912 648H928M915 652H925M918 656H922"/>
+<circle class="dot r" cx="670" cy="132" r="3"/>
+<circle class="dot r" cx="180" cy="150" r="3"/>
+<circle class="dot r" cx="180" cy="174" r="3"/>
+<circle class="dot" cx="380" cy="360" r="3"/>
+<circle class="dot" cx="380" cy="390" r="3"/>
+<circle class="dot r" cx="610" cy="600" r="3"/>
+<circle class="dot" cx="728" cy="480" r="3"/>
+<circle class="dot" cx="728" cy="510" r="3"/>
+<circle class="dot" cx="590" cy="548" r="3"/>
+<circle class="dot" cx="420" cy="360" r="3"/>
+<circle class="dot" cx="420" cy="390" r="3"/>
+<circle class="dot" cx="420" cy="450" r="3"/>
+<circle class="dot r" cx="75" cy="600" r="3"/>
+<circle class="dot r" cx="135" cy="600" r="3"/>
+<circle class="dot r" cx="255" cy="600" r="3"/>
+<circle class="dot r" cx="315" cy="600" r="3"/>
+<circle class="dot r" cx="375" cy="600" r="3"/>
+<circle class="dot r" cx="435" cy="600" r="3"/>
+<circle class="dot r" cx="495" cy="600" r="3"/>
+<circle class="dot r" cx="555" cy="600" r="3"/>
+<circle class="dot r" cx="800" cy="600" r="3"/>
+<circle class="dot r" cx="860" cy="600" r="3"/>
+<text class="pn" x="461" y="176" text-anchor="middle">1</text>
+<text class="pnm" x="475" y="184">MCLK</text>
+<text class="pn" x="461" y="206" text-anchor="middle">2</text>
+<text class="pnm" x="475" y="214">BCLK</text>
+<text class="pn" x="461" y="236" text-anchor="middle">3</text>
+<text class="pnm" x="475" y="244">WCLK</text>
+<text class="pn" x="461" y="266" text-anchor="middle">4</text>
+<text class="pnm" x="475" y="274">DIN</text>
+<text class="pn" x="461" y="296" text-anchor="middle">5</text>
+<text class="pnm" x="475" y="304">DOUT</text>
+<text class="pn" x="461" y="356" text-anchor="middle">9</text>
+<text class="pnm" x="475" y="364">SDA</text>
+<text class="pn" x="461" y="386" text-anchor="middle">8</text>
+<text class="pnm" x="475" y="394">SCL</text>
+<text class="pn" x="461" y="446" text-anchor="middle">31</text>
+<text class="pnm" x="475" y="454">RESET_N</text>
+<text class="pn" x="719" y="176" text-anchor="middle">10</text>
+<text class="pnm" x="705" y="184" text-anchor="end">LINE1LP</text>
+<text class="pn" x="719" y="206" text-anchor="middle">11</text>
+<text class="pnm" x="705" y="214" text-anchor="end">LINE1LM</text>
+<text class="pn" x="719" y="236" text-anchor="middle">12</text>
+<text class="pnm" x="705" y="244" text-anchor="end">LINE1RP</text>
+<text class="pn" x="719" y="266" text-anchor="middle">13</text>
+<text class="pnm" x="705" y="274" text-anchor="end">LINE1RM</text>
+<text class="pn" x="719" y="326" text-anchor="middle">27</text>
+<text class="pnm" x="705" y="334" text-anchor="end">LEFT_LOP</text>
+<text class="pn" x="719" y="356" text-anchor="middle">28</text>
+<text class="pnm" x="705" y="364" text-anchor="end">LEFT_LOM</text>
+<text class="pn" x="719" y="386" text-anchor="middle">29</text>
+<text class="pnm" x="705" y="394" text-anchor="end">RIGHT_LOP</text>
+<text class="pn" x="719" y="416" text-anchor="middle">30</text>
+<text class="pnm" x="705" y="424" text-anchor="end">RIGHT_LOM</text>
+<text class="pn" x="719" y="476" text-anchor="middle"></text>
+<text class="pnm" x="705" y="484" text-anchor="end">14,15,16 NC</text>
+<text class="pn" x="719" y="506" text-anchor="middle"></text>
+<text class="pnm" x="705" y="514" text-anchor="end">19,20,22,23 NC</text>
+<text class="pn" x="524" y="142">7</text>
+<text class="pnm" x="520" y="164" text-anchor="middle">IOVDD</text>
+<text class="pn" x="574" y="142">32</text>
+<text class="pnm" x="570" y="164" text-anchor="middle">DVDD</text>
+<text class="pn" x="624" y="142">25</text>
+<text class="pnm" x="620" y="164" text-anchor="middle">AVDD</text>
+<text class="pn" x="674" y="142">18,24</text>
+<text class="pnm" x="670" y="164" text-anchor="middle">DRVDD</text>
+<text class="pn" x="594" y="544">6,17,21,26,33</text>
+<text class="pnm" x="590" y="524" text-anchor="middle">GND</text>
+<text class="icref" x="590" y="332" text-anchor="middle">U201</text>
+<text class="icname" x="590" y="347" text-anchor="middle">TLV320AIC3104</text>
+<text class="val" x="590" y="362" text-anchor="middle">stereo codec</text>
+<text class="val" x="590" y="377" text-anchor="middle">I²C 0x18</text>
+<text class="rail" x="520" y="115" text-anchor="middle">3V3</text>
+<text class="rail" x="570" y="115" text-anchor="middle">CODEC_CORE</text>
+<text class="rail" x="645" y="95" text-anchor="middle">CODEC_AVDD</text>
+<text class="pn" x="201" y="146" text-anchor="middle">4</text>
+<text class="pnm" x="215" y="154">VDD</text>
+<text class="pn" x="201" y="170" text-anchor="middle">1</text>
+<text class="pnm" x="215" y="178">OE</text>
+<text class="pn" x="299" y="176" text-anchor="middle">3</text>
+<text class="pnm" x="285" y="184" text-anchor="end">OUT</text>
+<text class="pn" x="254" y="210">2</text>
+<text class="pnm" x="250" y="190" text-anchor="middle">GND</text>
+<text class="icref" x="250" y="104" text-anchor="middle">X201</text>
+<text class="icname" x="250" y="119" text-anchor="middle">12.288 MHz</text>
+<text class="rail" x="180" y="133" text-anchor="middle">3V3</text>
+<text class="ref" x="138" y="191" text-anchor="end">C214</text>
+<text class="val" x="138" y="204" text-anchor="end">10nF</text>
+<text class="ref" x="348.8" y="166">R201</text>
+<text class="val" x="384.8" y="166">33 Ω</text>
+<text class="ref" x="348.8" y="196">R205</text>
+<text class="val" x="384.8" y="196">33 Ω</text>
+<text class="tagt" x="319" y="214" text-anchor="end">I2S_BCLK</text>
+<text class="ref" x="348.8" y="226">R204</text>
+<text class="val" x="384.8" y="226">33 Ω</text>
+<text class="tagt" x="319" y="244" text-anchor="end">I2S_LR</text>
+<text class="ref" x="356" y="256">R3</text>
+<text class="val" x="377.6" y="256">33 Ω</text>
+<text class="tagt" x="319" y="274" text-anchor="end">TX_AUDIO</text>
+<text class="ref" x="348.8" y="286">R206</text>
+<text class="val" x="384.8" y="286">33 Ω</text>
+<text class="tagt" x="319" y="304" text-anchor="end">I2S_TO_ESP</text>
+<text class="note" x="255" y="330" text-anchor="middle">I²S and reset: U1, sheet 1</text>
+<text class="tagt" x="319" y="364" text-anchor="end">SDA</text>
+<text class="ref" x="428" y="322">R203</text>
+<text class="val" x="428" y="335">2k</text>
+<text class="tagt r" x="389" y="324" text-anchor="end">3V3</text>
+<text class="ref" x="371" y="344" text-anchor="end">TP3</text>
+<text class="tagt" x="319" y="394" text-anchor="end">SCL</text>
+<text class="ref" x="428" y="425">R202</text>
+<text class="val" x="428" y="438">2k</text>
+<text class="tagt r" x="389" y="434" text-anchor="end">3V3</text>
+<text class="ref" x="371" y="414" text-anchor="end">TP4</text>
+<text class="note" x="255" y="385" text-anchor="end">I²C: U1, sheet 1</text>
+<text class="tagt" x="319" y="454" text-anchor="end">CODEC_RST_N</text>
+<text class="ref" x="432" y="467">R207</text>
+<text class="val" x="432" y="480">10k</text>
+<text class="tagt" x="753" y="184">CODEC_LINP</text>
+<text class="note" x="831" y="184">sheet 9</text>
+<text class="tagt" x="753" y="214">CODEC_LINN</text>
+<text class="note" x="831" y="214">sheet 9</text>
+<text class="tagt" x="753" y="244">CODEC_RINP</text>
+<text class="note" x="831" y="244">sheet 9</text>
+<text class="tagt" x="753" y="274">CODEC_RINN</text>
+<text class="note" x="831" y="274">sheet 9</text>
+<text class="tagt" x="753" y="334">LINE_D</text>
+<text class="note" x="804.6" y="334">sheet 10</text>
+<text class="tagt" x="753" y="364">LINE_DN</text>
+<text class="note" x="811.2" y="364">sheet 10</text>
+<text class="tagt" x="753" y="394">LINE_I</text>
+<text class="note" x="804.6" y="394">sheet 10</text>
+<text class="tagt" x="753" y="424">LINE_IN</text>
+<text class="note" x="811.2" y="424">sheet 10</text>
+<text class="rail" x="50" y="583" text-anchor="middle">3V3</text>
+<text class="ref" x="87" y="617">C201</text>
+<text class="val" x="87" y="630">100nF</text>
+<text class="val" x="87" y="643">pin 7</text>
+<text class="ref" x="147" y="617">C202</text>
+<text class="val" x="147" y="630">10µF</text>
+<text class="ref" x="145.4" y="586">FB201</text>
+<text class="val" x="188.6" y="586">600 Ω bead</text>
+<text class="ref" x="267" y="617">C203</text>
+<text class="val" x="267" y="630">100nF</text>
+<text class="val" x="267" y="643">pin 18</text>
+<text class="ref" x="327" y="617">C204</text>
+<text class="val" x="327" y="630">100nF</text>
+<text class="val" x="327" y="643">pin 24</text>
+<text class="ref" x="387" y="617">C207</text>
+<text class="val" x="387" y="630">100nF</text>
+<text class="val" x="387" y="643">pin 25</text>
+<text class="ref" x="447" y="617">C208</text>
+<text class="val" x="447" y="630">10µF</text>
+<text class="ref" x="507" y="617">C209</text>
+<text class="val" x="507" y="630">10µF</text>
+<text class="ref" x="567" y="617">C215</text>
+<text class="val" x="567" y="630">1µF</text>
+<text class="rail" x="345" y="592" text-anchor="middle">CODEC_AVDD</text>
+<text class="pn" x="651" y="596" text-anchor="middle">1</text>
+<text class="pnm" x="665" y="604">IN</text>
+<text class="pn" x="651" y="620" text-anchor="middle">3</text>
+<text class="pnm" x="665" y="628">EN</text>
+<text class="pn" x="769" y="596" text-anchor="middle">5</text>
+<text class="pnm" x="755" y="604" text-anchor="end">OUT</text>
+<text class="pn" x="769" y="620" text-anchor="middle">4</text>
+<text class="pnm" x="755" y="628" text-anchor="end">NC</text>
+<text class="pn" x="714" y="658">2</text>
+<text class="pnm" x="710" y="638" text-anchor="middle">GND</text>
+<text class="icref" x="710" y="556" text-anchor="middle">U202</text>
+<text class="icname" x="710" y="571" text-anchor="middle">TLV75518P</text>
+<text class="ref" x="812" y="617">C205</text>
+<text class="val" x="812" y="630">100nF</text>
+<text class="val" x="812" y="643">pin 32</text>
+<text class="ref" x="872" y="617">C206</text>
+<text class="val" x="872" y="630">10µF</text>
+<text class="ref" x="932" y="617">C216</text>
+<text class="val" x="932" y="630">1µF</text>
+<text class="rail" x="860" y="592" text-anchor="middle">CODEC_CORE  1.8 V</text>
+</svg></div><figcaption>X201 clocks the codec at 12.288 MHz, 256 times 48 kHz, so the PLL stays bypassed. The codec drives BCLK and WCLK and the ESP32 is the I²S slave; the 33 Ω resistors damp the edges. I²C sits at 0x18 with 2 kΩ pull-ups. R207 holds the codec in reset until the ESP32 runs. LINE1L and LINE1R take the two mic pairs differentially from sheet 9. LEFT_LOP/LOM and RIGHT_LOP/LOM are the two differential line outputs to the attenuators on sheet 10; the headphone pins are unused. FB201 splits the analog supply off the 3.3 V rail, and U202 makes the 1.8 V core from it.</figcaption></figure></section>
+<section class="sheet" id="sch-mic"><div class="tb"><span class="no">9</span><h3>One seat’s mic input</h3><span class="refs long">J301 · D301 · D302 · L301 · R301–R307 · C301–C304 · C210 · C211; my seat, the same: J302 · D311 · D312 · L302 · R311–R317 · C311–C314 · C212 · C213</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 420" role="img" aria-label="The driver mic pair from J301 pins 1 and 2: ESD clamps D301 and D302, common-mode choke L301, ferrite beads R301 and R302, 100 pF shunts and a 1 nF differential cap, 47 kilohm references to ground, the unfitted electret bias network R305 to R307 with C304, and 2.2 microfarad coupling caps into the codec LINE1L inputs; the instructor input on J302 is identical" style="min-width:820px">
+<polyline class="w" points="148,180 235,180 235,228 255,228"/>
+<polyline class="w" points="148,300 235,300 235,252 255,252"/>
+<polyline class="w" points="148,360 168,360"/>
+<polyline class="w" points="295,228 325,228 325,180 345,180"/>
+<polyline class="w" points="295,252 325,252 325,300 345,300"/>
+<polyline class="w" points="385,180 760,180"/>
+<polyline class="w" points="385,300 760,300"/>
+<polyline class="w" points="660,180 660,220"/>
+<polyline class="w" points="660,260 660,300"/>
+<polyline class="w" points="590,160 590,180"/>
+<polyline class="w r" points="590,120 590,90 700,90"/>
+<polyline class="w" points="800,180 830,180"/>
+<polyline class="w" points="800,300 830,300"/>
+<rect class="b ic" x="30" y="150" width="100" height="240" rx="3"/>
+<path class="s" d="M148 180L130 180"/>
+<path class="s" d="M148 300L130 300"/>
+<path class="s" d="M148 360L130 360"/>
+<g transform="translate(185 200) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M185 220V228M177 228H193M180 232H190M183 236H187"/>
+<g transform="translate(185 320) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M185 340V348M177 348H193M180 352H190M183 356H187"/>
+<path class="s" d="M168 360V368M160 368H176M163 372H173M166 376H170"/>
+<path class="s" d="M255 228H261a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H295M255 252H261a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0H295M261 238H289M261 242H289"/><circle class="f" cx="259" cy="222" r="1.6"/><circle class="f" cx="259" cy="246" r="1.6"/>
+<g transform="translate(365 180) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(365 300) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(420 200) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M420 220V228M412 228H428M415 232H425M418 236H422"/>
+<g transform="translate(510 200) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M510 220V228M502 228H518M505 232H515M508 236H512"/>
+<g transform="translate(420 320) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M420 340V348M412 348H428M415 352H425M418 356H422"/>
+<g transform="translate(510 320) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M510 340V348M502 348H518M505 352H515M508 356H512"/>
+<g transform="translate(590 320) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" style="stroke-dasharray:3 3" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M590 340V348M582 348H598M585 352H595M588 356H592"/>
+<g transform="translate(660 240) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<g transform="translate(590 140) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" style="stroke-dasharray:3 3" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(640 110) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M640 130V138M632 138H648M635 142H645M638 146H642"/>
+<g transform="translate(720 90) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="w r" d="M740 90V78M731 78H749"/>
+<g transform="translate(780 180) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<polygon class="tag" points="830,180 837,172 913,172 913,188 837,188"/>
+<g transform="translate(780 300) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<polygon class="tag" points="830,300 837,292 913,292 913,308 837,308"/>
+<circle class="dot" cx="660" cy="180" r="3"/>
+<circle class="dot" cx="660" cy="300" r="3"/>
+<circle class="dot" cx="590" cy="180" r="3"/>
+<circle class="dot" cx="185" cy="180" r="3"/>
+<circle class="dot" cx="185" cy="300" r="3"/>
+<circle class="dot" cx="420" cy="180" r="3"/>
+<circle class="dot" cx="510" cy="180" r="3"/>
+<circle class="dot" cx="420" cy="300" r="3"/>
+<circle class="dot" cx="510" cy="300" r="3"/>
+<circle class="dot" cx="590" cy="300" r="3"/>
+<circle class="dot r" cx="640" cy="90" r="3"/>
+<text class="pn" x="139" y="176" text-anchor="middle">1</text>
+<text class="pnm" x="125" y="184" text-anchor="end">MIC+</text>
+<text class="pn" x="139" y="296" text-anchor="middle">2</text>
+<text class="pnm" x="125" y="304" text-anchor="end">MIC-</text>
+<text class="pn" x="139" y="356" text-anchor="middle">5</text>
+<text class="pnm" x="125" y="364" text-anchor="end">DRAIN</text>
+<text class="icref" x="80" y="228" text-anchor="middle">J301</text>
+<text class="icname" x="80" y="243" text-anchor="middle">DRIVER</text>
+<text class="note" x="80" y="410" text-anchor="middle">pins 3, 4: sheet 10</text>
+<text class="ref" x="197" y="197">D301</text>
+<text class="val" x="197" y="210">ESD</text>
+<text class="ref" x="197" y="317">D302</text>
+<text class="val" x="197" y="330">ESD</text>
+<text class="note" x="190" y="364">mic shield drain</text>
+<text class="ref" x="275" y="204" text-anchor="middle">L301</text>
+<text class="val" x="275" y="217" text-anchor="middle">0805USB-672</text>
+<text class="ref" x="365" y="153" text-anchor="middle">R301</text>
+<text class="val" x="365" y="166" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="365" y="323" text-anchor="middle">R302</text>
+<text class="val" x="365" y="336" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="432" y="197">C301</text>
+<text class="val" x="432" y="210">100pF C0G</text>
+<text class="ref" x="522" y="197">R303</text>
+<text class="val" x="522" y="210">47k</text>
+<text class="ref" x="432" y="317">C302</text>
+<text class="val" x="432" y="330">100pF C0G</text>
+<text class="ref" x="522" y="317">R304</text>
+<text class="val" x="522" y="330">47k</text>
+<text class="ref" x="602" y="317">R307</text>
+<text class="val" x="602" y="330">2.2k DNP</text>
+<text class="ref" x="672" y="237">C303</text>
+<text class="val" x="672" y="250">1nF C0G</text>
+<text class="ref" x="578" y="137" text-anchor="end">R306</text>
+<text class="val" x="578" y="150" text-anchor="end">2.2k DNP</text>
+<text class="ref" x="652" y="107">C304</text>
+<text class="val" x="652" y="120">10µF</text>
+<text class="ref" x="720" y="113" text-anchor="middle">R305</text>
+<text class="val" x="720" y="126" text-anchor="middle">1k</text>
+<text class="rail" x="740" y="73" text-anchor="middle">3V3</text>
+<text class="ref" x="780" y="151" text-anchor="middle">C210</text>
+<text class="val" x="780" y="164" text-anchor="middle">2.2µF</text>
+<text class="tagt" x="841" y="184">CODEC_LINP</text>
+<text class="note" x="919" y="184">sheet 8</text>
+<text class="ref" x="780" y="325" text-anchor="middle">C211</text>
+<text class="val" x="780" y="338" text-anchor="middle">2.2µF</text>
+<text class="tagt" x="841" y="304">CODEC_LINN</text>
+<text class="note" x="919" y="304">sheet 8</text>
+</svg></div><figcaption>The driver’s mic pair comes in on J301 pins 1 and 2. D301 and D302 clamp ESD at the connector, L301 rejects common-mode RF on the pair, and R301 and R302 are ferrite beads for the phone bands, with C301 to C303 shunting what gets past. R303 and R304 give the floating dynamic capsule a DC reference, and C210 and C211 couple it into the codec’s differential LINE1L input. R306 and R307 would bias an electret through R305 and C304, but they aren’t fitted: all three headsets I know have dynamic mics. My seat, on J302, is the same circuit: D311, D312, L302, R311 to R317, C311 to C314, C212 and C213 into LINE1R.</figcaption></figure></section>
+<section class="sheet" id="sch-amp"><div class="tb"><span class="no">10</span><h3>Trimmers, the MAX98306 and the output filters</h3><span class="refs long">U301 · C305–C310 · C315–C324 · C331 · C334 · R321–R323 · R325 · R326 · R331–R333 · R335 · R336 · RV3 · RV4 · J301 · J302 · L303 · L304 · L313 · L314 · D304 · D305 · D314 · D315</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1190 500" role="img" aria-label="Each seat’s differential line output from the codec through 5.1 kilohm legs, with 1.8 kilohm plus a 20 kilohm trimmer across the pair, AC coupled into the MAX98306 U301; each of its four bridged outputs through 10 pF, a 15 microhenry inductor, 2.2 microfarad, a ferrite bead, 100 pF and an ESD clamp to pins 3 and 4 of J301 and J302" style="min-width:820px">
+<polyline class="w r" points="440,40 650,40"/>
+<polyline class="w r" points="480,88 480,40"/>
+<polyline class="w r" points="540,88 540,40"/>
+<polyline class="w" points="480,414 480,455 440,455"/>
+<polyline class="w" points="110,130 140,130"/>
+<polyline class="w" points="180,130 310,130"/>
+<polyline class="w" points="110,230 140,230"/>
+<polyline class="w" points="180,230 310,230"/>
+<polyline class="w" points="350,130 422,130"/>
+<polyline class="w" points="350,230 410,230 410,150 422,150"/>
+<polyline class="w" points="240,170 240,175"/>
+<polyline class="w" points="240,215 240,230"/>
+<polyline class="w" points="262,195 262,230"/>
+<polyline class="w" points="110,310 140,310"/>
+<polyline class="w" points="180,310 310,310"/>
+<polyline class="w" points="110,410 140,410"/>
+<polyline class="w" points="180,410 310,410"/>
+<polyline class="w" points="350,310 422,310"/>
+<polyline class="w" points="350,410 410,410 410,330 422,330"/>
+<polyline class="w" points="240,350 240,355"/>
+<polyline class="w" points="240,395 240,410"/>
+<polyline class="w" points="262,375 262,410"/>
+<polyline class="w" points="598,130 670,130"/>
+<polyline class="w" points="710,130 780,130"/>
+<polyline class="w" points="820,130 1000,130"/>
+<polyline class="w" points="598,210 670,210"/>
+<polyline class="w" points="710,210 780,210"/>
+<polyline class="w" points="820,210 1000,210"/>
+<polyline class="w" points="598,290 670,290"/>
+<polyline class="w" points="710,290 780,290"/>
+<polyline class="w" points="820,290 1000,290"/>
+<polyline class="w" points="598,370 670,370"/>
+<polyline class="w" points="710,370 780,370"/>
+<polyline class="w" points="820,370 1000,370"/>
+<polygon class="tag r" points="440,40 433,32 395.4,32 395.4,48 433,48"/>
+<rect class="b ic" x="440" y="106" width="140" height="290" rx="3"/>
+<path class="s" d="M422 130L440 130"/>
+<path class="s" d="M422 150L440 150"/>
+<path class="s" d="M422 310L440 310"/>
+<path class="s" d="M422 330L440 330"/>
+<path class="s" d="M598 130L580 130"/>
+<path class="s" d="M598 210L580 210"/>
+<path class="s" d="M598 290L580 290"/>
+<path class="s" d="M598 370L580 370"/>
+<path class="s" d="M480 88L480 106"/>
+<path class="s" d="M540 88L540 106"/>
+<path class="s" d="M480 414L480 396"/>
+<path class="s" d="M540 414L540 396"/>
+<g transform="translate(595 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M595 80V88M587 88H603M590 92H600M593 96H597"/>
+<g transform="translate(650 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M650 80V88M642 88H658M645 92H655M648 96H652"/>
+<path class="s" d="M540 414V422M532 422H548M535 426H545M538 430H542"/>
+<polygon class="tag" points="440,455 433,447 383.4,447 383.4,463 433,463"/>
+<polygon class="tag" points="110,130 103,122 53.4,122 53.4,138 103,138"/>
+<polygon class="tag" points="110,230 103,222 46.8,222 46.8,238 103,238"/>
+<g transform="translate(160 130) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(160 230) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(330 130) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<g transform="translate(330 230) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<g transform="translate(240 150) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M240 175V183M240 207V215M262 195H249"/><rect class="b" x="235" y="183" width="10" height="24"/><polygon class="f" points="246,195 252,191 252,199"/>
+<polygon class="tag" points="110,310 103,302 53.4,302 53.4,318 103,318"/>
+<polygon class="tag" points="110,410 103,402 46.8,402 46.8,418 103,418"/>
+<g transform="translate(160 310) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(160 410) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(330 310) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<g transform="translate(330 410) rotate(0)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<g transform="translate(240 330) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M240 355V363M240 387V395M262 375H249"/><rect class="b" x="235" y="363" width="10" height="24"/><polygon class="f" points="246,375 252,371 252,379"/>
+<rect class="b ic" x="1018" y="106" width="82" height="128" rx="3"/>
+<path class="s" d="M1000 130L1018 130"/>
+<path class="s" d="M1000 210L1018 210"/>
+<rect class="b ic" x="1018" y="266" width="82" height="128" rx="3"/>
+<path class="s" d="M1000 290L1018 290"/>
+<path class="s" d="M1000 370L1018 370"/>
+<g transform="translate(630 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M630 170V178M622 178H638M625 182H635M628 186H632"/>
+<g transform="translate(690 130) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<g transform="translate(745 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M745 170V178M737 178H753M740 182H750M743 186H747"/>
+<g transform="translate(800 130) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(855 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M855 170V178M847 178H863M850 182H860M853 186H857"/>
+<g transform="translate(950 150) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M950 170V178M942 178H958M945 182H955M948 186H952"/>
+<g transform="translate(630 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M630 250V258M622 258H638M625 262H635M628 266H632"/>
+<g transform="translate(690 210) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<g transform="translate(745 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M745 250V258M737 258H753M740 262H750M743 266H747"/>
+<g transform="translate(800 210) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(855 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M855 250V258M847 258H863M850 262H860M853 266H857"/>
+<g transform="translate(950 230) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M950 250V258M942 258H958M945 262H955M948 266H952"/>
+<g transform="translate(630 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M630 330V338M622 338H638M625 342H635M628 346H632"/>
+<g transform="translate(690 290) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<g transform="translate(745 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M745 330V338M737 338H753M740 342H750M743 346H747"/>
+<g transform="translate(800 290) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(855 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M855 330V338M847 338H863M850 342H860M853 346H857"/>
+<g transform="translate(950 310) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M950 330V338M942 338H958M945 342H955M948 346H952"/>
+<g transform="translate(630 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M630 410V418M622 418H638M625 422H635M628 426H632"/>
+<g transform="translate(690 370) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
+<g transform="translate(745 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M745 410V418M737 418H753M740 422H750M743 426H747"/>
+<g transform="translate(800 370) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
+<g transform="translate(855 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M855 410V418M847 418H863M850 422H860M853 426H857"/>
+<g transform="translate(950 390) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M950 410V418M942 418H958M945 422H955M948 426H952"/>
+<circle class="dot r" cx="480" cy="88" r="3"/>
+<circle class="dot r" cx="480" cy="40" r="3"/>
+<circle class="dot r" cx="540" cy="40" r="3"/>
+<circle class="dot" cx="240" cy="230" r="3"/>
+<circle class="dot" cx="262" cy="230" r="3"/>
+<circle class="dot" cx="240" cy="410" r="3"/>
+<circle class="dot" cx="262" cy="410" r="3"/>
+<circle class="dot" cx="540" cy="414" r="3"/>
+<circle class="dot r" cx="595" cy="40" r="3"/>
+<circle class="dot" cx="240" cy="130" r="3"/>
+<circle class="dot" cx="240" cy="310" r="3"/>
+<circle class="dot" cx="630" cy="130" r="3"/>
+<circle class="dot" cx="745" cy="130" r="3"/>
+<circle class="dot" cx="855" cy="130" r="3"/>
+<circle class="dot" cx="950" cy="130" r="3"/>
+<circle class="dot" cx="630" cy="210" r="3"/>
+<circle class="dot" cx="745" cy="210" r="3"/>
+<circle class="dot" cx="855" cy="210" r="3"/>
+<circle class="dot" cx="950" cy="210" r="3"/>
+<circle class="dot" cx="630" cy="290" r="3"/>
+<circle class="dot" cx="745" cy="290" r="3"/>
+<circle class="dot" cx="855" cy="290" r="3"/>
+<circle class="dot" cx="950" cy="290" r="3"/>
+<circle class="dot" cx="630" cy="370" r="3"/>
+<circle class="dot" cx="745" cy="370" r="3"/>
+<circle class="dot" cx="855" cy="370" r="3"/>
+<circle class="dot" cx="950" cy="370" r="3"/>
+<text class="tagt r" x="429" y="44" text-anchor="end">PVDD</text>
+<text class="note" x="389.4" y="44" text-anchor="end">sheet 7</text>
+<text class="pn" x="431" y="126" text-anchor="middle">3</text>
+<text class="pnm" x="445" y="134">INL+</text>
+<text class="pn" x="431" y="146" text-anchor="middle">4</text>
+<text class="pnm" x="445" y="154">INL-</text>
+<text class="pn" x="431" y="306" text-anchor="middle">7</text>
+<text class="pnm" x="445" y="314">INR+</text>
+<text class="pn" x="431" y="326" text-anchor="middle">6</text>
+<text class="pnm" x="445" y="334">INR-</text>
+<text class="pn" x="589" y="126" text-anchor="middle">13</text>
+<text class="pnm" x="575" y="134" text-anchor="end">OUTL+</text>
+<text class="pn" x="589" y="206" text-anchor="middle">14</text>
+<text class="pnm" x="575" y="214" text-anchor="end">OUTL-</text>
+<text class="pn" x="589" y="286" text-anchor="middle">10</text>
+<text class="pnm" x="575" y="294" text-anchor="end">OUTR+</text>
+<text class="pn" x="589" y="366" text-anchor="middle">9</text>
+<text class="pnm" x="575" y="374" text-anchor="end">OUTR-</text>
+<text class="pn" x="484" y="98">11,12</text>
+<text class="pnm" x="480" y="120" text-anchor="middle">PVDD</text>
+<text class="pn" x="544" y="98">5</text>
+<text class="pnm" x="540" y="120" text-anchor="middle">GAIN</text>
+<text class="pn" x="484" y="410">2</text>
+<text class="pnm" x="480" y="390" text-anchor="middle"><tspan text-decoration="overline">SHDN</tspan></text>
+<text class="pn" x="544" y="410">1,8,15</text>
+<text class="pnm" x="540" y="390" text-anchor="middle">PGND</text>
+<text class="icref" x="510" y="243" text-anchor="middle">U301</text>
+<text class="icname" x="510" y="258" text-anchor="middle">MAX98306</text>
+<text class="val" x="510" y="273" text-anchor="middle">class-D</text>
+<text class="val" x="510" y="288" text-anchor="middle">12 dB</text>
+<text class="ref" x="607" y="57">C322</text>
+<text class="val" x="607" y="70">100nF</text>
+<text class="ref" x="662" y="57">C323</text>
+<text class="val" x="662" y="70">10µF</text>
+<text class="tagt" x="429" y="459" text-anchor="end">AMP_SD</text>
+<text class="note" x="377.4" y="459" text-anchor="end">sheet 3</text>
+<text class="tagt" x="99" y="134" text-anchor="end">LINE_D</text>
+<text class="tagt" x="99" y="234" text-anchor="end">LINE_DN</text>
+<text class="ref" x="160" y="103" text-anchor="middle">R321</text>
+<text class="val" x="160" y="116" text-anchor="middle">5.1k</text>
+<text class="ref" x="160" y="253" text-anchor="middle">R325</text>
+<text class="val" x="160" y="266" text-anchor="middle">5.1k</text>
+<text class="ref" x="330" y="101" text-anchor="middle">C321</text>
+<text class="val" x="330" y="114" text-anchor="middle">100nF</text>
+<text class="ref" x="330" y="255" text-anchor="middle">C324</text>
+<text class="val" x="330" y="268" text-anchor="middle">100nF</text>
+<text class="ref" x="228" y="147" text-anchor="end">R322</text>
+<text class="val" x="228" y="160" text-anchor="end">1.8k</text>
+<text class="ref" x="230" y="192" text-anchor="end">RV3</text>
+<text class="val" x="230" y="205" text-anchor="end">20k</text>
+<text class="val" x="230" y="218" text-anchor="end">D MAX</text>
+<text class="tagt" x="99" y="314" text-anchor="end">LINE_I</text>
+<text class="tagt" x="99" y="414" text-anchor="end">LINE_IN</text>
+<text class="ref" x="160" y="283" text-anchor="middle">R331</text>
+<text class="val" x="160" y="296" text-anchor="middle">5.1k</text>
+<text class="ref" x="160" y="433" text-anchor="middle">R335</text>
+<text class="val" x="160" y="446" text-anchor="middle">5.1k</text>
+<text class="ref" x="330" y="281" text-anchor="middle">C331</text>
+<text class="val" x="330" y="294" text-anchor="middle">100nF</text>
+<text class="ref" x="330" y="435" text-anchor="middle">C334</text>
+<text class="val" x="330" y="448" text-anchor="middle">100nF</text>
+<text class="ref" x="228" y="327" text-anchor="end">R332</text>
+<text class="val" x="228" y="340" text-anchor="end">1.8k</text>
+<text class="ref" x="230" y="372" text-anchor="end">RV4</text>
+<text class="val" x="230" y="385" text-anchor="end">20k</text>
+<text class="val" x="230" y="398" text-anchor="end">I MAX</text>
+<text class="pn" x="1009" y="126" text-anchor="middle">4</text>
+<text class="pnm" x="1023" y="134">EAR+</text>
+<text class="pn" x="1009" y="206" text-anchor="middle">3</text>
+<text class="pnm" x="1023" y="214">EAR-</text>
+<text class="icref" x="1110" y="165">J301</text>
+<text class="icname" x="1110" y="180">DRIVER</text>
+<text class="pn" x="1009" y="286" text-anchor="middle">4</text>
+<text class="pnm" x="1023" y="294">EAR+</text>
+<text class="pn" x="1009" y="366" text-anchor="middle">3</text>
+<text class="pnm" x="1023" y="374">EAR-</text>
+<text class="icref" x="1110" y="325">J302</text>
+<text class="icname" x="1110" y="340">INSTRUCTOR</text>
+<text class="ref" x="642" y="147">C308</text>
+<text class="val" x="642" y="160">10pF C0G</text>
+<text class="ref" x="690" y="101" text-anchor="middle">L303</text>
+<text class="val" x="690" y="114" text-anchor="middle">15 µH</text>
+<text class="ref" x="757" y="147">C306</text>
+<text class="val" x="757" y="160">2.2µF</text>
+<text class="ref" x="800" y="103" text-anchor="middle">R323</text>
+<text class="val" x="800" y="116" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="867" y="147">C305</text>
+<text class="val" x="867" y="160">100pF C0G</text>
+<text class="ref" x="962" y="147">D304</text>
+<text class="val" x="962" y="160">ESD</text>
+<text class="ref" x="642" y="227">C309</text>
+<text class="val" x="642" y="240">10pF C0G</text>
+<text class="ref" x="690" y="181" text-anchor="middle">L304</text>
+<text class="val" x="690" y="194" text-anchor="middle">15 µH</text>
+<text class="ref" x="757" y="227">C307</text>
+<text class="val" x="757" y="240">2.2µF</text>
+<text class="ref" x="800" y="183" text-anchor="middle">R326</text>
+<text class="val" x="800" y="196" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="867" y="227">C310</text>
+<text class="val" x="867" y="240">100pF C0G</text>
+<text class="ref" x="962" y="227">D305</text>
+<text class="val" x="962" y="240">ESD</text>
+<text class="ref" x="642" y="307">C318</text>
+<text class="val" x="642" y="320">10pF C0G</text>
+<text class="ref" x="690" y="261" text-anchor="middle">L313</text>
+<text class="val" x="690" y="274" text-anchor="middle">15 µH</text>
+<text class="ref" x="757" y="307">C316</text>
+<text class="val" x="757" y="320">2.2µF</text>
+<text class="ref" x="800" y="263" text-anchor="middle">R333</text>
+<text class="val" x="800" y="276" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="867" y="307">C315</text>
+<text class="val" x="867" y="320">100pF C0G</text>
+<text class="ref" x="962" y="307">D314</text>
+<text class="val" x="962" y="320">ESD</text>
+<text class="ref" x="642" y="387">C319</text>
+<text class="val" x="642" y="400">10pF C0G</text>
+<text class="ref" x="690" y="341" text-anchor="middle">L314</text>
+<text class="val" x="690" y="354" text-anchor="middle">15 µH</text>
+<text class="ref" x="757" y="387">C317</text>
+<text class="val" x="757" y="400">2.2µF</text>
+<text class="ref" x="800" y="343" text-anchor="middle">R336</text>
+<text class="val" x="800" y="356" text-anchor="middle">BLM18HE601</text>
+<text class="ref" x="867" y="387">C320</text>
+<text class="val" x="867" y="400">100pF C0G</text>
+<text class="ref" x="962" y="387">D315</text>
+<text class="val" x="962" y="400">ESD</text>
+<text class="note" x="1060" y="418" text-anchor="middle">pins 1, 2, 5: sheet 9</text>
+<text class="note" x="30" y="490">LINE_D, LINE_DN, LINE_I, LINE_IN: the codec’s line outputs, sheet 8</text>
+</svg></div><figcaption>Each seat’s maximum is set here, before the amplifier. The codec’s differential line out goes through 5.1 kΩ per leg, then R322 and the RV3 trimmer (R332 and RV4 for my seat) shunt the pair. Clockwise raises the trimmer’s resistance and the level, and a lifted wiper leaves the full 20 kΩ in, which is the top setting and no further. C321/C324 and C331/C334 couple into the MAX98306, whose GAIN pin on PVDD sets 12 dB. Each of the four bridged outputs then gets 10 pF at the pad, a 15 µH and 2.2 µF LC filter, a GHz bead, and 100 pF plus an ESD clamp at the header. Pin 3 of each header is the negative output, not ground.</figcaption></figure></section>
+<section class="sheet" id="sch-usb"><div class="tb"><span class="no">11</span><h3>USB programming and reset</h3><span class="refs">U401 · C401–C406 · R401–R409 · D401 · D402 · Q401 · Q402</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1020 500" role="img" aria-label="CP2102N USB to UART bridge U401: D plus and D minus from J101 through 0 ohm links and ESD clamps, VBUS sensed through a divider, reset pulled up, TXD and RXD crossed to the ESP32 UART through R404 and R405, and the two-transistor auto-reset Q401 and Q402 driving EN and BOOT from DTR and RTS" style="min-width:820px">
+<polyline class="w r" points="430,70 905,70"/>
+<polyline class="w r" points="460,118 460,70"/>
+<polyline class="w r" points="510,118 510,70"/>
+<polyline class="w r" points="560,118 560,70"/>
+<polyline class="w" points="150,160 190,160"/>
+<polyline class="w" points="230,160 402,160"/>
+<polyline class="w" points="150,240 190,240"/>
+<polyline class="w" points="230,240 402,240"/>
+<polyline class="w r" points="150,320 170,320"/>
+<polyline class="w" points="210,320 402,320"/>
+<polyline class="w r" points="340,360 330,360"/>
+<polyline class="w" points="380,360 402,360"/>
+<polyline class="w" points="618,160 640,160"/>
+<polyline class="w" points="680,160 700,160"/>
+<polyline class="w" points="618,184 640,184"/>
+<polyline class="w" points="680,184 700,184"/>
+<polyline class="w" points="618,304 875,304"/>
+<polyline class="w" points="618,328 660,328 660,470 875,470"/>
+<polyline class="w" points="780,304 780,314"/>
+<polyline class="w" points="780,354 780,445 850,445"/>
+<polyline class="w" points="720,440 720,470"/>
+<polyline class="w" points="720,400 720,279 850,279"/>
+<polyline class="w" points="875,254 875,236 890,236"/>
+<polyline class="w" points="875,420 875,400 890,400"/>
+<rect x="717" y="298" width="6" height="12" style="fill:var(--panel)"/><path class="w" d="M712 304H728"/><path class="w" d="M720 298A6 6 0 0 1 720 310"/>
+<rect class="b ic" x="420" y="136" width="180" height="288" rx="3"/>
+<path class="s" d="M402 160L420 160"/>
+<path class="s" d="M402 240L420 240"/>
+<path class="s" d="M402 320L420 320"/>
+<path class="s" d="M402 360L420 360"/>
+<path class="s" d="M618 160L600 160"/>
+<path class="s" d="M618 184L600 184"/>
+<path class="s" d="M618 304L600 304"/>
+<path class="s" d="M618 328L600 328"/>
+<path class="s" d="M618 400L600 400"/>
+<path class="s thin" d="M614 396l8 8m0 -8l-8 8"/>
+<path class="s" d="M460 118L460 136"/>
+<path class="s" d="M510 118L510 136"/>
+<path class="s" d="M560 118L560 136"/>
+<path class="s" d="M510 442L510 424"/>
+<path class="w r" d="M430 70V58M421 58H439"/>
+<g transform="translate(630 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M630 110V118M622 118H638M625 122H635M628 126H632"/>
+<g transform="translate(685 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M685 110V118M677 118H693M680 122H690M683 126H687"/>
+<g transform="translate(740 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M740 110V118M732 118H748M735 122H745M738 126H742"/>
+<g transform="translate(795 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M795 110V118M787 118H803M790 122H800M793 126H797"/>
+<g transform="translate(850 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M850 110V118M842 118H858M845 122H855M848 126H852"/>
+<g transform="translate(905 90) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M905 110V118M897 118H913M900 122H910M903 126H907"/>
+<path class="s" d="M510 442V450M502 450H518M505 454H515M508 458H512"/>
+<polygon class="tag" points="150,160 143,152 80.2,152 80.2,168 143,168"/>
+<g transform="translate(210 160) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(300 180) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M300 200V208M292 208H308M295 212H305M298 216H302"/>
+<polygon class="tag" points="150,240 143,232 80.2,232 80.2,248 143,248"/>
+<g transform="translate(210 240) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(340 260) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
+<path class="s" d="M340 280V288M332 288H348M335 292H345M338 296H342"/>
+<polygon class="tag r" points="150,320 143,312 77.8,312 77.8,328 143,328"/>
+<g transform="translate(190 320) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(245 340) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M245 360V368M237 368H253M240 372H250M243 376H247"/>
+<g transform="translate(360 360) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag r" points="330,360 323,352 292.3,352 292.3,368 323,368"/>
+<g transform="translate(660 160) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="700,160 707,152 736.8,152 736.8,168 707,168"/>
+<g transform="translate(660 184) rotate(180)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="700,184 707,176 736.8,176 736.8,192 707,192"/>
+<path class="s" d="M850 279H866M866 268V290M866 274L875 266V254M866 284L875 292V304"/><polygon class="f" points="875,292 868,290.5 871.5,285.5"/>
+<path class="s" d="M850 445H866M866 434V456M866 440L875 432V420M866 450L875 458V470"/><polygon class="f" points="875,458 868,456.5 871.5,451.5"/>
+<g transform="translate(780 334) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(720 420) rotate(270)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<polygon class="tag" points="890,236 897,228 920.2,228 920.2,244 897,244"/>
+<polygon class="tag" points="890,400 897,392 933.4,392 933.4,408 897,408"/>
+<circle class="dot r" cx="460" cy="70" r="3"/>
+<circle class="dot r" cx="510" cy="70" r="3"/>
+<circle class="dot r" cx="560" cy="70" r="3"/>
+<circle class="dot" cx="780" cy="304" r="3"/>
+<circle class="dot" cx="720" cy="470" r="3"/>
+<circle class="dot" cx="618" cy="400" r="3"/>
+<circle class="dot" cx="510" cy="442" r="3"/>
+<circle class="dot r" cx="630" cy="70" r="3"/>
+<circle class="dot r" cx="685" cy="70" r="3"/>
+<circle class="dot r" cx="740" cy="70" r="3"/>
+<circle class="dot r" cx="795" cy="70" r="3"/>
+<circle class="dot r" cx="850" cy="70" r="3"/>
+<circle class="dot" cx="300" cy="160" r="3"/>
+<circle class="dot" cx="340" cy="240" r="3"/>
+<circle class="dot" cx="245" cy="320" r="3"/>
+<text class="pn" x="411" y="156" text-anchor="middle">3</text>
+<text class="pnm" x="425" y="164">D+</text>
+<text class="pn" x="411" y="236" text-anchor="middle">4</text>
+<text class="pnm" x="425" y="244">D-</text>
+<text class="pn" x="411" y="316" text-anchor="middle">8</text>
+<text class="pnm" x="425" y="324">VBUS</text>
+<text class="pn" x="411" y="356" text-anchor="middle">9</text>
+<text class="pnm" x="425" y="364">RSTb</text>
+<text class="pn" x="609" y="156" text-anchor="middle">21</text>
+<text class="pnm" x="595" y="164" text-anchor="end">TXD</text>
+<text class="pn" x="609" y="180" text-anchor="middle">20</text>
+<text class="pnm" x="595" y="188" text-anchor="end">RXD</text>
+<text class="pn" x="609" y="300" text-anchor="middle">19</text>
+<text class="pnm" x="595" y="308" text-anchor="end">RTS</text>
+<text class="pn" x="609" y="324" text-anchor="middle">23</text>
+<text class="pnm" x="595" y="332" text-anchor="end">DTR</text>
+<text class="pn" x="609" y="396" text-anchor="middle"></text>
+<text class="pnm" x="595" y="404" text-anchor="end">1,10–18,22,24 NC</text>
+<text class="pn" x="464" y="128">5</text>
+<text class="pnm" x="460" y="150" text-anchor="middle">VIO</text>
+<text class="pn" x="514" y="128">6</text>
+<text class="pnm" x="510" y="150" text-anchor="middle">VDD</text>
+<text class="pn" x="564" y="128">7</text>
+<text class="pnm" x="560" y="150" text-anchor="middle">VREGIN</text>
+<text class="pn" x="514" y="438">2,25</text>
+<text class="pnm" x="510" y="418" text-anchor="middle">GND</text>
+<text class="icref" x="510" y="272" text-anchor="middle">U401</text>
+<text class="icname" x="510" y="287" text-anchor="middle">CP2102N</text>
+<text class="val" x="510" y="302" text-anchor="middle">USB to UART</text>
+<text class="rail" x="430" y="53" text-anchor="middle">3V3</text>
+<text class="ref" x="642" y="87">C401</text>
+<text class="val" x="642" y="100">100nF</text>
+<text class="ref" x="697" y="87">C402</text>
+<text class="val" x="697" y="100">4.7µF</text>
+<text class="ref" x="752" y="87">C403</text>
+<text class="val" x="752" y="100">100nF</text>
+<text class="ref" x="807" y="87">C404</text>
+<text class="val" x="807" y="100">4.7µF</text>
+<text class="ref" x="862" y="87">C405</text>
+<text class="val" x="862" y="100">100nF</text>
+<text class="ref" x="917" y="87">C406</text>
+<text class="val" x="917" y="100">4.7µF</text>
+<text class="tagt" x="139" y="164" text-anchor="end">USB_DP_J</text>
+<text class="note" x="74.2" y="164" text-anchor="end">sheet 4</text>
+<text class="ref" x="210" y="133" text-anchor="middle">R409</text>
+<text class="val" x="210" y="146" text-anchor="middle">0 Ω</text>
+<text class="ref" x="312" y="177">D401</text>
+<text class="val" x="312" y="190">ESD</text>
+<text class="tagt" x="139" y="244" text-anchor="end">USB_DM_J</text>
+<text class="note" x="74.2" y="244" text-anchor="end">sheet 4</text>
+<text class="ref" x="210" y="213" text-anchor="middle">R408</text>
+<text class="val" x="210" y="226" text-anchor="middle">0 Ω</text>
+<text class="ref" x="352" y="257">D402</text>
+<text class="val" x="352" y="270">ESD</text>
+<text class="tagt r" x="139" y="324" text-anchor="end">VBUS_RAW</text>
+<text class="note" x="71.8" y="324" text-anchor="end">sheet 4</text>
+<text class="ref" x="190" y="293" text-anchor="middle">R401</text>
+<text class="val" x="190" y="306" text-anchor="middle">22.1k</text>
+<text class="ref" x="257" y="337">R402</text>
+<text class="val" x="257" y="350">47.5k</text>
+<text class="ref" x="360" y="383" text-anchor="middle">R403</text>
+<text class="val" x="360" y="396" text-anchor="middle">1k</text>
+<text class="tagt r" x="319" y="364" text-anchor="end">3V3</text>
+<text class="ref" x="635.4" y="146">R404</text>
+<text class="val" x="671.4" y="146">1k</text>
+<text class="tagt" x="711" y="164">RX0</text>
+<text class="note" x="742.8" y="164">U1 RXD0, sheet 1</text>
+<text class="ref" x="625.5" y="207">R405</text>
+<text class="val" x="661.5" y="207">100 Ω</text>
+<text class="tagt" x="711" y="188">TX0</text>
+<text class="note" x="742.8" y="188">U1 TXD0, sheet 1</text>
+<text class="ref" x="885" y="276">Q401</text>
+<text class="val" x="885" y="289">MMBT3904</text>
+<text class="ref" x="885" y="442">Q402</text>
+<text class="val" x="885" y="455">MMBT3904</text>
+<text class="ref" x="792" y="331">R407</text>
+<text class="val" x="792" y="344">10k</text>
+<text class="ref" x="708" y="417" text-anchor="end">R406</text>
+<text class="val" x="708" y="430" text-anchor="end">10k</text>
+<text class="tagt" x="901" y="240">EN</text>
+<text class="note" x="926.2" y="240">sheets 1, 2</text>
+<text class="tagt" x="901" y="404">BOOT</text>
+<text class="note" x="939.4" y="404">sheets 1, 2</text>
+</svg></div><figcaption>U401 is a CP2102N on the board’s own 3.3 V, so the power switch has to be on to load firmware. D+ and D− come from J101 through 0 Ω links and low-capacitance clamps. R401 and R402 scale VBUS to about 3.4 V so the bridge sees the cable. TXD and RXD cross to the ESP32’s UART0, the same pins as the service port on sheet 2. Q401 and Q402 are the usual auto-reset pair: with DTR and RTS both high or both low nothing moves, and with them out of step one transistor pulls EN or BOOT low, which is how a computer puts the ESP32 into download mode.</figcaption></figure></section>
+<section class="sheet" id="sch-seat"><div class="tb"><span class="no">12</span><h3>Seat connectors and the off-board wiring</h3><span class="refs">J301 · J302</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1060 640" role="img" aria-label="Harness header J301 pins 1 to 4 to the four poles of the seat 4PDT selector; throw A goes to the IMSA jack contacts 3, 1 (tip), 4 and 2, throw B to the magnetic breakaway centre, ring 1, ring 3 and ring 2; pin 5, the shield drain, goes straight to the breakaway shell; J302 is wired the same way for the instructor seat" style="min-width:820px">
+<polyline class="w" points="188,110 210,110"/>
+<polyline class="w" points="188,180 210,180"/>
+<polyline class="w" points="188,250 210,250"/>
+<polyline class="w" points="188,320 210,320"/>
+<polyline class="w" points="188,390 210,390"/>
+<polyline class="w" points="188,480 202,480"/>
+<polyline class="w" points="188,504 202,504"/>
+<polyline class="w" points="188,528 202,528"/>
+<polyline class="w" points="188,552 202,552"/>
+<rect class="b ic" x="60" y="86" width="110" height="324" rx="3"/>
+<path class="s" d="M188 110L170 110"/>
+<path class="s" d="M188 180L170 180"/>
+<path class="s" d="M188 250L170 250"/>
+<path class="s" d="M188 320L170 320"/>
+<path class="s" d="M188 390L170 390"/>
+<path class="s thin" d="M225 70V420" style="stroke-dasharray:2 4"/>
+<path class="w off" d="M210 110H436"/>
+<circle class="b" cx="440" cy="110" r="3.5"/><circle class="b" cx="500" cy="95" r="3.5"/><circle class="b" cx="500" cy="125" r="3.5"/><path class="s" d="M443 109L496 96"/>
+<path class="w off" d="M504 95H636"/><circle class="b" cx="640" cy="95" r="4"/>
+<path class="w off" d="M504 125H876"/><circle class="b" cx="880" cy="125" r="4"/>
+<path class="w off" d="M210 180H436"/>
+<circle class="b" cx="440" cy="180" r="3.5"/><circle class="b" cx="500" cy="165" r="3.5"/><circle class="b" cx="500" cy="195" r="3.5"/><path class="s" d="M443 179L496 166"/>
+<path class="w off" d="M504 165H636"/><circle class="b" cx="640" cy="165" r="4"/>
+<path class="w off" d="M504 195H876"/><circle class="b" cx="880" cy="195" r="4"/>
+<path class="w off" d="M210 250H436"/>
+<circle class="b" cx="440" cy="250" r="3.5"/><circle class="b" cx="500" cy="235" r="3.5"/><circle class="b" cx="500" cy="265" r="3.5"/><path class="s" d="M443 249L496 236"/>
+<path class="w off" d="M504 235H636"/><circle class="b" cx="640" cy="235" r="4"/>
+<path class="w off" d="M504 265H876"/><circle class="b" cx="880" cy="265" r="4"/>
+<path class="w off" d="M210 320H436"/>
+<circle class="b" cx="440" cy="320" r="3.5"/><circle class="b" cx="500" cy="305" r="3.5"/><circle class="b" cx="500" cy="335" r="3.5"/><path class="s" d="M443 319L496 306"/>
+<path class="w off" d="M504 305H636"/><circle class="b" cx="640" cy="305" r="4"/>
+<path class="w off" d="M504 335H876"/><circle class="b" cx="880" cy="335" r="4"/>
+<path class="s thin" d="M470 102V318" style="stroke-dasharray:4 3"/>
+<rect class="b ic" x="876" y="98" width="164" height="310" rx="10" style="fill:none"/>
+<path class="w off" d="M210 390H876"/><circle class="b" cx="880" cy="390" r="4"/>
+<rect class="b ic" x="60" y="456" width="110" height="136" rx="3"/>
+<path class="s" d="M188 480L170 480"/>
+<path class="s" d="M188 504L170 504"/>
+<path class="s" d="M188 528L170 528"/>
+<path class="s" d="M188 552L170 552"/>
+<path class="s" d="M188 576L170 576"/>
+<polygon class="tag" points="202,480 209,472 271.8,472 271.8,488 209,488"/>
+<polygon class="tag" points="202,504 209,496 271.8,496 271.8,512 209,512"/>
+<polygon class="tag" points="202,528 209,520 258.6,520 258.6,536 209,536"/>
+<polygon class="tag" points="202,552 209,544 258.6,544 258.6,560 209,560"/>
+<path class="s" d="M188 576V584M180 584H196M183 588H193M186 592H190"/>
+<text class="pn" x="179" y="106" text-anchor="middle">1</text>
+<text class="pnm" x="165" y="114" text-anchor="end">MIC+</text>
+<text class="pn" x="179" y="176" text-anchor="middle">2</text>
+<text class="pnm" x="165" y="184" text-anchor="end">MIC-</text>
+<text class="pn" x="179" y="246" text-anchor="middle">3</text>
+<text class="pnm" x="165" y="254" text-anchor="end">EAR-</text>
+<text class="pn" x="179" y="316" text-anchor="middle">4</text>
+<text class="pnm" x="165" y="324" text-anchor="end">EAR+</text>
+<text class="pn" x="179" y="386" text-anchor="middle">5</text>
+<text class="pnm" x="165" y="394" text-anchor="end">DRAIN</text>
+<text class="icref" x="115" y="138" text-anchor="middle">J301</text>
+<text class="icname" x="115" y="153" text-anchor="middle">DRIVER</text>
+<text class="note" x="219" y="64" text-anchor="end">board</text>
+<text class="note" x="231" y="64">harness</text>
+<text class="ref" x="652" y="99">3</text>
+<text class="val" x="712" y="99">Mic +</text>
+<text class="pnm" x="890" y="129">centre</text>
+<text class="val" x="1030" y="129" text-anchor="end">Mic +</text>
+<text class="ref" x="652" y="169">1, tip</text>
+<text class="val" x="712" y="169">Mic −</text>
+<text class="pnm" x="890" y="199">ring 1, inner</text>
+<text class="val" x="1030" y="199" text-anchor="end">Mic −</text>
+<text class="ref" x="652" y="239">4</text>
+<text class="val" x="712" y="239">Speaker −</text>
+<text class="pnm" x="890" y="269">ring 3, outer</text>
+<text class="val" x="1030" y="269" text-anchor="end">Spkr −</text>
+<text class="ref" x="652" y="309">2</text>
+<text class="val" x="712" y="309">Speaker +</text>
+<text class="pnm" x="890" y="339">ring 2, middle</text>
+<text class="val" x="1030" y="339" text-anchor="end">Spkr +</text>
+<text class="ref" x="470" y="52" text-anchor="middle">4PDT SELECTOR</text>
+<text class="note" x="470" y="66" text-anchor="middle">one per seat</text>
+<text class="pn" x="508" y="92">A</text>
+<text class="pn" x="508" y="141">B</text>
+<text class="ref" x="640" y="52">IMSA JACK</text>
+<text class="note" x="640" y="66">throw A</text>
+<text class="ref" x="880" y="52">MAGNETIC BREAKAWAY</text>
+<text class="note" x="880" y="66">throw B</text>
+<text class="pnm" x="890" y="394">shell</text>
+<text class="val" x="1030" y="394" text-anchor="end">drain</text>
+<text class="note" x="560" y="382" text-anchor="middle">shield drain, not through the selector</text>
+<text class="pn" x="179" y="476" text-anchor="middle">1</text>
+<text class="pnm" x="165" y="484" text-anchor="end">MIC+</text>
+<text class="pn" x="179" y="500" text-anchor="middle">2</text>
+<text class="pnm" x="165" y="508" text-anchor="end">MIC-</text>
+<text class="pn" x="179" y="524" text-anchor="middle">3</text>
+<text class="pnm" x="165" y="532" text-anchor="end">EAR-</text>
+<text class="pn" x="179" y="548" text-anchor="middle">4</text>
+<text class="pnm" x="165" y="556" text-anchor="end">EAR+</text>
+<text class="pn" x="179" y="572" text-anchor="middle">5</text>
+<text class="pnm" x="165" y="580" text-anchor="end">DRAIN</text>
+<text class="icref" x="115" y="610" text-anchor="middle">J302</text>
+<text class="icname" x="115" y="625" text-anchor="middle">INSTRUCTOR</text>
+<text class="tagt" x="213" y="484">MIC_I_P0</text>
+<text class="tagt" x="213" y="508">MIC_I_N0</text>
+<text class="tagt" x="213" y="532">HP_I_N</text>
+<text class="tagt" x="213" y="556">HP_I_P</text>
+<text class="note" x="330" y="520">wired the same way to my seat’s</text>
+<text class="note" x="330" y="534">selector, IMSA jack and breakaway</text>
+</svg></div><figcaption>J301 is the driver’s harness header and J302 mine. Pins 1 to 4 run to the four poles of the seat’s 4PDT selector. Throw A goes to the IMSA jack and throw B to the magnetic breakaway, so only one connector on a seat is ever live. The breakaway is a round 4-contact magnetic connector: the mic pair takes the centre and the inner ring, away from the edge where grit collects, and the speaker pair the two outer rings. The shield drain on pin 5 skips the selector and rides on the breakaway’s metal shells. Pin 3 is the amplifier’s negative output, not ground. Everything right of the board edge is harness wiring, drawn dashed; the IMSA contact numbers follow the published map.</figcaption></figure></section>
+
 
 <h2 id="power">Power and runtime</h2>
 <p class="lead">One protected 18650 runs the box. It swaps out behind the battery hatch, so I can have a charged spare waiting when I come in from a session.</p>

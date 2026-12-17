@@ -19,6 +19,7 @@ Post: `_posts/2026-12-15-track-intercom.md`. Page: `_includes/track-intercom-fea
 4. `#screen` The 2.0-inch screen. Panel facts, moving live screen, pairing and fault screens, zone diagram, backlight table.
 5. `#audio` Class-D audio. Signal path diagram, codec and DSP, why the MAX98306, the maximum trimmer, the output filter, driven earpiece wires, mic input, output table.
 6. `#chips` The chips table.
+6a. `#schematics` Drawn sheets in the house style: a clickable block overview, then one sheet per function with real references, values and pin numbers, every connection checked against the board netlist. The instructor's mic input is listed as identical to the driver's. Redraw them whenever the schematic changes.
 7. `#power` Power and runtime. Power tree diagram, cell-fed boost, supervisor, standby, runtime table.
 8. `#headsets` The helmets I measured. Measurement table, open speakers.
 9. `#breakaway` IMSA plus a magnetic breakaway. Why, the bought round four-contact connector, port and plug renders, port and plug sections, adapter leads and the IMSA converter, pin-map diagram of both faces, where the shield goes, IMSA converter table. Renders and sections are drawn from the design, nothing printed.
@@ -31,7 +32,7 @@ Post: `_posts/2026-12-15-track-intercom.md`. Page: `_includes/track-intercom-fea
 
 Add these when the Rev B files land, in this order, and drop the status line's "go up here once they're drawn" sentence when the last one is in:
 
-- After `#chips`: a board tour (both faces, numbered parts), the Rev B schematics and the board renders.
+- After `#schematics`: a board tour (both faces, numbered parts) and the board renders, once routing passes its checks.
 - After `#power`: the enclosure with the screen window, the battery hatch and the trimmer access.
 - In `#breakaway`: the IMSA converter housing render, and the confirmed five-pin adapter map.
 - After `#setup`: the assembly film, its video hosted off the repo.

@@ -9,7 +9,7 @@ PAGE = SITE / "_includes/track-intercom-feature.html"
 POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
-SECTIONS = ["box", "flow", "screen", "audio", "chips", "power", "headsets",
+SECTIONS = ["box", "flow", "screen", "audio", "chips", "schematics", "power", "headsets",
             "breakaway", "setup", "app", "status", "sources"]
 DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use.
@@ -56,13 +56,14 @@ class IntercomTest(unittest.TestCase):
         ids = set(self.page.ids)
         self.assertEqual(len(ids), len(self.page.ids), "duplicate ids")
         local = [h[1:] for h in self.page.hrefs if h.startswith("#")]
-        self.assertEqual(len(local), 12)
+        self.assertEqual(len(local), 43)
         for target in local:
             self.assertIn(target, ids)
 
     def test_diagrams(self):
         self.assertEqual(self.page.figs, list(DIAGRAMS))
-        self.assertEqual(len(self.page.svgs), sum(DIAGRAMS.values()))
+        dg_svgs = [c for c in self.page.svgs if c in ("wide", "tall", "one")]
+        self.assertEqual(len(dg_svgs), sum(DIAGRAMS.values()))
         for name, count in DIAGRAMS.items():
             block = re.search(rf'<figure class="dg" id="dg-{name}">(.*?)</figure>', self.html, re.S)[1]
             self.assertEqual(block.count("<svg"), count, name)
