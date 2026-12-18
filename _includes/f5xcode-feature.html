@@ -380,7 +380,7 @@ Only EPS was programmed.</pre>
 </div>
 
 <h2 id="coding">Coding and more</h2>
-<p class="lead">Oil level, quick codings, track settings and every module's coding, on the same connection as the logger.</p>
+<p class="lead">Oil level, quick codings, track settings, brake hardware and every module's coding, on the same connection as the logger.</p>
 
 <div class="row flip">
 <figure><img src="/assets/images/f5xcode/v3/oil-level.jpg" alt="Oil level: 0.2 qt low, raw 66 mm against a 69 mm full mark, 19 mm per quart, with the dash figure still measuring" loading="lazy"><figcaption>0.2 qt low: 66 mm against this car's 69 mm full mark</figcaption></figure>
@@ -428,6 +428,22 @@ Only EPS was programmed.</pre>
   <figure><img src="/assets/images/f5xcode/v3/track-ediff.jpg" alt="Stability control settings: Brake fade compensation on, Hill-start assist on, Electronic diff lock (EDLC) on, Hill descent control off, Performance Control on" loading="lazy"><figcaption>Fade compensation, the e-diff and Performance Control, all on</figcaption></figure>
   <figure><img src="/assets/images/f5xcode/v3/track-edlc.jpg" alt="Review change for stability control: Electronic diff lock (EDLC), On to Off, with the original backup ready and the signing keys available" loading="lazy"><figcaption>The e-diff off, reviewed before anything is written</figcaption></figure>
 </div>
+
+<h3 id="brake-hardware">Brake hardware</h3>
+<p>The stability control is coded with the brakes the car left the factory with: the caliper and disc on each axle, and how much brake torque each bar of pressure makes at the front and at the rear. It uses those figures to set brake pressure when it steps in and to work out how hard the car is braking. Fit bigger brakes, or brakes from another MINI, and it's still working from the old ones. The Brake hardware screen tells it what's fitted.</p>
+<ul class="tight">
+  <li><b>The picture:</b> a side view of the car with both axles' calipers and discs drawn to scale, and a bar showing the front/rear split the picked values give.</li>
+  <li><b>Plain English:</b> calipers by piston count and size ("4-piston fixed, 40 mm pistons"), discs by diameter and thickness ("300 mm x 20 mm, vented"), brake torque in Nm per bar.</li>
+  <li><b>Only values the module takes:</b> each dropdown snaps to the choices the stability control accepts, and it accepts them in any mix, so a combination MINI never built is fine.</li>
+  <li><b>Torque per bar follows the parts:</b> change a caliper or disc and the app scales the car's current figure by piston area and disc size, then picks the closest choice. It assumes the same pad friction. If you know the real figure for your parts, pick that instead.</li>
+</ul>
+<p>It doesn't change your brake bias. In normal braking every caliper sees the same line pressure, so the split between the axles comes from the parts. The split bar shows what the values you picked add up to.</p>
+<div class="steps">
+  <div class="step"><div class="step-head"><span class="step-num">1</span><h3>Read stability control</h3></div><p>Connect, open the Coding tab and tap Stability control. The app reads the module and saves a backup.</p></div>
+  <div class="step"><div class="step-head"><span class="step-num">2</span><h3>Pick what's fitted</h3></div><p>At the top of its settings, tap <b>Brake hardware: calipers and discs</b>. The car's values are marked "on the car". Choose the front and rear caliper and disc, then check the brake torque per bar it picked for each axle.</p></div>
+  <div class="step"><div class="step-head"><span class="step-num">3</span><h3>Review and save</h3></div><p>Tap the <b>Review</b> button (it counts your changes), check the list, then <b>Save to car</b>. It backs the module up first and reads it back after. Restoring the original backup puts the factory values back.</p></div>
+</div>
+<p>The screen shows for stability control software the app has names for; on newer software the button doesn't appear yet. It hasn't been written to a car yet. Part of the $45 app.</p>
 
 <div class="grid3">
   <div class="tile"><b>Read and back up coding</b><p>Every setting in a module by name, in Popular, All and Expert views. A backup is saved before anything changes, and backups export and import between phones.</p></div>
