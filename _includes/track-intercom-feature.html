@@ -262,7 +262,7 @@
 <h3>Setting the maximum</h3>
 <p>Each seat’s ceiling is a 20 kΩ sealed cermet trimmer in series with 1.8 kΩ, as a shunt across the pair after two 5.1 kΩ legs. At the top, codec full scale drives the amplifier to the boost rail’s clip into all three headsets I’ve measured. At the bottom it’s 12.8 dB lower. A lifted wiper goes to the top setting and no further. Once a seat is set I’ll put a dot of torque seal across the trimmer so vibration can’t creep it and I can see if anyone’s moved it.</p>
 <h3>The output filter</h3>
-<p>From the amplifier pad outward, each output gets 10 pF, a 15 µH and 2.2 µF LC filter with its corner at 27.7 kHz, a GHz ferrite bead, then 100 pF and an ESD clamp at the connector. The LC filter takes the 320 kHz switching about 42 dB down before it reaches a 1 to 2 m cord beside the mic pair. In the model, speech from 300 Hz to 8 kHz stays within 0.6 dB at every load. The bead and the small capacitors are there for phone RF at 2.6 GHz, where the inductors don’t help.</p>
+<p>From the amplifier pad outward, each output gets 10 pF and a GHz ferrite bead, a 15 µH and 2.2 µF LC filter with its corner at 27.7 kHz, a second GHz bead, then 100 pF and an ESD clamp at the connector. The LC filter takes the 320 kHz switching about 42 dB down before it reaches a 1 to 2 m cord beside the mic pair. In the model, speech from 300 Hz to 8 kHz stays within 0.6 dB at every load. The beads and the small capacitors are there for phone RF, where the inductors don’t help. The bead at the pad is a late addition, covered under the board below.</p>
 <p>Both earpiece wires are driven now. Each sits at about half the 4.92 V rail with audio on top, and the speaker only sees the difference. That’s fine for speakers that float, and all three of my headsets do. A headset or adapter with a speaker wire tied to ground would short that output, and one tied to its mic would feed the seat back on itself.</p>
 <p>On the way in, each mic pair goes through a common-mode choke, a ferrite bead and 100 pF per leg, and ESD clamps. All three headsets have dynamic mics, so the bias supply stays off.</p>
 <div class="tablewrap"><table>
@@ -273,7 +273,7 @@
     <tr><td data-label="Headset">My wife’s Trac-Com helmet</td><td data-label="Speaker, measured" class="n">3.6 Ω</td><td data-label="At the top, modelled" class="n">2.52 V RMS</td><td data-label="Power, modelled" class="n">1.76 W</td></tr>
   </tbody>
 </table></div>
-<p class="tcap">Modelled with a sine at codec full scale, both seats driven, a 3.6 V cell and the trimmers at the top. The boost holds these from a full cell down to the 3.07 V cut-off. Nobody publishes sensitivity for these helmet speakers and it spans about 21 dB in my model, so these are electrical levels, not loudness at the ear.</p>
+<p class="tcap">Modelled with a sine at codec full scale, both seats driven, a 3.6 V cell and the trimmers at the top. The boost holds these from a full cell down to the 3.07 V cut-off. Nobody publishes sensitivity for these helmet speakers and it spans about 21 dB in my model, so these are electrical levels, not loudness at the ear. They predate the second bead on each output, whose resistance costs up to about 1 dB into the 3.6 Ω speaker, 0.5 dB into 6.9 Ω and 0.3 dB into 14 Ω.</p>
 
 <h2 id="chips">The chips</h2>
 <div class="tablewrap"><table>
@@ -2031,8 +2031,8 @@
 <text class="tagt" x="841" y="304">CODEC_LINN</text>
 <text class="note" x="919" y="304">sheet 8</text>
 </svg></div><figcaption>The driver’s mic pair comes in on J301 pins 1 and 2. D301 and D302 clamp ESD at the connector, L301 rejects common-mode RF on the pair, and R301 and R302 are ferrite beads for the phone bands, with C301 to C303 shunting what gets past. R303 and R304 give the floating dynamic capsule a DC reference, and C210 and C211 couple it into the codec’s differential LINE1L input. R306 and R307 would bias an electret through R305 and C304, but they aren’t fitted: all three headsets I know have dynamic mics. My seat, on J302, is the same circuit: D311, D312, L302, R311 to R317, C311 to C314, C212 and C213 into LINE1R.</figcaption></figure></section>
-<section class="sheet" id="sch-amp"><div class="tb"><span class="no">10</span><h3>Trimmers, the MAX98306 and the output filters</h3><span class="refs long">U301 · C305–C310 · C315–C324 · C331 · C334 · R321–R323 · R325 · R326 · R331–R333 · R335 · R336 · RV3 · RV4 · J301 · J302 · L303 · L304 · L313 · L314 · D304 · D305 · D314 · D315</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1190 500" role="img" aria-label="Each seat’s differential line output from the codec through 5.1 kilohm legs, with 1.8 kilohm plus a 20 kilohm trimmer across the pair, AC coupled into the MAX98306 U301; each of its four bridged outputs through 10 pF, a 15 microhenry inductor, 2.2 microfarad, a ferrite bead, 100 pF and an ESD clamp to pins 3 and 4 of J301 and J302" style="min-width:820px">
-<polyline class="w r" points="440,40 650,40"/>
+<section class="sheet" id="sch-amp"><div class="tb"><span class="no">10</span><h3>Trimmers, the MAX98306 and the output filters</h3><span class="refs long">U301 · C305–C310 · C315–C324 · C331 · C334 · R321–R323 · R325 · R326 · R331–R333 · R335 · R336 · R390–R393 · RV3 · RV4 · J301 · J302 · L303 · L304 · L313 · L314 · D304 · D305 · D314 · D315</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1190 500" role="img" aria-label="Each seat’s differential line output from the codec through 5.1 kilohm legs, with 1.8 kilohm plus a 20 kilohm trimmer across the pair, AC coupled into the MAX98306 U301; each of its four bridged outputs through 10 pF, a ferrite bead, a 15 microhenry inductor, 2.2 microfarad, a second ferrite bead, 100 pF and an ESD clamp to pins 3 and 4 of J301 and J302" style="min-width:820px">
+<polyline class="w r" points="440,40 720,40"/>
 <polyline class="w r" points="480,88 480,40"/>
 <polyline class="w r" points="540,88 540,40"/>
 <polyline class="w" points="480,414 480,455 440,455"/>
@@ -2054,16 +2054,20 @@
 <polyline class="w" points="240,350 240,355"/>
 <polyline class="w" points="240,395 240,410"/>
 <polyline class="w" points="262,375 262,410"/>
-<polyline class="w" points="598,130 670,130"/>
+<polyline class="w" points="598,130 612,130"/>
+<polyline class="w" points="652,130 670,130"/>
 <polyline class="w" points="710,130 780,130"/>
 <polyline class="w" points="820,130 1000,130"/>
-<polyline class="w" points="598,210 670,210"/>
+<polyline class="w" points="598,210 612,210"/>
+<polyline class="w" points="652,210 670,210"/>
 <polyline class="w" points="710,210 780,210"/>
 <polyline class="w" points="820,210 1000,210"/>
-<polyline class="w" points="598,290 670,290"/>
+<polyline class="w" points="598,290 612,290"/>
+<polyline class="w" points="652,290 670,290"/>
 <polyline class="w" points="710,290 780,290"/>
 <polyline class="w" points="820,290 1000,290"/>
-<polyline class="w" points="598,370 670,370"/>
+<polyline class="w" points="598,370 612,370"/>
+<polyline class="w" points="652,370 670,370"/>
 <polyline class="w" points="710,370 780,370"/>
 <polyline class="w" points="820,370 1000,370"/>
 <polygon class="tag r" points="440,40 433,32 395.4,32 395.4,48 433,48"/>
@@ -2082,8 +2086,8 @@
 <path class="s" d="M540 414L540 396"/>
 <g transform="translate(595 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M595 80V88M587 88H603M590 92H600M593 96H597"/>
-<g transform="translate(650 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M650 80V88M642 88H658M645 92H655M648 96H652"/>
+<g transform="translate(720 60) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M720 80V88M712 88H728M715 92H725M718 96H722"/>
 <path class="s" d="M540 414V422M532 422H548M535 426H545M538 430H542"/>
 <polygon class="tag" points="440,455 433,447 383.4,447 383.4,463 433,463"/>
 <polygon class="tag" points="110,130 103,122 53.4,122 53.4,138 103,138"/>
@@ -2108,8 +2112,9 @@
 <rect class="b ic" x="1018" y="266" width="82" height="128" rx="3"/>
 <path class="s" d="M1000 290L1018 290"/>
 <path class="s" d="M1000 370L1018 370"/>
-<g transform="translate(630 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M630 170V178M622 178H638M625 182H635M628 186H632"/>
+<g transform="translate(605 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M605 170V178M597 178H613M600 182H610M603 186H607"/>
+<g transform="translate(632 130) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
 <g transform="translate(690 130) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
 <g transform="translate(745 150) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M745 170V178M737 178H753M740 182H750M743 186H747"/>
@@ -2118,8 +2123,9 @@
 <path class="s" d="M855 170V178M847 178H863M850 182H860M853 186H857"/>
 <g transform="translate(950 150) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
 <path class="s" d="M950 170V178M942 178H958M945 182H955M948 186H952"/>
-<g transform="translate(630 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M630 250V258M622 258H638M625 262H635M628 266H632"/>
+<g transform="translate(605 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M605 250V258M597 258H613M600 262H610M603 266H607"/>
+<g transform="translate(632 210) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
 <g transform="translate(690 210) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
 <g transform="translate(745 230) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M745 250V258M737 258H753M740 262H750M743 266H747"/>
@@ -2128,8 +2134,9 @@
 <path class="s" d="M855 250V258M847 258H863M850 262H860M853 266H857"/>
 <g transform="translate(950 230) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
 <path class="s" d="M950 250V258M942 258H958M945 262H955M948 266H952"/>
-<g transform="translate(630 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M630 330V338M622 338H638M625 342H635M628 346H632"/>
+<g transform="translate(605 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M605 330V338M597 338H613M600 342H610M603 346H607"/>
+<g transform="translate(632 290) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
 <g transform="translate(690 290) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
 <g transform="translate(745 310) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M745 330V338M737 338H753M740 342H750M743 346H747"/>
@@ -2138,8 +2145,9 @@
 <path class="s" d="M855 330V338M847 338H863M850 342H860M853 346H857"/>
 <g transform="translate(950 310) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20M-3 -9L0 -7V7L3 9"/><polygon class="f" points="-12,-7 -12,7 0,0"/><polygon class="f" points="12,-7 12,7 0,0"/></g>
 <path class="s" d="M950 330V338M942 338H958M945 342H955M948 346H952"/>
-<g transform="translate(630 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M630 410V418M622 418H638M625 422H635M628 426H632"/>
+<g transform="translate(605 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M605 410V418M597 418H613M600 422H610M603 426H607"/>
+<g transform="translate(632 370) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="f" x="-12" y="-5" width="24" height="10" rx="2"/></g>
 <g transform="translate(690 370) rotate(0)"><path class="s" d="M-20 0H-14a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 7 0H20"/></g>
 <g transform="translate(745 390) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M745 410V418M737 418H753M740 422H750M743 426H747"/>
@@ -2159,19 +2167,19 @@
 <circle class="dot r" cx="595" cy="40" r="3"/>
 <circle class="dot" cx="240" cy="130" r="3"/>
 <circle class="dot" cx="240" cy="310" r="3"/>
-<circle class="dot" cx="630" cy="130" r="3"/>
+<circle class="dot" cx="605" cy="130" r="3"/>
 <circle class="dot" cx="745" cy="130" r="3"/>
 <circle class="dot" cx="855" cy="130" r="3"/>
 <circle class="dot" cx="950" cy="130" r="3"/>
-<circle class="dot" cx="630" cy="210" r="3"/>
+<circle class="dot" cx="605" cy="210" r="3"/>
 <circle class="dot" cx="745" cy="210" r="3"/>
 <circle class="dot" cx="855" cy="210" r="3"/>
 <circle class="dot" cx="950" cy="210" r="3"/>
-<circle class="dot" cx="630" cy="290" r="3"/>
+<circle class="dot" cx="605" cy="290" r="3"/>
 <circle class="dot" cx="745" cy="290" r="3"/>
 <circle class="dot" cx="855" cy="290" r="3"/>
 <circle class="dot" cx="950" cy="290" r="3"/>
-<circle class="dot" cx="630" cy="370" r="3"/>
+<circle class="dot" cx="605" cy="370" r="3"/>
 <circle class="dot" cx="745" cy="370" r="3"/>
 <circle class="dot" cx="855" cy="370" r="3"/>
 <circle class="dot" cx="950" cy="370" r="3"/>
@@ -2207,8 +2215,8 @@
 <text class="val" x="510" y="288" text-anchor="middle">12 dB</text>
 <text class="ref" x="607" y="57">C322</text>
 <text class="val" x="607" y="70">100nF</text>
-<text class="ref" x="662" y="57">C323</text>
-<text class="val" x="662" y="70">10µF</text>
+<text class="ref" x="732" y="57">C323</text>
+<text class="val" x="732" y="70">10µF</text>
 <text class="tagt" x="429" y="459" text-anchor="end">AMP_SD</text>
 <text class="note" x="377.4" y="459" text-anchor="end">sheet 3</text>
 <text class="tagt" x="99" y="134" text-anchor="end">LINE_D</text>
@@ -2253,8 +2261,10 @@
 <text class="pnm" x="1023" y="374">EAR-</text>
 <text class="icref" x="1110" y="325">J302</text>
 <text class="icname" x="1110" y="340">INSTRUCTOR</text>
-<text class="ref" x="642" y="147">C308</text>
-<text class="val" x="642" y="160">10pF C0G</text>
+<text class="ref" x="617" y="147">C308</text>
+<text class="val" x="617" y="160">10pF C0G</text>
+<text class="ref" x="632" y="103" text-anchor="middle">R390</text>
+<text class="val" x="632" y="116" text-anchor="middle">BLM18HE601</text>
 <text class="ref" x="690" y="101" text-anchor="middle">L303</text>
 <text class="val" x="690" y="114" text-anchor="middle">15 µH</text>
 <text class="ref" x="757" y="147">C306</text>
@@ -2265,8 +2275,10 @@
 <text class="val" x="867" y="160">100pF C0G</text>
 <text class="ref" x="962" y="147">D304</text>
 <text class="val" x="962" y="160">ESD</text>
-<text class="ref" x="642" y="227">C309</text>
-<text class="val" x="642" y="240">10pF C0G</text>
+<text class="ref" x="617" y="227">C309</text>
+<text class="val" x="617" y="240">10pF C0G</text>
+<text class="ref" x="632" y="183" text-anchor="middle">R391</text>
+<text class="val" x="632" y="196" text-anchor="middle">BLM18HE601</text>
 <text class="ref" x="690" y="181" text-anchor="middle">L304</text>
 <text class="val" x="690" y="194" text-anchor="middle">15 µH</text>
 <text class="ref" x="757" y="227">C307</text>
@@ -2277,8 +2289,10 @@
 <text class="val" x="867" y="240">100pF C0G</text>
 <text class="ref" x="962" y="227">D305</text>
 <text class="val" x="962" y="240">ESD</text>
-<text class="ref" x="642" y="307">C318</text>
-<text class="val" x="642" y="320">10pF C0G</text>
+<text class="ref" x="617" y="307">C318</text>
+<text class="val" x="617" y="320">10pF C0G</text>
+<text class="ref" x="632" y="263" text-anchor="middle">R392</text>
+<text class="val" x="632" y="276" text-anchor="middle">BLM18HE601</text>
 <text class="ref" x="690" y="261" text-anchor="middle">L313</text>
 <text class="val" x="690" y="274" text-anchor="middle">15 µH</text>
 <text class="ref" x="757" y="307">C316</text>
@@ -2289,8 +2303,10 @@
 <text class="val" x="867" y="320">100pF C0G</text>
 <text class="ref" x="962" y="307">D314</text>
 <text class="val" x="962" y="320">ESD</text>
-<text class="ref" x="642" y="387">C319</text>
-<text class="val" x="642" y="400">10pF C0G</text>
+<text class="ref" x="617" y="387">C319</text>
+<text class="val" x="617" y="400">10pF C0G</text>
+<text class="ref" x="632" y="343" text-anchor="middle">R393</text>
+<text class="val" x="632" y="356" text-anchor="middle">BLM18HE601</text>
 <text class="ref" x="690" y="341" text-anchor="middle">L314</text>
 <text class="val" x="690" y="354" text-anchor="middle">15 µH</text>
 <text class="ref" x="757" y="387">C317</text>
@@ -2303,7 +2319,7 @@
 <text class="val" x="962" y="400">ESD</text>
 <text class="note" x="1060" y="418" text-anchor="middle">pins 1, 2, 5: sheet 9</text>
 <text class="note" x="30" y="490">LINE_D, LINE_DN, LINE_I, LINE_IN: the codec’s line outputs, sheet 8</text>
-</svg></div><figcaption>Each seat’s maximum is set here, before the amplifier. The codec’s differential line out goes through 5.1 kΩ per leg, then R322 and the RV3 trimmer (R332 and RV4 for my seat) shunt the pair. Clockwise raises the trimmer’s resistance and the level, and a lifted wiper leaves the full 20 kΩ in, which is the top setting and no further. C321/C324 and C331/C334 couple into the MAX98306, whose GAIN pin on PVDD sets 12 dB. Each of the four bridged outputs then gets 10 pF at the pad, a 15 µH and 2.2 µF LC filter, a GHz bead, and 100 pF plus an ESD clamp at the header. Pin 3 of each header is the negative output, not ground.</figcaption></figure></section>
+</svg></div><figcaption>Each seat’s maximum is set here, before the amplifier. The codec’s differential line out goes through 5.1 kΩ per leg, then R322 and the RV3 trimmer (R332 and RV4 for my seat) shunt the pair. Clockwise raises the trimmer’s resistance and the level, and a lifted wiper leaves the full 20 kΩ in, which is the top setting and no further. C321/C324 and C331/C334 couple into the MAX98306, whose GAIN pin on PVDD sets 12 dB. Each of the four bridged outputs then gets 10 pF and a GHz bead at the pad, a 15 µH and 2.2 µF LC filter, a second GHz bead, and 100 pF plus an ESD clamp at the header. Pin 3 of each header is the negative output, not ground.</figcaption></figure></section>
 <section class="sheet" id="sch-usb"><div class="tb"><span class="no">11</span><h3>USB programming and reset</h3><span class="refs">U401 · C401–C406 · R401–R409 · D401 · D402 · Q401 · Q402</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1020 500" role="img" aria-label="CP2102N USB to UART bridge U401: D plus and D minus from J101 through 0 ohm links and ESD clamps, VBUS sensed through a divider, reset pulled up, TXD and RXD crossed to the ESP32 UART through R404 and R405, and the two-transistor auto-reset Q401 and Q402 driving EN and BOOT from DTR and RTS" style="min-width:820px">
 <polyline class="w r" points="430,70 905,70"/>
 <polyline class="w r" points="460,118 460,70"/>
@@ -2596,7 +2612,7 @@
 <div class="two">
   <figure>
     <a href="/assets/images/track-intercom/board-top.jpg"><img src="/assets/images/track-intercom/board-top.jpg" alt="Battery side of the Rev B board: both seat connectors top left, the codec, the four output filter inductors and the amplifier, the ESP32 module, the boost, the charger and USB-C at the bottom left, the two maximum trimmers on the right" width="1000" height="1643" loading="lazy" decoding="async"></a>
-    <figcaption>Battery side. Seat connectors and mic filters top left, the codec at the top, the four output inductors and the MAX98306 left of the ESP32, the boost and the two MAX trimmers on the right, charging and USB at the bottom. Render.</figcaption>
+    <figcaption>Battery side. Seat connectors and mic filters top left, the codec at the top, the four output inductors with their pad beads in a row under them and the MAX98306 left of the ESP32, the boost and the two MAX trimmers on the right, charging and USB at the bottom. Render.</figcaption>
   </figure>
   <figure>
     <a href="/assets/images/track-intercom/board-bottom.jpg"><img src="/assets/images/track-intercom/board-bottom.jpg" alt="Lid side of the Rev B board: the two volume pots, the WIND keys, the PWR and LIVE lights, the amplifier interlock gates, and the screen's flex connector with its backlight switch" width="1000" height="1643" loading="lazy" decoding="async"></a>
@@ -2604,7 +2620,18 @@
   </figure>
 </div>
 <p>The layout keeps the noisy parts away from the quiet ones. The class-D outputs run on the top layer with no vias and stay 12.5 mm from the mic traces, the switching nodes of both converters are short top-layer pads with no other top-layer copper under their coils, and the mic inputs are 40 mm from the boost’s switch node. The design-rule check is clean with nothing unconnected, and the D MAX and I MAX trimmers now sit where a screwdriver reaches them from the hatch.</p>
-<p>One check missed its target. I model how much of a nearby phone’s signal gets from each earpiece wire back into the amplifier, and the goal is 20 dB of loss everywhere from 700 to 2600 MHz. Three of the four outputs clear it by 40 dB or more. The driver’s positive output comes in at 15 dB around 1950 MHz, and the small capacitor at the amplifier pad looks like the cause: take it out of the model and that path clears 25 dB. The other three outputs are near-mirror copies and sit 50 dB or more higher, so I suspect the model as much as the board. A transmitting phone next to the cords on the bench will settle it before I order.</p>
+<p>One check missed its target the first time. I model how much of a nearby phone’s signal gets from each earpiece wire back into the amplifier, and the goal is 20 dB of loss everywhere from 700 to 2600 MHz. My first run said three outputs cleared it easily and the driver’s positive output came in at 15 dB around 1950 MHz. That spread was too big for four near-identical layouts, and it was the model: it had cut three of the plug pins off from their filters. Fixed, both driver outputs missed, at 16 dB, with a worst case of 10 dB once part tolerances were swept. The 15 µH coil’s own winding capacitance resonates with the 10 pF at the amplifier pad right in the phone band. A second ground via didn’t fix it.</p>
+<p>A second GHz bead between each coil and its amplifier pad did. All four outputs get one so both seats stay the same, and the beads stand in a row under the coils. On the routed board every output now clears 50 dB at its worst, with part tolerances swept. The beads carry the full speaker current, about 0.7 A into the 3.6 Ω helmet at full sine against a 0.8 A rating, so they go on the bench list for heat. A transmitting phone next to the cords is still the real test.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Output</th><th scope="col">Before, nominal</th><th scope="col">Before, worst</th><th scope="col">With the pad bead, worst</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Output">Driver +</td><td data-label="Before, nominal" class="n">15.6 dB</td><td data-label="Before, worst" class="n">10.3 dB</td><td data-label="With the pad bead, worst" class="n">56.8 dB</td></tr>
+    <tr><td data-label="Output">Driver −</td><td data-label="Before, nominal" class="n">16.4 dB</td><td data-label="Before, worst" class="n">13.8 dB</td><td data-label="With the pad bead, worst" class="n">51.7 dB</td></tr>
+    <tr><td data-label="Output">Instructor +</td><td data-label="Before, nominal" class="n">35.4 dB</td><td data-label="Before, worst" class="n">26.2 dB</td><td data-label="With the pad bead, worst" class="n">51.2 dB</td></tr>
+    <tr><td data-label="Output">Instructor −</td><td data-label="Before, nominal" class="n">44.3 dB</td><td data-label="Before, worst" class="n">41.6 dB</td><td data-label="With the pad bead, worst" class="n">59.6 dB</td></tr>
+  </tbody>
+</table></div>
+<p class="tcap">Phone-band loss from the earpiece wire back to the amplifier pad, lowest point from 700 to 2600 MHz, modelled on the routed copper. Worst is over swept part tolerances. Past about 40 dB, read it as clearing with margin rather than a literal figure.</p>
 
 <h2 id="power">Power and runtime</h2>
 <p class="lead">One protected 18650 runs the box. It swaps out behind the battery hatch, so I can have a charged spare waiting when I come in from a session.</p>
@@ -2795,7 +2822,7 @@
     <tr><td data-label="Item">Breakaway</td><td data-label="Where it stands">Drawn around a bought connector. Not bought or printed yet</td></tr>
     <tr><td data-label="Item">Case</td><td data-label="Where it stands">Drawn and fit-checked in the model, print files slice. Not printed</td></tr>
     <tr><td data-label="Item">Board</td><td data-label="Where it stands">Routed, design-rule check clean. Not ordered</td></tr>
-    <tr><td data-label="Item">Phone RF on the board</td><td data-label="Where it stands">Modelled. Three outputs pass, the driver’s positive output misses at 1950 MHz</td></tr>
+    <tr><td data-label="Item">Phone RF on the board</td><td data-label="Where it stands">Modelled. All four outputs pass with the bead at the pad; not tested with a phone</td></tr>
   </tbody>
 </table></div>
 <h3>What I’ll check first on the bench</h3>
@@ -2803,7 +2830,7 @@
   <li><strong>The amp with its filter.</strong> The MAX98306 datasheet only shows it without an output filter. I’ll look at idle current and ringing with nothing plugged in, then each headset. If it misbehaves, the pads can take a bead and 1 nF instead.</li>
   <li><strong>The cell-fed boost.</strong> Is it really off with the switch open, does a charge on USB finish once the audio stops, and does the battery connector stay cool at full output into my helmet and the 3.6 Ω one?</li>
   <li><strong>The screen.</strong> Whether Day is readable in a bright car, and which ST7789 variant actually arrives, since the datasheet names two.</li>
-  <li><strong>Phone RF.</strong> The model on the routed copper flags the driver’s positive output around 1950 MHz. A transmitting phone next to the cords on the bench, that output first, before I order.</li>
+  <li><strong>Phone RF.</strong> The model passes on all four outputs now. A transmitting phone next to the cords on the bench is what counts, the driver’s outputs first.</li>
   <li><strong>The helmets.</strong> Speaker sensitivity on a coupler before anyone wears one at the top setting.</li>
 </ul>
 
