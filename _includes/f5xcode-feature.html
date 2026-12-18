@@ -438,6 +438,10 @@ Only EPS was programmed.</pre>
   <li><b>Torque per bar follows the parts:</b> change a caliper or disc and the app scales the car's current figure by piston area and disc size, then picks the closest choice. It assumes the same pad friction. If you know the real figure for your parts, pick that instead.</li>
 </ul>
 <p>It doesn't change your brake bias. In normal braking every caliper sees the same line pressure, so the split between the axles comes from the parts. The split bar shows what the values you picked add up to.</p>
+<div class="shots two">
+  <figure><img src="/assets/images/f5xcode/v3/brake-picture.jpg" alt="Brake hardware screen: side view of the car with front 21.2 Nm/bar, single 54 mm piston caliper on a 294 x 22 mm disc, rear 10.3 Nm/bar, single 44 mm piston caliper on a 300 x 20 mm disc, and a split bar reading front 67 %, rear 33 %" loading="lazy"><figcaption>A bigger rear caliper and disc picked on an F56. Emulator with a saved stability control backup, not written to a car</figcaption></figure>
+  <figure><img src="/assets/images/f5xcode/v3/brake-dropdowns.jpg" alt="Front brakes card: caliper single piston 54 mm, disc 294 mm x 22 mm vented, brake torque 21.2 Nm/bar, each marked on the car; rear caliper changed to single piston 44 mm; Review 3 changes button" loading="lazy"><figcaption>The car's own values are marked "on the car"; the rear caliper, disc and torque per bar are the three changes</figcaption></figure>
+</div>
 <div class="steps">
   <div class="step"><div class="step-head"><span class="step-num">1</span><h3>Read stability control</h3></div><p>Connect, open the Coding tab and tap Stability control. The app reads the module and saves a backup.</p></div>
   <div class="step"><div class="step-head"><span class="step-num">2</span><h3>Pick what's fitted</h3></div><p>At the top of its settings, tap <b>Brake hardware: calipers and discs</b>. The car's values are marked "on the car". Choose the front and rear caliper and disc, then check the brake torque per bar it picked for each axle.</p></div>
