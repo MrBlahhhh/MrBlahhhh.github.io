@@ -1,0 +1,153 @@
+<style>
+.v10f{--paper:#f6f0e8;--soft:#c1c1c9;--red:#ff7569;--rule:#41454c;background:#14171b;color:var(--paper);padding:clamp(16px,4vw,34px);border-radius:18px;font:normal 17px/1.62 system-ui,sans-serif;overflow-wrap:anywhere}
+.v10f *{box-sizing:border-box}
+.v10f h2,.v10f h3{color:var(--paper);line-height:1.2;border:0;padding:0;margin:1.7em 0 .6em;letter-spacing:-.025em}
+.v10f h2{font-size:clamp(23px,4vw,30px);scroll-margin-top:80px}
+.v10f p{margin:0 0 1em}
+.v10f a{color:var(--red);text-decoration:underline;text-underline-offset:.2em}
+.v10f .vt-label{color:var(--red);text-transform:uppercase;font-size:13px;font-weight:750;letter-spacing:.12em;margin-bottom:.7em}
+.v10f .vt-intro{font-size:clamp(19px,3vw,23px);line-height:1.45}
+.v10f .vt-nav{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0;border-block:1px solid var(--rule);font-size:15px;font-weight:650}
+.v10f .vt-note,.v10f li{color:var(--soft)}
+.v10f .vt-note{font-size:15px}
+.v10f table{display:table;width:100%;table-layout:fixed;font-size:clamp(13px,2vw,16px);line-height:1.4;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:15px 0 18px;color:var(--paper)}
+.v10f table tr,.v10f table th,.v10f table td{background:transparent;border:0;border-bottom:1px solid var(--rule);color:inherit;padding:10px 4px;vertical-align:top;text-align:left;white-space:normal}
+.v10f table tr{display:table-row}
+.v10f table th{font-weight:650}
+.v10f table thead th{background:#25282e}
+.v10f table tr>:last-child{color:var(--red);font-weight:650}
+.v10f details,.v10f .vt-chart{border:1px solid var(--rule);background:#1e2127;border-radius:12px;padding:0 clamp(10px,2vw,20px);margin:16px 0}
+.v10f details{font-size:16px}
+.v10f summary{padding:14px 0;cursor:pointer;color:var(--paper);font-weight:700}
+.v10f summary::marker{color:var(--red)}
+.v10f .vt-chart{padding-block:18px;font-size:15px}
+.v10f .vt-chart h3{margin:0 0 18px;font-size:19px}
+.v10f .vt-bar{height:12px;border-radius:3px;background:#40464e;margin:6px 0 12px;overflow:hidden}
+.v10f .vt-bar i{height:100%;display:block;background:var(--soft)}
+.v10f .vt-bar.vt-new i{background:var(--red)}
+.v10f .vt-scale{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.v10f .vt-chart p:last-child{margin:12px 0 0}
+.v10f ul{padding-left:1.2em}
+.v10f li{margin:.5em 0}
+.v10f li strong{color:var(--paper)}
+.v10f .vt-download{display:inline-block;background:#f5ede4;color:#16191e;font-weight:750;padding:12px 16px;border-radius:7px;text-decoration:none;font-size:16px}
+.v10f .vt-download:hover{background:#ffb3a9;color:#16191e}
+</style>
+<div class="v10f">
+<p class="vt-label">F56 Cooper S &nbsp; / &nbsp; Aisin six-speed automatic</p>
+<p class="vt-intro">The shift that got my attention was second to third. Under power, the engine would drop past the rpm it needed for third, then bounce back up when the torque came back.</p>
+<p>In my logs from an earlier tune, the drop went 100–195 rpm too far on loaded 2–3 and 3–4 shifts. So I gave the gearbox a little more time to match speeds and had it start handing power back sooner. Going the other way, I wanted a stronger blip when I pulled the paddle for second.</p>
+<p>Here’s everything I changed in V10f compared with the factory Cooper S file. I kept the S transmission program and changed the calibration. Some maps came straight from the John Cooper Works (JCW). Others are my own.</p>
+<nav class="vt-nav" aria-label="Transmission tune sections">
+<a href="#daily">D and Sport</a><a href="#manual">Manual</a><a href="#torque">Torque</a><a href="#upshifts">Upshifts</a><a href="#blip">Downshifts</a><a href="#jcw">JCW maps</a><a href="#values">All 478 values</a>
+</nav>
+
+<h2 id="daily">A little longer in each gear</h2>
+<p>At light throttle I wanted the car to stay in gear a little longer without having to put it in Manual. Drive and Sport share one of the shift schedules, so both can use this change. I moved the first five points on each upshift curve in that schedule. The full-load points stay stock.</p>
+<p>The idea is about <strong>150 extra rpm at the transmission input</strong>. The tables use output-shaft rpm, so the amount I added depends on which gear I’m leaving.</p>
+<details>
+<summary>All five light-throttle upshifts</summary>
+<p class="vt-note">The stock and V10f numbers show the lowest demand point. The increase applies to each of the first five points in that gear, 25 values in all.</p>
+<table aria-label="Low-demand output shaft speed in rpm">
+<thead><tr><th>Shift</th><th>Stock S</th><th>V10f</th><th>Added rpm</th></tr></thead>
+<tbody>
+<tr><th>1 → 2</th><td>426</td><td>460</td><td>+34</td></tr>
+<tr><th>2 → 3</th><td>865</td><td>925</td><td>+60</td></tr>
+<tr><th>3 → 4</th><td>1,414</td><td>1,510</td><td>+96</td></tr>
+<tr><th>4 → 5</th><td>1,970</td><td>2,101</td><td>+131</td></tr>
+<tr><th>5 → 6</th><td>2,644</td><td>2,820</td><td>+176</td></tr>
+</tbody></table>
+</details>
+<p>I also changed the two display settings for Drive so the gearbox sends the current gear number to the cluster. The idea is to see D1, D2, D3 and so on. Sport and Manual keep their existing display settings.</p>
+
+<h2 id="manual">Another 100 rpm in Manual</h2>
+<p>V10f raises the main automatic upshift threshold in Manual from <strong>6,400 to 6,500 rpm</strong>. I changed one entry for each of the six gears. Sixth is still the top gear. The gearbox can still shift up on its own. This tune leaves the engine rev limiter and converter lockup tables alone.</p>
+<p>The controller uses the lower of that setting and the current speed limit. Here’s what that means for the main third-to-fourth request with no paddle input.</p>
+<table aria-label="Manual third to fourth request on the primary path, in rpm">
+<thead><tr><th>Active limit</th><th>Stock S request</th><th>V10f request</th></tr></thead>
+<tbody>
+<tr><th>6,000</th><td>6,001</td><td>6,001</td></tr>
+<tr><th>6,450</th><td>6,401</td><td>6,451</td></tr>
+<tr><th>6,500</th><td>6,401</td><td>6,501</td></tr>
+</tbody></table>
+<p class="vt-note">The comparison has to go above the threshold, which explains the extra 1 rpm. These are request points in the controller. Speed prediction and the time it takes to engage the next gear affect what you see on the tach. I left the separate speed protection settings alone.</p>
+
+<h2 id="torque">Where the 400 Nm number comes from</h2>
+<p>The stock S has its lowest forward torque limits in first and second. I set both rows of six torque tables to 400 Nm across all six forward gears. That’s 72 entries. Reverse stays at 270 Nm.</p>
+<table aria-label="Transmission torque table limits in newton metres">
+<thead><tr><th>Gear</th><th>Stock S</th><th>V10f</th></tr></thead>
+<tbody>
+<tr><th>First</th><td>250 Nm</td><td>400 Nm</td></tr>
+<tr><th>Second</th><td>280 or 300 Nm</td><td>400 Nm</td></tr>
+<tr><th>Third to sixth</th><td>300 Nm</td><td>400 Nm</td></tr>
+</tbody></table>
+<p>That number is a ceiling in the gearbox software. The engine still has to make the torque, and other limits can bring it down. It doesn’t give the gearbox a new mechanical rating.</p>
+
+<h2 id="upshifts">What happens between second and third</h2>
+<p>When the gearbox shifts up under power, it asks the engine to back off while the clutches change over. I changed three parts of that request.</p>
+<ul>
+<li><strong>A smaller cut on the 2–3.</strong> In the normal shift table I reduced the two high-speed multipliers from 115% and 120% to 90% and 95%. They scale the cut the controller calculates. A setting of 90% doesn’t mean it takes away 90% of engine torque.</li>
+<li><strong>More time to match speeds.</strong> I lengthened the loaded 2–3 and 3–4 shift plans by about a third. Spreading the rpm drop over more time also reduces how much torque the gearbox asks the engine to take out.</li>
+<li><strong>Power back sooner.</strong> I moved the end of the recovery ramp on both shifts. By the time the engine responds, I want the rpm to land closer to the speed of the next gear.</li>
+</ul>
+<div class="vt-chart">
+<h3>Where the recovery ramp ends</h3>
+<div class="vt-scale"><strong>Stock S</strong><b>95%</b></div>
+<div class="vt-bar" aria-hidden="true"><i style="width:95%"></i></div>
+<div class="vt-scale"><strong>V10f</strong><b>80%</b></div>
+<div class="vt-bar vt-new" aria-hidden="true"><i style="width:80%"></i></div>
+<div class="vt-scale vt-note"><span>Old gear speed</span><span>New gear speed</span></div>
+<p class="vt-note">For a 2,000 rpm drop, the stock setting puts the endpoint 100 rpm short of the new gear speed. V10f puts it 400 rpm short. That gives the engine a 300 rpm head start on bringing power back.</p>
+</div>
+<details>
+<summary>Which upshift tables changed?</summary>
+<p><strong>Cut size, 6 values.</strong> In the ordinary 2–3 table the two columns are 1,913 and 2,392 output rpm. I changed rows 0, 100 and 200. Row 300 and the alternate table stay stock.</p>
+<p><strong>Planned duration, 35 values.</strong> Each change below covers all five speed points in the highest torque row. The numbers are the controller’s timing counts. The family numbers select different sets of shift settings.</p>
+<table aria-label="Planned shift duration, stock S to V10f, in controller counts">
+<thead><tr><th>Family</th><th>2 → 3</th><th>3 → 4</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>390 unchanged</td><td>300 → 400</td></tr>
+<tr><th>100</th><td>300 → 400</td><td>300 → 400</td></tr>
+<tr><th>200</th><td>200 → 270</td><td>200 → 270</td></tr>
+<tr><th>300</th><td>200 → 270</td><td>200 → 270</td></tr>
+</tbody></table>
+<p><strong>Recovery, 16 values.</strong> I changed the two highest speed columns in all four rows of both tables. That’s 1,913 and 2,392 output rpm on the 2–3, and 3,084 and 3,856 on the 3–4. The lower three columns stay at 90% on the 2–3 and 85% on the 3–4.</p>
+</details>
+
+<h2 id="blip">A stronger blip going back to second</h2>
+<p>I wanted the revs to come up faster when I was off the gas and asked for second. Increasing the blip alone created a funny problem. The faster the revs climbed, the sooner the gearbox figured they were close enough and ended the blip. At low rpm that left it short.</p>
+<p>I changed the three values that control how much torque the gearbox requests for a given rpm gap on the 3–2. They went from <strong>100 / 130 / 200%</strong> to <strong>200 / 230 / 255%</strong>. Then I changed the prediction that tells it when to quit.</p>
+<p>At 1,500 and 2,500 rpm in second, the prediction factor goes from 100% to 120%. That lets the blip run a little longer. The 3,750 and 5,250 rpm points stay stock. The gear ratios stay the same.</p>
+<p>There’s also a separate speed-matching setting for coasting. I raised that factor from 15% to 18%, a 20% increase in the rate at which the target moves. It applies in Drive and Sport when the controller uses that coast setting.</p>
+
+<h2 id="jcw">What I borrowed from the JCW</h2>
+<p>I picked specific maps from the JCW version of the same transmission software. Six of its tables control how quickly the target speed changes during a shift. I copied those six tables over. Of the 177 entries that differ from the S, 175 go up and two go down.</p>
+<p>I also used the JCW speed breakpoints and went a little further on the first two rows of the table that scales how quickly the target rises.</p>
+<details>
+<summary>Speed ramps, breakpoints and the other JCW tables</summary>
+<p><strong>Speed rise.</strong> The last input point moves from 190 to 225 on both the rise and phase-limit maps. The two upper rpm points on the rise map move from 2,500 and 3,000 to 4,000 and 4,500. Here are the six factors I changed, in percent.</p>
+<table aria-label="Speed rise factors in percent, by calibration">
+<thead><tr><th>Row</th><th>Stock S</th><th>JCW</th><th>V10f</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>35 / 45 / 50</td><td>40 / 45 / 50</td><td>46 / 52 / 58</td></tr>
+<tr><th>2</th><td>45 / 60 / 70</td><td>50 / 60 / 70</td><td>58 / 69 / 80</td></tr>
+</tbody></table>
+<p>The other seven groups below use JCW values directly. The numbers in parentheses count the entries that differ from the S.</p>
+<ul>
+<li><strong>Actuator requests (24).</strong> A four-by-six table that varies the request with temperature and load.</li>
+<li><strong>State multiplier (1).</strong> One factor drops from 0.70 to 0.20.</li>
+<li><strong>Speed ratios (12).</strong> The controller uses this three-by-four table in its speed calculation.</li>
+<li><strong>24-word block (12).</strong> Twelve of the 24 stored values differ. I’ve kept them as raw numbers in the spreadsheet because I don’t have a reliable physical unit for them.</li>
+<li><strong>Shift reference (15).</strong> These entries feed the value the controller uses to select between shift settings.</li>
+<li><strong>Additive correction (8).</strong> These values contribute to a sum in the controller.</li>
+<li><strong>Speed breakpoints (51).</strong> Six sets of breakpoints change where the controller looks up values in the existing tables.</li>
+</ul>
+<p>Those numbers don’t tell me how much line pressure changes.</p>
+</details>
+
+<h2 id="values">Every changed value</h2>
+<p>I compared all 294,912 bytes of my stock Cooper S calibration with V10f. The 478 changed values account for all 671 bytes that differ. The spreadsheet lists each setting, its position, both values and the units.</p>
+<p><a class="vt-download" href="/assets/downloads/f56-v10f-vs-stock-s.csv" download>Download the comparison · CSV</a></p>
+<p class="vt-note">My six-speed runs program 00002017, version 059. The stock S file is 000021A0 059.121.000 and the JCW reference is 000029E4 059.128.000. The CSV contains the comparison only. Torque entries use tenths of a newton-metre, so 4,000 means 400 Nm.</p>
+<p>For the channels I use to follow a shift, see <a href="/car/tech/2026/10/15/f5x-code.html#logging">F5X Code’s transmission logging presets</a>. You can also <a href="/f56-3d/brake/#gearbox/assembled">see the gearbox and mounts in my 3D F56</a> or read about <a href="/car/tech/2026/11/11/f56-push-pull-paddle.html">my push-pull shift paddle</a>.</p>
+</div>
