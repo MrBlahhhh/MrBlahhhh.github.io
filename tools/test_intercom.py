@@ -9,21 +9,16 @@ PAGE = SITE / "_includes/track-intercom-feature.html"
 POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
-# Sections written but held back until their hardware is drawn for this board. Switch one on here and in
-# the page build at the same time; it adds its h2, its jump link, and whatever images and in-page links it
-# brings, which go into IMAGE_COUNT and LOCAL_LINKS below.
-CASE = False   # the case, between power and headsets
-FILM = False   # the assembly film, after setup
-
-SECTIONS = (["box", "flow", "screen", "audio", "chips", "schematics", "board", "power"] + ["case"] * CASE +
-            ["headsets", "breakaway", "setup"] + ["film"] * FILM + ["app", "status", "sources"])
-LOCAL_LINKS = 45 + CASE + FILM   # jump links, schematic overview and sheet links
-IMAGE_COUNT = 16
+FILM = False
+SECTIONS = (["film"] * FILM + ["box", "flow", "screen", "audio", "chips", "parts", "schematics",
+             "board", "power", "case", "headsets", "breakaway", "setup", "app", "status", "sources"])
+LOCAL_LINKS = 49 + FILM
+IMAGE_COUNT = 26
 DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
-# Earlier-design parts and words the page doesn't use. The page shows the Rev C board only.
-BANNED = ["OLED", "OPA1622", "TPS65133", "TB5M", "mini-XLR", "STM32", "CC2564", "Rev A", "Rev B",
+# Earlier-design parts and words the page doesn't use. The page shows the Rev D board only.
+BANNED = ["Rev C", "CP2102", "12.288 MHz", "X201", "behind the battery hatch", "being rerun", "OLED", "OPA1622", "TPS65133", "TB5M", "mini-XLR", "STM32", "CC2564", "Rev A", "Rev B",
           "MAX17048", "Adafruit", "looking through the board",
-          # phone-band figures modelled on the earlier copper, until the rerun on this board lands
+          # phone-band figures modelled on the earlier copper, superseded by this board
           "56.8 dB", "51.7 dB", "51.2 dB", "59.6 dB", "15.6 dB", "10.3 dB",
           "full stop", "—",
           "furthermore", "moreover", "therefore", "additionally", "in addition", "consequently",
@@ -91,8 +86,6 @@ class IntercomTest(unittest.TestCase):
             self.assertTrue(img.get("width") and img.get("height"), src)
             used.add(Path(src).name)
         self.assertEqual(len(self.page.imgs), IMAGE_COUNT)
-        if not CASE:
-            self.assertFalse([i for i in self.page.imgs if "/case-" in i["src"]], "case renders while CASE is off")
         for href in self.page.hrefs:
             if href.startswith("/assets/"):
                 self.assertTrue((SITE / href.lstrip("/")).is_file(), href)
@@ -112,6 +105,26 @@ class IntercomTest(unittest.TestCase):
         self.assertEqual(len(screens), 4)
         for fig in screens:
             self.assertRegex(fig, r"[Mm]ockup")
+
+    def test_rev_d(self):
+        self.assertEqual(self.html.count('<section class="sheet"'), 16)
+        for term in ('Rev D', 'SW6', 'SW7', 'TJ-120', 'MAG toward USB-C', 'IMSA toward USB-C',
+                     'CH340K', '100 kHz', 'MAX98306ETD+T', '263 placements', '803 pins',
+                     'TPS61023DRLR', '103JT-025', 'D2F-01F-D3', '3.072 MHz', 'µV per V/m'):
+            self.assertIn(term, self.html, term)
+        bom = self.html.split('<details class="it-bom"',1)[1].split('</details>',1)[0]
+        self.assertEqual(len(set(re.findall(r'data-label="LCSC">(C[0-9]+)<',bom))),85)
+        self.assertEqual(sum(map(int,re.findall(r'data-label="Qty">([0-9]+)<',bom))),263)
+        refs = [r.strip() for group in re.findall(r'data-label="References">([^<]+)<',bom)
+                for r in group.split(',')]
+        self.assertEqual(len(refs),len(set(refs)))
+        self.assertEqual(len(refs),263)
+        self.assertFalse(set(refs) & {'C116','J2','C326','C336','R327','R337'})
+        self.assertTrue({'RV1','RV2','J101','SW6','SW7','BT1','J102','J301','J302','J303','J304'} <= set(refs))
+        self.assertEqual(self.html.count('<video '),int(FILM))
+        if FILM:
+            self.assertRegex(self.html, r'<source src="https://logs[.]geekopolis[.]com/blog/track-intercom/assembly-[a-f0-9]+[.]mp4"')
+        self.assertEqual(self.html.count('data-label="GHz"'),12)
 
     def test_wording(self):
         text = self.html + POST.read_text(encoding="utf-8")
