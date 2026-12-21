@@ -9,7 +9,7 @@ PAGE = SITE / "_includes/track-intercom-feature.html"
 POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
-FILM = False
+FILM = True
 SECTIONS = (["film"] * FILM + ["box", "flow", "screen", "audio", "chips", "parts", "schematics",
              "board", "power", "case", "headsets", "breakaway", "setup", "app", "status", "sources"])
 LOCAL_LINKS = 49 + FILM
@@ -123,7 +123,11 @@ class IntercomTest(unittest.TestCase):
         self.assertTrue({'RV1','RV2','J101','SW6','SW7','BT1','J102','J301','J302','J303','J304'} <= set(refs))
         self.assertEqual(self.html.count('<video '),int(FILM))
         if FILM:
-            self.assertRegex(self.html, r'<source src="https://logs[.]geekopolis[.]com/blog/track-intercom/assembly-[a-f0-9]+[.]mp4"')
+            url = "https://logs.geekopolis.com/blog/track-intercom/assembly-4fa06d4f.mp4"
+            self.assertIn(f'<source src="{url}" type="video/mp4">', self.html)
+            self.assertIn(url, self.page.hrefs)
+            self.assertIn("#film", self.page.hrefs)
+            self.assertIn('poster="/assets/images/track-intercom/cover.jpg"', self.html)
         self.assertEqual(self.html.count('data-label="GHz"'),12)
 
     def test_wording(self):

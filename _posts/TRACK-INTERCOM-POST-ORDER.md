@@ -8,11 +8,11 @@ The article lives at `_posts/2026-12-15-track-intercom.md` with `_includes/track
 - The December 16 headset readings are the only hardware measurements. Label rendered images, screen mockups, simulated app data, model results and checks that still need real hardware.
 - Phone hum occurs with a phone near the intercom itself. Report spot comparisons on both faces, including the amplifier trade-off. The shield models use approximate geometry. No claims of immunity or guaranteed loudness.
 - No prices, manufacturing downloads, private project links, build scripts or earlier designs. Link public references at the end.
-- Keep the movie off the repository. Enable its section and test flag together once a hosted player can be verified. Keep unfinished sections off the page.
+- Keep the movie off the repository. Keep the approved hosted player and direct link in sync. Verify playback and seeking on both mobile and desktop.
 
 ## Reading order
 
-1. Right-seat introduction, prototype status and links. The assembly film goes here when available.
+1. Right-seat introduction, prototype status and links. Follow with the silent 56-second assembly film and its chapter times.
 2. Seat routing, start-up, pairing, screen and backlight. Use mockups until the hardware runs.
 3. Class-D audio, output model and the chip list. The two dials conceal the trimmer access holes.
 4. Searchable parts list with 85 groups, 263 placements, six unpopulated references, test pads, net ties and the separate enclosure hardware.
