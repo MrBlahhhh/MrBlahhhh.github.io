@@ -31,6 +31,8 @@ On a traffic lap at NCCAR, I wanted to know how much time I’d lost waiting for
 
 *NCCAR, September 12, 2026. The traffic lap took 1:47.5, the next 1:40.95 and my best of the day 1:40.46. Watch the exit of turn 7. The rear steps out under power, the rear tires light up red on the overlay and POWER OVERSTEER appears.*
 
+{% if site.data.trackencoder %}**Want to try it?** [Download TrackEncoder for Android](/trackencoder/). It’s free. The public version covers eight tracks so far and leaves out the satellite photos.{% endif %}
+
 ## What this thing is
 
 I built TrackEncoder to record a coached lap in one pass. My Android phone takes video and audio over USB, reads RaceCapture MK4 telemetry over Bluetooth and writes the finished video to an SD card. When I get home, the telemetry is already in sync.
