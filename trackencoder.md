@@ -11,7 +11,6 @@ excerpt: "Record track video with live telemetry drawn on it. Free, for Android.
 TrackEncoder records your track session with the telemetry already drawn on the video: speed, inputs, lap time, grip, and where you're gaining or losing time.
 
 ![The TrackEncoder overlay on a lap at NCCAR](/assets/images/trackencoder-metrics/hud-nccar.jpg)
-*From my own phone. The aerial photo at the top left isn't in the public version, which draws the track as a line.*
 
 <a class="button button--primary button--rounded" href="/assets/apk/trackencoder.apk?v={{ site.data.trackencoder.versionName }}">Download TrackEncoder {{ site.data.trackencoder.versionName }}</a>
 
@@ -29,16 +28,7 @@ Free. Android 9 or later, {{ site.data.trackencoder.sizeMb }} MB.
 
 ## Tracks
 
-Lap times, the track map and corner coaching work at these eight for now:
-
-- Atlanta Motorsports Park
-- Carolina Motorsports Park
-- Michelin Raceway Road Atlanta
-- NCCAR
-- Rockingham Speedway (the roval)
-- Roebling Road Raceway
-- Summit Point (the main circuit)
-- VIR (Full Course)
+Lap times, the track map and corner coaching work at over 240 US road-course layouts (eight built by hand, plus layouts imported from [yourdatadriven.com](https://www.yourdatadriven.com/)). Satellite photos for the eight hand-built tracks are bundled; nearby tracks download theirs automatically over unmetered Wi-Fi when the phone is on external power and not recording. Turn the aerial card on under **MENU → Coaching → Satellite ghost card**.
 
 Anywhere else you still get video, speed, inputs and g-forces, without laps. Want your track added? [Email me](mailto:matt@geekopolis.com?subject=TrackEncoder%20track).
 
