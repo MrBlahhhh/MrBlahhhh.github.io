@@ -10,9 +10,9 @@ POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
 FILM = True
-SECTIONS = (["film"] * FILM + ["box", "flow", "screen", "audio", "chips", "parts", "schematics",
+SECTIONS = (["film"] * FILM + ["box", "flow", "screen", "audio", "compare", "chips", "parts", "schematics",
              "board", "power", "case", "headsets", "breakaway", "setup", "app", "status", "sources"])
-LOCAL_LINKS = 49 + FILM
+LOCAL_LINKS = 50 + FILM
 IMAGE_COUNT = 26
 DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use. The page shows the Rev D board only.
@@ -130,13 +130,28 @@ class IntercomTest(unittest.TestCase):
             self.assertIn('poster="/assets/images/track-intercom/cover.jpg"', self.html)
         self.assertEqual(self.html.count('data-label="GHz"'),12)
 
+    def test_comparison(self):
+        section = self.html.split('<section class="it-compare" aria-labelledby="compare">',1)[1].split('</section>',1)[0]
+        self.assertIn('href="#compare"',self.html)
+        self.assertEqual(section.count('<table>'),2)
+        for term in ("Rev C", "Rev D", "Rev E", "CH340K", "CP2102N", "ESP32-MINI-1U",
+                     "A2DP", "HFP", "BLE", "$490.95", "$98.19", "$100.78", "$32.03",
+                     "$5.90", "$29.44", "$105.75", "~$136", "estimate"):
+            self.assertIn(term, section)
+        self.assertEqual(section.count('data-label="Board each"'),3)
+        self.assertEqual(section.count('data-label="Rev E"'),5)
+        self.assertEqual(self.html.count('class="it-compare"'),1)
+
     def test_wording(self):
         text = self.html + POST.read_text(encoding="utf-8")
-        for word in BANNED:
-            self.assertNotIn(word.lower(), text.lower(), word)
+        # Costs and earlier/future hardware belong only in the comparison.
+        current = re.sub(r'<section class="it-compare" aria-labelledby="compare">.*?</section>', '', text, flags=re.S)
+        for word in BANNED + ["Rev E", "ESP32-MINI-1U"]:
+            haystack = current if word in ("Rev C", "CP2102", "Rev E", "ESP32-MINI-1U") else text
+            self.assertNotIn(word.lower(), haystack.lower(), word)
         for pattern in PRIVATE:
             self.assertNotRegex(text, pattern)
-        self.assertNotRegex(text, r"\$\d")
+        self.assertNotRegex(current, r"\$\d")
 
 
 if __name__ == "__main__":

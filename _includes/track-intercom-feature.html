@@ -192,7 +192,7 @@
     <div class="stat"><b>1 × 18650</b><span>Swappable behind the hatch</span></div>
   </div>
   <nav class="jump" aria-label="In this article">
-    <a href="#film">Film</a><a href="#box">What it does</a><a href="#flow">Start-up</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#chips">Chips</a><a href="#parts">Parts list</a><a href="#schematics">Schematics</a><a href="#board">Board</a><a href="#rf">Phone hum</a><a href="#power">Power</a><a href="#case">Case</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
+    <a href="#film">Film</a><a href="#box">What it does</a><a href="#flow">Start-up</a><a href="#screen">Screen</a><a href="#audio">Class-D audio</a><a href="#compare">Cost and features</a><a href="#chips">Chips</a><a href="#parts">Parts list</a><a href="#schematics">Schematics</a><a href="#board">Board</a><a href="#rf">Phone hum</a><a href="#power">Power</a><a href="#case">Case</a><a href="#headsets">Headsets</a><a href="#breakaway">Breakaway</a><a href="#setup">Setup</a><a href="#app">App</a><a href="#status">Modelled vs measured</a><a href="#sources">Sources</a>
   </nav>
 </div>
 <h2 id="film">Putting Rev D together</h2>
@@ -297,6 +297,45 @@
   </tbody>
 </table></div>
 <p class="tcap">These are modelled full-scale sine limits with a 3.6 V cell, the 4.92 V rail and the trimmers at the top. Each speaker loop includes four beads at their maximum DC resistance, two coils and the harness, totalling 1.324 Ω in series. I used measured speaker resistance as the load. I still need to measure sensitivity and clipping to find out how loud speech will be inside each helmet.</p>
+<section class="it-compare" aria-labelledby="compare">
+<h2 id="compare">What would a second radio buy me?</h2>
+<p class="lead">From the right seat, I want to hear my student finish a sentence while the Garmin calls out a lap time. I also want to leave my helmet cord in the bag. I’m keeping Rev D for the first five boxes and trying the two-radio idea on a separate Rev E board.</p>
+<p><strong>Rev E adds about $35 per intercom compared with Rev D.</strong> Only $5.90 of that is on the board. The two antenna leads and dipoles add $29.44 over the single antenna in Rev D.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Revision</th><th scope="col">Five boards</th><th scope="col">Board each</th><th scope="col">Antennas and leads each</th><th scope="col">Board with antennas each</th></tr></thead>
+<tbody>
+<tr><td data-label="Revision">Rev C · estimate</td><td data-label="Five boards">$471–501</td><td data-label="Board each">$94–100</td><td data-label="Antennas and leads each">$2.59</td><td data-label="Board with antennas each">$97–103</td></tr>
+<tr><td data-label="Revision">Rev D · board quote</td><td data-label="Five boards">$490.95</td><td data-label="Board each">$98.19</td><td data-label="Antennas and leads each">$2.59</td><td data-label="Board with antennas each"><strong>$100.78</strong></td></tr>
+<tr><td data-label="Revision">Rev E · estimate</td><td data-label="Five boards">~$520</td><td data-label="Board each">~$104</td><td data-label="Antennas and leads each">$32.03</td><td data-label="Board with antennas each"><strong>~$136</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">US dollars for five boards with Standard assembly on both sides. The last column adds antenna hardware only. The display, helmet sockets, harnesses, magnetic fittings, battery, printed case, shield hardware, freight and tax are separate.</p>
+<h3>What changes in the car</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Rev C</th><th scope="col">Rev D</th><th scope="col">Rev E</th></tr></thead>
+<tbody>
+<tr><td data-label="Feature">Helmet connections</td><td data-label="Rev C">One harness per seat, no onboard selector</td><td data-label="Rev D">Separate IMSA and MAG inputs with a recessed switch for each seat</td><td data-label="Rev E">Same wired choices as D</td></tr>
+<tr><td data-label="Feature">Audio and Bluetooth</td><td data-label="Rev C">One ESP32-WROVER-IE handles both</td><td data-label="Rev D">Same processor and shared radio</td><td data-label="Rev E">ESP32-S3 for audio and Android BLE. ESP32-MINI-1U for Classic Bluetooth</td></tr>
+<tr><td data-label="Feature">Antenna</td><td data-label="Rev C">One flex inside the lid</td><td data-label="Rev D">One flex inside the lid</td><td data-label="Rev E">Two external dipoles, with a grounded divider between the feeds</td></tr>
+<tr><td data-label="Feature">USB-C programming</td><td data-label="Rev C">CP2102N bridge</td><td data-label="Rev D">CH340K bridge</td><td data-label="Rev E">Native USB on the S3. The S3 programs the MINI internally</td></tr>
+<tr><td data-label="Feature">Phone interference</td><td data-label="Rev C">Original microphone layout</td><td data-label="Rev D">Mirrored input paths and a gap in the lid-side ground fill</td><td data-label="Rev E">D layout with extra filtering on both mics and separate filtered radio supplies</td></tr>
+</tbody>
+</table>
+</div>
+<p>All three use the TLV320AIC3104 codec and MAX98306 amplifier, a two-inch display and a swappable 18650. <strong>I wouldn’t spend the extra money for more volume.</strong> The amplifier and its limits stay the same. I still need to measure speech levels in both helmets.</p>
+<p>My test for Rev E is to stream Garmin Catalyst or phone audio over A2DP, talk both ways through the Trac-Com ST5K Chaser over HFP and keep the Android app connected over BLE. The two audio links still share the MINI. I haven’t proved they can run together, that the Chaser works hands-free or that the new filters reduce pickup. I also need to check power under simultaneous transmission before estimating battery life.</p>
+<details>
+<summary>How I priced five boards and the antenna hardware</summary>
+<p>My Rev C estimate combines $446.07 for parts and assembly with a $25–55 allowance for the bare boards with filled vias. My Rev D cart came to $84.55 for boards and $406.40 for assembly. The $37.78 freight estimate brought that cart to $528.73, or $105.75 per assembled board before antennas and tax.</p>
+<p>For Rev E I kept the Rev D fabrication and fixed charges, then repriced the changed parts for five sets. The <a href="https://jlcpcb.com/partdetail/ESP32-S3-WROOM-1U-N16R8/C3013946">S3</a> and <a href="https://jlcpcb.com/partdetail/ESP32-MINI-1U-N4/C2980304">MINI</a> replace the WROVER and USB bridge. After the filter changes and removed parts, I get $21.26 more in components, $7.65 for five extra feeder loads and $0.58 for additional solder joints at <a href="https://jlcpcb.com/help/article/pcb-assembly-price">JLCPCB’s published rates</a>. That puts the board about $4–10 above Rev C.</p>
+<p>I allowed $2.59 for the <a href="https://www.digikey.com/en/products/detail/molex/1461530100/5455886">Molex flex</a> on C and D. For E I used $9.91 for a <a href="https://www.newark.com/multicomp-pro/mc000795/ip67-rear-lock-sma-u-fl-100mm/dp/39Y5811">U.FL lead</a>, $5.54 for a <a href="https://americas.braemac.com/products/taoglas/cab-a02/">MHF III lead</a> and two <a href="https://www.digikey.com/en/products/detail/te-connectivity-linx/ANT-2-4-CW-RCL-SMA/13147743">right-angle dipoles</a> at $8.29 each when buying ten. These are pricing examples. The leads and antennas are longer than the envelopes in my case study, so I still have to select and fit the hardware.</p>
+</details>
+<p class="tcap">The assembly video, drawings, parts list and runtime estimates in this article describe Rev D.</p>
+</section>
+
 <h2 id="chips">The chips</h2>
 <p>For anyone checking the design, these are the exact parts in the assembly list. The screen connects separately.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Ref</th><th scope="col">Manufacturer part number</th><th scope="col">What it does</th></tr></thead>

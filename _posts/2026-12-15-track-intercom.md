@@ -1,7 +1,7 @@
 ---
 title: "Building a two-seat track intercom · Rev D"
 date: 2026-12-15 00:00:00 -0500
-last_modified_at: 2026-12-21 07:00:00 -0500
+last_modified_at: 2026-12-21 12:22:00 -0500
 categories: car tech
 tags: [track, esp32, bluetooth, audio, class-d, electronics]
 cover: /assets/images/track-intercom/cover.jpg
