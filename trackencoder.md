@@ -48,6 +48,15 @@ The app checks this page's version once a day and tells you in **MENU** when the
 
 You can turn the check off under **MENU → Advanced**.
 
+## What's new in 0.1.50
+
+- Redesigned **MENU** screen with grouped cards, section icons, and clearer pickers.
+- All 242 US road-course layouts and bundled satellite photos for the eight hand-built tracks are included, with nearby track photos fetched automatically over Wi-Fi on external power.
+- Smaller download thanks to release shrinking and cleanup.
+- The local web control page now starts off until you turn it on under **MENU → Remote & AI**.
+- Daily update checks with a link back here when a newer version is posted.
+- Phones without an SD card can record to their own storage.
+
 ## Good to know
 
 - It's a hobby project and still changing. Keep a second camera running for anything you can't re-record.

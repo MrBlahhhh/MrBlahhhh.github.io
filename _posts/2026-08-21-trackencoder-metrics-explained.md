@@ -932,12 +932,12 @@ between the two lines is worth.
 ## It knows which track it is at
 
 Picking the track used to be my job, and with three maps it was a small one.
-The app now carries 243. Eight are built by hand, each with its satellite
+The app now carries 242. Eight are built by hand, each with its satellite
 photo inside the app: CMP, NCCAR, VIR, Roebling Road, Summit Point, Road
-Atlanta, the Rockingham roval and Atlanta Motorsports Park. The other 235 are
+Atlanta, the Rockingham roval and Atlanta Motorsports Park. The other 234 are
 US road-course layouts taken from published circuit maps, each with its line
 in driving order from the start line, its numbered turns and its width.
-Nobody picks one of 243 from a list on a phone in a glovebox, so the app
+Nobody picks one of 242 from a list on a phone in a glovebox, so the app
 picks.
 
 **The venue comes from the GPS.** Once a second, while nothing is recording,
