@@ -28,7 +28,7 @@ Free. Android 9 or later, {{ site.data.trackencoder.sizeMb }} MB.
 
 ## Tracks
 
-Lap times, the track map and corner coaching work at over 240 US road-course layouts (eight built by hand, plus layouts imported from [yourdatadriven.com](https://www.yourdatadriven.com/)). Satellite photos for the eight hand-built tracks are bundled; nearby tracks download theirs automatically over unmetered Wi-Fi when the phone is on external power and not recording. Turn the aerial card on under **MENU → Coaching → Satellite ghost card**.
+Lap times, the track map and corner coaching work at 242 US road-course layouts (eight built by hand, plus 234 imported from [yourdatadriven.com](https://www.yourdatadriven.com/), map data © OpenStreetMap contributors). Public-domain **USDA NAIP** aerial imagery is bundled for the eight hand-built tracks; nearby US tracks download theirs automatically over unmetered Wi-Fi when the phone is on external power and not recording. Turn the aerial card on under **MENU → Coaching → Satellite ghost card**.
 
 Anywhere else you still get video, speed, inputs and g-forces, without laps. Want your track added? [Email me](mailto:matt@geekopolis.com?subject=TrackEncoder%20track).
 
@@ -44,18 +44,17 @@ Anywhere else you still get video, speed, inputs and g-forces, without laps. Wan
 
 ## Updates
 
-The app checks this page's version once a day and tells you in **MENU** when there's a newer one. It never downloads or installs anything by itself. Install the new version over the old one and your settings stay. Uninstalling erases them, along with any recordings kept in the app's own storage, so copy those off first.
+TrackEncoder updates come through Google Play; the app does not run a separate in-app update check or download APKs on its own. Your settings stay intact across updates. Uninstalling erases them, along with any recordings kept in the app's own storage, so copy those off first.
 
-You can turn the check off under **MENU → Advanced**.
-
-## What's new in 0.1.50
+## What's new in 0.1.50 (build 51)
 
 - Redesigned **MENU** screen with grouped cards, section icons, and clearer pickers.
-- All 242 US road-course layouts and bundled satellite photos for the eight hand-built tracks are included, with nearby track photos fetched automatically over Wi-Fi on external power.
-- Smaller download thanks to release shrinking and cleanup.
+- Includes all 242 US road-course layouts (8 hand-built + 234 imported from [yourdatadriven.com](https://www.yourdatadriven.com/), © OpenStreetMap contributors).
+- Switched aerial imagery to public-domain **USDA NAIP** (bundled for the 8 hand-built tracks, with nearby US tracks fetched automatically over unmetered Wi-Fi on external power).
+- Significantly smaller release (~12.9 MB Play bundle / ~14.4 MB APK) thanks to R8 shrinking and USDA NAIP WebP encoding.
 - The local web control page now starts off until you turn it on under **MENU → Remote & AI**.
-- Daily update checks with a link back here when a newer version is posted.
 - Phones without an SD card can record to their own storage.
+- Updates are delivered via Google Play (removed the separate blog update check).
 
 ## Good to know
 
