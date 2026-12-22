@@ -11,12 +11,23 @@ TrackEncoder records your track session with the telemetry already drawn on the 
 
 ![The TrackEncoder overlay on a lap at NCCAR](/assets/images/trackencoder-metrics/hud-nccar.jpg)
 
-<a class="button button--primary button--rounded" href="https://play.google.com/apps/testing/com.trackencoder" target="_blank" rel="noopener">Join Closed Testing</a>
-<a class="button button--rounded" href="https://play.google.com/store/apps/details?id=com.trackencoder" target="_blank" rel="noopener">Open in Google Play</a>
+## Get it
+
+TrackEncoder is in Google Play closed testing, so it won't show up in a Play search yet. Three steps, all with the Google account on your phone.
+
+**1. Join the group** — open to anyone, no approval.
+
+<a class="button button--primary button--rounded" href="https://groups.google.com/g/trackencoder" target="_blank" rel="noopener">Join group</a>
+
+**2. Opt in on Play** — Google can take about ten minutes to let a new group member in.
+
+<a class="button button--rounded" href="https://play.google.com/apps/testing/com.trackencoder" target="_blank" rel="noopener">Become a tester</a>
+
+**3. Install** — install from Google Play.
+
+<a class="button button--rounded" href="https://play.google.com/store/apps/details?id=com.trackencoder" target="_blank" rel="noopener">Open in Play</a>
 
 **Current release: 0.1.50 (build 51).** Free. Android 9 or later, ~13 MB via Google Play.
-
-*Use the same Google account on your phone for both links. If Closed testing isn't visible for your account yet, [email me](mailto:matt@geekopolis.com?subject=TrackEncoder%20beta) to be added to the tester list.*
 
 <img src="/assets/images/trackencoder-metrics/download-qr.png" alt="QR code for this page" width="170" height="170">
 
