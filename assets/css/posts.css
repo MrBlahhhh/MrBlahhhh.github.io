@@ -15,6 +15,8 @@
   --rule: #293543;
 }
 body, .page__main, .page__main-inner, .page__content, .page__header .header { background: var(--night); }
+html { color-scheme: dark; scrollbar-width: thin; scrollbar-color: #293543 var(--night); }
+.page__main, .page__content, .article__content { overflow-x: clip; }
 body { color: var(--copy); font-family: system-ui, sans-serif; }
 .page__header { border-bottom: 1px solid var(--rule); }
 .page__header .header { height: auto; min-height: 70px; }

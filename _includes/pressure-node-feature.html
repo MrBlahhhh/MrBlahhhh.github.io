@@ -31,9 +31,9 @@
 .pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
 .pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
-.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
 .pcn .tourfig{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 4px}
-.pcn svg.tour{display:block;width:100%;height:auto;min-width:860px}
+.pcn svg.tour{display:block;width:100%;height:auto}
 .pcn svg.tour .ct{font:600 31px var(--display);fill:var(--ink)}
 .pcn svg.tour .cd{font:400 25px var(--text);fill:var(--mute)}
 .pcn svg.tour .ld{fill:none;stroke:#eef4f2;stroke-width:2.2;stroke-linejoin:round}
@@ -41,7 +41,7 @@
 .pcn svg.tour .ld-dot{fill:var(--wire);stroke:#eef4f2;stroke-width:2.5}
 .pcn .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
 .pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
-.pcn .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.pcn .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
 .pcn th,.pcn td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
 .pcn th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
 .pcn td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
@@ -88,7 +88,7 @@
 
 .pcn .figbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px 6px}
 .pcn svg.inst{display:block;width:100%;height:auto}
-.pcn svg.inst.car{min-width:660px}
+.pcn svg.inst.car{max-width:100%}
 .pcn svg.inst .bd{fill:var(--body);stroke:var(--line2);stroke-width:2;stroke-linejoin:round}
 .pcn svg.inst .gl{fill:rgba(79,208,180,.07);stroke:var(--line2);stroke-width:1.5;stroke-linejoin:round}
 .pcn svg.inst .tyre{fill:#0b0f10;stroke:var(--line2);stroke-width:2}
@@ -299,7 +299,7 @@
 <p class="lead">Drawn by function, one sheet per block, with the board's real part references, values and pin numbers. Every connection on these sheets was checked against the board's netlist. Click a block in the overview to jump to its sheet.</p>
 <div class="legend sch"><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w r"/></svg>power rail</span><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w"/></svg>signal</span><span><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" class="w"/><line x1="17" y1="7" x2="17" y2="14" class="w"/><circle cx="17" cy="7" r="3" class="dot"/></svg>joined</span><span><svg width="34" height="16" aria-hidden="true"><line x1="2" y1="8" x2="32" y2="8" class="w"/><path class="w" d="M17 0V3A5 5 0 0 1 17 13V16"/></svg>crosses, not joined</span><span><svg width="40" height="18" aria-hidden="true"><polygon class="tag" points="2,9 8,2 38,2 38,16 8,16"/></svg>continues on another sheet</span></div>
 <section class="sheet" id="pcn-overview"><div class="tb"><span class="no">0</span><h3>Overview</h3><span class="refs">click a block</span></div>
-<figure class="sch"><div class="scroll"><svg viewBox="0 0 1160 400" role="img" aria-label="Block diagram: 12 V input through protection to the 5 V buck, OR with USB, 3.3 V LDO to the ESP32-S3; the protected 12 V also feeds the sensor 5 V supply for the eight analog connectors, whose voltage and the battery&#x27;s go back to the ESP32; eight analog inputs through dividers, isolation and buffers to two ADCs; one I2C bus to the ADCs, the barometer and the switch for six pressure sensors; CAN transceiver to J8; eight GPIO through the output drivers to the PWM and OUT connectors" style="min-width:820px">
+<figure class="sch"><div class="scroll"><svg viewBox="0 0 1160 400" role="img" aria-label="Block diagram: 12 V input through protection to the 5 V buck, OR with USB, 3.3 V LDO to the ESP32-S3; the protected 12 V also feeds the sensor 5 V supply for the eight analog connectors, whose voltage and the battery&#x27;s go back to the ESP32; eight analog inputs through dividers, isolation and buffers to two ADCs; one I2C bus to the ADCs, the barometer and the switch for six pressure sensors; CAN transceiver to J8; eight GPIO through the output drivers to the PWM and OUT connectors">
 <defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="ov-arrow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
 <polyline class="w r arrow" points="160,57 214,57" marker-end="url(#ov-arrow-r)"/>
 <text class="rail" x="188.0" y="51" text-anchor="middle">12 V</text>
@@ -360,7 +360,7 @@
 <a href="#pcn-out" class="ovlink"><rect class="b ic ovbox" x="1000" y="330" width="140" height="54" rx="4"/><text class="ovt" x="1010" y="353">8 outputs, 12 V</text><text class="val" x="1010" y="371">U24/U25 → J13 · J14</text></a>
 </svg></div><figcaption>The car&#x27;s 12 V, once it is past the fuse and the reverse-battery diode, feeds two things: the buck, which makes the board&#x27;s 5 V and then 3.3 V, and the sensor supply for the eight analog connectors. USB can run the logic on the bench but never the sensors. The ESP32 reads the six pressure sensors, the barometer and both ADCs over one I²C bus, measures the sensor supply and the battery, sends everything out on CAN, and controls the two 12 V switch banks, which have their own fused supply on J15.</figcaption></figure></section>
 <nav class="jump" aria-label="Schematic sheets"><a href="#pcn-power">1 · Power input and 5 V buck</a><a href="#pcn-rails">2 · 5 V OR and 3.3 V</a><a href="#pcn-sens">3 · Sensor 5 V supply and supply sense</a><a href="#pcn-mcu">4 · ESP32-S3, USB and buttons</a><a href="#pcn-pressure">5 · Sensor bus and barometer</a><a href="#pcn-sensor">5a · One sensor branch</a><a href="#pcn-analog">6 · Analog input (one of eight)</a><a href="#pcn-can">7 · CAN</a><a href="#pcn-out">8 · 12 V outputs</a><a href="#pcn-gpio">9 · ESP32 pins and test pads</a></nav>
-<section class="sheet" id="pcn-power"><div class="tb"><span class="no">1</span><h3>Power input and 5 V buck</h3><span class="refs">J1 · F1 · D1 · D2 · C37 · C1 · C2 · U1 · L1 · R1–R5 · C3–C7 · C36</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1120 330" role="img" aria-label="Power input: J1, fuse F1, reverse-battery diode D1, TVS D2, input caps, and the LM5164 buck U1 making 5 V" style="min-width:820px">
+<section class="sheet" id="pcn-power"><div class="tb"><span class="no">1</span><h3>Power input and 5 V buck</h3><span class="refs">J1 · F1 · D1 · D2 · C37 · C1 · C2 · U1 · L1 · R1–R5 · C3–C7 · C36</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1120 330" role="img" aria-label="Power input: J1, fuse F1, reverse-battery diode D1, TVS D2, input caps, and the LM5164 buck U1 making 5 V">
 <polyline class="w r" points="80,80 110,80"/>
 <polyline class="w r" points="150,80 180,80"/>
 <polyline class="w" points="80,120 95,120 95,132"/>
@@ -519,7 +519,7 @@
 <text class="ref" x="700" y="263" text-anchor="middle">R5  10k</text>
 <text class="tagt r" x="746" y="279" text-anchor="start">3V3</text>
 </svg></div><figcaption>12 V comes in on J1 through a 1 A fuse and an SS210 Schottky that blocks a reversed battery. D2 clamps load dump at about 53 V. What is left is VIN, the protected 12 V: it feeds the buck here and the sensor supply and battery sense on sheet 3. U1 bucks it to 5 V at about 268 kHz: R1 sets the frequency, R2 and R3 set 5.03 V, and R4, C4 and C5 give the constant-on-time loop the ramp it needs (22 mV at 9 V in, 31 mV at 12 V). C36 is a local bypass on the 5 V.</figcaption></figure></section>
-<section class="sheet" id="pcn-rails"><div class="tb"><span class="no">2</span><h3>5 V OR and 3.3 V</h3><span class="refs">U17 · U18 · R55 · D6 · C9 · U2 · C10 · C11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="5 V OR with two LM66100 ideal diodes choosing between the buck and USB, the screen-power diode D6, and the TLV76733 3.3 V LDO" style="min-width:820px">
+<section class="sheet" id="pcn-rails"><div class="tb"><span class="no">2</span><h3>5 V OR and 3.3 V</h3><span class="refs">U17 · U18 · R55 · D6 · C9 · U2 · C10 · C11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="5 V OR with two LM66100 ideal diodes choosing between the buck and USB, the screen-power diode D6, and the TLV76733 3.3 V LDO">
 <polyline class="w r" points="80,80 182,80"/>
 <polyline class="w r" points="80,210 182,210"/>
 <polyline class="w r" points="160,210 160,110 182,110"/>
@@ -644,7 +644,7 @@
 <text class="note" x="200" y="30" text-anchor="start">U17 (buck) has priority. Its ST drives U18’s CE,</text>
 <text class="note" x="200" y="44" text-anchor="start">so one of the two is always on.</text>
 </svg></div><figcaption>U17 and U18 are ideal diodes, and U17, on the buck, has priority. While it conducts, R55 holds U18&#x27;s CE high and USB is cut off; when the buck is missing or lower, U17&#x27;s ST goes low and turns U18 on. One of them is always on, even with both supplies at the same voltage, and USB and the car can&#x27;t push current into each other. 5V SYS runs the CAN transceiver and U2, a 1 A LDO with room for Wi-Fi, which makes 3.3 V for the logic; its SNS pin senses the output. D6 runs the buck&#x27;s 5 V out to the USB-C port, so a screen plugged in there is powered whenever the car is; it blocks the other way, so a laptop never feeds the buck or the sensor supply.</figcaption></figure></section>
-<section class="sheet" id="pcn-sens"><div class="tb"><span class="no">3</span><h3>Sensor 5 V supply and supply sense</h3><span class="refs">U3 · U22 · R6 · R7 · C12 · C49 · C50 · R76–R79 · C51 · C52</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1040 530" role="img" aria-label="Sensor supply: the TLE4252D tracker U3 fed from the protected 12 V, following the 5.000 V LM4040 reference U22, enabled from GPIO17, and the two sense dividers for the sensor supply and the 12 V into GPIO1 and GPIO2" style="min-width:820px">
+<section class="sheet" id="pcn-sens"><div class="tb"><span class="no">3</span><h3>Sensor 5 V supply and supply sense</h3><span class="refs">U3 · U22 · R6 · R7 · C12 · C49 · C50 · R76–R79 · C51 · C52</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1040 530" role="img" aria-label="Sensor supply: the TLE4252D tracker U3 fed from the protected 12 V, following the 5.000 V LM4040 reference U22, enabled from GPIO17, and the two sense dividers for the sensor supply and the 12 V into GPIO1 and GPIO2">
 <polyline class="w r" points="80,90 542,90"/>
 <polyline class="w r" points="150,90 150,110"/>
 <polyline class="w r" points="300,90 300,110"/>
@@ -764,7 +764,7 @@
 <text class="note" x="956" y="432" text-anchor="start">VIN_MON</text>
 <text class="note" x="740" y="512" text-anchor="start">÷6.13 into the ESP32’s ADC: 16 V reads 2.6 V</text>
 </svg></div><figcaption>The eight analog connectors get their 5 V from U3, a tracking regulator fed from VIN, the protected 12 V, not from the board&#x27;s own 5 V. R7 feeds U22, a 5.000 V shunt reference (±0.2 %), and U3&#x27;s output Q follows the reference on ADJ within ±10 mV. Q survives a short to ground or to battery and limits at 250–500 mA; heat sets the real budget, about 120 mA continuous shared by all eight connectors. GPIO17 turns it on; R6 holds it off until the firmware runs, and with no 12 V it is simply off, so USB alone never powers a sensor. U22&#x27;s pin 3 is left open. R76–R79 divide the sensor supply and the 12 V by 6.13 for the ESP32&#x27;s ADC (16 V reads 2.6 V), which is how the node sees a supply that&#x27;s low, high or shorted to battery.</figcaption></figure></section>
-<section class="sheet" id="pcn-mcu"><div class="tb"><span class="no">4</span><h3>ESP32-S3, USB and buttons</h3><span class="refs">U4 · J3 · U5 · SW1–SW3 · D5 · R8–R10 · R12–R16 · C13–C15 · TP19 · TP20</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 990" role="img" aria-label="ESP32-S3-WROOM-1 U4 with reset, boot and zero buttons, USB-C J3 through the USBLC6 ESD array U5, status LED, the UART test pads and the GPIO assignments" style="min-width:820px">
+<section class="sheet" id="pcn-mcu"><div class="tb"><span class="no">4</span><h3>ESP32-S3, USB and buttons</h3><span class="refs">U4 · J3 · U5 · SW1–SW3 · D5 · R8–R10 · R12–R16 · C13–C15 · TP19 · TP20</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 990" role="img" aria-label="ESP32-S3-WROOM-1 U4 with reset, boot and zero buttons, USB-C J3 through the USBLC6 ESD array U5, status LED, the UART test pads and the GPIO assignments">
 <polyline class="w" points="618,70 660,70"/>
 <polyline class="w" points="618,110 660,110"/>
 <polyline class="w" points="618,150 660,150"/>
@@ -1043,7 +1043,7 @@
 <text class="ref" x="310" y="664" text-anchor="middle">D5</text>
 <text class="val" x="310" y="677" text-anchor="middle">green</text>
 </svg></div><figcaption>The WROOM module runs from 3.3 V. RESET and BOOT are the usual pull-up and button pairs; ZERO tells the firmware to zero the pressure channels. USB-C goes to the S3&#x27;s native USB through U5, an ESD array laid out flow-through (each line goes in one pin and out the other), and 33 Ω resistors. The 5.1k CC resistors get 5 V from a USB-C charger, and USB VBUS goes to the 5 V OR on sheet 2. UART0 TX/RX (GPIO43/44) go to test pads TP19/TP20, for flashing if USB won&#x27;t enumerate and for the console when a screen uses the USB-C port. GPIO1 and GPIO2 read the sensor supply and the 12 V on the ESP32&#x27;s ADC. GPIO35–38 and GPIO39–42 drive the PWM and on/off outputs through the high-side switches on sheet 8; GPIO18 is not connected.</figcaption></figure></section>
-<section class="sheet" id="pcn-pressure"><div class="tb"><span class="no">5</span><h3>Sensor bus and barometer</h3><span class="refs">U6 · U7–U12 · U23 · R17–R31 · C16–C22 · C53 · C54</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 640" role="img" aria-label="I2C bus from the ESP32 to the TCA9548A switch U6, which gives each of the six WF100DPZ pressure sensors its own branch, and the BMP384 barometer U23 on the main bus at 0x76" style="min-width:820px">
+<section class="sheet" id="pcn-pressure"><div class="tb"><span class="no">5</span><h3>Sensor bus and barometer</h3><span class="refs">U6 · U7–U12 · U23 · R17–R31 · C16–C22 · C53 · C54</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 640" role="img" aria-label="I2C bus from the ESP32 to the TCA9548A switch U6, which gives each of the six WF100DPZ pressure sensors its own branch, and the BMP384 barometer U23 on the main bus at 0x76">
 <polyline class="w" points="80,100 312,100"/>
 <polyline class="w" points="230,100 230,85"/>
 <polyline class="w" points="312,150 290,150 290,162"/>
@@ -1280,7 +1280,7 @@
 <text class="val" x="745" y="414" text-anchor="start">WF100DPZ 0.4BG</text>
 <text class="note" x="880" y="400" text-anchor="start">C22 1µF</text>
 </svg></div><figcaption>All six sensors answer at the same address, so each sits on its own branch of the TCA9548A and the firmware selects one branch at a time. Each branch has its own 4.7k pull-ups and a 1 µF supply cap next to the sensor. DP1–DP4 are 10 kPa parts; DP5–DP6 read to 40 kPa for turbo-inlet vacuum. U23, the BMP384 barometer, sits on the main bus ahead of the switch at 0x76 (SDO low, CSB high for I²C). It reads the absolute pressure and temperature of the air in the box, which is the air every sensor reads against.</figcaption></figure></section>
-<section class="sheet" id="pcn-sensor"><div class="tb"><span class="no">5a</span><h3>One sensor branch</h3><span class="refs">U7 · R20 · R21 · C17 (U8–U12 identical)</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 290" role="img" aria-label="One pressure sensor branch: WF100DPZ with CSB tied high for I2C, branch pull-ups and supply capacitor" style="min-width:820px">
+<section class="sheet" id="pcn-sensor"><div class="tb"><span class="no">5a</span><h3>One sensor branch</h3><span class="refs">U7 · R20 · R21 · C17 (U8–U12 identical)</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 290" role="img" aria-label="One pressure sensor branch: WF100DPZ with CSB tied high for I2C, branch pull-ups and supply capacitor">
 <polyline class="w" points="110,120 322,120"/>
 <polyline class="w" points="110,170 322,170"/>
 <polyline class="w" points="200,120 200,105"/>
@@ -1343,7 +1343,7 @@
 <text class="note" x="700" y="200" text-anchor="start">reads against the air behind the die</text>
 <text class="note" x="700" y="216" text-anchor="start">U8–U10 identical; U11–U12 are 0.4BG, 40 kPa</text>
 </svg></div><figcaption>CSB ties to 3.3 V for I²C. The WF100DPZ has no address pin; pin 6 stays open. Pin numbers from WF&#x27;s datasheet V3.6 top view.</figcaption></figure></section>
-<section class="sheet" id="pcn-analog"><div class="tb"><span class="no">6</span><h3>Analog input (one of eight)</h3><span class="refs">J4 · R32–R36 · C23 · C24 · U13 · U14 · U15 · R11 · C31–C33</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1080 350" role="img" aria-label="One analog input channel: J4 with the 5 V sensor supply through a 0 ohm link, the 1 megohm divide-by-five divider, TMUX1511 isolation switch, TLV9004 buffer and ADS1115 input" style="min-width:820px">
+<section class="sheet" id="pcn-analog"><div class="tb"><span class="no">6</span><h3>Analog input (one of eight)</h3><span class="refs">J4 · R32–R36 · C23 · C24 · U13 · U14 · U15 · R11 · C31–C33</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1080 350" role="img" aria-label="One analog input channel: J4 with the 5 V sensor supply through a 0 ohm link, the 1 megohm divide-by-five divider, TMUX1511 isolation switch, TLV9004 buffer and ADS1115 input">
 <polyline class="w r" points="88,100 130,100"/>
 <polyline class="w r" points="170,100 225,100"/>
 <polyline class="w" points="88,140 100,140 100,152"/>
@@ -1464,7 +1464,7 @@
 <text class="note" x="500" y="316" text-anchor="start">Remove the 0 Ω link when tapping an ECU-powered sensor.</text>
 <text class="note" x="500" y="336" text-anchor="start">C31–C33 100nF on U13–U15; C46–C48 on U19–U21.</text>
 </svg></div><figcaption>Each input divides by five through 470k and 330k over 200k: 1 MΩ to ground, so it barely loads a sensor the ECU also reads. 0–5 V reaches the switch as 0–1 V, and a 16 V fault only as 3.2 V. C23 filters the divided signal at about 210 Hz. U13 keeps the dividers disconnected until the firmware sets ANALOG_EN; R11 holds it low at power-up. U14 buffers each channel into the ADS1115 through a 1k/10 nF filter; all three run from 3.3 V. AIN5–8 are the same circuit on U19, U20 and a second ADS1115, U21. Pin 1 of the connector is the sensor supply from sheet 3, through a 0 Ω link.</figcaption></figure><div class="tablewrap"><table class="plumb" style="white-space:nowrap"><thead><tr><th>Input</th><th>Connector</th><th>0 Ω link</th><th>Divider</th><th>Divider cap</th><th>ADC filter</th><th>Switch · buffer · ADC</th><th>Test pad</th></tr></thead><tbody><tr><td>AIN1</td><td>J4</td><td>R32</td><td>R33 · R34 · R35</td><td>C23</td><td>R36 · C24</td><td>U13 S1 · U14A · U15 AIN0</td><td>TP11 (A1)</td></tr><tr><td>AIN2</td><td>J5</td><td>R37</td><td>R38 · R39 · R40</td><td>C25</td><td>R41 · C26</td><td>U13 S2 · U14B · U15 AIN1</td><td>TP12 (A2)</td></tr><tr><td>AIN3</td><td>J6</td><td>R42</td><td>R43 · R44 · R45</td><td>C27</td><td>R46 · C28</td><td>U13 S3 · U14C · U15 AIN2</td><td>TP13 (A3)</td></tr><tr><td>AIN4</td><td>J7</td><td>R47</td><td>R48 · R49 · R50</td><td>C29</td><td>R51 · C30</td><td>U13 S4 · U14D · U15 AIN3</td><td>TP14 (A4)</td></tr><tr><td>AIN5</td><td>J9</td><td>R56</td><td>R57 · R58 · R59</td><td>C38</td><td>R60 · C39</td><td>U19 S1 · U20A · U21 AIN0</td><td>TP15 (A5)</td></tr><tr><td>AIN6</td><td>J10</td><td>R61</td><td>R62 · R63 · R64</td><td>C40</td><td>R65 · C41</td><td>U19 S2 · U20B · U21 AIN1</td><td>TP16 (A6)</td></tr><tr><td>AIN7</td><td>J11</td><td>R66</td><td>R67 · R68 · R69</td><td>C42</td><td>R70 · C43</td><td>U19 S3 · U20C · U21 AIN2</td><td>TP17 (A7)</td></tr><tr><td>AIN8</td><td>J12</td><td>R71</td><td>R72 · R73 · R74</td><td>C44</td><td>R75 · C45</td><td>U19 S4 · U20D · U21 AIN3</td><td>TP18 (A8)</td></tr></tbody></table></div><p class="note">Every channel has the same values: a 0 Ω link to the sensor supply, a 470k · 330k · 200k divider, 4.7 nF on the divided node, and 1k with 10 nF into the ADC. Each test pad is silk-labelled A1 to A8.</p></section>
-<section class="sheet" id="pcn-can"><div class="tb"><span class="no">7</span><h3>CAN</h3><span class="refs">U16 · D3 · SJ1 · R52–R54 · C34 · C35 · J8</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 370" role="img" aria-label="CAN transceiver TCAN1042 U16 with standby pull-up, ESD clamp D3, optional 120 ohm termination behind solder jumper SJ1, and connector J8" style="min-width:820px">
+<section class="sheet" id="pcn-can"><div class="tb"><span class="no">7</span><h3>CAN</h3><span class="refs">U16 · D3 · SJ1 · R52–R54 · C34 · C35 · J8</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 370" role="img" aria-label="CAN transceiver TCAN1042 U16 with standby pull-up, ESD clamp D3, optional 120 ohm termination behind solder jumper SJ1, and connector J8">
 <polyline class="w" points="110,90 312,90"/>
 <polyline class="w" points="110,130 312,130"/>
 <polyline class="w" points="110,170 312,170"/>
@@ -1573,7 +1573,7 @@
 </svg></div><figcaption>U16 drives the bus from 5V SYS and talks to the ESP32 at 3.3 V through VIO. R52 holds STB high (standby) until the firmware pulls it low, and R53 keeps TX recessive during boot. D3 is the CAN ESD clamp. The 120 Ω terminator only connects if SJ1 is bridged.</figcaption></figure></section>
 <section class="sheet" id="pcn-out"><div class="tb"><span class="no">8</span><h3>12 V outputs</h3><span class="refs">J15 · F2 · U24 · U25 · J13 · J14</span></div>
 <figure class="sch"><div class="scroll">
-<svg viewBox="0 0 1000 377" role="img" aria-label="Output supply from J15 via F2 and the Q1 ideal diode. U26 senses the fused input and protected output, and drives Q1. D12 and the input and output capacitors go to ground. C58 connects VCAP to the fused input." style="min-width:820px">
+<svg viewBox="0 0 1000 377" role="img" aria-label="Output supply from J15 via F2 and the Q1 ideal diode. U26 senses the fused input and protected output, and drives Q1. D12 and the input and output capacitors go to ground. C58 connects VCAP to the fused input.">
 <rect class="b ic" x="38" y="64" width="105" height="68" rx="3"/>
 <text class="icref" x="38" y="48" text-anchor="start">J15 OUTPUT SUPPLY</text>
 <text class="pnm" x="128" y="88" text-anchor="end">+12 V  1</text>
@@ -1636,7 +1636,7 @@
 </svg></div>
 <figcaption>J15 feeds both driver banks. Rev H uses an LM74700-Q1 and a MOSFET for reverse-battery protection. At 0.8 A the estimated loss in that stage is about 0.02 W. D12 clamps transients on the fused input. <a href="/assets/images/pressure-node/rev-h-output-power.svg">Open the KiCad schematic.</a></figcaption></figure>
 <figure class="sch"><div class="scroll">
-<svg viewBox="0 0 1000 610" role="img" aria-label="Protected 12 V feeds the U24 PWM driver and U25 relay driver. Four inputs on each chip map to connector pins 1 through 4 in order. Pin 5 on each connector is ground." style="min-width:820px">
+<svg viewBox="0 0 1000 610" role="img" aria-label="Protected 12 V feeds the U24 PWM driver and U25 relay driver. Four inputs on each chip map to connector pins 1 through 4 in order. Pin 5 on each connector is ground.">
 <g transform="translate(0 0)">
 <rect class="b ic" x="336" y="85" width="278" height="175" rx="3"/>
 <rect class="b ic" x="844" y="89" width="108" height="150" rx="3"/>

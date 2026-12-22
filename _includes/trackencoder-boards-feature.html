@@ -31,9 +31,9 @@
 .teb .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .teb .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
 .teb .tile p{margin:0;color:var(--mute);font-size:15.5px}
-.teb .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.teb .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
 .teb .tourfig{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 4px}
-.teb svg.tour{display:block;width:100%;height:auto;min-width:860px}
+.teb svg.tour{display:block;width:100%;height:auto}
 .teb svg.tour .ct{font:600 31px var(--display);fill:var(--ink)}
 .teb svg.tour .cd{font:400 25px var(--text);fill:var(--mute)}
 .teb svg.tour .ld{fill:none;stroke:#eef4f2;stroke-width:2.2;stroke-linejoin:round}
@@ -41,7 +41,7 @@
 .teb svg.tour .ld-dot{fill:var(--wire);stroke:#eef4f2;stroke-width:2.5}
 .teb .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;margin:14px 0}
 .teb .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
-.teb .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.teb .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
 .teb th,.teb td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
 .teb th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
 .teb td:first-child{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
@@ -88,7 +88,7 @@
 
 .teb .figbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px 6px}
 .teb svg.inst{display:block;width:100%;height:auto}
-.teb svg.inst.car{min-width:660px}
+.teb svg.inst.car{max-width:100%}
 .teb svg.inst .bd{fill:var(--body);stroke:var(--line2);stroke-width:2;stroke-linejoin:round}
 .teb svg.inst .gl{fill:rgba(79,208,180,.07);stroke:var(--line2);stroke-width:1.5;stroke-linejoin:round}
 .teb svg.inst .tyre{fill:#0b0f10;stroke:var(--line2);stroke-width:2}
@@ -245,7 +245,7 @@
 <p class="lead">Drawn by function, one sheet per block, with the boards' real part references, values and pin numbers. Every connection on these sheets was checked against each board's netlist. Click a block in an overview to jump to its sheet.</p>
 <div class="legend sch"><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w r"/></svg>power rail</span><span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w"/></svg>signal</span><span><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" class="w"/><line x1="17" y1="7" x2="17" y2="14" class="w"/><circle cx="17" cy="7" r="3" class="dot"/></svg>joined</span><span><svg width="34" height="16" aria-hidden="true"><line x1="2" y1="8" x2="32" y2="8" class="w"/><path class="w" d="M17 0V3A5 5 0 0 1 17 13V16"/></svg>crosses, not joined</span><span><svg width="40" height="18" aria-hidden="true"><polygon class="tag" points="2,9 8,2 38,2 38,16 8,16"/></svg>continues on another sheet</span><span><svg width="20" height="16" aria-hidden="true"><circle cx="10" cy="8" r="4.5" class="b"/></svg>probe pad</span><span><svg width="20" height="16" aria-hidden="true"><path class="s thin" d="M6 4l8 8m0 -8l-8 8"/></svg>pin left open</span></div>
 <h3 class="board" id="sch-mod"><span class="boardno">1</span>Plug-in modules</h3>
-<section class="sheet" id="mod-overview"><div class="tb"><span class="no">A0</span><h3>Plug-in board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R through its own USB-C; the AtomS3R gives 3V3 to the MAX-M10S breakout and the CAN transceiver, talks to the GPS over UART with a PPS line, and to the CAN transceiver, which goes to the car through J1; the AtomS3R sends everything to the phone over Bluetooth" style="min-width:820px">
+<section class="sheet" id="mod-overview"><div class="tb"><span class="no">A0</span><h3>Plug-in board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R through its own USB-C; the AtomS3R gives 3V3 to the MAX-M10S breakout and the CAN transceiver, talks to the GPS over UART with a PPS line, and to the CAN transceiver, which goes to the car through J1; the AtomS3R sends everything to the phone over Bluetooth">
 <defs><marker id="mk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-a-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
 <polyline class="w r arrow" points="190,67 298,67" marker-end="url(#mk-a-r)"/>
 <text class="rail" x="244" y="61" text-anchor="middle">USB-C</text>
@@ -269,7 +269,7 @@
 <rect class="b ic" x="860" y="245" width="120" height="44" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="870" y="268">Car CAN</text><text class="val" x="870" y="286"></text>
 </svg></div><figcaption>Board 1 is a socket for each module and a CAN transceiver. The AtomS3R does the work: its own regulator feeds the GPS breakout and the transceiver, and its own BMI270 is the gyro. The board has no power input of its own.</figcaption></figure></section>
 <nav class="jump" aria-label="Board 1 · Plug-in modules sheets"><a href="#mod-atom">A1 · AtomS3R, GPS socket and probe pads</a><a href="#mod-can">A2 · CAN</a></nav>
-<section class="sheet" id="mod-atom"><div class="tb"><span class="no">A1</span><h3>AtomS3R, GPS socket and probe pads</h3><span class="refs">J2 · J3 · C2 · C3 · TP1–TP3 · TP6 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="The AtomS3R header J2: 3V3 to the GPS socket J3 with C2 and C3, G7 to the GPS PPS pin, G8 from the GPS TX, G38 to the GPS RX, G5 and G6 to the CAN sheet, G39 and 5V to probe pads only" style="min-width:820px">
+<section class="sheet" id="mod-atom"><div class="tb"><span class="no">A1</span><h3>AtomS3R, GPS socket and probe pads</h3><span class="refs">J2 · J3 · C2 · C3 · TP1–TP3 · TP6 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="The AtomS3R header J2: 3V3 to the GPS socket J3 with C2 and C3, G7 to the GPS PPS pin, G8 from the GPS TX, G38 to the GPS RX, G5 and G6 to the CAN sheet, G39 and 5V to probe pads only">
 <polyline class="w r" points="388,75 430,75"/>
 <polyline class="w r" points="430,75 520,75"/>
 <polyline class="w r" points="520,75 640,75"/>
@@ -375,7 +375,7 @@
 <text class="ref" x="459" y="279" text-anchor="start">TP3 GND</text>
 <text class="note" x="220" y="335" text-anchor="start">G8 is the Atom&#x27;s receive pin and G38 its transmit pin: T is the module&#x27;s TX, R its RX.</text>
 </svg></div><figcaption>J2 is the Atom's two header strips drawn as one connector. Its 3V3 output runs the GPS breakout and the CAN transceiver; C2 and C3 sit at the GPS socket. The 5V pin is USB VBUS coming out of the Atom: it reaches TP2 and nothing else. J3 is drawn with its pins in the order they meet the Atom's, not in socket order: 1 V, 2 G, 3 T, 4 R, 5 P.</figcaption></figure></section>
-<section class="sheet" id="mod-can"><div class="tb"><span class="no">A2</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<section class="sheet" id="mod-can"><div class="tb"><span class="no">A2</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1">
 <polyline class="w" points="312,130 130,130"/>
 <polyline class="w" points="312,180 130,180"/>
 <polyline class="w" points="312,240 250,240"/>
@@ -474,7 +474,7 @@
 <text class="note" x="520" y="44" text-anchor="start">C1 100nF at VCC. No terminator: the car terminates its own bus.</text>
 </svg></div><figcaption>U1 runs from the Atom's 3V3, so its logic levels match the ESP32-S3 directly. R1, 0 Ω on Rs, selects high-speed mode. D1 clamps ESD on both bus lines. The firmware keeps the ESP32's CAN controller listen-only, so the logger never transmits on the car's bus. TP4 and TP5 are drilled probe pads at the board's corner.</figcaption></figure></section>
 <h3 class="board" id="sch-m9n"><span class="boardno">2</span>AtomS3R and NEO-M9N</h3>
-<section class="sheet" id="m9n-overview"><div class="tb"><span class="no">B0</span><h3>NEO-M9N board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R; the AtomS3R&#x27;s 5V pin feeds the LP5907 regulator for the NEO-M9N; the AtomS3R talks to the receiver over UART through 1k resistors and takes its PPS; the receiver feeds the antenna through a bias-T to the SMA jack; a backup cell keeps its almanac; CAN as on board 1" style="min-width:820px">
+<section class="sheet" id="m9n-overview"><div class="tb"><span class="no">B0</span><h3>NEO-M9N board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="Block diagram: the USB PD hub powers the AtomS3R; the AtomS3R&#x27;s 5V pin feeds the LP5907 regulator for the NEO-M9N; the AtomS3R talks to the receiver over UART through 1k resistors and takes its PPS; the receiver feeds the antenna through a bias-T to the SMA jack; a backup cell keeps its almanac; CAN as on board 1">
 <defs><marker id="mk-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-b-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
 <polyline class="w r arrow" points="180,67 278,67" marker-end="url(#mk-b-r)"/>
 <text class="rail" x="229" y="61" text-anchor="middle">USB-C</text>
@@ -508,7 +508,7 @@
 <rect class="b ic" x="20" y="255" width="160" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="278">Car CAN</text><text class="val" x="30" y="296"></text>
 </svg></div><figcaption>Board 2 keeps the plug-in AtomS3R and the CAN block of board 1, and solders a u-blox NEO-M9N to the board in place of the GPS breakout. The receiver gets its own regulator from the Atom's 5V pin, its own backup cell, and an SMA jack for the antenna.</figcaption></figure></section>
 <nav class="jump" aria-label="Board 2 · AtomS3R and NEO-M9N sheets"><a href="#m9n-atom">B1 · AtomS3R and probe pads</a><a href="#m9n-supply">B2 · Receiver supply and backup cell</a><a href="#m9n-gnss">B3 · NEO-M9N receiver</a><a href="#m9n-ant">B4 · Antenna feed</a><a href="#m9n-can">B5 · CAN</a></nav>
-<section class="sheet" id="m9n-atom"><div class="tb"><span class="no">B1</span><h3>AtomS3R and probe pads</h3><span class="refs">J2 · TP1–TP3 · TP6–TP9</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="The AtomS3R header J2 with each pin to a tag for its sheet and the drilled probe pads on 3V3, 5V, GND, G39, PPS, TXD and RXD" style="min-width:820px">
+<section class="sheet" id="m9n-atom"><div class="tb"><span class="no">B1</span><h3>AtomS3R and probe pads</h3><span class="refs">J2 · TP1–TP3 · TP6–TP9</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="The AtomS3R header J2 with each pin to a tag for its sheet and the drilled probe pads on 3V3, 5V, GND, G39, PPS, TXD and RXD">
 <polyline class="w r" points="468,75 560,75"/>
 <polyline class="w r" points="560,75 700,75"/>
 <polyline class="w" points="468,100 488,100"/>
@@ -587,7 +587,7 @@
 <text class="tagt r" x="771" y="254" text-anchor="start">5V to U3</text>
 <text class="ref" x="569" y="279" text-anchor="start">TP3 GND</text>
 </svg></div><figcaption>The Atom's 3V3 output now runs only the CAN transceiver. Its 5V pin, which is USB VBUS passed through the Atom, feeds the receiver's regulator on sheet B2. The probe pads on the GPS lines are on the Atom's side of the 1k resistors.</figcaption></figure></section>
-<section class="sheet" id="m9n-supply"><div class="tb"><span class="no">B2</span><h3>Receiver supply and backup cell</h3><span class="refs">U3 · C4 · C5 · TP12 · D3 · R6 · BT1</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="LP5907 U3 from the 5V pin with C4 at its input and C5 at its output makes 3V3 GPS, with probe pad TP12; BAT54 D3 and R6 1k charge the MS621FE backup cell BT1 on V_BCKP" style="min-width:820px">
+<section class="sheet" id="m9n-supply"><div class="tb"><span class="no">B2</span><h3>Receiver supply and backup cell</h3><span class="refs">U3 · C4 · C5 · TP12 · D3 · R6 · BT1</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="LP5907 U3 from the 5V pin with C4 at its input and C5 at its output makes 3V3 GPS, with probe pad TP12; BAT54 D3 and R6 1k charge the MS621FE backup cell BT1 on V_BCKP">
 <polyline class="w r" points="100,115 170,115"/>
 <polyline class="w r" points="170,115 230,115"/>
 <polyline class="w r" points="230,115 282,115"/>
@@ -654,7 +654,7 @@
 <text class="val" x="752" y="302" text-anchor="start">3 V, 5.5 mAh</text>
 <text class="tagt" x="811" y="264" text-anchor="start">V_BCKP to U2</text>
 </svg></div><figcaption>U3 is a 250 mA LDO and the receiver's own rail; EN is tied to IN, so it runs whenever USB is in. D3 and R6 trickle-charge BT1 at about 1 mA from 3V3 GPS, and D3 stops the cell feeding the rail. With USB out, BT1 holds the receiver's time, position and orbit data for about five days at the data sheet's 45 µA, so the next start is a hot start. BT1 is soldered by hand.</figcaption></figure></section>
-<section class="sheet" id="m9n-gnss"><div class="tb"><span class="no">B3</span><h3>NEO-M9N receiver</h3><span class="refs">U2 · C2 · R2–R4 · TP10 · TP11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="u-blox NEO-M9N U2 with all 24 pins: SAFEBOOT_N and RESET_N to probe pads, TIMEPULSE, TXD and RXD to the AtomS3R through 1k resistors R4, R2 and R3, VCC on 3V3 GPS with C2, V_BCKP from the cell, VCC_RF and RF_IN to the antenna sheet, V_USB grounded and the unused pins open" style="min-width:820px">
+<section class="sheet" id="m9n-gnss"><div class="tb"><span class="no">B3</span><h3>NEO-M9N receiver</h3><span class="refs">U2 · C2 · R2–R4 · TP10 · TP11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="u-blox NEO-M9N U2 with all 24 pins: SAFEBOOT_N and RESET_N to probe pads, TIMEPULSE, TXD and RXD to the AtomS3R through 1k resistors R4, R2 and R3, VCC on 3V3 GPS with C2, V_BCKP from the cell, VCC_RF and RF_IN to the antenna sheet, V_USB grounded and the unused pins open">
 <polyline class="w" points="382,65 330,65"/>
 <polyline class="w" points="382,117 340,117"/>
 <polyline class="w" points="300,117 250,117"/>
@@ -794,7 +794,7 @@
 <text class="val" x="680" y="204" text-anchor="middle">1k</text>
 <text class="tagt" x="811" y="173" text-anchor="start">G8 GPS_TXD</text>
 </svg></div><figcaption>The receiver talks UART at 3.3 V. The 1k in each line limits the current to about 3 mA if one side is powered while the other is still starting up, and is nothing at 115200 baud. V_USB is grounded with USB unused, as u-blox asks; D_SEL open selects UART and I²C. SAFEBOOT_N and RESET_N are only on drilled pads, for recovery.</figcaption></figure></section>
-<section class="sheet" id="m9n-ant"><div class="tb"><span class="no">B4</span><h3>Antenna feed</h3><span class="refs">R5 · C3 · L1 · D2 · J3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 310" role="img" aria-label="The receiver&#x27;s VCC_RF through R5 22 ohm to the bias node with C3 100nF to ground, L1 27nH onto the RF line from RF_IN to the SMA jack J3, and ESD diode D2 from the RF line to ground" style="min-width:820px">
+<section class="sheet" id="m9n-ant"><div class="tb"><span class="no">B4</span><h3>Antenna feed</h3><span class="refs">R5 · C3 · L1 · D2 · J3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 310" role="img" aria-label="The receiver&#x27;s VCC_RF through R5 22 ohm to the bias node with C3 100nF to ground, L1 27nH onto the RF line from RF_IN to the SMA jack J3, and ESD diode D2 from the RF line to ground">
 <polyline class="w" points="220,80 280,80"/>
 <polyline class="w" points="320,80 400,80"/>
 <polyline class="w" points="400,80 500,80"/>
@@ -852,7 +852,7 @@
 <text class="val" x="855" y="242" text-anchor="middle">edge launch</text>
 <text class="note" x="800" y="178" text-anchor="start">legs 3 and 4 on the back</text>
 </svg></div><figcaption>An active antenna is powered up its own coax: VCC_RF through R5 to C3, then L1 onto the RF line, which passes the DC and blocks the 1.575 GHz signal. R5 holds a shorted cable to about 140 mA, which is why it is a 0.5 W 1210 part. RF_IN is DC-blocked and matched inside the module. D2 is a 1 pF ESD diode, required where the antenna connector can be touched. On the board the RF track is 5 mm long, straight, with ground vias either side.</figcaption></figure></section>
-<section class="sheet" id="m9n-can"><div class="tb"><span class="no">B5</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<section class="sheet" id="m9n-can"><div class="tb"><span class="no">B5</span><h3>CAN</h3><span class="refs">U1 · R1 · C1 · D1 · J1 · TP4 · TP5</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="CAN transceiver SN65HVD230 U1 with its supply capacitor C1, Rs to ground through R1, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1">
 <polyline class="w" points="312,130 130,130"/>
 <polyline class="w" points="312,180 130,180"/>
 <polyline class="w" points="312,240 250,240"/>
@@ -951,7 +951,7 @@
 <text class="note" x="520" y="44" text-anchor="start">C1 100nF at VCC. No terminator: the car terminates its own bus.</text>
 </svg></div><figcaption>The same CAN block as board 1, part for part. On this board the terminal sits on the Atom's left, the far side from the antenna input.</figcaption></figure></section>
 <h3 class="board" id="sch-smt"><span class="boardno">3</span>All surface mount</h3>
-<section class="sheet" id="smt-overview"><div class="tb"><span class="no">C0</span><h3>Surface-mount board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 340" role="img" aria-label="Block diagram: USB-C from the PD hub through a 0.5 A fuse to 5V, a 1 A LDO to 3V3; USB data through an ESD part to the ESP32-S3; the ESP32-S3 reads the BMI270 over I2C, the MAX-M10S over UART with PPS, the CAN transceiver, drives the LCD over SPI and the status LED, and talks to the phone over Bluetooth; the GPS antenna feed goes to an SMA jack" style="min-width:820px">
+<section class="sheet" id="smt-overview"><div class="tb"><span class="no">C0</span><h3>Surface-mount board: overview</h3><span class="refs">click a block</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 340" role="img" aria-label="Block diagram: USB-C from the PD hub through a 0.5 A fuse to 5V, a 1 A LDO to 3V3; USB data through an ESD part to the ESP32-S3; the ESP32-S3 reads the BMI270 over I2C, the MAX-M10S over UART with PPS, the CAN transceiver, drives the LCD over SPI and the status LED, and talks to the phone over Bluetooth; the GPS antenna feed goes to an SMA jack">
 <defs><marker id="mk-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10Z"/></marker><marker id="mk-c-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk r" d="M0 0L10 5L0 10Z"/></marker></defs>
 <polyline class="w r arrow" points="170,67 228,67" marker-end="url(#mk-c-r)"/>
 <polyline class="w r arrow" points="390,67 448,67" marker-end="url(#mk-c-r)"/>
@@ -989,7 +989,7 @@
 <rect class="b ic" x="20" y="150" width="150" height="54" rx="4" style="stroke-dasharray:5 4;fill:transparent"/><text class="ovt" x="30" y="173">Phone</text><text class="val" x="30" y="191">TrackEncoder app</text>
 </svg></div><figcaption>Board 3 is the AtomS3R and the GPS breakout taken apart and laid out on one board: the same ESP32-S3, BMI270, MAX-M10S and GC9107 screen controller, plus its own USB-C and power. The firmware carries over with a new pin map.</figcaption></figure></section>
 <nav class="jump" aria-label="Board 3 · All surface mount sheets"><a href="#smt-power">C1 · USB-C, fuse and 3.3 V</a><a href="#smt-mcu">C2 · ESP32-S3 module, reset and buttons</a><a href="#smt-imu">C3 · Motion sensor</a><a href="#smt-gps">C4 · GPS receiver and antenna</a><a href="#smt-can">C5 · CAN</a><a href="#smt-lcd">C6 · Screen and status LED</a><a href="#smt-pins">C7 · ESP32 pin map and probe pads</a></nav>
-<section class="sheet" id="smt-power"><div class="tb"><span class="no">C1</span><h3>USB-C, fuse and 3.3 V</h3><span class="refs">J2 · R2 · R3 · U5 · F1 · C4 · U3 · C5 · TP1–TP3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="USB-C receptacle J2 with 5.1k on CC1 and CC2; VBUS through the resettable fuse F1 to 5V; USBLC6 U5 clamping the data lines and VBUS; the TLV76733 U3 with C4 at its input and C5 at its output makes 3V3; probe pads on 5V, 3V3 and GND" style="min-width:820px">
+<section class="sheet" id="smt-power"><div class="tb"><span class="no">C1</span><h3>USB-C, fuse and 3.3 V</h3><span class="refs">J2 · R2 · R3 · U5 · F1 · C4 · U3 · C5 · TP1–TP3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 350" role="img" aria-label="USB-C receptacle J2 with 5.1k on CC1 and CC2; VBUS through the resettable fuse F1 to 5V; USBLC6 U5 clamping the data lines and VBUS; the TLV76733 U3 with C4 at its input and C5 at its output makes 3V3; probe pads on 5V, 3V3 and GND">
 <polyline class="w" points="208,180 282,180"/>
 <polyline class="w" points="208,210 282,210"/>
 <polyline class="w" points="458,180 488,180"/>
@@ -1129,7 +1129,7 @@
 <text class="rail" x="830" y="73" text-anchor="middle">3V3</text>
 <text class="ref" x="940" y="142" text-anchor="middle">TP2 3V3</text>
 </svg></div><figcaption>R2 and R3 tell a USB-C source to give 5 V with no negotiation, which a PD hub does on any port. F1 holds 0.5 A and trips at 1 A. U5 is flow-through: D+ and D− pass straight through it and it clamps them, and VBUS, against ESD. U3 is a 1 A LDO with EN tied to its input; at the board's roughly 0.2 A it dissipates about a third of a watt into the ground pour.</figcaption></figure></section>
-<section class="sheet" id="smt-mcu"><div class="tb"><span class="no">C2</span><h3>ESP32-S3 module, reset and buttons</h3><span class="refs">U1 · C1 · C2 · R1 · C3 · SW1–SW3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 540" role="img" aria-label="ESP32-S3-WROOM-1 module U1 with C1 and C2 on 3V3, R1 and C3 on EN with the RESET button SW1, BOOT button SW3 on IO0, USER button SW2 on IO41, USB on IO19 and IO20, and its sixteen signal pins to tags for the other sheets" style="min-width:820px">
+<section class="sheet" id="smt-mcu"><div class="tb"><span class="no">C2</span><h3>ESP32-S3 module, reset and buttons</h3><span class="refs">U1 · C1 · C2 · R1 · C3 · SW1–SW3</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 540" role="img" aria-label="ESP32-S3-WROOM-1 module U1 with C1 and C2 on 3V3, R1 and C3 on EN with the RESET button SW1, BOOT button SW3 on IO0, USER button SW2 on IO41, USB on IO19 and IO20, and its sixteen signal pins to tags for the other sheets">
 <polyline class="w r" points="402,70 380,70"/>
 <polyline class="w r" points="380,70 340,70"/>
 <polyline class="w r" points="340,70 280,70"/>
@@ -1305,7 +1305,7 @@
 <text class="tagt" x="669" y="410" text-anchor="start">LED_DATA</text>
 <text class="tagt" x="669" y="434" text-anchor="start">SPARE_G39</text>
 </svg></div><figcaption>The module carries the ESP32-S3, 8 MB of flash, 8 MB of octal PSRAM and the antenna, which overhangs the board's top edge with no copper under it. R1 and C3 hold EN low for about 10 ms at power-up. BOOT and RESET give a way in that the Atom hides; USER is the button the Atom's screen used to be. Pin numbers are the module's. Open: IO3, IO9–IO13, IO17, IO18, IO35–IO37 (the PSRAM's), IO40, IO45, IO46 and UART0.</figcaption></figure></section>
-<section class="sheet" id="smt-imu"><div class="tb"><span class="no">C3</span><h3>Motion sensor</h3><span class="refs">U6 · R6 · R7 · C10 · C11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 370" role="img" aria-label="BMI270 U6: SDx and SCx to the ESP32 with 4.7k pull-ups R6 and R7, INT1 to IO4, SDO to ground for address 0x68, CSB to 3V3 for I2C, VDD and VDDIO on 3V3 with C11 and C10, the auxiliary and second interrupt pins open" style="min-width:820px">
+<section class="sheet" id="smt-imu"><div class="tb"><span class="no">C3</span><h3>Motion sensor</h3><span class="refs">U6 · R6 · R7 · C10 · C11</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 370" role="img" aria-label="BMI270 U6: SDx and SCx to the ESP32 with 4.7k pull-ups R6 and R7, INT1 to IO4, SDO to ground for address 0x68, CSB to 3V3 for I2C, VDD and VDDIO on 3V3 with C11 and C10, the auxiliary and second interrupt pins open">
 <polyline class="w r" points="300,40 340,40"/>
 <polyline class="w r" points="340,40 470,40"/>
 <polyline class="w r" points="470,40 550,40"/>
@@ -1413,7 +1413,7 @@
 <text class="tagt" x="231" y="184" text-anchor="end">IO4 IMU_INT1</text>
 <text class="rail" x="370" y="265" text-anchor="middle">3V3</text>
 </svg></div><figcaption>The gyro and accelerometer are the same BMI270 the AtomS3R carries, so the firmware's 400 Hz FIFO reading carries over; only its bus moves to IO1 and IO2, with INT1 on IO4. SDO to ground sets I²C address 0x68 and CSB high keeps the part in I²C mode. It sits near the middle of the board, axes square to the edges: +X toward the antenna edge, +Y toward the buttons, +Z up.</figcaption></figure></section>
-<section class="sheet" id="smt-gps"><div class="tb"><span class="no">C4</span><h3>GPS receiver and antenna</h3><span class="refs">U4 · C7 · C8 · R5 · C9 · L1 · J3 · TP6 · TP8–TP12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="MAX-M10S U4: TXD, RXD and TIMEPULSE to the ESP32 with probe pads, V_IO and VCC on 3V3 with C7 and C8, V_BCKP, RESET_N and SAFEBOOT_N on probe pads only, VCC_RF through R5 10 ohm with C9 10nF and L1 27nH onto the RF line from RF_IN to the SMA jack J3" style="min-width:820px">
+<section class="sheet" id="smt-gps"><div class="tb"><span class="no">C4</span><h3>GPS receiver and antenna</h3><span class="refs">U4 · C7 · C8 · R5 · C9 · L1 · J3 · TP6 · TP8–TP12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 360" role="img" aria-label="MAX-M10S U4: TXD, RXD and TIMEPULSE to the ESP32 with probe pads, V_IO and VCC on 3V3 with C7 and C8, V_BCKP, RESET_N and SAFEBOOT_N on probe pads only, VCC_RF through R5 10 ohm with C9 10nF and L1 27nH onto the RF line from RF_IN to the SMA jack J3">
 <polyline class="w" points="312,101 250,101"/>
 <polyline class="w" points="250,101 200,101"/>
 <polyline class="w" points="312,127 250,127"/>
@@ -1572,7 +1572,7 @@
 <text class="icname" x="875" y="264" text-anchor="middle">SMA</text>
 <text class="val" x="875" y="279" text-anchor="middle">edge launch</text>
 </svg></div><figcaption>The same MAX-M10S chip the breakout carries, without the breakout's regulator and backup cell. VIO_SEL open selects 3.3 V I/O. With nothing on V_BCKP every power-up is a cold start, so a fix takes longer after the car has been off. The antenna feed is u-blox's: R5, C9 and L1 put VCC_RF onto the coax for an active antenna. The RF track is 3.75 mm, straight, with ground on both sides and nothing under it.</figcaption></figure></section>
-<section class="sheet" id="smt-can"><div class="tb"><span class="no">C5</span><h3>CAN</h3><span class="refs">U2 · R4 · C6 · D1 · J1 · TP4 · TP5 · J4 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 490" role="img" aria-label="CAN transceiver SN65HVD230 U2 with its supply capacitor C6, Rs to ground through R4, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1" style="min-width:820px">
+<section class="sheet" id="smt-can"><div class="tb"><span class="no">C5</span><h3>CAN</h3><span class="refs">U2 · R4 · C6 · D1 · J1 · TP4 · TP5 · J4 · TP7</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 490" role="img" aria-label="CAN transceiver SN65HVD230 U2 with its supply capacitor C6, Rs to ground through R4, ESD clamp D1 on the bus lines, probe pads TP4 and TP5, and the screw terminal J1">
 <polyline class="w" points="312,130 130,130"/>
 <polyline class="w" points="312,180 130,180"/>
 <polyline class="w" points="312,240 250,240"/>
@@ -1693,7 +1693,7 @@
 <text class="ref" x="700" y="381" text-anchor="middle">TP7 G39</text>
 <text class="tagt" x="609" y="394" text-anchor="end">IO39 G39</text>
 </svg></div><figcaption>The CAN block of the other two boards on the board's own 3V3, listen-only in firmware. J4 is a second screw terminal with 3V3, ground and the spare 3.3 V GPIO, IO39, for a switch or a sensor later. Both terminals are through-hole parts soldered on JLC's hand line, with their ground pins joined solid to both pours.</figcaption></figure></section>
-<section class="sheet" id="smt-lcd"><div class="tb"><span class="no">C6</span><h3>Screen and status LED</h3><span class="refs">LCD1 · C13 · R9 · Q1 · R10 · D2 · R8 · C12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 545" role="img" aria-label="LCD panel LCD1 on its 12-way tail: SPI from the ESP32, VDD on 3V3 with C13, backlight anode from 5V through R9 100 ohm and cathode switched by MOSFET Q1 from IO16 with R10 holding it off; WS2812B status LED D2 on 5V with C12 and its data from IO47 through R8 330 ohm" style="min-width:820px">
+<section class="sheet" id="smt-lcd"><div class="tb"><span class="no">C6</span><h3>Screen and status LED</h3><span class="refs">LCD1 · C13 · R9 · Q1 · R10 · D2 · R8 · C12</span></div><figure class="sch"><div class="scroll"><svg viewBox="0 0 1000 545" role="img" aria-label="LCD panel LCD1 on its 12-way tail: SPI from the ESP32, VDD on 3V3 with C13, backlight anode from 5V through R9 100 ohm and cathode switched by MOSFET Q1 from IO16 with R10 holding it off; WS2812B status LED D2 on 5V with C12 and its data from IO47 through R8 330 ohm">
 <polyline class="w" points="542,91 300,91 300,147"/>
 <polyline class="w" points="542,117 500,117"/>
 <polyline class="w r" points="460,117 440,117"/>

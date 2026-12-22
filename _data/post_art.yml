@@ -138,3 +138,8 @@ f56-brake-duct-cap:
   image: f56-brake-duct-cap/duct-cap-on-car.jpg
   alt: "The red brake duct cap fitted below the MINI grille"
   position: "24% 56%"
+helmet-headset:
+  kind: Electronics
+  image: helmet-headset/cover.jpg
+  alt: "The red 4-layer Helmet Headset Rev A board on a dark background"
+  position: "70% 50%"
