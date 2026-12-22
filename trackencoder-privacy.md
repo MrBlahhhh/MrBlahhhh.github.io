@@ -29,10 +29,9 @@ Three optional features send data off the phone, and only after you set them up
 with your own credentials: the **AI coach**, the **Telegram bot** and **YouTube
 Live**. All are described below.
 
-The version downloaded from this site also asks once a day whether there is a
-newer version, and on unmetered Wi-Fi with external power it can download
-aerial map tiles for tracks near your last logged position. Neither request
-carries any account or personal identifier; the update check can be turned off.
+On unmetered Wi-Fi with external power, the app can also download public-domain
+aerial map imagery for tracks near your last logged position. That request
+carries no account or personal identifier.
 
 ---
 
@@ -59,12 +58,10 @@ Uninstalling the app removes its own storage.
 | AI coach (optional) | A written summary of a session: corner-by-corner analysis, lap times, the track name, and the car and conditions labels. No video, no raw telemetry, no GPS trace. | The AI provider you set up with your own API key: Anthropic (`api.anthropic.com`) by default, or another provider's address you enter |
 | Telegram bot (optional) | Session status, lap times, coaching notes and alerts, and a session data file when you ask for one. Commands you send the bot come back to the phone. | Telegram (`api.telegram.org`), to your own bot and your own chat |
 | YouTube Live (optional) | The video, sound and overlay of a recording, while it records | YouTube, to the channel whose stream key you enter |
-| Update check (version downloaded from this site) | A request for a small file with the latest version number. Like any web request, it shows your internet address to the host. | GitHub Pages (`mrblahhhh.github.io`), which hosts this site |
-| Satellite photos (on unmetered Wi-Fi and external power) | Map tile coordinates for tracks within 600 km of your logger's last position, to build the aerial track card. Like any web request, it shows your internet address to the host. | Google map tile servers (`mt0`–`mt3.google.com`) |
+| Satellite photos (on unmetered Wi-Fi and external power) | Map area coordinates for tracks within 600 km of your logger's last position, to build the aerial track card. Like any web request, it shows your internet address to the host. | USDA FPAC NAIP imagery (`apps.geo.fpac.usda.gov`, public domain) |
 
 The first three are off until you set them up. YouTube Live has to be armed on
-the phone for each recording. The update check is on until you switch it off
-under MENU, Advanced. Satellite photo downloads run automatically once a
+the phone for each recording. Satellite photo downloads run automatically once a
 logger position has been saved, while the phone is on unmetered Wi-Fi, on
 external power and not recording. The AI coach sends
 its summary after a session, and only while the end-of-session summary is
@@ -83,8 +80,7 @@ subject to it once it arrives:
 [Anthropic](https://www.anthropic.com/legal/privacy),
 [Telegram](https://telegram.org/privacy),
 [YouTube](https://policies.google.com/privacy),
-[GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement),
-[Google](https://policies.google.com/privacy).
+[USDA](https://www.usda.gov/policies-and-links).
 If you point the AI coach at another provider, that provider's policy applies.
 
 ---
@@ -116,9 +112,9 @@ directly.
   position on your video comes from your data logger.
 - **Wi-Fi state and multicast**: to receive telemetry broadcast on the local
   network.
-- **Network access**: for the update check, downloading satellite map tiles
-  over Wi-Fi, the local control page if you turn it on, and the AI coach,
-  Telegram and YouTube Live once you set them up.
+- **Network access**: for downloading satellite map imagery over Wi-Fi, the
+  local control page if you turn it on, and the AI coach, Telegram and YouTube
+  Live once you set them up.
 - **Notifications and foreground service**: to keep recording with the screen
   off, with a notification that shows it is running.
 - **USB**: to use a USB camera and USB storage.
