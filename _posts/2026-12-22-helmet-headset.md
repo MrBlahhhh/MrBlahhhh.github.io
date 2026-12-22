@@ -1,11 +1,11 @@
 ---
-title: "Building a wireless track helmet headset · Rev A"
+title: "Building a sealed wireless track helmet headset · Rev B"
 date: 2026-12-22 00:00:00 -0500
 categories: car tech
-tags: [track, esp32, bluetooth, audio, helmet, pcb, 3d-printing]
+tags: [track, esp32, bluetooth, audio, helmet, pcb, 3d-printing, antenna]
 cover: /assets/images/helmet-headset/cover.jpg
 lightbox: true
-excerpt: "I wanted a Cardo-style wireless Bluetooth pod for my track helmet that’s louder than my Speedcom, plugs straight into the existing IMSA lead, and talks directly to my Track Intercom box. Here’s Rev A from the 4-layer red-mask board to the sliced ASA pod."
+excerpt: "I rebuilt the track helmet headset around a Cardo-style Air Mount: zero connector holes on the pod, a sealed 2×7 pogo dock, an ESP32-WROVER-IE with an external antenna, and a stereo amp that drives 32/64 Ω helmet speakers alongside the bridged IMSA path."
 article_header:
   type: overlay
   theme: dark
