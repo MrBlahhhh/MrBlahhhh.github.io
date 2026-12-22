@@ -10,9 +10,9 @@ POST = SITE / "_posts/2026-12-15-track-intercom.md"
 IMAGES = SITE / "assets/images/track-intercom"
 
 FILM = True
-SECTIONS = (["film"] * FILM + ["box", "flow", "screen", "audio", "compare", "chips", "parts", "schematics",
+SECTIONS = (["e2"] + ["film"] * FILM + ["box", "flow", "screen", "audio", "compare", "chips", "parts", "schematics",
              "board", "power", "case", "headsets", "breakaway", "setup", "app", "status", "sources"])
-LOCAL_LINKS = 50 + FILM
+LOCAL_LINKS = 52 + FILM
 IMAGE_COUNT = 26
 DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use. The page shows the Rev D board only.
@@ -106,20 +106,20 @@ class IntercomTest(unittest.TestCase):
         for fig in screens:
             self.assertRegex(fig, r"[Mm]ockup")
 
-    def test_rev_d(self):
+    def test_rev_e2(self):
         self.assertEqual(self.html.count('<section class="sheet"'), 16)
-        for term in ('Rev D', 'SW6', 'SW7', 'TJ-120', 'MAG toward USB-C', 'IMSA toward USB-C',
-                     'CH340K', '100 kHz', 'MAX98306ETD+T', '263 placements', '803 pins',
+        for term in ('Rev E2', 'TPS63802DLAR', 'MAX823SEUK+T', '2e8fc679', 'SW6', 'SW7', 'TJ-120', 'MAG toward USB-C', 'IMSA toward USB-C',
+                     'CH340K', '100 kHz', 'MAX98306ETD+T', '277 parts', '871 pins', '803 pins',
                      'TPS61023DRLR', '103JT-025', 'D2F-01F-D3', '3.072 MHz', 'µV per V/m'):
             self.assertIn(term, self.html, term)
         bom = self.html.split('<details class="it-bom"',1)[1].split('</details>',1)[0]
-        self.assertEqual(len(set(re.findall(r'data-label="LCSC">(C[0-9]+)<',bom))),85)
-        self.assertEqual(sum(map(int,re.findall(r'data-label="Qty">([0-9]+)<',bom))),263)
+        self.assertEqual(len(set(re.findall(r'data-label="LCSC">(C[0-9]+)<',bom))),94)
+        self.assertEqual(sum(map(int,re.findall(r'data-label="Qty">([0-9]+)<',bom))),277)
         refs = [r.strip() for group in re.findall(r'data-label="References">([^<]+)<',bom)
                 for r in group.split(',')]
         self.assertEqual(len(refs),len(set(refs)))
-        self.assertEqual(len(refs),263)
-        self.assertFalse(set(refs) & {'C116','J2','C326','C336','R327','R337'})
+        self.assertEqual(len(refs),277)
+        self.assertFalse(set(refs) & {'C109','C116','J2','C326','C336','R327','R337'})
         self.assertTrue({'RV1','RV2','J101','SW6','SW7','BT1','J102','J301','J302','J303','J304'} <= set(refs))
         self.assertEqual(self.html.count('<video '),int(FILM))
         if FILM:
@@ -128,26 +128,26 @@ class IntercomTest(unittest.TestCase):
             self.assertIn(url, self.page.hrefs)
             self.assertIn("#film", self.page.hrefs)
             self.assertIn('poster="/assets/images/track-intercom/cover.jpg"', self.html)
-        self.assertEqual(self.html.count('data-label="GHz"'),12)
+        self.assertEqual(self.html.count('data-label="GHz"'),18)
 
     def test_comparison(self):
         section = self.html.split('<section class="it-compare" aria-labelledby="compare">',1)[1].split('</section>',1)[0]
         self.assertIn('href="#compare"',self.html)
         self.assertEqual(section.count('<table>'),2)
-        for term in ("Rev C", "Rev D", "Rev E", "CH340K", "CP2102N", "ESP32-MINI-1U",
-                     "A2DP", "HFP", "BLE", "$490.95", "$98.19", "$100.78", "$32.03",
-                     "$5.90", "$29.44", "$105.75", "~$136", "estimate"):
+        for term in ("Rev C", "Rev D", "Rev E1", "Rev E2", "CH340K", "CP2102N", "ESP32-MINI-1U",
+                     "A2DP", "HFP", "BLE", "$490.95", "$98.19", "$100.78", "$32.41",
+                     "$533.15", "$106.63", "$139.04", "estimate"):
             self.assertIn(term, section)
-        self.assertEqual(section.count('data-label="Board each"'),3)
-        self.assertEqual(section.count('data-label="Rev E"'),5)
+        self.assertEqual(section.count('data-label="Board each"'),4)
+        self.assertEqual(section.count('data-label="Rev E1/E2"'),7)
         self.assertEqual(self.html.count('class="it-compare"'),1)
 
     def test_wording(self):
         text = self.html + POST.read_text(encoding="utf-8")
         # Costs and earlier/future hardware belong only in the comparison.
         current = re.sub(r'<section class="it-compare" aria-labelledby="compare">.*?</section>', '', text, flags=re.S)
-        for word in BANNED + ["Rev E", "ESP32-MINI-1U"]:
-            haystack = current if word in ("Rev C", "CP2102", "Rev E", "ESP32-MINI-1U") else text
+        for word in BANNED + ["Rev E1"]:
+            haystack = current if word in ("Rev C", "CP2102", "Rev E1") else text
             self.assertNotIn(word.lower(), haystack.lower(), word)
         for pattern in PRIVATE:
             self.assertNotRegex(text, pattern)
