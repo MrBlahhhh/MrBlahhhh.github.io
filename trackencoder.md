@@ -1,6 +1,5 @@
 ---
 layout: article
-published: false
 title: TrackEncoder for Android
 permalink: /trackencoder/
 key: trackencoder-download
@@ -12,9 +11,12 @@ TrackEncoder records your track session with the telemetry already drawn on the 
 
 ![The TrackEncoder overlay on a lap at NCCAR](/assets/images/trackencoder-metrics/hud-nccar.jpg)
 
-<a class="button button--primary button--rounded" href="/assets/apk/trackencoder.apk?v={{ site.data.trackencoder.versionName }}">Download TrackEncoder {{ site.data.trackencoder.versionName }}</a>
+<a class="button button--primary button--rounded" href="https://play.google.com/apps/testing/com.trackencoder" target="_blank" rel="noopener">Join Closed Testing</a>
+<a class="button button--rounded" href="https://play.google.com/store/apps/details?id=com.trackencoder" target="_blank" rel="noopener">Open in Google Play</a>
 
-Free. Android 9 or later, {{ site.data.trackencoder.sizeMb }} MB.
+**Current release: 0.1.50 (build 51).** Free. Android 9 or later, ~13 MB via Google Play.
+
+*Use the same Google account on your phone for both links. If Closed testing isn't visible for your account yet, [email me](mailto:matt@geekopolis.com?subject=TrackEncoder%20beta) to be added to the tester list.*
 
 <img src="/assets/images/trackencoder-metrics/download-qr.png" alt="QR code for this page" width="170" height="170">
 
@@ -34,11 +36,10 @@ Anywhere else you still get video, speed, inputs and g-forces, without laps. Wan
 
 ## Install it
 
-1. Tap **Download** on the phone, then open the file.
-2. The first time, Android asks whether to allow installs from your browser. Allow it, then go back and tap **Install**. Android may also offer to scan the app.
-3. Open TrackEncoder and allow the camera, microphone and nearby devices. Android 11 and older ask for location instead of nearby devices, because Bluetooth needs it there.
-4. Tap **MENU** and set your car, your logger and your camera.
-5. Make a short recording and play it back before you count on it at a track.
+1. Install TrackEncoder from Google Play (once enrolled in testing, or when public rollout opens).
+2. Open TrackEncoder and allow the camera, microphone and nearby devices. Android 11 and older ask for location instead of nearby devices, because Bluetooth needs it there.
+3. Tap **MENU** and set your car, your logger and your camera.
+4. Make a short recording and play it back before you count on it at a track.
 
 [Setting it up, step by step](/car/tech/2026/08/21/trackencoder-metrics-explained.html#setting-it-up-step-by-step) covers the car, the logger and the CAN bus. To use the web page it mentions, first turn on **MENU → Remote & AI → Control page**. It has no password, so only do that on Wi-Fi you trust.
 
@@ -63,5 +64,3 @@ TrackEncoder updates come through Google Play; the app does not run a separate i
 - There's no account and no advertising. The [privacy policy](/trackencoder/privacy/) says what leaves the phone and when.
 
 Questions or a bug: [matt@geekopolis.com](mailto:matt@geekopolis.com).
-
-*APK SHA-256: `{{ site.data.trackencoder.sha256 }}`*

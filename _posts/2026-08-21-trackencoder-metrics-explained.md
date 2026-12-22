@@ -31,7 +31,7 @@ On a traffic lap at NCCAR, I wanted to know how much time I’d lost waiting for
 
 *NCCAR, September 12, 2026. The traffic lap took 1:47.5, the next 1:40.95 and my best of the day 1:40.46. Watch the exit of turn 7. The rear steps out under power, the rear tires light up red on the overlay and POWER OVERSTEER appears.*
 
-{% if site.data.trackencoder %}**Want to try it?** [Download TrackEncoder for Android](/trackencoder/). It’s free.{% endif %}
+**Want to try it?** [TrackEncoder for Android](/trackencoder/) — version 0.1.50 is on Google Play (currently in Closed testing). Free.
 
 ## What this thing is
 
