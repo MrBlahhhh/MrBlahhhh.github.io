@@ -1,6 +1,6 @@
 ---
 title: "Building a wireless track helmet headset · Rev A"
-date: 2026-12-22 08:00:00 -0500
+date: 2026-12-22 00:00:00 -0500
 categories: car tech
 tags: [track, esp32, bluetooth, audio, helmet, pcb, 3d-printing]
 cover: /assets/images/helmet-headset/cover.jpg
