@@ -13,13 +13,16 @@ FILM = True
 SECTIONS = (["e2"] + ["film"] * FILM + ["box", "flow", "screen", "audio", "compare", "chips", "parts", "schematics",
              "board", "power", "case", "headsets", "breakaway", "setup", "app", "status", "sources"])
 LOCAL_LINKS = 52 + FILM
-IMAGE_COUNT = 26
-DIAGRAMS = {"routing": 2, "flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
+IMAGE_COUNT = 24
+DIAGRAMS = {"flow": 2, "screen": 1, "signal": 2, "power": 2, "pins": 2}
 # Earlier-design parts and words the page doesn't use. The page shows the Rev D board only.
 BANNED = ["Rev C", "CP2102", "12.288 MHz", "X201", "behind the battery hatch", "being rerun", "OLED", "OPA1622", "TPS65133", "TB5M", "mini-XLR", "STM32", "CC2564", "Rev A", "Rev B",
           "MAX17048", "Adafruit", "looking through the board",
           # phone-band figures modelled on the earlier copper, superseded by this board
           "56.8 dB", "51.7 dB", "51.2 dB", "59.6 dB", "15.6 dB", "10.3 dB",
+          # removed use cases: no Garmin/phone audio or lap calls, no Chaser Bluetooth
+          "Garmin", "Catalyst", "lap time", "lap call", "Track Encoder", "callout",
+          "Chaser", "A2DP", "HFP", "wireless helmet", "phone audio", "Classic Bluetooth", "ST5K",
           "full stop", "—",
           "furthermore", "moreover", "therefore", "additionally", "in addition", "consequently",
           "tapestry", "testament", "ecosystem", "pivotal", "elevate", "seamless", "beacon", "delve"]
@@ -102,7 +105,7 @@ class IntercomTest(unittest.TestCase):
         for fig in apps:
             self.assertIn("Demo data", fig)
         screens = re.findall(r'<figure[^>]*>\s*<a href="/assets/images/track-intercom/screen-.*?</figure>', self.html, re.S)
-        self.assertEqual(len(screens), 4)
+        self.assertEqual(len(screens), 2)
         for fig in screens:
             self.assertRegex(fig, r"[Mm]ockup")
 
@@ -135,7 +138,7 @@ class IntercomTest(unittest.TestCase):
         self.assertIn('href="#compare"',self.html)
         self.assertEqual(section.count('<table>'),2)
         for term in ("Rev C", "Rev D", "Rev E1", "Rev E2", "CH340K", "CP2102N", "ESP32-MINI-1U",
-                     "A2DP", "HFP", "BLE", "$490.95", "$98.19", "$100.78", "$32.41",
+                     "BLE", "$490.95", "$98.19", "$100.78", "$32.41",
                      "$533.15", "$106.63", "$139.04", "estimate"):
             self.assertIn(term, section)
         self.assertEqual(section.count('data-label="Board each"'),4)
