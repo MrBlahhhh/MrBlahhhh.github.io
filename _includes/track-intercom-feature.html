@@ -60,11 +60,11 @@
 </style>
 <div class="ti"><div class="inside">
 <header>
-<div class="kicker"><span>Track intercom / E2V</span><span>First order pending</span></div>
+<div class="kicker"><span>Track intercom / E2V</span><span>First order on hold</span></div>
 <p class="intro">If my student asks me to repeat “turn in now,” we’re already past “now.”</p>
 <p>I teach from the right seat. I’m hearing impaired, my hearing aids don’t fit under a helmet, and both of us use open helmet speakers. I need to hear the reply as clearly as my student hears the instruction. That’s the reason for building this box.</p>
 <figure><div class="stage"><a href="/assets/images/track-intercom/e2v-angle.webp"><img src="/assets/images/track-intercom/e2v-angle.webp" alt="Angled KiCad rendering of the red intercom board with the two volume controls and radio modules" width="1910" height="1515" fetchpriority="high" decoding="sync"></a></div>
-<figcaption>My first board design heading for fabrication. This is a KiCad rendering with simplified component bodies. I haven’t ordered a board yet.</figcaption></figure>
+<figcaption>The design I’m checking before fabrication. This is a KiCad rendering with simplified component bodies. I haven’t ordered a board yet.</figcaption></figure>
 <div class="facts"><div><b>2 seats</b>Independent levels</div><div><b>4 ports</b>Two per helmet</div><div><b>2 radios</b>External antennas</div><div><b>1 cell</b>Removable 18650</div></div>
 <nav aria-label="Article sections"><a href="#board">Board tour</a><a href="#audio">Audio</a><a href="#headsets">Helmets</a><a href="#power">Power</a><a href="#rf">Phone hum</a><a href="#app">Controls</a><a href="#status">Test log</a></nav>
 </header>
@@ -121,6 +121,9 @@
 <details><summary>What I varied in the power model</summary>
 <p>I used resistance extracted from the actual routing, then tried 20% more resistance. I varied the effective capacitance from 15% to 90% of the marked values and the simulated response time from 2 to 20 microseconds. Three load profiles, four capacitance settings, four response times and two copper assumptions make 96 combinations.</p>
 <p>There’s a separate battery test. In 120 simulated steady loads, 36 reached the amplifier mute threshold, 17 called for checking cell undervoltage, and 14 did both. That’s why the logic voltage and the battery cutoff need separate checks. A working display doesn’t mean there’s enough battery left to drive two helmets.</p></details>
+<h3>Why I’ve paused the order</h3>
+<p>The radios have enough voltage in the model, but the same supply goes straight to pins 8 and 9 of the screen connector. The <a href="https://www.lcsc.com/datasheet/C5329582.pdf">HS20HS072RX display data sheet</a> gives 3.3 V as the maximum operating voltage for both pins. Even the nominal 3.38 V is too high.</p>
+<p>Turning down the regulator would cost the radios some of the margin they need when both transmit. I checked the resistor tolerances and couldn’t find a setting that covers both limits. Before ordering I need either a compatible screen or a separate supply with the right logic levels for this one.</p>
 <h3>A hot car and a charging cell</h3>
 <p>The removable 18650 has a contact temperature sensor. The hardware is designed to allow charging from roughly <b>5.8 to 40.7 °C at the sensor</b>. The gauge measures current in both directions. On USB the amplifier can still draw from the battery, so I want to know which way the current is actually going.</p>
 <p>The air inside the case is a separate question. For a 40 °C cockpit I assumed the enclosure warms by 12 °C per watt. With both seats active I get 58.6 °C local air on battery. With 5 V USB connected I get about 60.3 °C if charging has paused, or 69.8 °C if high-current charging continues.</p>
@@ -131,7 +134,9 @@
 <p>I can get hum from the intercoms I use by bringing a phone close to the box itself. I don’t have to lay it across a headset cable. So my first test is aimed at the circuit board. An input can turn a radio signal into a sound that comes through the speakers.</p>
 <p>There’s also a transmitter on each ESP32. I’m using two straight, screw-in SMA stub antennas, one per module, with separate coax leads. Where the leads run and how the metal fittings contact one another can change what gets back into the audio circuit.</p>
 <div id="rf-results">
-<p><strong>RF simulations in progress.</strong> The 172 cases cover both microphone paths and both amplifier inputs, with the field applied from either face. I’m also checking the enclosure lining and what happens with both antennas transmitting. I’ll report the results once the full run is complete.</p>
+<p><strong>All 172 RF simulations finished.</strong> I ran 128 cases across both microphone and amplifier paths, four finer checks, 12 enclosure lining cases and 28 tests with the two antennas. All 25 software checks passed.</p>
+<p>Both main grids cleared all 12 microphone comparisons. The closest result on the finer grid was the instructor microphone at 1.7 GHz, about 9.5% below the comparison limit. That tells me how much radio energy reached the input in the model. It can’t tell me how much buzz I’ll hear.</p>
+<p>I’m leaving the audio area unlined. A full conductive liner made pickup worse at some frequencies. With both antennas transmitting, the instructor amplifier input also picked up more than the driver’s. I’ll pay particular attention to that seat on the bench.</p>
 </div>
 <p>On the bench I’ll record both seats while a phone is on a call and moving data against each face of the box. Then I’ll move the phone along the cables. If I can hear a buzz, I want to know where it gets in.</p></section>
 <section id="app"><div class="tag">06 / In the paddock</div>
@@ -142,10 +147,10 @@
 </div><figure><a href="/assets/images/track-intercom/app-seats.jpg"><img src="/assets/images/track-intercom/app-seats.jpg" alt="Android demo of seat settings including a volume cap and microphone gain" width="720" height="1606" loading="lazy" decoding="async"></a><figcaption>Android emulator. All values are demo data. The app hasn’t connected to a physical unit yet.</figcaption></figure></div></section>
 <section id="status"><div class="tag">07 / Test log</div>
 <h2>Before the first five</h2>
-<p>I plan to order five red four-layer boards after the remaining checks finish. The assembler will fit components on both sides. I’ll still need the display, the headset sockets and leads, the antennas, and an enclosure that I can hold comfortably with one hand.</p>
+<p>I’ve put the first five red four-layer boards on hold until I resolve the display supply voltage. The assembler will fit components on both sides. I’ll still need the display, the headset sockets and leads, the antennas, and an enclosure that I can hold comfortably with one hand.</p>
 <dl>
 <dt>Layout</dt><dd>KiCad reports no electrical or routing violations, no open connections and no differences between schematic and board connectivity. All 105 layout checks passed.</dd>
-<dt>Power</dt><dd>144 simplified load steps, 96 distributed steps, 256 transmit cases and 96 load releases stayed inside the model’s voltage limits.</dd>
+<dt>Power</dt><dd>144 simplified load steps, 96 distributed steps, 256 transmit cases and 96 load releases stayed inside the radio modules’ voltage limits. The display failed its separate supply check.</dd>
 <dt>Reset</dt><dd>162 simulated reset and watchdog scenarios passed. I still need to listen for pops during startup, shutdown and a stalled processor.</dd>
 <dt>Assembly</dt><dd>277 placements checked, along with the drill files and 809 paste openings. I’ll check the supplier’s actual production preview before assembly.</dd>
 </dl>
