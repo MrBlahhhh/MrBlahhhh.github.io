@@ -255,6 +255,22 @@
 <li><strong>Moto / Stereo path (<code>47 kΩ</code> mount):</strong> Ground-referenced DirectDrive <strong>HT97220LSQER</strong> (<code>C46955890</code>, +6 dB gain, 16 Hz bass corner, 100 nF bias cap <code>C362</code>) delivers <strong>125 mW × 2 @ 32 Ω</strong> into standard 3.5 mm TRS helmet speakers, paired with a 2.0 V / 2.2 kΩ electret mic feed on <code>LINE1R</code>.</li>
 </ul>
 
+<h3>IMSA vs motorcycle headset interface</h3>
+<p>Both paths start at the same <strong>TLV320AIC3104</strong> 48 kHz codec, but they are different analog circuits and cannot share one connector. The mount’s ID resistor selects the profile; Bluetooth and the base station do not change the electrical interface.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Function</th><th>IMSA path · 10 kΩ mount</th><th>Motorcycle / stereo path · 47 kΩ mount</th></tr></thead>
+<tbody>
+<tr><td><strong>Speaker amplifier</strong></td><td data-label="IMSA">MAX98306 left channel only, +9 dB, mono bridged output</td><td data-label="Motorcycle">HT97220LSQER DirectDrive, +6 dB, ground-referenced stereo</td></tr>
+<tr><td><strong>Speakers</strong></td><td data-label="IMSA">14 Ω IMSA helmet circuit through the full Track Intercom LC/bead filter; 3.02 V RMS / 0.65 W ideal ceiling</td><td data-label="Motorcycle">Standard 3.5 mm TRS stereo speakers; 125 mW × 2 @ 32 Ω; 28–32 Ω is the sweet spot, 64 Ω Cardo JBL works about 3 dB quieter</td></tr>
+<tr><td><strong>Microphone</strong></td><td data-label="IMSA">Floating 146 Ω dynamic mic on <code>LINE1L</code> through the 20-part phone-band/RFI filter; <strong>zero bias</strong></td><td data-label="Motorcycle">Electret capsule with 2.0 V / 2.2 kΩ bias on <code>LINE1R</code>, wired to a 2.5 mm mic jack</td></tr>
+<tr><td><strong>Connector</strong></td><td data-label="IMSA">Potted 4-pin IMSA lead; one speaker circuit, so mono by design</td><td data-label="Motorcycle">3.5 mm TRS speaker plug with common ground sleeve + separate 2.5 mm mic plug</td></tr>
+<tr><td><strong>Active state</strong></td><td data-label="IMSA">Only when the 10 kΩ IMSA mount is fitted</td><td data-label="Motorcycle">Only when the 47 kΩ stereo mount is fitted</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why they cannot be merged:</strong> the bridged IMSA amplifier cannot tolerate a common-ground TRS speaker load, and the unbalanced dynamic mic must not receive electret bias. Only one path is powered at a time; both amplifiers share the 4.92 V audio boost through a diode OR and shut down when undocked or on the desk dock. Dock C keeps the speaker return (<code>SGND</code>) and microphone return (<code>MGND</code>) separate all the way to pod pins 10 and 6, so the stereo speakers’ common ground does not contaminate the microphone return.</p>
+
 <div class="tablewrap">
 <table>
 <thead><tr><th>Headset / load</th><th>Rev C profile</th><th>Compatibility &amp; bench note</th></tr></thead>
