@@ -1,0 +1,705 @@
+{% assign ih_media = "/assets/images/instructor-hub" | relative_url %}
+<style>
+@font-face{font-family:"IH Display";font-style:normal;font-weight:600;font-display:swap;src:url("{{ ih_media }}/fonts/Display.woff2") format("woff2")}
+@font-face{font-family:"IH Text";font-style:normal;font-weight:400;font-display:swap;src:url("{{ ih_media }}/fonts/Body.woff2") format("woff2")}
+@font-face{font-family:"IH Text";font-style:normal;font-weight:600;font-display:swap;src:url("{{ ih_media }}/fonts/Strong.woff2") format("woff2")}
+@font-face{font-family:"IH Mono";font-style:normal;font-weight:500;font-display:swap;src:url("{{ ih_media }}/fonts/Code.woff2") format("woff2")}
+
+.pcn.ih{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--muted:#9fb0ab;--line:rgba(230,236,234,.11);--line2:rgba(230,236,234,.24);--wire:#4fd0b4;--rail:#ff7b6c;--display:"IH Display","Segoe UI",system-ui,sans-serif;--text:"IH Text",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IH Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.pcn.ih *{box-sizing:border-box}
+.pcn.ih a{color:var(--wire)}
+.pcn.ih h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:52px 0 8px;color:var(--ink);border:0;text-wrap:balance;scroll-margin-top:5rem}
+.pcn.ih h3{font:600 20px/1.25 var(--display);margin:26px 0 8px;color:var(--ink);text-wrap:balance}
+.pcn.ih p,.pcn.ih li{max-width:70ch}
+.pcn.ih p{margin:0 0 12px}
+.pcn.ih ul,.pcn.ih ol{margin:0 0 14px;padding-left:1.3em}
+.pcn.ih li{margin:0 0 6px}
+.pcn.ih .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
+.pcn.ih .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
+.pcn.ih .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.pcn.ih .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
+.pcn.ih .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pcn.ih .stat b{display:block;font:600 clamp(22px,2.4vw,26px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn.ih .stat span{color:var(--mute);font-size:13px}
+.pcn.ih .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
+.pcn.ih figure{margin:0;min-width:0}
+.pcn.ih figure img{display:block;width:100%;height:auto;border-radius:12px}
+.pcn.ih figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
+.pcn.ih .chapters{margin:12px 0 20px}
+.pcn.ih .chapters time{color:var(--wire)}
+.pcn.ih .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
+.pcn.ih .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcn.ih .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
+.pcn.ih .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.pcn.ih .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.pcn.ih .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.pcn.ih th,.pcn.ih td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.pcn.ih th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
+.pcn.ih td:first-child{font-family:var(--mono);font-size:13.5px}
+.pcn.ih tr:last-child td{border-bottom:none}
+.pcn.ih table{overflow-wrap:break-word}
+.pcn.ih .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.pcn.ih .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.pcn.ih .jump a:hover,.pcn.ih .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
+.pcn.ih .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--wire);padding:3px 0 3px 14px}
+.pcn.ih .src li{font-size:15px;color:var(--mute)}
+.pcn.ih .src a{word-break:break-word}
+.pcn.ih .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
+.pcn.ih .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px;scroll-margin-top:5rem}
+.pcn.ih .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.pcn.ih .tb h3{margin:0}
+.pcn.ih .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.pcn.ih .refs{font:12px var(--mono);color:var(--mute);text-align:right}
+.pcn.ih figure.sch{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.pcn.ih figure.sch .scroll{padding:12px 10px 8px}
+.pcn.ih figure.sch img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.pcn.ih figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);max-width:none}
+.pcn.ih .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:10px;padding:12px 16px;margin:14px 0 18px}
+.pcn.ih .note p:last-child{margin-bottom:0}
+.pcn.ih .btn{display:inline-block;margin:8px 8px 0 0;font:600 13px var(--mono);text-decoration:none;border:1px solid var(--line2);padding:7px 12px;border-radius:8px;color:var(--ink)}
+.pcn.ih .btn:hover{border-color:var(--wire);color:var(--wire)}
+/* Keep the video controls, volume example and schematics usable in a narrow article column. */
+.pcn.ih{container:ih / inline-size}
+.pcn.ih .board-film{margin:18px 0 8px}
+.pcn.ih .board-film figcaption{max-width:none}
+.pcn.ih strong,.pcn.ih b{color:var(--ink);font-weight:600}
+.pcn.ih .status{border-left:3px solid var(--rail);padding-left:14px;font-size:15px;margin:8px 0 20px}
+.pcn.ih .chapters a{padding:9px 12px}
+.pcn.ih :focus-visible{outline:3px solid var(--wire);outline-offset:3px}
+.pcn.ih .pill{font:500 12px var(--mono);letter-spacing:.025em;color:var(--wire);white-space:nowrap}
+.pcn.ih .open{color:#ffa88b}
+.pcn.ih .option{color:#a4caff}
+.pcn.ih .sheet summary{cursor:pointer;color:var(--wire);font:500 14px var(--mono);padding:6px 0}
+.pcn.ih .sheet details[open]+figure img{min-width:1500px;max-width:none}
+.pcn.ih .sheet .scroll img{cursor:zoom-in}
+.pcn.ih .sheet .scroll a{display:block}
+.pcn.ih .tablewrap tr,.pcn.ih .tablewrap th,.pcn.ih .tablewrap td{background:transparent;border-left:0;border-right:0}
+.pcn.ih .tablewrap th{white-space:nowrap}
+.pcn.ih .tablewrap td:first-child{overflow-wrap:normal}
+.pcn.ih .parts td:nth-child(2){white-space:nowrap}
+.pcn.ih .parts td:nth-child(3){overflow-wrap:anywhere}
+.pcn.ih .parts th:nth-child(3){width:25%}
+.pcn.ih .parts th:last-child{width:42%}
+.pcn.ih .tablewrap caption{text-align:left;padding:12px;color:var(--ink);font:600 18px var(--display)}
+.pcn.ih .example{margin:18px 0;background:#0a151b;border:1px solid var(--line2);border-radius:16px;padding:18px}
+.pcn.ih .ih-energy{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px)}
+.pcn.ih .ih-bars>div:nth-child(odd){display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:15px}
+.pcn.ih .ih-bars b{font:500 15px var(--mono)}
+.pcn.ih .ih-track{border-radius:4px;height:10px;background:var(--line);margin:7px 0 16px;overflow:hidden}
+.pcn.ih .ih-track span{display:block;height:100%;background:var(--wire)}
+.pcn.ih .ih-track:first-of-type span,.pcn.ih .ih-track:nth-child(2) span{background:#99c8fa}
+.pcn.ih .ih-track:last-child span{background:var(--rail)}
+.pcn.ih .battery-demo{padding:clamp(12px,3vw,24px);border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.pcn.ih .battery-demo .select-mode{display:flex;flex-wrap:wrap;gap:7px}
+.pcn.ih .battery-demo .select-mode button{font-size:13px;padding:6px 11px}
+.pcn.ih .battery-rig{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin:18px 0}
+.pcn.ih .battery-screen{min-width:0;box-sizing:border-box;background:#030d13;border-radius:10px;box-shadow:inset 0 0 0 1px #466572,0 0 0 4px #0b171c;padding:12px;width:min(100%,276px)}
+.pcn.ih .battery-screen code{display:block;min-width:0;width:100%;height:clamp(56px,15cqi,64px);padding:0;border:0;border-radius:0;background:#031722;color:#a9efff;white-space:normal;text-align:center;font:500 clamp(16px,3.7cqi,21px)/1.3 var(--mono);letter-spacing:.07em;text-shadow:0 0 13px #58bddd66;align-content:center}
+.pcn.ih .battery-screen code span{display:block}
+.pcn.ih .battery-screen.asleep code{background:#030d13;visibility:hidden}
+.pcn.ih .battery-demo .lamp-group{display:flex;align-items:center;gap:15px;flex:1 0 180px}
+.pcn.ih .lamp-port{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 2px #385261;background:#081016}
+.pcn.ih .lamp-dot{width:20px;height:20px;border-radius:50%;color:#26383b;background:currentColor;box-shadow:0 0 18px currentColor}
+.pcn.ih .lamp-dot[data-led="green"]{color:#7dfa96}
+.pcn.ih .lamp-dot[data-led^="amber"]{color:#ffbf52}
+.pcn.ih .lamp-dot[data-led^="red"]{color:#ff6553}
+.pcn.ih .battery-demo .lamp-group small{display:block;font:500 12px var(--mono);color:var(--mute)}
+.pcn.ih .battery-demo .demo-footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.pcn.ih .battery-demo .demo-footer span{font:500 13px var(--mono);color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){
+  .pcn.ih .lamp-dot[data-led="red pulse"]{animation:ih-red 2s steps(1,end) infinite}
+  .pcn.ih .lamp-dot[data-led="red double"]{animation:ih-double 2s steps(1,end) infinite}
+  .pcn.ih .lamp-dot[data-led="amber pulse"]{animation:ih-amber 2s steps(1,end) infinite}
+}
+@keyframes ih-red{0%{opacity:1}10%{opacity:.08}}
+@keyframes ih-double{0%,15%{opacity:1}7.5%,22.5%{opacity:.08}}
+@keyframes ih-amber{0%{opacity:1}50%{opacity:.08}}
+.pcn.ih .example[hidden]{display:none}
+.pcn.ih .switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pcn.ih .switch span{margin-right:auto;font:500 12px var(--mono);letter-spacing:.07em;color:var(--mute);text-transform:uppercase}
+.pcn.ih button{appearance:none;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:10px;min-height:44px;min-width:52px;font:500 15px var(--mono);cursor:pointer;padding:6px 14px;touch-action:manipulation}
+.pcn.ih button[aria-pressed="true"]{background:var(--ink);color:#0a151b}
+.pcn.ih .levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:20px 0 0}
+.pcn.ih .level{--key:#ff8967}
+.pcn.ih .level+.level{--key:#4ad6ba}
+.pcn.ih .level b{font:600 20px var(--display);color:var(--key)}
+.pcn.ih .level output{float:right;font:500 16px var(--mono);margin-top:3px}
+.pcn.ih .meter{background:var(--line);height:12px;border-radius:3px;overflow:hidden;margin:8px 0 15px;mask:repeating-linear-gradient(to right,black 0 calc(6.25% - 2px),transparent calc(6.25% - 2px) 6.25%)}
+.pcn.ih .meter span{display:block;height:100%;background:var(--key)}
+.pcn.ih .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcn.ih .keys button{font:600 32px/1 var(--display);background:var(--key);color:#08191e;border:0;box-shadow:inset 0 -4px #0003;height:52px}
+.pcn.ih .keys button:enabled:active{transform:translateY(2px)}
+.pcn.ih .keys button:disabled{opacity:.35;cursor:default}
+.pcn.ih .example p{font-size:14px;color:var(--mute);margin:16px 0 0}
+@container ih (max-width:685px){
+  .pcn.ih .levels{grid-template-columns:1fr}
+  .pcn.ih .switch span{width:100%;margin-bottom:4px}
+  .pcn.ih .tablewrap :is(table,tbody,tr,td){display:block;width:auto}
+  .pcn.ih .tablewrap thead{display:none}
+  .pcn.ih .tablewrap tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .pcn.ih .tablewrap td{padding:2px 0;border:0;white-space:normal}
+  .pcn.ih .tablewrap tr:last-child{border-bottom:0}
+  .pcn.ih .tablewrap td:first-child{font:600 16px var(--display)}
+  .pcn.ih .tablewrap td[data-label]::before{content:attr(data-label) " · ";font:500 11px var(--mono);color:var(--mute);text-transform:uppercase}
+  .pcn.ih .tb{grid-template-columns:auto 1fr}
+  .pcn.ih .refs{grid-column:1/-1;text-align:left}
+}
+</style>
+
+<div class="pcn ih" id="instructor-hub">
+<section class="hero">
+<span class="k">Helmet hardware · Instructor Hub · 23 December 2026</span>
+<h1>I want my student to be able to interrupt me.</h1>
+<p class="status"><strong>Pre-schematic design.</strong> No Instructor Hub has been built or tested. The animation and block diagrams show how I’d like it to work.</p>
+{% include instructor-hub-board-film.html id="ih"
+   src="/assets/images/instructor-hub/assembly.mp4"
+   poster="/assets/images/instructor-hub/film-poster.jpg"
+   seconds=42
+   label="Silent animation of the proposed Instructor Hub, four volume keys, two Bluetooth gateways, STM32 audio timing and two housings with a shared rechargeable board"
+   caption="A 42-second tour of the proposal. The cutaway shows the handheld’s board and protected pack. The last chapter shows the battery lights and the two display options. The enclosure, key shapes, antennas and chip positions are sketches." %}
+<nav class="jump chapters" id="ih-chapters" aria-label="Play a video chapter">
+  <a href="{{ ih_media }}/assembly.mp4#t=0"><time datetime="PT0S">0:00</time> Overview</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=6"><time datetime="PT6S">0:06</time> Under the keys</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=12"><time datetime="PT12S">0:12</time> Car mode</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=18"><time datetime="PT18S">0:18</time> Audio timing</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=24"><time datetime="PT24S">0:24</time> Private ride</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=30"><time datetime="PT30S">0:30</time> OpenHelmet</a>
+  <a href="{{ ih_media }}/assembly.mp4#t=36"><time datetime="PT36S">0:36</time> Controls &amp; power</a>
+</nav>
+<script>
+(() => {
+  const film = document.getElementById('ih-film');
+  if (!film || !film.canPlayType('video/mp4')) return;
+  let pending;
+  film.addEventListener('loadedmetadata', () => {
+    if (pending !== undefined) {
+      film.currentTime = pending;
+      pending = undefined;
+    }
+  });
+  document.getElementById('ih-chapters').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    const seconds = Number(link.hash.slice(3));
+    if (film.readyState) film.currentTime = seconds;
+    else pending = seconds;
+    film.scrollIntoView({block: 'nearest'});
+    film.play().catch(() => film.focus());
+  });
+})();
+</script>
+<p class="sub">If I’m halfway through “stay left” and the driver says “I can’t see the cone,” I want to hear that first word. Neither of us should have to key a radio, wait for a gap or touch a phone. And if my voice is too quiet in the student’s helmet, I want to turn up just that helmet.</p>
+<p class="sub">I’d carry Instructor Hub from car to car, with its own rechargeable battery and four keys I can find with gloves on. The same board would fit a second housing on each motorcycle. That version adds a display and the radios for talking between bikes.</p>
+<div class="stats">
+  <div class="stat"><b>2 gateways</b><span>One Classic Bluetooth link per seat</span></div>
+  <div class="stat"><b>4 keys</b><span>Independent listening levels</span></div>
+  <div class="stat"><b>1 ms</b><span>Proposed audio block length</span></div>
+  <div class="stat"><b>6.7 Ah</b><span>Proposed internal pack</span></div>
+</div>
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#how">How it works</a><a href="#timing">Timing</a><a href="#bike">Bike radios</a>
+  <a href="#keys">Try the keys</a><a href="#power">Power</a><a href="#battery">Try the battery light</a><a href="#ports">Two housings</a><a href="#schematic">Schematics</a>
+  <a href="#parts">Parts list</a><a href="#verified">Verified &amp; open</a>
+</nav>
+</section>
+
+<h2 id="how">How it works in the car</h2>
+<p class="lead">My microphone should feed the student’s speakers. Their microphone should feed mine at the same time. The microphones and speaker amplifiers stay at the helmets.</p>
+<p>I’d give each seat its own original ESP32. Each runs the Audio Gateway side of the Bluetooth Classic Hands-Free Profile (HFP), the role a phone normally plays during a call. The helmets take the hands-free side. This lets me bring up and troubleshoot each connection separately. It also costs me a second radio, a second antenna and another source of interference to check.</p>
+<div class="two">
+  <div class="tile"><b>A · Instructor</b><p>My <a href="https://mrblahhhh.github.io/car/tech/2026/12/22/helmet-headset.html">Compact D headset</a> has an HFP client. I’d reserve gateway A for that headset. On a bike, A stays paired to the local rider.</p></div>
+  <div class="tile"><b>B · Student</b><p>The <a href="https://mrblahhhh.github.io/car/tech/2026/12/23/student-imsa-adaptor.html">Student IMSA Adaptor</a> lets the driver keep their own wired helmet. Its current radio firmware uses SI/1 over Wi-Fi. I need to write the HFP client before it can talk to B.</p></div>
+</div>
+<p>The new firmware needs to keep the adaptor’s volume keys, mono audio and output protection working. I’ll keep the Wi-Fi build so I can compare the two links on the same hardware.</p>
+
+<h2 id="timing">What happens to one millisecond of speech?</h2>
+<p class="lead">Two Bluetooth connections have two clocks. A tiny difference in their rates will eventually fill one buffer or starve the other. That’s why I’ve put a separate controller between the radios.</p>
+<p><strong>C, the STM32H743,</strong> would clock two full-duplex digital audio ports. Each gateway converts its headset stream to the hub’s 16 kHz mono timing. I’d prefer wideband mSBC speech and filter and resample an 8 kHz CVSD connection when a headset falls back to it.</p>
+<p>One millisecond gives me 16 samples. I’d move those samples in both directions with double-buffered direct memory access. While one buffer fills, the controller can forward the other. A sequence number and a link flag would let the controller spot stale audio and discard it when a connection drops. Pairing, gain and heartbeat reports have their own serial connections.</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Design target</th><th scope="col">Time</th><th scope="col">Where I’d measure it</th></tr></thead>
+    <tbody>
+      <tr><td>Controller</td><td data-label="Time">≤ 3 ms</td><td data-label="Measurement">From one PCM port to the other, inside the hub</td></tr>
+      <tr><td>Car</td><td data-label="Time">≤ 60 ms</td><td data-label="Measurement">One helmet microphone to the other helmet’s speaker, one way</td></tr>
+      <tr><td>Motorcycle</td><td data-label="Time">≤ 90 ms</td><td data-label="Measurement">Through two helmets, two hubs and the bike radio link, one way</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="it-status">The car and bike goals apply to the 95th percentile. I want at least 95 of every 100 measured delays to come in within budget. I have <strong>no end-to-end measurements</strong> yet. The headset’s existing capture and playback buffer targets alone are 20 and 30 ms, so the first thing I want to see on the scope is how much time they actually consume.</p>
+
+<h2 id="bike">On the bike, what takes the student’s place?</h2>
+<p class="lead">The rider’s helmet stays on gateway A. On the other side of the STM32, I’d select one radio path for the ride. There’s a big difference between talking to a friend on another bike and joining an open group.</p>
+<h3>A private conversation between two bikes</h3>
+<p>For two hubs I’d turn B off and use <strong>D, a Heltec WiFi LoRa 32 V4</strong>. The STM32 would compress 10 ms of speech into a 30-byte Opus frame at 24 kbit/s. The Heltec’s ESP32-S3 would send it directly to its paired peer over ESP-NOW. Both ends take short turns on the air, fast enough in principle for both riders to talk at once.</p>
+<p>Authenticated pairing and encrypted unicast are requirements for this mode. I still need to implement them, schedule the packets in both directions and see what happens when the link gets weak. A late instruction could arrive after the turn. I’d discard late packets, let the decoder fill short gaps and mute the link if the loss persists.</p>
+
+<h3>Joining an OpenHelmet group</h3>
+<p>My first choice is to reuse the student ESP32. B would restart with Bluetooth off and run the <a href="https://github.com/open-helmet/open-motorcycle-intercom/tree/v0.2.0">OpenHelmet ESP-NOW firmware components</a>. C would switch to LC3 and send two 10 ms frames together. A compatible group also needs matching membership messages, time slots and channel color. The Heltec boards in my Touge project also use ESP-NOW, but their packet format and schedule are different.</p>
+<p>Some riders use OpenHelmet’s Nordic ESB radio instead. An optional XIAO nRF52840 Sense would handle that network over a wired SPI link to C. ESP-NOW and ESB peers can’t hear each other. The hub would select one transport at a time.</p>
+<div class="note"><p><strong>Group voice is public.</strong> <a href="https://github.com/open-helmet/open-motorcycle-intercom/blob/v0.2.0/docs/protocol.md#security">OpenHelmet mesh v5</a> has no on-air encryption or authentication. I’d require an explicit choice while parked, show the selected group and mute and clear the audio queues on each change. Losing a private connection must never put a conversation on the open channel.</p></div>
+
+<h3>Where Meshtastic fits</h3>
+<p>The Heltec carries two radios. Its SX1262 would send position updates and messages over LoRa in either bike mode, with a satellite positioning source on each bike. <strong>Live speech stays off LoRa.</strong> I want to keep talking through a late position update, a dropped message or a phone that’s still in a pocket.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Selected mode</th><th scope="col">Live voice after C</th><th scope="col">Student radio B</th><th scope="col">Heltec D</th></tr></thead>
+<tbody>
+<tr><td>Car</td><td data-label="Voice">PCM to B</td><td data-label="B">Student HFP</td><td data-label="D">Omitted</td></tr>
+<tr><td>Private ride</td><td data-label="Voice">Opus to D</td><td data-label="B">Off</td><td data-label="D">Paired ESP-NOW and Meshtastic</td></tr>
+<tr><td>OpenHelmet ESP-NOW</td><td data-label="Voice">LC3 to B</td><td data-label="B">Group radio</td><td data-label="D">Meshtastic</td></tr>
+<tr><td>OpenHelmet ESB</td><td data-label="Voice">LC3 to optional XIAO</td><td data-label="B">Off</td><td data-label="D">Meshtastic</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="keys">Which helmet gets louder?</h2>
+<p class="lead">Left changes what I hear. Right changes what the student hears. The distinction matters when the driver says, “I can hear the engine better than I can hear you.”</p>
+<div class="example" id="ih-example" hidden>
+  <div class="switch" role="group" aria-label="Example mode">
+    <span>Volume example</span>
+    <button type="button" aria-pressed="true" data-mode="car">Car</button>
+    <button type="button" aria-pressed="false" data-mode="bike">Bike</button>
+  </div>
+  <div class="levels">
+    <div class="level">
+      <b id="ih-local">Instructor</b><output aria-labelledby="ih-local"></output>
+      <div class="meter" aria-hidden="true"><span></span></div>
+      <div class="keys"><button type="button" aria-label="Lower local volume">−</button><button type="button" aria-label="Raise local volume">+</button></div>
+    </div>
+    <div class="level">
+      <b id="ih-student">Student</b><output aria-labelledby="ih-student"></output>
+      <div class="meter" aria-hidden="true"><span></span></div>
+      <div class="keys"><button type="button" aria-label="Lower student volume">−</button><button type="button" aria-label="Raise student volume">+</button></div>
+    </div>
+  </div>
+  <p>Silent simulation with example levels. Each press assumes a successful reply from the headset. Switch to Bike to see why the student keys go idle.</p>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById('ih-example');
+  const modes = demo.querySelectorAll('[data-mode]');
+  const levels = demo.querySelectorAll('.level');
+  const volume = [7, 10];
+  let bike = false;
+  function paint() {
+    demo.querySelector('#ih-local').textContent = bike ? 'Rider' : 'Instructor';
+    for (const tab of modes) tab.setAttribute('aria-pressed', (tab.dataset.mode === 'bike') === bike);
+    levels.forEach((level, i) => {
+      const off = bike && i === 1;
+      const value = volume[i];
+      level.querySelector('output').textContent = off ? 'Off' : value + ' / 16';
+      level.querySelector('.meter span').style.width = (off ? 0 : value * 6.25) + '%';
+      const [down, up] = level.querySelectorAll('button');
+      down.disabled = off || value === 1;
+      up.disabled = off || value === 16;
+    });
+  }
+  for (const tab of modes) tab.addEventListener('click', () => {
+    bike = tab.dataset.mode === 'bike';
+    paint();
+  });
+  levels.forEach((level, i) => level.querySelectorAll('button').forEach((button, j) => {
+    button.addEventListener('click', () => {
+      volume[i] += j ? 1 : -1;
+      paint();
+    });
+  }));
+  paint();
+  demo.hidden = false;
+})();
+</script>
+<p>I’d put four raised, differently shaped keys under a continuous silicone membrane so I can find them with gloves on. While parked, holding both keys for one seat for three seconds would start pairing. I’d confirm on that headset and save its role. The hub should reject a headset already paired to the other seat.</p>
+<p>The controller would map Bluetooth speaker gain 0–15 to steps 1–16. Mute stays separate. If a headset drops out, the bridge starts over muted, discards stale samples and waits for fresh connection and level reports before fading back in.</p>
+<h3>A display for the motorcycle</h3>
+<p>I’ll keep the handheld small enough to work by feel. The left pair of keys would change what I hear, and the right pair would change what my student hears. Two lights behind the lens would tell me which links are up.</p>
+<p>For the motorcycle housing I’d use my Waveshare ESP32-S3 2.16-inch AMOLED. Its 480 × 480 touch screen would show my confirmed listening level, the active group and the battery gauge. The panel talks to C over a wire. I’d leave its radios off, lock touch in the rain and keep the keys on C so a redraw can’t stall audio. I still need the exact model of my C6 board before considering it as a substitute.</p>
+
+<h2 id="power">Can I get through a track day?</h2>
+<p class="lead">I hold the hub in my hand while I’m teaching. I want to get out of one car and into the next with both headsets paired and the charging cable back in the paddock.</p>
+<div class="two">
+  <div class="tile"><b>First choice · 24.12 Wh</b><p>A pack maker would match and join two 18650 cells in parallel, then seal them in a single protected cartridge with a fuse, a temperature sensor and a second thermal cutoff. At 3.6 V and 6.7 Ah, the pair would make a thicker, narrower grip. I’d keep the pack behind a rigid cradle and out of the path of the mounting screws.</p></div>
+  <div class="tile"><b>Thinner alternative · 22.2 Wh</b><p>A protected 3.7 V, 6 Ah pouch needs a wider pocket, room to swell and a shield against punctures. The Jauch reference has two wires, no sensor lead and a 10 °C minimum charging temperature. It would need a factory sensor, a new temperature circuit and a different cradle.</p></div>
+</div>
+<p>The cylindrical reference is the NX MGL00850. The <a href="https://www.allbatteries.co.uk/media/pdf/MGL00850_UK.pdf">data sheet</a> and <a href="https://www.allbatteries.co.uk/li-ion-battery-2x-18650-1s2p-st1-3-6v-6-7ah-22awg-ntc-10k-mgl00850.html">listing</a> disagree about the construction, dimensions and charge current. I need a drawing, sensor curve, protection limits and charge approval for the finished sealed pack. There’s no loose-cell holder in the design.</p>
+
+<h3>Six sessions and the time between them</h3>
+<p>Six 25-minute sessions leave five and a half hours paired between runs in an eight-hour day. My estimate is <strong>5.13 Wh</strong> for that schedule. I allowed 15.68 Wh of usable energy from the pair after budgeting for the lower charge voltage, reserve, age and temperature. The biggest unknown is how much the two Bluetooth links draw while we wait.</p>
+<figure class="ih-energy" aria-label="Estimated energy for an eight-hour track day">
+  <div class="ih-bars">
+    <div><span>Teaching and breaks</span><b>5.13 Wh</b></div>
+    <div class="ih-track"><span style="width:32.1%"></span></div>
+    <div><span>Protected pouch available</span><b>14.44 Wh</b></div>
+    <div class="ih-track"><span style="width:90.25%"></span></div>
+    <div><span>Protected pair available</span><b>15.68 Wh</b></div>
+    <div class="ih-track"><span style="width:98%"></span></div>
+    <div><span>Eight hours at heavy load</span><b>15.98 Wh</b></div>
+    <div class="ih-track"><span style="width:99.88%"></span></div>
+  </div>
+  <figcaption>Estimated battery energy on a common 0–16 Wh scale. The car model draws 1.16 W in session, 0.40 W between runs or 2.00 W continuously in the heavy case. All currents and losses are assumptions.</figcaption>
+</figure>
+<p>Continuous heavy use would run the pair down in about <strong>7.85 hours</strong>. A private ride with the screen on works out to <strong>5.3 hours</strong>. If both radios transmit at full power during a bright redraw, the peak model asks for 3.93 A against a 3.4 A pack limit. I’ve ruled out running that combination. The bike needs limits on brightness and transmit power, staggered starts and a hardware overload cutoff. I still need to capture the actual current spikes.</p>
+
+<h3>What happens when I plug it in?</h3>
+<p>A capped USB-C port would accept 5 V from a source advertising 1.5 A or 3 A. The hub would ignore a default-current connection. The motorcycle would also have a sealed lead for a fused external converter supplying regulated 5 V. A selector would give that input priority and block current flowing back into the other cable. Raw vehicle voltage stays outside.</p>
+<p>The BQ25616 charger would feed the running hub first. If there’s enough power left it would charge the pack. During a peak the pack could be supplying current even with the cable connected. That’s why the MAX17055 gauge would measure current in both directions.</p>
+<p>I’m proposing a 4.10 V ceiling and about 1.2 A of charge current. That’s above the reference pack’s standard rate. <strong>Charging stays disabled until the supplier signs off and the temperature limits pass on the bench.</strong> The charger would monitor the pack’s thermistor directly and suspend on a hot, cold, broken or shorted sensor. Separate pack protection would cover overcharge, deep discharge and shorts.</p>
+<p>The port needs a face gasket and a tethered cap. I’d keep it capped in rain and dry it before charging. The pack needs an engineered pressure relief path. I still need to test the lid seal, membrane keys, antenna fittings and bike cable gland after vibration and drops. I don’t have an ingress rating.</p>
+
+<h2 id="battery">A battery check between cars</h2>
+<p class="lead">When I’m climbing out of one car and getting ready for the next student, I want to know two things. How much charge is left? When I plug the hub in, is the battery actually charging?</p>
+<p>Both housings would get a small battery light, separate from the two headset lights. On the handheld I’d also leave room for a <strong>0.91-inch, 128 × 32 OLED</strong>. A tap on the recessed power button would show percent, voltage and charge state for ten seconds. Then I’d cut power to the little screen. I could check it with the audio off and leave both headset radios asleep.</p>
+<div class="example battery-demo" id="ih-battery-demo" hidden>
+  <span class="k">Try the proposed display · simulated readings</span>
+  <div class="battery-rig">
+    <div class="battery-screen" aria-hidden="true"><code><span class="bat-values">62%  3.82 V</span><span class="bat-state">CHARGING</span></code></div>
+    <div class="lamp-group">
+      <span class="lamp-port" aria-hidden="true"><span class="lamp-dot" data-led="amber"></span></span>
+      <div><b class="bat-lamp">Steady amber</b><small>Battery indicator</small></div>
+    </div>
+  </div>
+  <div class="select-mode" role="group" aria-label="Example battery state">
+    <button type="button" data-scene="battery">On battery</button>
+    <button type="button" data-scene="charging">Charging</button>
+    <button type="button" data-scene="full">Full</button>
+    <button type="button" data-scene="paused">Paused</button>
+    <button type="button" data-scene="assisting">Pack assist</button>
+    <button type="button" data-scene="low">Low</button>
+    <button type="button" data-scene="fault">Gauge fault</button>
+  </div>
+  <div class="demo-footer">
+    <button class="bat-wake" type="button">Wake display</button>
+    <span class="bat-time" aria-hidden="true"></span>
+  </div>
+  <p class="bat-caption" role="status"></p>
+</div>
+<script>
+(() => {
+  const box = document.getElementById('ih-battery-demo');
+  if (!box) return;
+  const states = {
+    battery: ['62%  3.82 V','BATTERY','green','Green during check','The light and screen sleep together between checks.'],
+    charging: ['62%  3.82 V','CHARGING','amber','Steady amber','The charger is active and current is flowing into the pack.'],
+    full: ['99%  4.09 V','FULL','green','Steady green','The charge cycle finished and the gauge agrees.'],
+    paused: ['70%  3.91 V','PAUSED','amber pulse','Pulsing amber','Power is connected. The hub is waiting for charge permission.'],
+    assisting: ['48%  3.69 V','ASSISTING','amber pulse','Pulsing amber','The hub is plugged in but the battery is helping to run it.'],
+    low: ['12%  3.47 V','LOW BATTERY','red pulse','Red pulse','The low warning stays visible after the OLED sleeps.'],
+    fault: ['--%  -.-- V','CHECK GAUGE','red double','Double red flash','The gauge did not return a valid reading. No percentage is available.']
+  };
+  const find = s => box.querySelector(s);
+  let scene = 'charging', timer, started = false, deadline;
+  function show(next) {
+    started = true;
+    scene = next;
+    const [values,state,led,light,why] = states[scene];
+    for (const b of box.querySelectorAll('[data-scene]'))
+      b.setAttribute('aria-pressed', String(b.dataset.scene === scene));
+    find('.bat-values').textContent = values;
+    find('.bat-state').textContent = state;
+    find('.battery-screen').classList.remove('asleep');
+    find('.lamp-dot').dataset.led = led;
+    find('.bat-lamp').textContent = light;
+    find('.bat-caption').textContent = values + ' · ' + light + '. ' + why;
+    deadline = performance.now() + 10000;
+    clearInterval(timer);
+    const tick = () => {
+      const left = Math.ceil((deadline - performance.now()) / 1000);
+      find('.bat-time').textContent = left > 0 ? 'Sleep in ' + left + ' s' : 'Display asleep';
+      if (left > 0) return;
+      clearInterval(timer);
+      find('.battery-screen').classList.add('asleep');
+      if (scene === 'battery') {
+        find('.lamp-dot').dataset.led = 'off';
+        find('.bat-lamp').textContent = 'Light off';
+      }
+      find('.bat-caption').textContent = 'Display asleep. ' + why;
+    };
+    tick();
+    timer = setInterval(tick, 200);
+  }
+  for (const b of box.querySelectorAll('[data-scene]'))
+    b.addEventListener('click', () => show(b.dataset.scene));
+  find('.bat-wake').addEventListener('click', () => show(scene));
+  box.hidden = false;
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!started) show(scene);
+    });
+    observer.observe(box);
+  } else show(scene);
+})();
+</script>
+<p>On USB-C power, steady amber would mean charging and steady green would mean a confirmed finish. A slow amber pulse would mean charging is paused or the pack is helping carry the load. A red pulse warns at 15% or less, or after three seconds at 3.40 V or lower. That warning would briefly interrupt the charge light if the pack was still low. Two quick red flashes mean a fault. The light would work with the screen asleep or left out altogether.</p>
+<p>The MAX17055 fuel gauge would report percent, voltage and current over I²C and flag a low battery. I’d check those readings against the charger’s signals. Its status pin can go high when charging finishes, when charging is disabled or when it goes to sleep. I’d only show full after watching a real charge cycle finish and seeing the readings settle.</p>
+<p>At an assumed 30 mA, sixty ten-second screen checks would use about 0.019 Wh. That brings the example track day to about 5.15 Wh. I still need to measure what the whole hub draws while checking the pack and while asleep.</p>
+
+<h2 id="ports">One board, two housings</h2>
+<p class="lead">The handheld would get A, B, C, the keys and the complete battery circuit. I’d leave the bike’s power converter, large panel, Heltec and satellite receiver off that assembly. The bike version uses the same copper and mounting points.</p>
+<div class="tablewrap">
+<table aria-label="Proposed expansion and service interfaces">
+<thead><tr><th scope="col">Port</th><th scope="col">Where</th><th scope="col">Proposed connection</th></tr></thead>
+<tbody>
+<tr><td>J1 · J2</td><td data-label="Fit">Both</td><td data-label="Interface">Protected pack with separate sensor pair and a sealed USB-C charge port</td></tr>
+<tr><td>J3</td><td data-label="Fit">Bike</td><td data-label="Interface">Isolated input for a regulated 5 V converter rated at least 2 A</td></tr>
+<tr><td>J4 · Shared</td><td data-label="Fit">Both</td><td data-label="Interface">One 10-pin header. Optional 3.3 V I²C4 OLED in the handheld or a 5 V powered AMOLED with USART6 on the bike.</td></tr>
+<tr><td>J5</td><td data-label="Fit">Bike</td><td data-label="Interface">Heltec D, switched 5 V, USART3 and reset</td></tr>
+<tr><td>J6</td><td data-label="Fit">Bike</td><td data-label="Interface">3.3 V GNSS, UART4 and a timing pulse. C forwards position to D.</td></tr>
+<tr><td>J7</td><td data-label="Fit">ESB option</td><td data-label="Interface">Nordic adapter, SPI, acknowledgement and a 48 kHz reference</td></tr>
+<tr><td>J8 · J9</td><td data-label="Fit">Both</td><td data-label="Interface">Internal SWD and diagnostic serial pads, no external power feed</td></tr>
+</tbody>
+</table>
+</div>
+<p>The little OLED and the motorcycle screen use different contacts on J4. Each adapter grounds its own identification pin. The controller checks for exactly one matching adapter before it powers a screen. The display bus stays separate from the fuel gauge, so a stuck OLED shouldn’t stop a battery check.</p>
+<p>Short, keyed harnesses would keep the 5 V power pins separate from the 3.3 V signals. Each accessory would start off. The hub would check the bike configuration, module ID and local voltage before enabling data. I need to test that a live signal or a service cable can’t power a sleeping module through its pins.</p>
+<a class="btn" href="{{ ih_media }}/pinout.csv" download>Proposed pinout · CSV</a>
+
+<h2 id="schematic">Eight proposed block schematics</h2>
+<p class="lead">I’ve reserved pins and sketched the connections. A full electrical schematic, PCB layout and enclosure CAD are still ahead. The film’s cutaway is an illustration.</p>
+<a class="btn" href="{{ ih_media }}/proposed-block-schematics.pdf">All eight sheets · PDF</a>
+<div class="sheet" id="ih-sheet-01">
+  <div class="tb"><span class="no">01</span><h3>Two seats, two gateways</h3><span class="refs">A · C · B</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 1, two seats, two gateways">
+      <a href="{{ ih_media }}/schematic-01.png"><img src="{{ ih_media }}/schematic-01.png" alt="Proposed block schematic 1. Orange arrows carry the instructor’s speech through A, C and B. Green arrows carry the student’s reply in the reverse direction." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>The solid arrows carry audio. Each dotted path gives one gateway a separate UART for pairing, volume and link state.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-02">
+  <div class="tb"><span class="no">02</span><h3>The two audio ports</h3><span class="refs">16 kHz · 1.024 MHz</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 2, the two audio ports">
+      <a href="{{ ih_media }}/schematic-02.png"><img src="{{ ih_media }}/schematic-02.png" alt="Proposed block schematic 2. A word clock cycle spans two 32-bit slots. The first holds a mono sample, the second carries sequence and link information." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>Sixteen sample periods make a 1 ms block. The slot assignment is a proposal, with final signal timing and pin choices still open.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-03">
+  <div class="tb"><span class="no">03</span><h3>Bike routes and Meshtastic</h3><span class="refs">Opus · LC3 · LoRa</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 3, bike routes and meshtastic">
+      <a href="{{ ih_media }}/schematic-03.png"><img src="{{ ih_media }}/schematic-03.png" alt="Proposed block schematic 3. A and C connect to one of three voice radios. A separate path carries position and text through Heltec D." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>Pick one of the three top rows. The bottom row stays available for position and text with any of those choices.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-04">
+  <div class="tb"><span class="no">04</span><h3>Keys, display and gain</h3><span class="refs">Four keys · Bike panel</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 4, keys, display and gain">
+      <a href="{{ ih_media }}/schematic-04.png"><img src="{{ ih_media }}/schematic-04.png" alt="Proposed block schematic 4. Both key pairs connect directly to C. A dedicated UART links the bike display. The gateways return the speaker levels." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>The screen would show the level the headset reports. The physical keys remain available if the display is locked or disconnected.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-05">
+  <div class="tb"><span class="no">05</span><h3>Charging while operating</h3><span class="refs">USB-C · Bike AUX</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 5, Charging while operating">
+      <a href="{{ ih_media }}/schematic-05.png"><img src="{{ ih_media }}/schematic-05.png" alt="Proposed block schematic 5. A protected USB-C input and a separate bike input feed one selector. The charger shares power between the system rails and the battery." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>With the hub running, the system gets priority. When the load rises the battery can help carry it.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-06">
+  <div class="tb"><span class="no">06</span><h3>Inside the battery circuit</h3><span class="refs">1S2P · 4.10 V target</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 6, Inside the battery circuit">
+      <a href="{{ ih_media }}/schematic-06.png"><img src="{{ ih_media }}/schematic-06.png" alt="Proposed block schematic 6. The fused pack connects to the charger. The fuel gauge measures pack current across a shunt. A dedicated thermistor pair runs to the charger." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>The temperature circuit and hard cutoff would remain effective if the controller crashed. These thresholds still need testing.</figcaption>
+  </figure>
+</div>
+<div class="sheet" id="ih-sheet-07">
+  <div class="tb"><span class="no">07</span><h3>What goes on the motorcycle</h3><span class="refs">J4 to J7 · SWD</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 7, What goes on the motorcycle">
+      <a href="{{ ih_media }}/schematic-07.png"><img src="{{ ih_media }}/schematic-07.png" alt="Proposed block schematic 7. The same controller and internal service pads serve both shells. J4 serves either display. The motorcycle adds switched ports for Heltec, GNSS and optional Nordic." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>The handheld omits the extra radio hardware. The bike gets the display and two separate paths for speech and location.</figcaption>
+  </figure>
+</div>
+
+<div class="sheet" id="ih-sheet-08">
+  <div class="tb"><span class="no">08</span><h3>Battery check and charge light</h3><span class="refs">MAX17055 · J4 · LED</span></div>
+  <details><summary>Enlarge drawing</summary>Scroll sideways inside the drawing to inspect the labels.</details>
+  <figure class="sch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Drawing 8, battery monitor and shared display header">
+      <a href="{{ ih_media }}/schematic-08.png"><img src="{{ ih_media }}/schematic-08.png" alt="Proposed block schematic 8. The STM32 reads the MAX17055 and charger, drives the battery light and wakes one of two displays through J4." width="1800" height="1160" loading="lazy"></a>
+    </div>
+    <figcaption>The gauge has its own I²C bus. A short press wakes the optional handheld display without starting the intercom.</figcaption>
+  </figure>
+</div>
+
+<h2 id="parts">Parts list for one proposed hub</h2>
+<p class="lead">These are the major blocks I’d bring to the bench. “Selected” means I’ve picked a device for the architecture. There’s no production bill of materials or assembly order yet.</p>
+<p>The handheld would have two ESP32s. The bike would have four, counting the S3 on the display and the S3 on the Heltec. I’ve grouped the parts below. The full list gives the quantities for each assembly and flags the parts I haven’t settled on.</p>
+<a class="btn" href="{{ ih_media }}/bom.csv" download>Assembly BOM · CSV</a>
+<div class="tablewrap">
+<table class="parts" aria-label="Instructor Hub proposed parts per hub">
+  <thead><tr><th scope="col">Block</th><th scope="col">Qty</th><th scope="col">Part or function</th><th scope="col">Status</th><th scope="col">Job and decisions left</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>A + B</td><td data-label="Qty">2</td>
+      <td data-label="Part">ESP32-WROVER-IE-N16R8</td>
+      <td data-label="Status"><span class="pill">Selected</span></td>
+      <td data-label="Job">One Classic gateway per seat. B changes roles for OpenHelmet ESP-NOW.</td>
+    </tr>
+    <tr>
+      <td>C</td><td data-label="Qty">1</td>
+      <td data-label="Part">STM32H743VIT6</td>
+      <td data-label="Status"><span class="pill">Selected</span></td>
+      <td data-label="Job">Audio clocks, routing, gain and codec. Verify DMA timing and clocks.</td>
+    </tr>
+    <tr>
+      <td>Antennas</td><td data-label="Qty">2</td>
+      <td data-label="Part">Straight 2.4 GHz stubs and U.FL feeds</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">A sealed bulkhead for each Classic radio. Measure isolation in both shells.</td>
+    </tr>
+    <tr>
+      <td>Controls</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">Four volume keys, one power/wake button and two headset LEDs</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Shared board. Check glove feel, light pipes and weather sealing.</td>
+    </tr>
+    <tr>
+      <td>Pack</td><td data-label="Qty">1</td>
+      <td data-label="Part">6.7 Ah protected 1S2P, NX MGL00850 basis</td>
+      <td data-label="Status"><span class="pill open">Hold</span></td>
+      <td data-label="Job">Factory sealed, fused cartridge with cell protection, isolated 10 kΩ sensor and second thermal cutoff. Supplier review required.</td>
+    </tr>
+    <tr>
+      <td>J1 + J2</td><td data-label="Qty">1 each</td>
+      <td data-label="Part">Keyed pack socket and GCT USB4720 family</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Four pack wires. Confirm USB-C gasket compression and cap.</td>
+    </tr>
+    <tr>
+      <td>Input</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">TUSB320LAI, limiter and TPS2121</td>
+      <td data-label="Status"><span class="pill option">Proposed</span></td>
+      <td data-label="Job">Check advertised current, voltage protection and source isolation. Both assemblies use USB-C.</td>
+    </tr>
+    <tr>
+      <td>Charger</td><td data-label="Qty">1</td>
+      <td data-label="Part">BQ25616, non-J</td>
+      <td data-label="Status"><span class="pill open">Hold</span></td>
+      <td data-label="Job">Load sharing, charge lockout, sensor bias and safety timer. Verify current and temperature limits.</td>
+    </tr>
+    <tr>
+      <td>Gauge</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">MAX17055 and 10 mΩ shunt</td>
+      <td data-label="Status"><span class="pill option">Proposed</span></td>
+      <td data-label="Job">Both housings. Read percent and voltage, track signed current and flag low charge. Calibrate at the chosen full voltage.</td>
+    </tr>
+    <tr>
+      <td>Battery LED</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">Red and green LED, two drivers and a dedicated light pipe</td>
+      <td data-label="Status"><span class="pill option">Proposed</span></td>
+      <td data-label="Job">Both housings. Mix the two colors for amber. Check daylight contrast, flash patterns and charger-only wake.</td>
+    </tr>
+    <tr>
+      <td>J4</td><td data-label="Qty">1</td>
+      <td data-label="Part">Keyed 10-pin display header</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Both housings. Reject the wrong adapter and keep 3.3 V and 5 V on separate contacts.</td>
+    </tr>
+    <tr>
+      <td>Small OLED</td><td data-label="Qty">0 or 1</td>
+      <td data-label="Part">Waveshare 0.91-inch SSD1306, TCA9517A and 3.3 V load switch</td>
+      <td data-label="Status"><span class="pill option">Optional</span></td>
+      <td data-label="Job">Handheld only. Check the 128 × 32 display, timer, sealed window and off-state leakage.</td>
+    </tr>
+    <tr>
+      <td>Rails</td><td data-label="Qty">2</td>
+      <td data-label="Part">TPS63802 and load switches</td>
+      <td data-label="Status"><span class="pill option">Proposed</span></td>
+      <td data-label="Job">Separate logic and RF supplies with independent overload and undervoltage protection.</td>
+    </tr>
+    <tr>
+      <td>J8 + J9</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">SWD and serial pads</td>
+      <td data-label="Status"><span class="pill option">Proposed</span></td>
+      <td data-label="Job">Internal service access in both cases. Confirm fixture alignment.</td>
+    </tr>
+    <tr>
+      <td>Bike power</td><td data-label="Qty">1 set</td>
+      <td data-label="Part">J3, external 5 V converter and TPS61088</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Bike only. Separate input protection, 5 V boost, port switches and signal buffers.</td>
+    </tr>
+    <tr>
+      <td>Bike screen</td><td data-label="Qty">1</td>
+      <td data-label="Part">Waveshare ESP32-S3-Touch-AMOLED-2.16</td>
+      <td data-label="Status"><span class="pill">Selected</span></td>
+      <td data-label="Job">Bike only. Check the wired adapter, display current and sealed lens.</td>
+    </tr>
+    <tr>
+      <td>D · J5</td><td data-label="Qty">1</td>
+      <td data-label="Part">Heltec WiFi LoRa 32 V4</td>
+      <td data-label="Status"><span class="pill">Selected</span></td>
+      <td data-label="Job">Bike only. Verify version, permitted transmit settings, 2.4 GHz and regional LoRa antennas.</td>
+    </tr>
+    <tr>
+      <td>J6</td><td data-label="Qty">1</td>
+      <td data-label="Part">3.3 V GNSS receiver with PPS</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Bike only. Select a receiver and sky-facing antenna.</td>
+    </tr>
+    <tr>
+      <td>J7</td><td data-label="Qty">0 or 1</td>
+      <td data-label="Part">XIAO nRF52840 Sense and adapter</td>
+      <td data-label="Status"><span class="pill option">Optional</span></td>
+      <td data-label="Job">Bike only, for Nordic ESB groups. Test the 48 kHz reference and SPI bridge.</td>
+    </tr>
+    <tr>
+      <td>Housing</td><td data-label="Qty">1</td>
+      <td data-label="Part">Handheld or bike enclosure</td>
+      <td data-label="Status"><span class="pill open">Open</span></td>
+      <td data-label="Job">Retain the pack, protect the vent and seal every opening. Check the bike mount under vibration.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="verified">What’s verified and what’s still open</h2>
+<p class="lead">No Instructor Hub hardware has been built or tested. I can check what the software does with a block of samples on a computer. I can’t tell you how quickly the first word will reach a helmet until I put the whole path on the bench.</p>
+<div class="two">
+  <div class="tile"><b>Verified in software</b><p>The routing model passed 120,000 simulated blocks, including stale sessions, lost data, mute and independent volume changes. The Opus exercise passed 2,000 synthetic frames with 20 simulated losses. Twelve battery monitor simulations covered readings, charge states, warnings, timeout and the two display adapters. A separate LC3 exercise used the OpenHelmet code to check 300 simulated ESP-NOW packets and 300 simulated transfers over the Nordic bridge.</p></div>
+  <div class="tile"><b>Still open on hardware</b><p>I haven’t placed a live call, joined a group or measured range, noise or latency. I still need to bring up the student HFP client, check the clocks and test the radio links together. I need current and temperature measurements, including OLED sleep current, plus a daylight check of the battery lamp. I still need the sealed pack drawing and charge limits, thermistor tests, power and signal isolation checks and enclosure trials.</p></div>
+</div>
+<h3>Why the first syllable matters</h3>
+<p>The OpenHelmet receive-buffer simulation gave me a warning. With a packet every 20 ms, the first packet came out 20 ms after arrival on the direct route and 40 ms after arrival on a relayed route. That’s just the wait in the receive buffer. Voice activation can also miss the start of a quiet word. The 90 ms bike goal is the one I’m most concerned about.</p>
+<h3>The first bench session</h3>
+<ol>
+  <li><strong>Start with a battery emulator.</strong> Test charge lockout, sensor failures, both source plug orders, brownouts and peak loads before connecting a qualified pack.</li>
+  <li><strong>Bring up the two helmets.</strong> Get each gateway talking to its own headset, then run speech in both directions for 30 minutes. Measure the time from a known signal at one end to the output at the other. Check it acoustically, too.</li>
+  <li><strong>Try to interrupt.</strong> Speak over a sentence, adjust each listening level and disconnect one headset. Check that the other side goes quiet and that reconnecting can’t restore an old high level.</li>
+  <li><strong>Add a second hub.</strong> Repeat with the bike radios, position reports, a transmitting phone nearby and the display refreshing. Record median, 95th and 99th percentile delays, dropped packets and gaps in playback.</li>
+  <li><strong>Join a real group.</strong> Try an OpenHelmet peer directly and through a relay. Check for clipped words, and confirm that changing groups or losing a link never sends private audio to another channel.</li>
+</ol>
+<p class="it-status">My first success would be a simple one. I want to keep talking, hear the student cut in, and turn up their helmet without changing mine.</p>
+
+<h2 id="files">Files and references</h2>
+<ul class="src">
+  <li><a href="{{ ih_media }}/assembly.mp4">Instructor Hub motion graphic</a> · 42 seconds, silent, 1080p</li>
+  <li><a href="{{ ih_media }}/proposed-block-schematics.pdf">Proposed architecture B.1</a> · Eight printable block schematics</li>
+  <li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32/api-reference/bluetooth/esp_hf_ag.html">Espressif HFP Audio Gateway interface</a> and <a href="https://heltec.org/project/wifi-lora-32-v4/">Heltec WiFi LoRa 32 V4</a></li>
+  <li><a href="https://github.com/open-helmet/open-motorcycle-intercom/blob/v0.2.0/docs/protocol.md">OpenHelmet mesh v5 and bridge v6</a> and <a href="https://github.com/open-helmet/open-motorcycle-intercom/blob/v0.2.0/docs/wiring.md">the Nordic reference wiring</a></li>
+  <li><a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-2.16">Waveshare S3 touch panel</a> · Motorcycle controls</li>
+  <li><a href="https://www.jauch.com/downloadfile/5bf529a732a3120f6edf04743f55a5dcb/6000mah_-_lp906090jh_1s1p_2_wire_70mm.pdf">Jauch LP906090JH protected pouch</a> · Alternate pack study</li>
+  <li><a href="https://www.waveshare.com/wiki/0.91inch_OLED_Module">Waveshare 0.91-inch OLED</a> and <a href="https://www.ti.com/lit/ds/symlink/tca9517a.pdf">TCA9517A bus buffer</a></li>
+  <li><a href="https://www.ti.com/lit/ds/symlink/bq25616.pdf">TI BQ25616 load-sharing charger</a> and <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/max17055.pdf">MAX17055 fuel gauge</a></li>
+</ul>
+</div>

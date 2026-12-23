@@ -1,0 +1,51 @@
+ref,part_or_requirements,fit,handheld,bike,state,revision
+PK1,NX MGL00850 based protected 1S2P 6.7 Ah pack with safety PCM and isolated 10k NTC,Common,1,1,Vendor-finished sealed assembly required - hold,Hub B.1 pre-schematic unbuilt
+F0,Pack maker coordinated positive lead fuse plus cell fault containment and insulated harness,Common,1,1,Interrupt rating and coordination open,Hub B.1 pre-schematic unbuilt
+J1,Keyed latching pack connector 4 positions rated above 3.4 A at temperature,Common,1,1,Vendor terminated polarity and NTC pair open,Hub B.1 pre-schematic unbuilt
+J2,GCT USB4720 family sealed Type-C with compression gasket and tethered cap,Common,1,1,Exact suffix and sealing stack open,Hub B.1 pre-schematic unbuilt
+U_CC,TUSB320LAI UFP only with VBUS-derived protected bias,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
+USB_PROT,VBUS TVS and low capacitance CC ESD and OVP and UVLO and controlled inrush,Common,1 set,1 set,Open,Hub B.1 pre-schematic unbuilt
+U_LIM,TPS2553 class source-side limit behind OVP with independent gate,Common,1,1,Select to worst-case 1.45 A total ceiling,Hub B.1 pre-schematic unbuilt
+J3,Keyed two-way 5 V AUX input behind sealed bike pigtail,Bike,0,1,Harness and sealing open,Hub B.1 pre-schematic unbuilt
+EXT1,Fused automotive DC/DC transient protected 5 V at least 2 A at J3,Bike,0,1,External - select to vehicle,Hub B.1 pre-schematic unbuilt
+AUX_PROT,Aux TVS reverse polarity UVLO OVP fuse and priority mux channel,Bike,0,1 set,Open,Hub B.1 pre-schematic unbuilt
+U_MUX,TPS2121 reverse-blocking mux AUX priority,Common,1,1,Disable and isolate channel 1 when AUX omitted,Hub B.1 pre-schematic unbuilt
+U_CHG,BQ25616 non-J switch-mode 1S PowerPath charger,Common,1,1,Evaluation only with hardware charge lockout,Hub B.1 pre-schematic unbuilt
+RV1-4,10.0k 1 percent VSET series-parallel network,Common,4,4,Provisional,Hub B.1 pre-schematic unbuilt
+RISET,562 ohm 1 percent charge current,Common,1,1,1.2 A fast profile requires pack sign-off,Hub B.1 pre-schematic unbuilt
+RILIM,402 ohm 1 percent source setting,Common,1,1,Verify unknown-adapter path,Hub B.1 pre-schematic unbuilt
+RT1,7.15k 1 percent REGN to TS,Common,1,1,Hold for actual NTC curve,Hub B.1 pre-schematic unbuilt
+RT2,200k 1 percent TS to ground,Common,1,1,Hold for actual NTC curve,Hub B.1 pre-schematic unbuilt
+CHG_PASS,Charger inductor ceramics bootstrap CE interlock OTG strap status and compensation,Common,1 set,1 set,Size for ripple fault and thermals,Hub B.1 pre-schematic unbuilt
+U_FG,MAX17055 one-cell ModelGauge on isolated I2C1 0x36 plus ALRT to PC1,Common,1,1,Candidate with 4.10 V characterization,Hub B.1 pre-schematic unbuilt
+RS1,10 milliohm four-terminal 1 percent 0.5 W low-side shunt,Common,1,1,Check pulse and Kelvin layout,Hub B.1 pre-schematic unbuilt
+SAFE1,Independent pack overcurrent and undervoltage run latch plus charge qualification and second thermal cutoff,Common,1 set,1 set,Comparator thresholds and fault tests open,Hub B.1 pre-schematic unbuilt
+U_CORE,TPS63802 buck-boost 3.3 V logic and keys,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
+U_RF,TPS63802 buck-boost 3.3 V RF with separate A and B switches,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
+REG_PASS,Power stage inductors feedback bulk bypass power-good and default-off load switches,Common,1 set,1 set,Values and ratings open,Hub B.1 pre-schematic unbuilt
+A+B,ESP32-WROVER-IE-N16R8,Common,2,2,Classic gateways or B as OpenHelmet,Hub B.1 pre-schematic unbuilt
+C,STM32H743VIT6 LQFP100,Common,1,1,Pin reservations only,Hub B.1 pre-schematic unbuilt
+BASE_IO,Oscillators decoupling boot reset watchdog service pads and off-domain buffers,Common,1 set,1 set,Pending netlist,Hub B.1 pre-schematic unbuilt
+RF_AB,External 2.4 GHz straight stubs plus U.FL feeds and sealed bulkheads,Common,2,2,RF and mounting open,Hub B.1 pre-schematic unbuilt
+KEYS,Four volume keys plus recessed power/wake key and two separate role indicators,Common,1 set,1 set,Membrane and light pipes open,Hub B.1 pre-schematic unbuilt
+D_BAT,One diffused red/green common-anode LED with amber mix and dedicated battery light pipe,Common,1,1,Check daylight visibility and sealing at low current,Hub B.1 pre-schematic unbuilt
+LED_DRV,Two low-side FETs with gate pulldowns and individual LED resistors starting at 1.8k,Common,1 set,1 set,Trim color balance and qualify current and reset,Hub B.1 pre-schematic unbuilt
+STAT_PWR,Protected source-present and timed wake logic with CE sense isolation and input-good buffer,Common,1 set,1 set,Verify off-state monitoring and hardware fault priority,Hub B.1 pre-schematic unbuilt
+J8+CABLE,10-pin 1.27 mm Cortex SWD footprint,Common,pads,pads,Internal service fixture,Hub B.1 pre-schematic unbuilt
+J9,Three-pad 3.3 V UART8 service,Common,pads,pads,No power input,Hub B.1 pre-schematic unbuilt
+U_EXP,TPS61088 5 V boost and true disconnect branches for panel and D,Bike,0,1 set,Ratings and leakage open,Hub B.1 pre-schematic unbuilt
+U_PORT,SN74AXC2T245 class power-off isolation for J4 J5 J6 plus PPS reset and sense gates,Bike,0,1 set,Verify all off states,Hub B.1 pre-schematic unbuilt
+J4,10-way keyed shared display header with mutually exclusive ID straps,Common,1,1,No jumper between display power domains - housing adapters open,Hub B.1 pre-schematic unbuilt
+OLED,Waveshare 0.91 inch 128x32 SSD1306 OLED at 3.3 V plus keyed harness and sealed window,OLED,0 or 1,0,Optional handheld only - check address and module current,Hub B.1 pre-schematic unbuilt
+OLED_GATE,3.3 V slew-limited reverse-blocking load switch with discharge and hardware timeout,OLED,0 or 1,0,Optional handheld only - no optical load when asleep,Hub B.1 pre-schematic unbuilt
+OLED_BUF,TCA9517A I2C4 powered-off isolation plus pull-ups on each side and enable interlock,OLED,0 or 1,0,Optional handheld only - validate pull-ups and rise time,Hub B.1 pre-schematic unbuilt
+DISPLAY,Waveshare ESP32-S3-Touch-AMOLED-2.16 and rated power plus UART harness,Bike,0,1,Verify board revision and cutoff,Hub B.1 pre-schematic unbuilt
+J5,8-way keyed internal radio header,Bike,0,1,Header family open,Hub B.1 pre-schematic unbuilt
+D,Heltec WiFi LoRa 32 V4 assembly with ESP32-S3 and SX1262,Bike,0,1,Confirm revision region and consumption,Hub B.1 pre-schematic unbuilt
+RF_D,Separate Heltec 2.4 GHz and region-appropriate sub-GHz antenna paths,Bike,0,1 set,RF isolation open,Hub B.1 pre-schematic unbuilt
+J6,6-way differently keyed GNSS header and switched 3.3 V,Bike,0,1,Header family open,Hub B.1 pre-schematic unbuilt
+GNSS,3.3 V UART GNSS with PPS and sky-facing antenna,Bike,0,1,Model and antenna current open,Hub B.1 pre-schematic unbuilt
+J7,10-way keyed ESB header and gated SPI sync and power,ESB,0,0 or 1,Optional Nordic variant only,Hub B.1 pre-schematic unbuilt
+NORDIC,Seeed XIAO nRF52840 Sense with qualified power adapter,ESB,0,0 or 1,Only for ESB groups,Hub B.1 pre-schematic unbuilt
+CASE-H,Handheld cradle and gasketed shell with pack protection and vent,Handheld,1,0,Unbuilt,Hub B.1 pre-schematic unbuilt
+CASE-M,Vibration isolated bike mount and sealed display window with pack cradle and vent,Bike,0,1,Unbuilt,Hub B.1 pre-schematic unbuilt
