@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" class="hh-map-svg" role="img" aria-label="Helmet Headset Rev C system map of the five schematic sheets">
+<title>Helmet Headset Rev C · System map</title>
+<style>
+svg.hh-map-svg{background:#141b1d;color:#e6ecea}
+.hh-map-svg text{font:16px "DejaVu Sans",Arial,sans-serif;fill:#e6ecea}
+.hh-map-svg .small{font-size:15px;fill:#b8c7c3}
+.hh-map-svg .heading{font-size:21px;font-weight:bold}
+.hh-map-svg .chip,.hh-map-svg .wire,.hh-map-svg .label{font:15px "DejaVu Sans Mono",Consolas,"Liberation Mono",monospace}
+.hh-map-svg .wire,.hh-map-svg .chip{fill:#61dcbd}
+.hh-map-svg .chip{font-weight:bold}
+.hh-map-svg .supply{fill:#ff8d7d}
+.hh-map-svg .board{fill:#1a2321;stroke:#72918b;stroke-width:1.5;transition:stroke .15s}
+.hh-map-svg a:hover .board,.hh-map-svg a:focus-visible .board{stroke:#4fd0b4;stroke-width:2.6}
+.hh-map-svg path{fill:none;stroke:#4fd0b4;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.hh-map-svg .power{stroke:#ff7b6c}
+</style>
+<rect x="0" y="0" width="1200" height="660" fill="#141b1d"/>
+<a href="power.svg" aria-label="Jump to sheet 01 Power">
+<g transform="translate(30 32)">
+<rect width="288" height="224" class="board" rx="11"/>
+<text x="20" y="34" text-anchor="start" class="chip supply">01   POWER</text>
+<text x="20" y="76" text-anchor="start" class="heading">BQ24074 · TPS61023</text>
+<text x="20" y="110" text-anchor="start" class="small">USB500 default, cell NTC, gauge</text>
+<text x="20" y="134" text-anchor="start" class="small">3.3 V buck-boost + 4.92 V boost</text>
+<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
+<text x="20" y="195" text-anchor="start" class="label">U101–102 · U6 · U7 · J102</text>
+</g></a>
+<a href="radio.svg" aria-label="Jump to sheet 02 Radio &amp; USB">
+<g transform="translate(456 32)">
+<rect width="288" height="224" class="board" rx="11"/>
+<text x="20" y="34" text-anchor="start" class="chip">02   RADIO &amp; USB</text>
+<text x="20" y="76" text-anchor="start" class="heading">ESP32-WROVER-IE</text>
+<text x="20" y="110" text-anchor="start" class="small">16 MB Flash / 8 MB PSRAM, U.FL</text>
+<text x="20" y="134" text-anchor="start" class="small">CH340K, buttons and RGB LED</text>
+<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
+<text x="20" y="195" text-anchor="start" class="label">U1 · U401 · D1 · SW1–3</text>
+</g></a>
+<a href="codec.svg" aria-label="Jump to sheet 03 Codec">
+<g transform="translate(882 32)">
+<rect width="288" height="224" class="board" rx="11"/>
+<text x="20" y="34" text-anchor="start" class="chip">03   CODEC</text>
+<text x="20" y="76" text-anchor="start" class="heading">TLV320AIC3104</text>
+<text x="20" y="110" text-anchor="start" class="small">48 kHz I²S, PLL from BCLK</text>
+<text x="20" y="134" text-anchor="start" class="small">3.0 V analog + 1.8 V core</text>
+<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
+<text x="20" y="195" text-anchor="start" class="label">U201 · U202 · U203</text>
+</g></a>
+<a href="audio.svg" aria-label="Jump to sheet 04 IMSA &amp; Dock">
+<g transform="translate(30 404)">
+<rect width="288" height="224" class="board" rx="11"/>
+<text x="20" y="34" text-anchor="start" class="chip">04   IMSA &amp; DOCK</text>
+<text x="20" y="76" text-anchor="start" class="heading">MAX98306 · J301</text>
+<text x="20" y="110" text-anchor="start" class="small">2×7 sealed B.Cu ENIG pogo dock</text>
+<text x="20" y="134" text-anchor="start" class="small">Bridged 14 Ω + phone filter</text>
+<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
+<text x="20" y="195" text-anchor="start" class="label">U301 · J301 · L301–304</text>
+</g></a>
+<a href="stereo.svg" aria-label="Jump to sheet 05 Stereo &amp; Moto">
+<g transform="translate(456 404)">
+<rect width="288" height="224" class="board" rx="11"/>
+<text x="20" y="34" text-anchor="start" class="chip">05   STEREO &amp; MOTO</text>
+<text x="20" y="76" text-anchor="start" class="heading">HT97220LSQER</text>
+<text x="20" y="110" text-anchor="start" class="small">125 mW × 2 @ 32 Ω DirectDrive</text>
+<text x="20" y="134" text-anchor="start" class="small">LINE1R electret + DOCK_ID ADC</text>
+<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
+<text x="20" y="195" text-anchor="start" class="label">U302 · C360–373 · R374–390</text>
+</g></a>
+<path class="power" d="M318 130H456m-10 -6l10 6 -10 6"/>
+<text x="387" y="116" text-anchor="middle" class="wire supply">V3V3 · PWR_EN</text>
+<path class="signal" d="M318 180H456m-10 -6l10 6 -10 6M328 186l-10 -6 10 -6"/>
+<text x="387" y="166" text-anchor="middle" class="wire">I²C · BST_EN</text>
+<path class="signal" d="M744 144H882m-10 -6l10 6 -10 6M754 150l-10 -6 10 -6"/>
+<text x="813" y="130" text-anchor="middle" class="wire">I²C 0x18 · I²S</text>
+<path class="power" d="M174 256V404m-6 -10l6 10 6 -10"/>
+<text x="191" y="335" text-anchor="start" class="wire supply">4.92 V PVDD · VBUS</text>
+<path class="signal" d="M600 256V404m-6 -10l6 10 6 -10M594 266l6 -10 6 10"/>
+<text x="617" y="335" text-anchor="start" class="wire">DOCK_ID · MOTO_EN</text>
+<path class="signal" d="M318 495H456m-10 -6l10 6 -10 6M328 501l-10 -6 10 -6"/>
+<text x="387" y="481" text-anchor="middle" class="wire">Pogo pins 7–9</text>
+<path class="signal" d="M318 550H456m-10 -6l10 6 -10 6"/>
+<text x="387" y="536" text-anchor="middle" class="wire">MOTO_SPK · MIC</text>
+<path class="signal" d="M882 404H1170"/>
+<text x="882" y="449" text-anchor="start" class="heading">Zero connector holes</text>
+<text x="882" y="486" text-anchor="start" class="small">All jacks, USB-C and DOCK_ID</text>
+<text x="882" y="512" text-anchor="start" class="small">live on the magnetic Air Mount.</text>
+<text x="882" y="538" text-anchor="start" class="small">Only the sealed 2×7 ENIG pogo</text>
+<text x="882" y="564" text-anchor="start" class="small">window, LedLens, boot and IP67</text>
+<text x="882" y="590" text-anchor="start" class="small">RP-SMA bulkhead pierce the pod.</text>
+<text x="882" y="628" text-anchor="start" class="chip">Click any block to jump.</text>
+</svg>

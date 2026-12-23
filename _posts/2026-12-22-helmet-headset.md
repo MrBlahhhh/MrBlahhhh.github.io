@@ -1,11 +1,11 @@
 ---
-title: "Building a sealed wireless track helmet headset · Rev B"
+title: "Building a sealed wireless track helmet headset · Rev C"
 date: 2026-12-22 00:00:00 -0500
 categories: car tech
 tags: [track, esp32, bluetooth, audio, helmet, pcb, 3d-printing, antenna]
 cover: /assets/images/helmet-headset/cover.jpg
 lightbox: true
-excerpt: "I rebuilt the track helmet headset around a Cardo-style Air Mount: zero connector holes on the pod, a sealed 2×7 pogo dock, an ESP32-WROVER-IE with an external antenna, and a stereo amp that drives 28–64 Ω helmet speakers (16–64 Ω, not 8 Ω) alongside the bridged IMSA path."
+excerpt: "Rev C closes every pre-order audit blocker on the sealed Cardo-style helmet pod: zero connector holes, 2×7 ENIG pogo dock with a universal Dock C carrier PCB, ESP32-WROVER-IE external antenna, HT97220 stereo + MAX98306 bridged IMSA amps, hardware-default USB500 charging, and 0/0/0 DRC RF4/RF6 order packages."
 article_header:
   type: overlay
   theme: dark
