@@ -1,0 +1,252 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+.pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--muted:#9fb0ab;--line:rgba(230,236,234,.11);--line2:rgba(230,236,234,.24);--drv:#3fc7b4;--ins:#f2603f;--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.pcn *{box-sizing:border-box}
+.pcn a{color:var(--wire)}
+.pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:52px 0 8px;color:var(--ink);border:0;text-wrap:balance;scroll-margin-top:5rem}
+.pcn h3{font:600 20px/1.25 var(--display);margin:26px 0 8px;color:var(--ink);text-wrap:balance}
+.pcn p,.pcn li{max-width:70ch}
+.pcn p{margin:0 0 12px}
+.pcn ul,.pcn ol{margin:0 0 14px;padding-left:1.3em}
+.pcn li{margin:0 0 6px}
+.pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
+.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
+.pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
+.pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pcn .stat b{display:block;font:600 clamp(22px,2.4vw,26px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn .stat span{color:var(--mute);font-size:13px}
+.pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
+.pcn figure{margin:0;min-width:0}
+.pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
+.pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
+.pcn .chapters{margin:12px 0 20px}
+.pcn .chapters a{padding:9px 12px}
+.pcn .chapters time{color:var(--wire)}
+.pcn .shot{margin:20px 0 8px}
+.pcn .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
+.pcn .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
+.pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.pcn .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.pcn th,.pcn td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.pcn th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
+.pcn td:first-child{font-family:var(--mono);font-size:13.5px}
+.pcn td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcn tr:last-child td{border-bottom:none}
+.pcn table{overflow-wrap:break-word}
+@media (max-width:640px){.pcn .tablewrap table,.pcn .tablewrap tbody,.pcn .tablewrap tr,.pcn .tablewrap td{display:block;width:auto}.pcn .tablewrap thead{display:none}.pcn .tablewrap tr{padding:10px 14px;border-bottom:1px solid var(--line)}.pcn .tablewrap tr:last-child{border-bottom:none}.pcn .tablewrap td{border:0;padding:2px 0;white-space:normal}.pcn .tablewrap td:first-child{font:600 15px var(--display);margin-bottom:2px}.pcn .tablewrap td[data-label]:not(:first-child)::before{content:attr(data-label) " · ";font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}}
+.pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
+.pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--wire);padding:3px 0 3px 14px}
+.pcn .src li{font-size:15px;color:var(--mute)}
+.pcn .src a{word-break:break-word}
+.pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
+.pcn .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px;scroll-margin-top:5rem}
+.pcn .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.pcn .tb h3{margin:0}
+.pcn .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.pcn .refs{font:12px var(--mono);color:var(--mute);text-align:right}
+@media (max-width:640px){.pcn .tb{grid-template-columns:auto 1fr}.pcn .refs{grid-column:1/-1;text-align:left}}
+.pcn figure.sch{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.pcn figure.sch .scroll{padding:12px 10px 8px}
+.pcn figure.sch img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.pcn figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);max-width:none}
+.pcn .sheet details{margin:0}
+.pcn .sheet summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:14px;padding:.25rem .5rem}
+.pcn .sheet:has(details[open]) figure.sch img{min-width:1500px!important}
+.pcn .sheet details[open] summary{color:var(--rail)}
+.pcn .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:10px;padding:12px 16px;margin:14px 0 18px}
+.pcn .note p:last-child{margin-bottom:0}
+.pcn .btn{display:inline-block;margin:8px 8px 0 0;font:600 13px var(--mono);text-decoration:none;border:1px solid var(--line2);padding:7px 12px;border-radius:8px;color:var(--ink)}
+.pcn .btn:hover{border-color:var(--wire);color:var(--wire)}
+</style>
+
+<div class="pcn">
+<section class="hero">
+<span class="k">Helmet hardware · Student IMSA Adaptor · Rev A · 23 December 2026</span>
+<h1>A wireless class-D amp that rides on the student's lead.</h1>
+{% include board-film.html id="sia"
+   src="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a"
+   poster="/assets/images/student-imsa-adaptor/film-poster.jpg?v=rev-a"
+   seconds=36
+   label="Silent 36-second CAD animation showing the Student IMSA Adaptor, its female four-pin IMSA port, controls, internal board and protected cell"
+   caption="A 36-second CAD tour: the in-line female IMSA port, the raised volume keys and recessed power key, then the barrel opened to show the six-layer board and one protected 18650. Components are simplified CAD bodies." %}
+<nav class="jump chapters" id="sia-chapters" aria-label="Play a video chapter">
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=0"><time datetime="PT0S">0:00</time> Overview</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=4.5"><time datetime="PT4.5S">0:04.5</time> IMSA port</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=8"><time datetime="PT8S">0:08</time> Keys &amp; LED</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=14"><time datetime="PT14S">0:14</time> Open barrel</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=22"><time datetime="PT22S">0:22</time> Board &amp; cell</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-a#t=29"><time datetime="PT29S">0:29</time> Closed</a>
+</nav>
+<script>
+  (() => {
+    const film = document.getElementById('sia-film');
+    const chapters = document.getElementById('sia-chapters');
+    if (!film || !film.canPlayType('video/mp4')) return;
+    let requestedTime;
+    film.addEventListener('loadedmetadata', () => {
+      if (requestedTime !== undefined) { film.currentTime = requestedTime; requestedTime = undefined; }
+    });
+    chapters.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const time = Number(link.hash.slice(3));
+      if (film.readyState) film.currentTime = time; else requestedTime = time;
+      film.scrollIntoView({block: 'nearest'});
+      film.play().catch(() => film.focus());
+    });
+  })();
+</script>
+<p class="sub">The student keeps their own IMSA helmet. I hand them a short cylindrical adaptor on the lead: a female four-contact jack on one end, a USB-C charge port and three keys on the barrel. It takes the instructor base station's wireless audio, drives the IMSA speakers in mono class D, and sends the boom microphone back. No stereo, no second headset role, no desk dock.</p>
+<div class="stats">
+  <div class="stat"><b>35.5 × 122.5 mm</b><span>barrel; 239.5 mm end to end with the lead straight</span></div>
+  <div class="stat"><b>26 × 117 mm</b><span>six-layer board; all 150 placements on top</span></div>
+  <div class="stat"><b>0 / 0 / 0</b><span>ERC · DRC · parity</span></div>
+  <div class="stat"><b>14 Ω mono</b><span>MAX98306 bridge, +9 dB, 0.65 W ideal ceiling</span></div>
+  <div class="stat"><b>10,597</b><span>host checks passed (8,069 + 2,528)</span></div>
+</div>
+</section>
+
+<h2 id="how">How it works</h2>
+<p class="lead">This is the IMSA-only half of the helmet headset, turned into a standalone endpoint for one student. The radio link is a private Wi-Fi access point and a tiny UDP protocol called SI/1. The base station is a separate project: it owns the instructor Bluetooth headset bridge and the touchscreen, and this adaptor only knows the student side.</p>
+<div class="three">
+<div class="tile"><b>One student, one output</b><p>The female jack feeds one floating dynamic microphone and one 14 Ω speaker bridge. There is no stereo amplifier, no electret bias and no mount-profile resistor to get wrong.</p></div>
+<div class="tile"><b>One shared volume</b><p>The two raised keys on the barrel and the instructor's remote write the same 0–16 level. Below 16, each step is 3 dB. A separate mute mask silences speaker and microphone independently.</p></div>
+<div class="tile"><b>One protected cell</b><p>A finished, independently protected 18650 sits under the board. A bare reclaimed tool cell is outside the specification, even though a charger and gauge are present.</p></div>
+</div>
+
+<h3>The four-contact IMSA lead</h3>
+<p>The lead is a four-contact flexible cable with a female Amphenol NEXUS TJ-101 at the far end. Match the existing wiring by contact number: <strong>1 microphone −, 2 speaker +, 3 microphone +, 4 speaker −</strong>. The two pairs stay separate and floating; neither speaker terminal may be tied to ground, and the two pairs must not be commoned. Connect or disconnect the student's headset only while the adaptor is powered off, then verify continuity on the actual plug before energizing. The lead exits through a bonded TPU gland with a secondary strain anchor, so plug insertion and bending loads do not land on the PCB.</p>
+
+<h3>Downlink: codec to a single MAX98306 bridge</h3>
+<p>The TLV320AIC3104 runs at 48 kHz with its PLL locked to the 3.072 MHz BCLK. Its left differential line output drives both filtered inputs of the MAX98306; the right-channel input components are deliberately absent. R340 sets the amplifier to nominal <strong>+9 dB</strong>. Only the left channel is used, and its two output pins 6 and 7 are joined by a single 0.4 mm trace so the unused input sits at the internal bias; pins 9 and 10 are left open. GPIO13 enables the boost and amplifier together.</p>
+<p>Each bridge leg keeps the same full Track Intercom Rev B+D network before the 14 Ω load: a 10 pF pin capacitor, first bead, 15 µH series inductor, 2.2 µF shunt, second bead, 100 pF capacitor and a bidirectional TVS. The ideal LC corner is 27.7 kHz. The two legs are never commoned, which is the electrical reason this output cannot be swapped onto a shared-ground 3.5 mm stereo plug. The full-scale chain is 3.985 V RMS; at the firmware's −7.5 dBFS maximum output the nominal calculation requests about <strong>1.68 V RMS or 0.20 W</strong> into 14 Ω. The ideal ceiling of the bridge is about 3.02 V RMS / 0.65 W. Neither number says anything about safe acoustic level until the real headset is measured.</p>
+
+<h3>Uplink: an unbiased dynamic microphone</h3>
+<p>The student's boom microphone is a floating 146 Ω dynamic capsule, so it generates its own signal and must not receive electret bias. Each leg goes through a bidirectional TVS, one common-mode choke winding, two bead stages, damped RF shunts and a matched 100 nF C0G coupling capacitor with a 100 pF pin shunt. C303 is differential. R303 and R304 are matched 47 kΩ DC references to ground; neither supplies mic power. U201 senses the pair on <code>LINE1L</code>. <code>LINE1R</code> and <code>MICBIAS</code> stay open. That is a deliberate change from the motorcycle path, which uses a biased electret on LINE1R.</p>
+
+<h3>Radio and control: SI/1</h3>
+<p>The radio is an ESP32-WROVER-IE-N16R8 (16 MB flash, 8 MB PSRAM) with a U.FL external antenna. It starts a single-client 2.4 GHz WPA2-PSK/CCMP access point on channel 6, SSID <code>IMSA-XXXXXX</code> (last three AP MAC octets). The base joins, obtains a DHCP address and talks to <code>192.168.4.1:41756</code> over UDP. A physical pairing gesture — hold both volume keys for 3 seconds — opens a 30-second enrollment window; the first valid HELLO from the associated station becomes the saved base.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>SI/1 frame</th><th>Direction</th><th>What it carries</th></tr></thead>
+<tbody>
+<tr><td>HELLO</td><td data-label="Direction">base → student</td><td data-label="Payload">Starts a session; repeated every 250 ms until STATUS.</td></tr>
+<tr><td>STATUS</td><td data-label="Direction">student → base</td><td data-label="Payload">Volume, speaker/mic mute mask, battery percent, flags, cell mV, missing downlink count. Sent on change, after SET/POLL and every 250 ms.</td></tr>
+<tr><td>DOWN</td><td data-label="Direction">base → student</td><td data-label="Payload">160 signed 16-bit mono PCM samples = 10 ms at 16 kHz. Includes explicit silence; no retransmit.</td></tr>
+<tr><td>UP</td><td data-label="Direction">student → base</td><td data-label="Payload">Same 10 ms mono format, microphone only.</td></tr>
+<tr><td>SET</td><td data-label="Direction">base → student</td><td data-label="Payload">Absolute volume 0–16 and mute mask 0–3; 255 leaves a field unchanged. A single outstanding command is retried after 100 ms until STATUS acknowledges it.</td></tr>
+<tr><td>POLL</td><td data-label="Direction">base → student</td><td data-label="Payload">Idle keepalive; answers with STATUS.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both audio directions use 10 ms frames at 16 kHz mono, about <strong>531 kbit/s</strong> including SI/1 headers before UDP and Wi-Fi overhead. The student keeps an elastic downlink buffer with a 30 ms target and cubic interpolation, counts missing frames and clears playback after 80 ms without new DOWN. A session ends after 1 s without accepted traffic; queued samples and counters are dropped and both directions go silent. Local key presses and remote SET commands update the same RAM state; only the wireless identity persists in NVS. There is no clock-synchronisation requirement.</p>
+<div class="note"><p><strong>Where the base station starts.</strong> The instructor base is a separate design with no local playback. It acts as the Bluetooth Classic HFP Audio Gateway for the existing wireless instructor helmet: it answers the COPS operator query with exactly <code>Intercom</code>, negotiates mSBC (16 kHz) or CVSD (8 kHz), and cross-connects the instructor mic into DOWN and UP into instructor receive audio. An optional Atom prototype must have Classic HFP AG plus concurrent Wi-Fi station operation; the particular module and coexistence still need checking. Student sidetone is optional and belongs only in DOWN.</p></div>
+
+<h3>Power and charging</h3>
+<p>USB-C goes through two separate 5.1 kΩ CC resistors, CC and data clamps, a 1.5 A PPTC and a 2 A fuse. The BQ24074 defaults to USB500 and charges at a nominal 445 mA with power sharing; the TPS63001 makes 3.3 V, and the TPS61023 makes the nominal 4.92 V audio boost. A MAX17048 reports cell charge. The pack is one <strong>professionally built, independently protected 1S 18650 of at least 2 Ah</strong>, with its own PCM, insulated leads and a cell-mounted 10 kΩ NTC. The board only sees the protected P+ and P−. While on battery, three consecutive valid readings at or below 3.20 V release the power latch; the count clears on a recovered voltage, an invalid reading or USB power. At 80% usable capacity the planning arithmetic gives 6.4 h at 250 mA average or 4 h at 400 mA. Those are allowances, not measured runtime.</p>
+
+<h3>The barrel and the keys</h3>
+<p>The rigid body is <strong>Ø35.5 × 122.5 mm</strong> and holds the 26 × 117 mm board above the cylindrical pack. Six printed snap arms retain the lid; neutral-cure electronics RTV seals the longitudinal faces and end returns, with no screws or threaded inserts. The two raised volume keys and the centre power key are one bonded TPU web; the centre key sits inside a raised guard so bag pressure should not turn it on. A separate clear window carries the RGB status LED. The antenna cover is a printed radome over the flex antenna.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Envelope</th><th>Nominal CAD value</th></tr></thead>
+<tbody>
+<tr><td>Barrel</td><td data-label="Value">Ø35.5 × 122.5 mm</td></tr>
+<tr><td>Across six snap arms</td><td data-label="Value">38.24 mm</td></tr>
+<tr><td>Strap loops to antenna cover</td><td data-label="Value">42.75 mm</td></tr>
+<tr><td>End to end, lead straight</td><td data-label="Value">239.5 mm, excluding the student's plug</td></tr>
+<tr><td>Printed polymer</td><td data-label="Value">31.2 g solid estimate; 108–123 g provisional complete assembly</td></tr>
+<tr><td>Mounting</td><td data-label="Value">Two soft straps through closed underside loops; support a cable run below the helmet, not the boom or plug</td></tr>
+</tbody>
+</table>
+</div>
+<p>Keep the adaptor, mated plug and cable clear of the helmet, HANS posts, tethers and straps through full head travel and exit. Check that with the actual kit on the intended wearer; the generic fit study cannot establish it.</p>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/interfaces.png" alt="Dimensioned interface drawing of the barrel, key web, USB-C opening, gland and strap loops" width="1275" height="1650" loading="lazy"><figcaption><b>Controlled interfaces.</b> The lid key window, key web, USB-C opening, gland bore and strap tunnels from the CAD interface drawing; 38.24 mm over the snap arms and 122.50 mm end to end. Use the separate paper gauge at 100% for a quick fit check before committing a print.</figcaption></figure>
+
+<h2 id="inside">Inside the barrel</h2>
+<div class="two">
+<figure><img src="/assets/images/student-imsa-adaptor/assembled.png" alt="Student IMSA Adaptor: dark blue tray, off-white lid, orange raised volume keys and orange gland, teal LED window and antenna cover, with the female IMSA lead" width="2000" height="1212" loading="lazy"><figcaption><b>Assembled.</b> Orange volume keys and gland, a recessed centre power key under its guard, teal LED window and dark blue antenna cover on the off-white lid. The student's female IMSA jack is on the flexible lead at the bottom end.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/attachment.png" alt="Underside of the adaptor showing the two closed strap loops and the charge-port end" width="2000" height="1429" loading="lazy"><figcaption><b>Underside.</b> Two closed loops take soft 9 × 1.45 mm straps around a supported cable run. No clamp or fastener touches the helmet or HANS hardware.</figcaption></figure>
+</div>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/exploded.png" alt="Exploded view of the Student IMSA Adaptor: tray, protected 18650, red six-layer PCB, radio module, key web, lid and antenna cover" width="2000" height="1653" loading="lazy"><figcaption><b>Exploded.</b> Tray and protected cell below, red six-layer board above, key web and lid lifted, and the antenna cover and flex at the top. The external lead is omitted here so the barrel internals stay visible.</figcaption></figure>
+
+<h2 id="schematic">The schematics</h2>
+<p class="lead">Six A3 pages, Rev A: an overview cover, power and charging, radio and USB bridge, mono codec, audio and filters, and USB-C. Open any sheet to zoom; the PDF and KiCad project are in the repository.</p>
+<figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-01.png" alt="Student IMSA Adaptor schematic overview sheet" width="1819" height="1287" loading="lazy"></div><figcaption>Sheet 01 · Engineering overview. Inline Wi-Fi voice adaptor, IMSA mono, 4.92 V boost and the full phone-band filter.</figcaption></figure>
+<div class="sheet"><div class="tb"><span class="no">02</span><h3>Power, charging and boost</h3><span class="refs">BQ24074 · MAX17048 · TPS63001 · TPS61023</span></div><details><summary>Open to zoom</summary><figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-02.png" alt="Schematic sheet 02: power, charging and boost" width="1819" height="1287" loading="lazy"></div><figcaption>USB-C VBUS into the BQ24074 USB500 charger, MAX17048 gauge, 3.3 V buck-boost and 4.92 V audio boost.</figcaption></figure></details></div>
+<div class="sheet"><div class="tb"><span class="no">03</span><h3>Radio, USB bridge and controls</h3><span class="refs">ESP32-WROVER-IE · CH340K · RGB LED</span></div><details><summary>Open to zoom</summary><figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-03.png" alt="Schematic sheet 03: radio, USB bridge and controls" width="1819" height="1287" loading="lazy"></div><figcaption>ESP32-WROVER-IE-N16R8 with U.FL antenna, CH340K service port, the three keys and the status LED.</figcaption></figure></details></div>
+<div class="sheet"><div class="tb"><span class="no">04</span><h3>Mono audio codec</h3><span class="refs">TLV320AIC3104</span></div><details><summary>Open to zoom</summary><figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-04.png" alt="Schematic sheet 04: TLV320AIC3104 mono audio codec" width="1819" height="1287" loading="lazy"></div><figcaption>48 kHz codec with PLL from BCLK, I²C address 0x18, 3.0 V analogue and 1.8 V core rails.</figcaption></figure></details></div>
+<div class="sheet"><div class="tb"><span class="no">05</span><h3>Student lead, IMSA amplifier and phone-band filter</h3><span class="refs">TJ-101 · MAX98306 · Rev B+D / Rev D+E filters</span></div><details><summary>Open to zoom</summary><figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-05.png" alt="Schematic sheet 05: IMSA lead, MAX98306 amplifier and filters" width="1819" height="1287" loading="lazy"></div><figcaption>The four-contact female lead, full dynamic-mic phone-band filter, +9 dB left bridge and two-leg LC/bead speaker filter.</figcaption></figure></details></div>
+<div class="sheet"><div class="tb"><span class="no">06</span><h3>USB-C charge and service</h3><span class="refs">5 V sink · USB 2.0 device</span></div><details><summary>Open to zoom</summary><figure class="sch"><div class="scroll"><img src="/assets/images/student-imsa-adaptor/schematic-06.png" alt="Schematic sheet 06: USB-C charge and service" width="1819" height="1287" loading="lazy"></div><figcaption>Two independent 5.1 kΩ CC sinks, clamped and fused VBUS, and the USB 2.0 data path to the CH340K on sheet 03.</figcaption></figure></details></div>
+<p><a class="btn" href="https://github.com/MrBlahhhh/student-imsa-adaptor/blob/main/review/schematic.pdf">Open the full schematic PDF</a> <a class="btn" href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/hardware/kicad">KiCad project</a></p>
+
+<h2 id="pcb">PCB layout, stack and order package</h2>
+<div class="two">
+<figure><img src="/assets/images/student-imsa-adaptor/board-top.png" alt="Top side of the red 26 by 117 millimetre six-layer board" width="1064" height="1904" loading="lazy"><figcaption><b>Top.</b> All 150 machine placements are on this face: ESP32 at the antenna end, codec and power in the middle, the MAX98306 and its two 15 µH inductors toward the USB-C end.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/board-bottom.png" alt="Bottom side of the board with the reverse legend and test pads" width="1064" height="1904" loading="lazy"><figcaption><b>Bottom.</b> Reverse-side legend behind the hand-wired pads, return planes and four rail test pads. L2 and L5 are ground; the board is 1.6 mm FR-4.</figcaption></figure>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Item</th><th>Rev A result</th></tr></thead>
+<tbody>
+<tr><td>Outline</td><td data-label="Result">26 × 117 mm, R1.6 corners, six layers, 1.6 mm FR-4, red mask, white legend, ENIG; 1 oz outer and nominal 0.5 oz inner copper.</td></tr>
+<tr><td>Drills</td><td data-label="Result">291 through vias, 0.20 mm finished drill and 0.45 mm lands. Require epoxy fill and copper cap on all 20 exposed-pad ground vias; tenting alone is not enough. Two 0.50 × 1.50 mm plated slots and two 0.90 mm unplated USB locating holes.</td></tr>
+<tr><td>Assembly</td><td data-label="Result">150 top-side machine placements, 58 supplier codes; all on top. Confirm U1 coax end opposite USB, J101 mouth outward, both shell stakes soldered, L301 long axis across the strip, and pin 1 / diode / LED polarity. No double rotation.</td></tr>
+<tr><td>Hand assembly</td><td data-label="Result">Eight hand-wired land pairs or test pads plus the off-board jack, pack, NTC and U.FL antenna. No loose cell holders.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The order archive is <a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/orders">Student-IMSA-A-Unpack-First.zip</a>. Unpack the outer archive once; upload <code>Student-IMSA-A-Gerbers.zip</code> intact, and use <code>BOM-jlcpcb.csv</code> with <code>CPL-front.csv</code> for top-only standard assembly. No fabrication quote or placed order is included; confirm stock, rotations, stackup and price in CAM before paying.</p>
+
+<h2 id="parts">Parts list (100 % mapped)</h2>
+<p class="lead">Every machine-placed line is mapped to an LCSC code: <strong>58 BOM rows, 58 unique LCSC codes, 150 top-side placements</strong>. The eight remaining references are four hand-wired land pairs and four rail test pads.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
+<tbody>
+{% include student-imsa-bom.html %}
+</tbody>
+</table>
+</div>
+<h3>Off-board and hand assembly</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Specification</th><th>Connection or process</th></tr></thead>
+<tbody>
+<tr><td>1S pack</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Traceable ≥2 Ah 18650, 4.2 V charge, accepts ≥0.5 A, assembled ≤19.4 mm diameter × 71 mm</td><td data-label="Connection or process">J102 protected P+ and P− only. Supply finished pack with insulated leads.</td></tr>
+<tr><td>Pack protection</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Included in pack above. BatterySpace 578 size reference, Ø16 × 2.3 mm</td><td data-label="Connection or process">Independent overvoltage, undervoltage, short and overcurrent protection verified for the exact pack.</td></tr>
+<tr><td>Thermistor</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Semitec 103AT-2 10k</td><td data-label="Connection or process">TH101 insulated against cell wall.</td></tr>
+<tr><td>Antenna</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Molex 2069940100</td><td data-label="Connection or process">U1 coax to lid flex.</td></tr>
+<tr><td>IMSA female</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Amphenol NEXUS TJ-101</td><td data-label="Connection or process">Verify contact map against actual student lead.</td></tr>
+<tr><td>Harness</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Flexible Ø4 mm jacket with two separate twisted pairs, select compatible gland grip</td><td data-label="Connection or process">J301 and J302. Set 117 mm from case end to socket face.</td></tr>
+<tr><td>Printed enclosure</td><td data-label="Qty" class="n">1 set</td><td data-label="Specification">Tray, lid, antenna cover, key web, window and gland</td><td data-label="Connection or process">Print from hardware/case.</td></tr>
+<tr><td>Cable ties</td><td data-label="Qty" class="n">2</td><td data-label="Specification">Soft straps up to 9 × 1.45 mm</td><td data-label="Connection or process">Closed tunnels.</td></tr>
+<tr><td>Consumables</td><td data-label="Qty" class="n">1 set</td><td data-label="Specification">Neutral-cure electronics RTV, thin insulating liners, sleeve, jacket anchor and compatible adhesive</td><td data-label="Connection or process">Dry fit and verify adhesion.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Key active parts: <code>U1</code> ESP32-WROVER-IE-N16R8 (<code>C701352</code>), <code>U201</code> TLV320AIC3104 (<code>C181753</code>), <code>U301</code> MAX98306 (<code>C124549</code>), <code>U101</code> BQ24074 (<code>C54313</code>), <code>U102</code> TPS63001 (<code>C28060</code>), <code>U6</code> TPS61023 (<code>C919459</code>), <code>U7</code> MAX17048 (<code>C2682616</code>), <code>U401</code> CH340K (<code>C968586</code>) and <code>L303</code>/<code>L304</code> 15 µH (<code>C44888</code>).</p>
+
+<h2 id="verified">What's verified — and the bench bring-up plan</h2>
+<div class="two">
+<div class="tile"><b>Verified in software, CAD and CAM</b><p>KiCad 10.0.8 ERC 0 errors / 0 warnings and DRC 0 violations / 0 unconnected / 0 footprint errors across 158 references; all 15 fabrication files matched a fresh export apart from timestamps; 150 placements / 58 codes; 291 via drills; 20 exposed ground vias flagged for fill-and-cap; <strong>10,597</strong> host checks (8,069 protocol/voice/controls/codec/gauge plus 2,528 rate-match/stale-audio) with five ±500 ppm clock offsets and 63 dB recorded digital SNR; ESP-IDF build at 0xc0a40 bytes with 49% of the app partition free; 253 nominal CAD solid pairs, six STL + STEP volumes and three watertight plates; 31.2 g printed-polymer estimate.</p></div>
+<div class="tile"><b>First-article bench tests before wearing</b><p>CAM and assembly inspection; unpowered continuity on contacts 1 M−, 2 S+, 3 M+, 4 S− with separate pairs; current-limited power-up and rail checks; USB-C both orientations, charge termination, 445 mA setting and NTC behaviour; scope the bridge on a noninductive 14 Ω dummy load with isolated differential probes, check idle noise, pops, LC ringing and heat; verify codec I²C, 3.072 MHz BCLK, 48 kHz word clock, mic DC and sensitivity with a 146 Ω source; enroll a test base and exercise both directions, volume, mute, duplicate SET, telemetry and link loss; measure latency, dropout, range, battery runtime under concurrent Wi-Fi/HFP load; print the fit gauge, test retention, sealing, cable pull, switch stroke and fit with the real helmet, HANS and harness.</p></div>
+</div>
+<p class="it-status"><strong>No board, pack or enclosure has been physically built or tested.</strong> Live audio, battery operation, sealing, acoustic limits, instructor interoperability and wearer clearance are all still unverified. The CAD animation illustrates intended motion only; it cannot establish snap force, seal performance or safe acoustic output. Never connect a bare recovered cell: the finished pack must include its own protection circuit.</p>
+
+<h2>Files</h2>
+<ul class="src">
+<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor">MrBlahhhh/student-imsa-adaptor</a> — KiCad Rev A electronics, cylindrical case, ESP32 firmware, SI/1 protocol and validation reports.</li>
+<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/orders">orders/</a> — unpack-first prototype order archive.</li>
+<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/review">review/</a> — ERC, DRC, fabrication audit, host tests, build log, fit check and first-article procedure.</li>
+<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/firmware">firmware/</a> — ESP32 source, host tests and the SI/1 base integration contract.</li>
+<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/hardware/case">hardware/case/</a> — CadQuery model, STL/STEP parts, print plates, fit template and interface drawing.</li>
+</ul>
+</div>
