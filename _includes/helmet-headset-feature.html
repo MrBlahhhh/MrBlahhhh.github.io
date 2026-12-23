@@ -27,6 +27,9 @@
 .pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
 .pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
 .pcn .board-film figcaption{max-width:none;font-style:normal}
+.pcn .chapters{margin:12px 0 20px}
+.pcn .chapters a{padding:9px 12px}
+.pcn .chapters time{color:var(--wire)}
 .pcn .shot{margin:20px 0 8px}
 .pcn .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
 .pcn .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:16px 0 8px}
@@ -92,17 +95,49 @@
 
 <div class="pcn">
 <section class="hero">
-<span class="k">Helmet hardware · Compact D · 2026-12-22</span>
-<h1>One sealed pod. Three mounts. Ready for prototype build.</h1>
+<span class="k">Helmet hardware · Compact D · Updated 23 December 2026</span>
+<h1>Slide the nose in. Press the tail until it clicks.</h1>
 {% include board-film.html id="rev-c"
-   src="/assets/images/helmet-headset/assembly.mp4"
-   poster="/assets/images/helmet-headset/film-poster.jpg"
-   seconds=36
-   label="Silent 36-second 3D assembly animation of the Compact D RTV-sealed helmet pod, 6-layer RF6 PCB, 194 components and Dock C Air Mount"
-   caption="Compact D assembly: the RTV-sealed ASA pod docks onto the Air Mount and Dock C carrier with its nose tab and rear snap latch, opens to show the 2000 mAh cell and 6-layer red ENIG PCB, separates all four unbroken inner ground planes, and drops all 194 real components into place." %}
-<p class="sub">I designed Compact D as a sealed, Cardo-style helmet headset: one lightweight pod that swaps between a track car (linked to the Track Intercom box), a motorcycle (linked to a <strong>bike-mounted base station</strong> on each bike that handles the long-range bike-to-bike wireless link), or a phone — with zero connector holes, an <strong>ESP32-WROVER-IE-N16R8</strong> and external RP-SMA antenna, an <strong>HT97220LSQER</strong> stereo amp alongside the bridged <strong>MAX98306</strong> IMSA path, hardware-default <strong>USB500</strong> charging, and a universal <strong>Dock C</strong> carrier PCB for all three mounts.</p>
+   src="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48"
+   poster="/assets/images/helmet-headset/film-poster.jpg?v=compact-d-48"
+   seconds=48
+   label="Silent 48-second CAD animation showing how to dock and release the Compact D headset and how the case closes"
+   caption="Watch the gold pins retract as the hook catches. Orange marks the pod against the teal frame, then the lid against the teal base. Flex and sealant movement are illustrative." %}
+<nav class="jump chapters" id="pod-chapters" aria-label="Play a video chapter">
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=4"><time datetime="PT4S">0:04</time> Nose tab</a>
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=12"><time datetime="PT12S">0:12</time> Latch &amp; pins</a>
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=17.5"><time datetime="PT17.5S">0:17.5</time> Release</a>
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=21"><time datetime="PT21S">0:21</time> Three mounts</a>
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=25"><time datetime="PT25S">0:25</time> Inside the pod</a>
+  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=37.5"><time datetime="PT37.5S">0:37.5</time> Clips &amp; seal</a>
+</nav>
+<script>
+  (() => {
+    const film = document.getElementById('rev-c-film');
+    const chapters = document.getElementById('pod-chapters');
+    if (!film || !film.canPlayType('video/mp4')) return;
+    let requestedTime;
+    film.addEventListener('loadedmetadata', () => {
+      if (requestedTime !== undefined) {
+        film.currentTime = requestedTime;
+        requestedTime = undefined;
+      }
+    });
+    chapters.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const time = Number(link.hash.slice(3));
+      if (film.readyState) film.currentTime = time;
+      else requestedTime = time;
+      film.scrollIntoView({block: 'nearest'});
+      film.play().catch(() => film.focus());
+    });
+  })();
+</script>
+<p class="sub">I wanted to take the electronics off my helmet without unplugging the speakers and mic. Two pairs of magnets guide the pod into place, and a tab and a spring latch hold it at opposite ends. One push on the rear ledge releases it for charging at my desk.</p>
 <div class="stats">
-  <div class="stat"><b>46.0 × 89.6 × 19 mm</b><span>sealed ASA pod · 49.5 mm across snaps</span></div>
+  <div class="stat"><b>49.5 × 100.2 mm</b><span>pod and frame seated, excluding antenna</span></div>
   <div class="stat"><b>0 / 0 / 0</b><span>ERC · DRC · parity</span></div>
   <div class="stat"><b>16 MB / 8 MB</b><span>WROVER Flash / PSRAM</span></div>
   <div class="stat"><b>125 mW × 2</b><span>stereo @ 32 Ω (0.65 W IMSA)</span></div>
@@ -110,8 +145,9 @@
 </div>
 <nav class="jump" aria-label="Jump to section">
   <a href="#design">Design</a>
-  <a href="#pod">Sealed pod</a>
-  <a href="#mounts">Air Mounts &amp; Dock C</a>
+  <a href="#fit">Helmet fit</a>
+  <a href="#pod">Case &amp; seal</a>
+  <a href="#mounts">Latch &amp; Dock C</a>
   <a href="#radio">Radio &amp; power</a>
   <a href="#audio">Audio &amp; headsets</a>
   <a href="#schematic">Schematics</a>
@@ -121,40 +157,58 @@
 </nav>
 </section>
 
-<p class="lead">I wanted one helmet pod that works in a track car, on a motorcycle and at a desk without unplugging a cable. Compact D is the order-ready version: a sealed pod with no connector holes, a screwless RTV-sealed case, and a nose tab plus rear snap latch, a 2×7 gold pogo window on the underside, a remote pouch NTC, hardware-default USB500 charging, and a universal Dock C carrier PCB that lets the same pod use all three Air Mounts.</p>
+<h2 id="design">One pod for the car, bike and desk</h2>
+<p>In the car the pod links to the Track Intercom. On a motorcycle I want each rider’s pod to talk to a base station on their own bike, with the two stations handling the longer radio link. A phone can pair directly. The desk dock uses the same latch for charging and firmware updates.</p>
+<p>The Rev C board and Dock C contacts stayed put. I trimmed the case around the board and opened four windows along each rail of the helmet mount. The base and lid went from 32.43 to 24.10 cm³ of plastic, down 26%. The IMSA frame went from 48.67 to 11.71 cm³, down 76%. These figures come from the solid models. I still need to weigh a complete assembly with the battery and harness.</p>
+<p class="it-status"><strong>Prototype status.</strong> The CAD checks cover all three mounts. I checked 49 positions along the IMSA insertion path and the nominal fit of the six lid clips. The PCB packages and firmware have passed their <a href="#verified">software checks</a>. I still need to test a physical build for fit, retention, water ingress, radio performance and audio.</p>
 
-<p class="it-status"><strong>Status:</strong> both prototype PCB order packages — <strong>Helmet Headset Rev C (RF6 / RF4)</strong> and the companion <strong>Dock C carrier PCB</strong> — pass KiCad 10 ERC, active and strict DRC, schematic parity, CAM drill/pad checks, mount STL clearance checks, and all host firmware tests and ESP-IDF builds. No physical board, radio, battery or headset has been bench-tested yet.</p>
+<h2 id="fit">Will it clear the visor and HANS straps?</h2>
+<p>The frame is 40 mm wide with a 115 mm radius across the helmet and straight rails along its length. The pod measures 49.5 mm across the clips. With the example antenna fitted, the seated assembly is 138.9 mm long. The tail needs space to swing up before the front tab can slide out.</p>
+<div class="note">
+<p><strong>Allow for the whole motion.</strong> The model fits within a <strong>52 × 146 mm</strong> rectangle throughout insertion and extends up to <strong>46 mm</strong> out from the centre of the saddle. That includes the example antenna. Allow extra room for the adhesive, actual antenna, cables, plugs, fingers and moving tethers.</p>
+<p><a href="/assets/images/helmet-headset/compact-d-fit.pdf" class="btn">Download the fit template and sections · PDF</a></p>
+<p>Print page 1 on US Letter at 100% and check the 50 mm ruler. Pages 2 and 3 show the tab, hook, contacts and lid seam.</p>
+</div>
+<p>I’ll try an empty print with the leads and antenna fitted, checking both HANS releases, full tether travel, visor movement and gloved access in a stationary car. A rocking saddle or any snag rules out that position. Fit on my helmet and the breakaway load are still unknown. I’ll check the helmet maker’s instructions and event rules before attaching anything and leave the shell, anchors and straps unmodified.</p>
 
-<h2 id="design">The design</h2>
-<p>The Compact D pod measures <strong>46.0 × 89.6 × 19.0 mm</strong> and is 49.5 mm across the six case snaps; the antenna boss reaches Z 21.8 mm. Its only shell penetrations are the IP67 RP-SMA antenna bulkhead on the leading edge, the clear <em>LedLens</em>, the red TPU <em>ButtonBoot</em>, and the 18.6 × 5.8 mm pogo window on the underside. Inside are an ESP32-WROVER-IE-N16R8 (16 MB Flash / 8 MB PSRAM), a TLV320AIC3104 codec, a bridged MAX98306 for the 14 Ω IMSA path, a DirectDrive HT97220LSQER for stereo helmets, a BQ24074 USB500 charger, a TPS63001 3.3 V rail, a TPS61023 4.92 V audio boost and a MAX17048 fuel gauge. A 36 × 60 × 7 mm protected 2000 mAh pouch cell sits below the PCB, with a remote Semitec 103AT-2 thermistor bonded to the pouch.</p>
-<p>Every mount carries a passive <strong>Dock C</strong> carrier PCB (32.6 × 10.2 × 0.8 mm). A 0 Ω / 10 kΩ / 47 kΩ ID resistor tells the pod whether it is on the USB desk dock, an IMSA car mount or a motorcycle / stereo mount, and the carrier keeps speaker return and microphone return separate all the way to the pod's 14 pogo contacts.</p>
-
-<h2 id="pod">The sealed pod</h2>
-<p>The Compact D pod body measures <strong>46.0 × 89.6 × 19.0 mm</strong> and 49.5 mm across the snaps — far more compact than a Sena 50S (102 × 56 × 27 mm). There is no USB-C slot and no cable exit. The only shell penetrations are the IP67 RP-SMA antenna bulkhead on the leading (+Y) edge, the stepped clear <em>LedLens</em> over the RGB LED, the red TPU <em>ButtonBoot</em>, and the 18.6 × 5.8 mm pogo contact window on the underside.</p>
-
+<h2 id="pod">Six clips and a continuous RTV groove</h2>
+<p>The ASA body is <strong>46.0 × 89.6 × 19.0 mm</strong>. Three clips on each side of the base snap into recesses in the lid. That leaves the seal path uninterrupted and eliminates screws and threaded inserts. The clips stay closed when I release the pod from its mount.</p>
 <div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-iso.png"><img src="/assets/images/helmet-headset/pod-iso.png" alt="Compact D sealed pod isometric view" loading="lazy"></a><figcaption>Compact D sealed pod isometric view. Six screwless case snaps, no connector cut-outs, and only the IP67 RP-SMA bulkhead, clear LED lens and gloved TPU button boot.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-cutaway.png"><img src="/assets/images/helmet-headset/pod-cutaway.png" alt="Compact D sealed pod cutaway showing cell, RTV groove and pogo bay" loading="lazy"></a><figcaption>Cutaway: 2000 mAh pouch cell clear of the 8 × 2 mm magnet pockets (Z 3.2–10.2 mm), PCB at Z 11.2–12.8 mm, the RTV seal groove and the isolated pogo bay.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/inside.jpg"><img src="/assets/images/helmet-headset/inside.jpg" width="1920" height="913" alt="Exploded pod with lid and antenna above the red PCB, silver pouch cell and base" loading="lazy"></a><figcaption>The 40 × 84 mm board sits over a 2,000 mAh cell. The antenna leaves through the lid, and the wiring for the headset stays with the mount.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/seam.jpg"><img src="/assets/images/helmet-headset/seam.jpg" width="1920" height="913" alt="Cross-section through an orange lid ridge, a white RTV bead and a teal side clip" loading="lazy"></a><figcaption>The clip on the right catches above the seam. The 0.60 × 0.60 mm ridge leaves 0.30 mm on both sides and underneath in the 1.20 × 0.90 mm groove.</figcaption></figure>
+</div>
+<p>I’ll dry-fit the lid, then try a small bead of electronics-compatible, noncorrosive room-temperature vulcanizing (RTV) silicone on an empty sample. I’ll check the centre of a test joint for full cure, keep sealant clear of the clips and contacts, and leak-test the empty case. The contact window, button boot, LED lens and antenna fitting each need a separate seal. The pod has no IP rating.</p>
+
+<h3>Case details</h3>
+<div class="two">
+<figure class="shot"><a href="/assets/images/helmet-headset/pod-iso.png"><img src="/assets/images/helmet-headset/pod-iso.png" alt="Compact D pod with six exterior clips" loading="lazy"></a><figcaption>The buttons and indicator sit on the lid. The USB and headset leads exit the frame, so the pod needs no jack or USB cutout.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/pod-cutaway.png"><img src="/assets/images/helmet-headset/pod-cutaway.png" alt="Compact D pod cutaway showing cell, RTV groove and pogo bay" loading="lazy"></a><figcaption>Cutaway: 2000 mAh pouch cell clear of the 8 × 2 mm magnet pockets (Z 3.2–10.2 mm), PCB at Z 11.2–12.8 mm, the RTV seal groove and the isolated pogo bay.</figcaption></figure>
 </div>
 <div class="two">
 <figure class="shot"><a href="/assets/images/helmet-headset/pod-top.png"><img src="/assets/images/helmet-headset/pod-top.png" alt="Compact D pod top view" loading="lazy"></a><figcaption>Top view: UP bar, MFB dome and DOWN dot tactile shapes under the TPU boot, with the indicator lens between UP and MFB.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-bottom.png"><img src="/assets/images/helmet-headset/pod-bottom.png" alt="Compact D pod underside with 2x7 ENIG pogo target window" loading="lazy"></a><figcaption>Underside: 14 flat gold ENIG pogo contact lands on B.Cu inside the gasketed window — zero drills through the contact area.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/pod-bottom.png"><img src="/assets/images/helmet-headset/pod-bottom.png" alt="Compact D pod underside with 2x7 ENIG pogo target window" loading="lazy"></a><figcaption>The 18.6 × 7.4 mm window exposes two rows of seven flat gold contacts. A separate gasket seals against the underside of the board.</figcaption></figure>
 </div>
 <div class="two">
 <figure class="shot"><a href="/assets/images/helmet-headset/pod-internals.png"><img src="/assets/images/helmet-headset/pod-internals.png" alt="Compact D pod internals through the translucent shell" loading="lazy"></a><figcaption>Through the shell: red/blue keyed N52 disc magnets, raised board supports, PCB outline and 14 gold pogo pads.</figcaption></figure>
 <figure class="shot"><a href="/assets/images/helmet-headset/pod-rear.png"><img src="/assets/images/helmet-headset/pod-rear.png" alt="Compact D pod trailing edge with latch catch" loading="lazy"></a><figcaption>Trailing edge: the rear snap-over hook engages a 12 mm catch while the nose tab locks under the front lip first.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-antenna-end.png"><img src="/assets/images/helmet-headset/pod-antenna-end.png" alt="Compact D pod antenna end view" loading="lazy"></a><figcaption>Antenna end (+Y): the 46 mm body narrows around the curved helmet saddle, with the RP-SMA bulkhead boss reaching Z 21.8 mm.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/pod-antenna-end.png"><img src="/assets/images/helmet-headset/pod-antenna-end.png" alt="Compact D pod antenna end view" loading="lazy"></a><figcaption>The RP-SMA boss reaches 21.8 mm above the base of the pod, or 28.2 mm from the saddle centre when seated.</figcaption></figure>
 </div>
 
-<p>Replacing the tall 5.6 mm JST-PH header with hand-soldered <strong>J102</strong> lead pads clears 4.2 mm under the lid for a short keyed battery pigtail. The 36 × 60 × 7 mm protected 2000 mAh pouch cell (Adafruit 2011) rests from Z 3.2 to 10.2 mm — 0.7 mm clear of the two N52 8 × 2 mm magnet pockets below and 1.0 mm clear of the PCB above. A separate <strong>Semitec 103AT-2</strong> thermistor (<strong>TH101</strong>) bonds directly onto the insulated pouch surface so the BQ24074 TS pin tracks real cell temperature inside the sealed case.</p>
-<p>The lid is held by six integral ASA snaps — three each side at Y −34, 0 and +34 mm — and sealed with RTV: no screws, no threaded inserts and no O-ring cord. Each 6.4 mm snap arm is 1.30 mm thick with a 0.45 mm running gap and a 0.60 mm hook into a blind seat; closed flats set Z 11.20 mm. The base groove is <strong>1.20 × 0.90 mm</strong> and the lid ridge is <strong>0.60 × 0.60 mm</strong>, with 0.30 mm nominal clearance along a 43.9 × 87.3 mm seal centreline (255.28 mm long, 4.15 mm corner radii) and about 0.184 mL geometric free volume. Use a noncorrosive electronics-compatible RTV for these plastics and the confined joint; a compatible two-part room-temperature product is preferred where the closed seam needs through-cure. The 18.6 × 5.8 mm pogo aperture stays isolated from the cell bay. Print the clear <em>LedLens</em> separately (PC or PETG Translucent sealed with RTV).</p>
+<p>The short, keyed battery lead solders to the <strong>J102</strong> pads. There’s 4.2 mm of headroom for the lead under the lid. In the model the protected 36 × 60 × 7 mm pouch sits 0.7 mm above the two magnets and 1.0 mm below the board. A separate Semitec 103AT-2 thermistor on <strong>TH101</strong> measures the pouch temperature for the charger.</p>
 
-<h2 id="mounts">Air Mounts &amp; universal Dock C carrier PCB</h2>
-<p>All three cradles share the same Cardo-style retention geometry: slide the 18 × 2.4 mm nose tab (+Y) under the leading lip first, let the opposing red/blue N52 magnets pull it aligned onto the spring pins, then press the tail down so the rear hook snaps over the 12 mm catch. Push the middle release ledge aft to release the hook and lift the tail. The pod swaps between helmets and the desk dock in seconds without unplugging anything.</p>
+<h2 id="mounts">How the pod locks onto the frame</h2>
+<p>With power disconnected, start 4 mm back with the tail raised about 10°. Slide the tab at the antenna end under the lip, then lower the tail. The magnets draw the pod toward the rails. As the pins compress, the rear hook flexes back, clears the catch and springs over it. Check that the pod sits flat and both ends resist a light lift.</p>
+<div class="two">
+<figure class="shot"><a href="/assets/images/helmet-headset/tab.jpg"><img src="/assets/images/helmet-headset/tab.jpg" width="1920" height="913" alt="Orange nose tab inside the pocket under the teal front lip" loading="lazy"></a><figcaption>The 18 mm wide tab enters first. Once the pod sits flat, the front lip overlaps it by 1.55 mm.</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/latch.jpg"><img src="/assets/images/helmet-headset/latch.jpg" width="1920" height="913" alt="Teal rear hook over the orange catch beside gold probes touching the red PCB" loading="lazy"></a><figcaption>The hook overlaps the 12 mm catch by 1.05 mm. The two rows of spring probes compress 1.20 mm against the gold pads in the model.</figcaption></figure>
+</div>
+<p><strong>To remove it,</strong> push the centre ledge back until the hook clears. Lift the tail, then slide the nose out. The guarded hook belongs to the mount. Leave the antenna and the six case clips alone.</p>
 
+<h3>Two helmet frames and a desk dock</h3>
+<p>The IMSA and stereo frames each carry 14 probes. The flat desk dock only needs pins 1–5 for USB and identification. A resistor on the same Dock C board tells the pod which harness it’s on. The connector bodies sit at the ends of short leads, clear of the release arm.</p>
 <div class="three">
 <figure class="shot"><a href="/assets/images/helmet-headset/mount-moto-iso.png"><img src="/assets/images/helmet-headset/mount-moto-iso.png" alt="Motorcycle and stereo car Air Mount" loading="lazy"></a><figcaption><strong>Moto / Stereo Car Air Mount</strong><br>DOCK_ID 47 kΩ · 3.5 mm TRS stereo · 2.5 mm electret mic · USB-C · 14 pogo pins · 11.73 cm³</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/mount-imsa-iso.png"><img src="/assets/images/helmet-headset/mount-imsa-iso.png" alt="IMSA Car Air Mount" loading="lazy"></a><figcaption><strong>IMSA Car Air Mount</strong><br>DOCK_ID 10 kΩ · potted 4-pin IMSA lead · USB-C · 14 pogo pins · 11.71 cm³</figcaption></figure>
+<figure class="shot"><a href="/assets/images/helmet-headset/mount-imsa-iso.png"><img src="/assets/images/helmet-headset/mount-imsa-iso.png" alt="IMSA Car Air Mount" loading="lazy"></a><figcaption><strong>IMSA Car Air Mount</strong><br>DOCK_ID 10 kΩ · 4-pin IMSA lead · USB-C · 14 pogo pins · 11.71 cm³</figcaption></figure>
 <figure class="shot"><a href="/assets/images/helmet-headset/dock-usb-iso.png"><img src="/assets/images/helmet-headset/dock-usb-iso.png" alt="Magnetic USB desk charging and flashing dock" loading="lazy"></a><figcaption><strong>USB Desk Charging &amp; Flashing Dock</strong><br>DOCK_ID 0 Ω · USB-C · 5 pogo pins (GND, VBUS, D+, D−, ID) · 10.78 cm³</figcaption></figure>
 </div>
 <div class="three">
@@ -184,11 +238,11 @@
 <p class="tcap">Every mount wires J2 (G, 5V, D+, D−) to a short female USB-C device pigtail that includes two 5.1 kΩ Rd pull-downs on CC1 and CC2. Viewed from the empty mount's contact side with antenna (+Y) up: top row left-to-right is <code>1 GND, 2 VBUS, 3 D+, 4 D−, 5 ID, 6 MGND, 7 Moto mic</code>; bottom row is <code>8 L, 9 R, 10 SGND, 11 SPK+, 12 SPK−, 13 MIC+, 14 MIC−</code>.</p>
 
 <h2 id="radio">Radio, bike base stations, power path and USB500 charging</h2>
-<p>A core design goal is using this same helmet pod for <strong>motorcycle rider-to-rider communications</strong> with a dedicated <strong>base station mounted on each bike</strong> handling the long-range bike-to-bike wireless link. Offloading the heavy long-range radio, high-power antenna and bike power to the motorcycle base station keeps the helmet pod light, compact and long-running — the pod links wirelessly to your bike's base station (just as it links to the Track Intercom box in a car) or directly to a phone, with no cords tethered to the motorcycle.</p>
+<p>For rider-to-rider communications, I’m keeping the long-range radio and its antenna on a <strong>base station mounted on each bike</strong>. The bike supplies the power for that link. The helmet only needs a short wireless connection to the station, so there’s no cable between rider and motorcycle.</p>
 <p>Inside the pod, U1 is the <strong>ESP32-WROVER-IE-N16R8</strong> (C701352): dual-core 240 MHz, 16 MB Flash, 8 MB PSRAM, Classic Bluetooth (HFP wideband + A2DP + AVRCP), BLE, and 2.4 GHz Wi-Fi / ESP-NOW LR — sized to clear the RAM ceiling hit in <a href="https://github.com/MrBlahhhh/Touge-mesh-firmware">Touge-mesh-firmware</a> so the pod also has headroom for direct 2.4 GHz mesh when riding without base stations. The built-in U.FL jack connects via short coax to the IP67 RP-SMA bulkhead on the +Y edge (stubby blade for a track car or bike base-station link, higher-gain whip for direct 2.4 GHz bike-to-bike). Because the <code>-IE</code> variant uses an external antenna, Espressif's datasheet confirms it has no PCB antenna keepout zone; long-range sub-GHz radio and GNSS live on the bike base station rather than the helmet.</p>
 <p>I cleaned up the power architecture in Rev C:</p>
 <ul>
-<li><strong>Hardware-default USB500 charging:</strong> BQ24074 (<code>U101</code>) straps <code>EN2 = GND</code> and pulls <code>EN1</code> up to regulated <code>VSYS</code> (≤4.4 V) via <code>R113</code> (10 kΩ), setting a <strong>500 mA USB input ceiling</strong> and <strong>445 mA nominal charge target</strong> immediately on plug-in. That stays safe on every computer USB 2.0/3.0 port and wall charger while allowing the pod to boot, flash via CH340K, and wake a protection-tripped battery with zero button gestures — and leaves boot-strap pin <code>GPIO12</code> (MTDI) completely unconnected.</li>
+<li><strong>Hardware-default USB500 charging:</strong> BQ24074 (<code>U101</code>) straps <code>EN2 = GND</code> and pulls <code>EN1</code> up to regulated <code>VSYS</code> (≤4.4 V) via <code>R113</code> (10 kΩ), setting a <strong>500 mA USB input ceiling</strong> and <strong>445 mA nominal charge target</strong> immediately on plug-in. The boot strap on <code>GPIO12</code> (MTDI) is now unconnected. I still need to check startup and CH340K flashing on USB power alone with a suitable source.</li>
 <li><strong>Power-path boost separation:</strong> The <code>TPS61023</code> 4.92 V audio boost (<code>U6</code>) now draws from <code>VSYS</code> through a 2 A fuse (<code>F102</code>) rather than <code>VBAT</code>, so playing audio while plugged into USB does not fool the charger's termination detector.</li>
 <li><strong>Guaranteed button and reset margins:</strong> An MMBT3904 inverter (<code>Q102</code>) gives the middle button (<code>GPIO34</code>) a clean 3.3 V active-low signal down to an empty cell, while <code>Q101</code> (2N7002) still forces ESP32 <code>EN</code> low on a long hardware hang-reset hold. A 2 kΩ pulldown (<code>R360</code>) on <code>GPIO15</code> (MTDO) holds the stereo amp and boost off cleanly during cold start and flashing.</li>
 <li><strong>Two-day runtime budget:</strong> On a 2000 mAh pouch cell (1,600 mAh usable with 20% reserve), eight 20-minute instructing sessions per day across two days use ~830 mAh calculated when powered off between sessions, backed up by a 30-minute quiet-off timer beside the intercom.</li>
@@ -284,7 +338,7 @@ svg.hh-map-svg{background:#141b1d;color:#e6ecea}
 <rect width="288" height="224" class="board" rx="11"/>
 <text x="20" y="34" text-anchor="start" class="chip">04   IMSA &amp; DOCK</text>
 <text x="20" y="76" text-anchor="start" class="heading">MAX98306 · J301</text>
-<text x="20" y="110" text-anchor="start" class="small">2×7 sealed B.Cu ENIG pogo dock</text>
+<text x="20" y="110" text-anchor="start" class="small">2×7 B.Cu ENIG pogo contacts</text>
 <text x="20" y="134" text-anchor="start" class="small">Bridged 14 Ω + phone filter</text>
 <rect x="20" y="161" width="248" height="1" fill="#40524f"/>
 <text x="20" y="195" text-anchor="start" class="label">U301 · J301 · L301–304</text>
@@ -352,7 +406,7 @@ svg.hh-map-svg{background:#141b1d;color:#e6ecea}
 <section class="sheet" id="sch-audio">
   <div class="tb"><span class="no">04</span><h3>Pogo dock, IMSA amp and phone-band filter</h3><span class="refs">J301 · U301 · L301–304 · FB301–312</span></div>
   <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/audio.svg"><img src="/assets/images/helmet-headset/sheets/audio.svg" alt="Rev C pogo dock, IMSA amplifier and phone-band filter schematic" loading="lazy"></a></div><figcaption>Sealed 2×7 B.Cu ENIG pogo dock, MAX98306 bridged amplifier at +9 dB and the complete 54-part Track Intercom Rev D+E / B+D phone-band RFI filter chain.</figcaption></figure>
+  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/audio.svg"><img src="/assets/images/helmet-headset/sheets/audio.svg" alt="Rev C pogo dock, IMSA amplifier and phone-band filter schematic" loading="lazy"></a></div><figcaption>Gold 2×7 B.Cu pogo contacts, MAX98306 bridged amplifier at +9 dB and the complete 54-part Track Intercom Rev D+E / B+D phone-band RFI filter chain.</figcaption></figure>
 </section>
 
 <section class="sheet" id="sch-stereo">
@@ -480,7 +534,7 @@ svg.hh-map-svg{background:#141b1d;color:#e6ecea}
 </table>
 </div>
 <p>Key active parts: <code>U1</code> ESP32-WROVER-IE-N16R8 (<code>C701352</code>), <code>U201</code> TLV320AIC3104 (<code>C181753</code>), <code>U301</code> MAX98306 (<code>C124549</code>), <code>U302</code> HT97220LSQER (<code>C46955890</code>), <code>U101</code> BQ24074 (<code>C54313</code>), <code>U102</code> TPS63001 (<code>C28060</code>), <code>U6</code> TPS61023 (<code>C919459</code>), <code>U7</code> MAX17048 (<code>C2682616</code>), <code>U401</code> CH340K (<code>C968586</code> / <code>C18208922</code>), <code>D101</code> PESD5V0S1BA (<code>C2827694</code>), and <code>L301</code> Coilcraft 0805USB-672MLC (<code>C3211198</code> — low-stock watch at 35 in stock; confirm vertical orientation in JLC preview).</p>
-<p>Off-board hardware: protected 2000 mAh pouch cell (Adafruit 2011) + keyed pigtail, remote Semitec 103AT-2 thermistor, U.FL-to-IP67 RP-SMA bulkhead coax + 2.4 GHz antenna, 15.80 mm P75-J1-60g spring probes (14 per helmet mount, 5 for desk dock), 8 × 2 mm N52 magnets, electronics-compatible RTV, USB-C device pigtails with 5.1 kΩ CC resistors, IMSA TJ-101 jack, 3.5 mm TRS / 2.5 mm mic jacks, and axial R1 ID resistors.</p>
+<p>Off-board hardware: protected 2000 mAh pouch cell (Adafruit 2011) + keyed pigtail, remote Semitec 103AT-2 thermistor, U.FL-to-IP67 RP-SMA bulkhead coax + 2.4 GHz antenna, 15.80 mm P75-J1-60g spring probes (14 per helmet mount, 5 for desk dock), 8 × 2 mm N52 magnets (two in the pod and two per frame), a contact-window gasket, electronics-compatible RTV, USB-C device pigtails with 5.1 kΩ CC resistors, IMSA TJ-101 jack, 3.5 mm TRS / 2.5 mm mic jacks, and axial R1 ID resistors.</p>
 
 <h3>Bambu Lab X2D print slices (Compact D)</h3>
 <p>Sliced in <code>hardware/case/compact-d/</code> for a 0.4 mm nozzle on Textured PEI with verified plate CRCs and G-code MD5s: <strong>ASA plate 1</strong> (case halves and both helmet mounts) is <strong>5 h 16 m</strong> model / 5 h 34 m total (54.52 g, 117 layers), <strong>ASA plate 2</strong> (desk dock) is <strong>1 h 03 m</strong> model / 1 h 20 m total (11.24 g, 106 layers), and the unchanged <strong>TPU 95A button boot</strong> is <strong>5 m 03 s</strong> model / 10 m 11 s total (0.66 g, 27 layers). Fabricate the clear <em>LedLens</em> separately in PC or PETG Translucent.</p>
@@ -488,12 +542,14 @@ svg.hh-map-svg{background:#141b1d;color:#e6ecea}
 <h2 id="verified">What's verified — and the bench bring-up plan</h2>
 <div class="two">
 <div class="tile"><b>Verified in software, CAD &amp; CAM</b><p>Pod &amp; Dock C ERC 0/0, active and strict DRC 0/0/0, 203-part netlist &amp; 19/19 GPIO parity, 194/194 BOM/CPL/paste/orientation match, 345/345 pod drills and 29/29 Dock C holes; all 3 mount STLs clear at 1.20 mm nominal probe compression; <strong>5,801,443</strong> host DSP/logic/rate-match checks + UBSan dock/fault/gauge suite + 72 noise-gate cases + all 4 ESP-IDF 5.5.5 firmware builds (including <code>peer_e3</code> duplex intercom voice).</p></div>
-<div class="tile"><b>First-article bench tests before wearing</b><p>Inspect solder joints, U1/L301/U401 pin 1 and Dock C continuity unpowered; power up at J102 on a current-limited supply; verify USB500, battery-free USB flashing, charge termination under load and TS thermistor cutoff; scope differential bridged output, clipping, stereo channel balance and electret bias on dummy loads; run transmitting phone-against-pod RF tests on both faces; verify Bluetooth HFP/A2DP + two-way student intercom speech, 16-session battery runtime, mount pivot clearance and sealing.</p></div>
+<div class="tile"><b>First-article bench tests before wearing</b><p>Inspect solder joints, U1/L301/U401 pin 1 and Dock C continuity unpowered; power up at J102 on a current-limited supply; verify USB500, battery-free USB flashing, charge termination under load and TS thermistor cutoff; scope differential bridged output, clipping, stereo channel balance and electret bias on dummy loads; run transmitting phone-against-pod RF tests on both faces; verify Bluetooth HFP/A2DP + two-way student intercom speech, 16-session battery runtime and the fit of the actual pack and wiring.</p></div>
 </div>
+
+<p class="it-status"><strong>Mechanical tests still ahead.</strong> On a bench fixture I’ll check the release force and contact continuity through repeated docking, temperature changes, vibration and cable pulls. I’ll check the clips for cracks and permanent bending, then test the empty housing for leaks. The animation illustrates the intended motion. It can’t establish a holding force or qualify the mount for a crash.</p>
 
 <h2>Files</h2>
 <ul class="src">
-<li><a href="https://github.com/MrBlahhhh/helmet-headset">MrBlahhhh/helmet-headset</a> — Rev C electronics, Compact D RTV-sealed CAD and mounts, RF4/RF6 PCBs, Dock C carrier, firmware and validation suites.</li>
+<li><a href="https://github.com/MrBlahhhh/helmet-headset">MrBlahhhh/helmet-headset</a> — Rev C electronics, Compact D case and mount CAD, RF4/RF6 PCBs, Dock C carrier, firmware and validation suites.</li>
 <li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/orders">orders/</a> — packaged <code>Helmet-Headset-RevC-RF-Unpack-First.zip</code> and <code>Helmet-Dock-C-Gerbers.zip</code>.</li>
 <li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/review/rev-c">review/rev-c</a> &amp; <a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/review/eco/short">review/eco/short</a> — full electrical, mechanical, firmware and RF validation reports.</li>
 <li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/hardware/case/compact-d">hardware/case/compact-d</a> — Compact D X2D ASA and TPU <code>.gcode.3mf</code> print plates, fit kit and interface drawings.</li>
