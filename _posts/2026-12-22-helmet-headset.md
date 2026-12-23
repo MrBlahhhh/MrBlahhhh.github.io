@@ -5,7 +5,7 @@ categories: car tech
 tags: [track, esp32, bluetooth, audio, helmet, pcb, 3d-printing, antenna]
 cover: /assets/images/helmet-headset/cover.jpg
 lightbox: true
-excerpt: "Rev C closes every pre-order audit blocker on the sealed Cardo-style helmet pod for track cars and motorcycle comms: zero connector holes, 2×7 ENIG pogo dock with a universal Dock C carrier PCB, ESP32-WROVER-IE external antenna, HT97220 stereo + MAX98306 bridged IMSA amps, hardware-default USB500 charging, and 0/0/0 DRC RF6/RF4 order packages."
+excerpt: "Sealed Cardo-style helmet pod for track cars and motorcycle comms: zero connector holes, a 2×7 ENIG pogo dock on a universal Dock C carrier PCB, ESP32-WROVER-IE external antenna, HT97220 stereo + MAX98306 bridged IMSA amps, hardware-default USB500 charging, and 0/0/0 DRC RF6/RF4 order packages."
 article_header:
   type: overlay
   theme: dark

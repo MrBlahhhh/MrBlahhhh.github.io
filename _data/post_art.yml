@@ -141,5 +141,5 @@ f56-brake-duct-cap:
 helmet-headset:
   kind: Electronics
   image: helmet-headset/cover.jpg
-  alt: "The red 4-layer Helmet Headset Rev A board on a dark background"
+  alt: "The red Helmet Headset Rev C PCB on a dark background"
   position: "70% 50%"
