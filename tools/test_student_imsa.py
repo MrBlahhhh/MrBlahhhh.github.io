@@ -6,6 +6,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 POST = (SITE / "_posts/2026-12-23-student-imsa-adaptor.md").read_text()
 ARTICLE = (SITE / "_includes/student-imsa-adaptor-feature.html").read_text()
+SCHEMATIC = (SITE / "_includes/student-imsa-schematics.html").read_text()
 BOM = (SITE / "_includes/student-imsa-bom.html").read_text()
 MEDIA = SITE / "assets/images/student-imsa-adaptor"
 
@@ -18,31 +19,44 @@ class StudentImsa(unittest.TestCase):
         self.assertTrue((MEDIA / "cover.jpg").is_file())
 
     def test_required_sections(self):
-        for anchor in ("how", "schematic", "parts", "verified"):
+        for anchor in ("new", "loud", "how", "update", "inside", "schematic", "pcb", "parts", "verified"):
             self.assertIn(f'id="{anchor}"', ARTICLE)
         self.assertIn("{% include student-imsa-bom.html %}", ARTICLE)
+        self.assertIn("{% include student-imsa-schematics.html %}", ARTICLE)
         self.assertIn("board-film.html", ARTICLE)
 
-    def test_all_six_schematic_pages(self):
-        for page in range(1, 7):
-            self.assertIn(f"schematic-0{page}.png", ARTICLE)
-            self.assertTrue((MEDIA / f"schematic-0{page}.png").is_file())
+    def test_schematic_has_every_part_once(self):
+        sheets = re.findall(r'<section class="sheet" id="(sch-[^"]+)">.*?<span class="refs">([^<]*)</span>', SCHEMATIC, re.S)
+        self.assertEqual(len(sheets), 9)            # the overview and eight sheets
+        refs = []
+        for _, text in sheets[1:]:
+            for item in text.split(" · "):
+                first, _, last = item.partition("–")
+                kind, low = re.fullmatch(r"([A-Z]+)(\d+)", first).groups()
+                high = last[len(kind):] if last else low
+                refs += [f"{kind}{n}" for n in range(int(low), int(high) + 1)]
+        self.assertEqual(len(refs), 163)
+        self.assertEqual(len(set(refs)), 163)
+        placed = {r for cell in re.findall(r'data-label="Refs">([^<]*)<', BOM) for r in re.split(r",\s*", cell)}
+        self.assertEqual(len(placed), 155)
+        self.assertLessEqual(placed, set(refs))
+        ids = {sheet for sheet, _ in sheets}
+        self.assertLessEqual(set(re.findall(r'href="#(sch-[^"]+)"', SCHEMATIC)), ids)
 
     def test_media(self):
-        for name in ("assembled.png", "attachment.png", "exploded.png",
-                     "interfaces.png", "board-top.png", "board-bottom.png",
-                     "film-poster.jpg", "assembly.mp4"):
-            self.assertTrue((MEDIA / name).is_file(), name)
+        used = set(re.findall(r"/assets/images/student-imsa-adaptor/([\w.-]+)", ARTICLE + POST))
+        self.assertGreater(len(used), 20)
+        self.assertEqual(used, {p.name for p in MEDIA.iterdir()})
 
     def test_parts_are_all_mapped(self):
         rows = re.findall(r"<tr>", BOM)
-        self.assertEqual(len(rows), 58)
+        self.assertEqual(len(rows), 62)
         codes = re.findall(r'product-detail/(C\d+)\.html', BOM)
-        self.assertEqual(len(codes), 58)
-        self.assertEqual(len(set(codes)), 58)
+        self.assertEqual(len(codes), 62)
+        self.assertEqual(len(set(codes)), 62)
 
     def test_no_private_paths(self):
-        for text in (POST, ARTICLE, BOM):
+        for text in (POST, ARTICLE, BOM, SCHEMATIC):
             self.assertNotIn("/home/", text)
             self.assertNotIn("/run/media/", text)
 
