@@ -114,7 +114,7 @@
 .pcn .lv-plot .n{color:var(--ink);font-size:13px}
 .pcn .lv-plot i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#2fb3a1;box-shadow:0 0 0 2px #182022;pointer-events:none}
 .pcn .lv-plot .cur{top:0;bottom:0;width:1px;background:var(--mute)}
-.pcn .lv-plot .tip{top:0;padding:6px 10px;border-radius:8px;background:#0f1416;border:1px solid var(--line2);color:var(--ink);font-size:13px}
+.pcn .lv-plot .tip{right:0;bottom:0;padding:6px 10px;border-radius:8px;background:#0f1416;border:1px solid var(--line2);color:var(--ink);font-size:13px}
 .pcn .lv-plot .tip b{display:block}
 .pcn .lv details{margin-top:12px}
 .pcn .lv summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:14px}
@@ -465,9 +465,6 @@
       cur.style.left = dot.style.left = x + '%';
       dot.style.top = (15 - mid[i]) / 65 * 100 + '%';
       tip.innerHTML = `<b>Step ${step}: ${show(mid[i])} dB</b>quiet ${show(soft[i])}, loud ${show(loud[i])}`;
-      tip.style.left = step > 8 ? 'auto' : `calc(${x}% + 10px)`;
-      tip.style.right = step > 8 ? `calc(${100 - x}% + 10px)` : 'auto';
-      tip.style.top = step > 8 ? 'auto' : '0'; tip.style.bottom = step > 8 ? '0' : 'auto';
       plot.append(cur, dot, tip);
     };
     const hide = () => { cur.remove(); dot.remove(); tip.remove(); };
