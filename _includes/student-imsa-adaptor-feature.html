@@ -42,8 +42,6 @@
 .pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
 .pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
 .pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--wire);padding:3px 0 3px 14px}
-.pcn .src li{font-size:15px;color:var(--mute)}
-.pcn .src a{word-break:break-word}
 .pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
 .pcn .sheet{margin:28px 0 0;display:flex;flex-direction:column;gap:10px;scroll-margin-top:5rem}
 .pcn .tb h3{margin:0}
@@ -406,7 +404,7 @@
 </tbody>
 </table>
 </div>
-<p>The order files are in <code>Student-IMSA-B-Unpack-First.zip</code>: Gerbers, <code>BOM-jlcpcb.csv</code> and <code>CPL-front.csv</code>, made for JLCPCB's standard assembly, top side only. In the placement preview I check pin 1 of the chips, U8 and the BOOT button first, and that L301 lies across the board. New boards arrive blank and get their first firmware over USB.</p>
+<p>The order is a set of Gerbers, a parts list and a placement file, made for JLCPCB's standard assembly, top side only. In the placement preview I check pin 1 of the chips, U8 and the BOOT button first, and that L301 lies across the board. New boards arrive blank and get their first firmware over USB.</p>
 
 <h2 id="parts">Parts list</h2>
 <p class="lead">All 155 machine-placed parts have an LCSC code: <strong>62 rows, 62 codes</strong>. The other eight references are four pairs of solder pads and four test pads.</p>
@@ -442,14 +440,6 @@
 <div class="tile"><b>Tests on the first real one</b><p>Continuity of all four contacts before anything is powered. Cell polarity with a meter, rails on a limited supply, charging and the temperature sensor. The amplifier on a dummy load, with a scope that does not ground it. Then level at the ear, starting low. Range with the case closed, battery life, a phone update on real Wi-Fi, a print test of the snaps and keys, and the fit with helmet, HANS and harness.</p></div>
 </div>
 <p class="it-status"><strong>No board, cell or case has been built or tested yet.</strong> Loudness, range, battery life, sealing and fit are calculated or drawn, not measured.</p>
-
-<h2>Files</h2>
-<ul class="src">
-<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor">MrBlahhhh/student-imsa-adaptor</a>: KiCad Rev B board, case, firmware, SI/1 protocol and check reports.</li>
-<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/orders">orders/</a>: the order archive.</li>
-<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/firmware">firmware/</a>: source, tests and update instructions.</li>
-<li><a href="https://github.com/MrBlahhhh/student-imsa-adaptor/tree/main/hardware/case">hardware/case/</a>: CAD model, print plates and assembly steps.</li>
-</ul>
 </div>
 <script>
   (() => {

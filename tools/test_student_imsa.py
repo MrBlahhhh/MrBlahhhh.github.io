@@ -59,6 +59,7 @@ class StudentImsa(unittest.TestCase):
         for text in (POST, ARTICLE, BOM, SCHEMATIC):
             self.assertNotIn("/home/", text)
             self.assertNotIn("/run/media/", text)
+            self.assertNotIn("github.com/MrBlahhhh/student-imsa-adaptor", text)  # that repo is private
 
 
 if __name__ == "__main__":
