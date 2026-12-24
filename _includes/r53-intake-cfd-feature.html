@@ -51,6 +51,19 @@
 .ri a.btn:hover{background:#ff6a61;color:#fff}
 .ri a.btn.ghost{background:transparent;color:var(--accent-hi);border-color:var(--line2)}
 .ri a.btn.ghost:hover{background:rgba(255,77,66,.12);color:var(--accent-hi)}
+.ri tr.grp th{background:rgba(255,77,66,.08);color:var(--accent-hi);white-space:normal}
+.ri table.tries td:nth-child(3){white-space:normal;min-width:112px}.ri table.tries td:nth-child(n+4){white-space:nowrap}
+.ri .speed{max-width:420px;margin:4px 0 14px;font-size:13px;color:var(--mute)}.ri .speed i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#101d2b,#0e3d7e,#1b64be,#338ced,#84b9f3,#e6f2ff);border:1px solid rgba(255,255,255,.18)}
+.ri .speed div{display:flex;justify-content:space-between;margin-top:4px}
+.ri .split{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:8px 0 12px}.ri .split .t{font-weight:700;margin:0 0 6px}
+.ri .split .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);margin:0 0 10px}.ri .split .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ri .split i.a{background:#338ced}.ri .split i.b{background:#e76624}
+.ri .split .rows{position:relative}.ri .split .r{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 14px;align-items:center;padding:5px 0;font-size:14px;line-height:1.25;color:var(--mute);border-radius:6px}
+.ri .split .r > div{display:flex;align-items:center;gap:2px;border-left:1px solid rgba(234,242,247,.3)}.ri .split .r > div i{display:block;flex:none;height:16px}.ri .split .r > div i.b{border-radius:0 4px 4px 0}
+.ri .split .r b{margin-left:6px;color:var(--ink);font-variant-numeric:tabular-nums}.ri .split .r:hover,.ri .split .r:focus{background:rgba(255,255,255,.05);color:var(--ink)}.ri .split .r:focus-visible{outline:2px solid var(--accent-hi)}
+.ri .split .tip{position:absolute;z-index:3;display:grid;gap:2px;width:max-content;max-width:min(270px,100%);padding:9px 12px;border-radius:9px;background:#07090c;border:1px solid var(--line2);font-size:13px;color:var(--mute);pointer-events:none}.ri .split .tip[hidden]{display:none}
+.ri .split .tip strong,.ri .split .tip b{color:var(--ink)}.ri .split .tip i{display:inline-block;width:12px;height:3px;margin-right:7px;vertical-align:4px}
+@media (max-width:640px){.ri .split .r{grid-template-columns:1fr}}
 @media (max-width:640px){.ri .shots,.ri .shots3,.ri .buy{grid-template-columns:1fr}.ri a.btn{flex:1 1 100%}}
 </style>
 
@@ -173,8 +186,85 @@
 </div>
 <p class="note">The curved top&rsquo;s shape comes from its Fusion 360 model as a fine surface mesh, fitted into the same model as the original housing to within about 2 mm.</p>
 
-<h2 id="tried">What I tried that did not beat it</h2>
-<p>I also ran reshaped snouts through the same model: a mouth that fills more of the slot, a rounded inside corner, and a bell-shaped lip on the cap. They came out between 10.2 and 11.4 kPa of loss, against 9.75 for the snout as it is. So the snout stays. What does change is the cap: a new one that reaches down to the radiator support and grips the outside of the mouth, which costs no flow in the model. It is not printed yet.</p>
+<h2 id="tried">What else I tried, and what worked</h2>
+<p class="lead">I ran seven more front pieces through the same model with the rear port closed. Two are new caps for the snout I already print, and they cost no flow. Five are reshaped mouths, and none of them beat my snout.</p>
+<p>The slot in the radiator support is about 142 mm long and my mouth is 131 mm, so I tried filling more of it. I also tried a 5 mm rounded bell lip on the cap, and a 14 mm radius on the inside corner where the air turns toward the tube.</p>
+<div class="tbl"><table class="tries">
+  <thead><tr><th>Rear port closed</th><th>Total pressure<br>lost</th><th>Against<br>my snout</th><th>Vacuum ahead of<br>the throttle body</th><th>Opening</th></tr></thead>
+  <tbody>
+    <tr><td><b>My snout as printed</b></td><td><b>9.75 kPa</b></td><td>&ndash;</td><td><b>14.4 kPa</b></td><td><b>3,816 mm&sup2;</b></td></tr>
+    <tr class="grp"><th colspan="5" scope="colgroup">Worked: new caps on the same snout</th></tr>
+    <tr><td>New cap, no lip inside</td><td>9.27 kPa</td><td>0.5 kPa less, too close to call</td><td>13.9 kPa</td><td>4,397 mm&sup2;</td></tr>
+    <tr><td>New cap, lip kept</td><td>9.41 kPa</td><td>0.3 kPa less, too close to call</td><td>14.0 kPa</td><td>3,816 mm&sup2;</td></tr>
+    <tr class="grp"><th colspan="5" scope="colgroup">Didn&rsquo;t work: reshaped mouths</th></tr>
+    <tr><td>137 mm mouth, square-edged cap</td><td>10.24 kPa</td><td>0.5 kPa more, too close to call</td><td>14.8 kPa</td><td>4,092 mm&sup2;</td></tr>
+    <tr><td>137 mm mouth, bell lip</td><td>10.47 kPa</td><td>0.7 kPa more</td><td>15.1 kPa</td><td>4,092 mm&sup2;</td></tr>
+    <tr><td>141 mm mouth, bell lip, rounded corner</td><td>10.55 kPa</td><td>0.8 kPa more</td><td>15.2 kPa</td><td>3,852 mm&sup2;</td></tr>
+    <tr><td>141 mm mouth, bell lip, square corner</td><td>11.29 kPa</td><td>1.5 kPa more</td><td>15.9 kPa</td><td>4,278 mm&sup2;</td></tr>
+    <tr><td>141 mm mouth, square-edged cap, rounded corner</td><td>11.40 kPa</td><td>1.6 kPa more</td><td>16.1 kPa</td><td>3,842 mm&sup2;</td></tr>
+    <tr class="grp"><th colspan="5" scope="colgroup">For scale</th></tr>
+    <tr><td>Factory front piece</td><td>15.99 kPa</td><td>6.2 kPa more</td><td>20.7 kPa</td><td>about 2,880 mm&sup2;</td></tr>
+  </tbody>
+</table></div>
+<p>So the snout stays, and the cap changes. The new one reaches down to the radiator support and grips the outside of the mouth. It isn&rsquo;t printed yet.</p>
+<h3>What the air does</h3>
+<p>Each picture is a lengthwise cut through the mouth. Red is the snout, pink is the cap and grey is the radiator support. Air drops in from above and leaves toward the tube at the bottom right.</p>
+<div class="speed"><i></i><div><span>0</span><span>70</span><span>140 m/s</span></div></div>
+<div class="shots">
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-as-printed.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: my snout as printed" loading="lazy"><figcaption><b>My snout as printed, 9.75 kPa.</b> The dark pocket under the roof is stalled air, just past the inside corner.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-new-cap-open.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: new cap, no lip inside" loading="lazy"><figcaption><b>New cap, no lip inside, 9.27 kPa.</b> Worked. The snout is the same and the flow is too.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-new-cap.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: new cap, lip kept" loading="lazy"><figcaption><b>New cap, lip kept, 9.41 kPa.</b> Worked. No flow penalty either.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-slot-fill.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: 137 mm mouth, square-edged cap" loading="lazy"><figcaption><b>137 mm mouth, square-edged cap, 10.24 kPa.</b> No better. It fills more of the slot, and the air still tears off the square edge.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-slot-fill-bell.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: 137 mm mouth, bell lip" loading="lazy"><figcaption><b>137 mm mouth, bell lip, 10.47 kPa.</b> Worse. The air gets in more easily, then loses more in the tube.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-long-round-bell.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: 141 mm mouth, bell lip, rounded corner" loading="lazy"><figcaption><b>141 mm mouth, bell lip, rounded corner, 10.55 kPa.</b> Worse. The solid red block is the rounded corner. The pocket is still there.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-long-bell.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: 141 mm mouth, bell lip, square corner" loading="lazy"><figcaption><b>141 mm mouth, bell lip, square corner, 11.29 kPa.</b> Worse. This has the biggest opening of the reshaped mouths, and it didn&rsquo;t help.</figcaption></figure>
+  <figure><img src="/assets/images/r53-intake-cfd/inlet-long-round.jpg" width="1200" height="634" alt="Air speed on a lengthwise cut through the front inlet: 141 mm mouth, square-edged cap, rounded corner" loading="lazy"><figcaption><b>141 mm mouth, square-edged cap, rounded corner, 11.40 kPa.</b> The worst of the set.</figcaption></figure>
+</div>
+<h3>Why the bell lip didn&rsquo;t pay off</h3>
+<p>The bell lip did its own job. The air lost about 1.2 kPa getting into a mouth with the lip, against 1.4 for my snout and 1.7 to 2.0 for the square-edged reshaped ones. The tube then took it back. From there to the lower box, every reshaped snout lost 4.5 to 5.3 kPa, against 3.5 for mine.</p>
+<figure class="split">
+  <p class="t">Pressure lost before the air reaches the lower box, kPa</p>
+  <p class="key"><span><i class="a"></i>Getting into the mouth</span><span><i class="b"></i>Through the snout and tube</span></p>
+  <div class="rows">
+    <div class="r" tabindex="0" data-n="My snout as printed" data-a="1.4" data-b="3.5" data-t="4.9" aria-label="My snout as printed: 1.4 kPa getting into the mouth, 3.5 kPa through the snout and tube, 4.9 kPa in total"><span>My snout as printed</span><div><i class="a" style="width:16.80%"></i><i class="b" style="width:42.63%"></i><b>4.9</b></div></div>
+    <div class="r" tabindex="0" data-n="New cap, no lip inside" data-a="1.4" data-b="3.6" data-t="5.0" aria-label="New cap, no lip inside: 1.4 kPa getting into the mouth, 3.6 kPa through the snout and tube, 5.0 kPa in total"><span>New cap, no lip inside</span><div><i class="a" style="width:17.24%"></i><i class="b" style="width:43.84%"></i><b>5.0</b></div></div>
+    <div class="r" tabindex="0" data-n="New cap, lip kept" data-a="1.3" data-b="4.0" data-t="5.3" aria-label="New cap, lip kept: 1.3 kPa getting into the mouth, 4.0 kPa through the snout and tube, 5.3 kPa in total"><span>New cap, lip kept</span><div><i class="a" style="width:15.59%"></i><i class="b" style="width:48.65%"></i><b>5.3</b></div></div>
+    <div class="r" tabindex="0" data-n="137 mm mouth, square-edged cap" data-a="1.7" data-b="4.6" data-t="6.3" aria-label="137 mm mouth, square-edged cap: 1.7 kPa getting into the mouth, 4.6 kPa through the snout and tube, 6.3 kPa in total"><span>137 mm mouth, square-edged cap</span><div><i class="a" style="width:21.11%"></i><i class="b" style="width:56.11%"></i><b>6.3</b></div></div>
+    <div class="r" tabindex="0" data-n="137 mm mouth, bell lip" data-a="1.2" data-b="4.5" data-t="5.7" aria-label="137 mm mouth, bell lip: 1.2 kPa getting into the mouth, 4.5 kPa through the snout and tube, 5.7 kPa in total"><span>137 mm mouth, bell lip</span><div><i class="a" style="width:14.16%"></i><i class="b" style="width:55.32%"></i><b>5.7</b></div></div>
+    <div class="r" tabindex="0" data-n="141 mm mouth, bell lip, rounded corner" data-a="1.2" data-b="4.9" data-t="6.1" aria-label="141 mm mouth, bell lip, rounded corner: 1.2 kPa getting into the mouth, 4.9 kPa through the snout and tube, 6.1 kPa in total"><span>141 mm mouth, bell lip, rounded corner</span><div><i class="a" style="width:14.37%"></i><i class="b" style="width:60.12%"></i><b>6.1</b></div></div>
+    <div class="r" tabindex="0" data-n="141 mm mouth, bell lip, square corner" data-a="1.1" data-b="5.3" data-t="6.4" aria-label="141 mm mouth, bell lip, square corner: 1.1 kPa getting into the mouth, 5.3 kPa through the snout and tube, 6.4 kPa in total"><span>141 mm mouth, bell lip, square corner</span><div><i class="a" style="width:13.98%"></i><i class="b" style="width:64.57%"></i><b>6.4</b></div></div>
+    <div class="r" tabindex="0" data-n="141 mm mouth, square-edged cap, rounded corner" data-a="2.0" data-b="4.9" data-t="6.9" aria-label="141 mm mouth, square-edged cap, rounded corner: 2.0 kPa getting into the mouth, 4.9 kPa through the snout and tube, 6.9 kPa in total"><span>141 mm mouth, square-edged cap, rounded corner</span><div><i class="a" style="width:23.89%"></i><i class="b" style="width:59.95%"></i><b>6.9</b></div></div>
+    <div class="tip" role="status" hidden></div>
+  </div>
+  <figcaption>One snapshot from the end of each run, good to about 0.2 kPa.</figcaption>
+</figure>
+<details><summary>Show these numbers as a table</summary>
+<div class="tbl"><table>
+  <thead><tr><th>kPa lost</th><th>Getting into the mouth</th><th>Through the snout and tube</th><th>By the lower box</th></tr></thead>
+  <tbody>
+    <tr><td>My snout as printed</td><td>1.4</td><td>3.5</td><td>4.9</td></tr>
+    <tr><td>New cap, no lip inside</td><td>1.4</td><td>3.6</td><td>5.0</td></tr>
+    <tr><td>New cap, lip kept</td><td>1.3</td><td>4.0</td><td>5.3</td></tr>
+    <tr><td>137 mm mouth, square-edged cap</td><td>1.7</td><td>4.6</td><td>6.3</td></tr>
+    <tr><td>137 mm mouth, bell lip</td><td>1.2</td><td>4.5</td><td>5.7</td></tr>
+    <tr><td>141 mm mouth, bell lip, rounded corner</td><td>1.2</td><td>4.9</td><td>6.1</td></tr>
+    <tr><td>141 mm mouth, bell lip, square corner</td><td>1.1</td><td>5.3</td><td>6.4</td></tr>
+    <tr><td>141 mm mouth, square-edged cap, rounded corner</td><td>2.0</td><td>4.9</td><td>6.9</td></tr>
+  </tbody>
+</table></div>
+</details>
+<script>
+(()=>{const box=document.querySelector('.ri .split .rows'),tip=box.querySelector('.tip');
+const line=(cls,v,t)=>{const p=document.createElement('span'),k=document.createElement('i'),b=document.createElement('b');k.className=cls;b.textContent=v+' kPa';p.append(k,b,' '+t);return p};
+const show=(r,x)=>{const d=r.dataset,h=document.createElement('strong');h.textContent=d.n;
+tip.replaceChildren(h,line('a',d.a,'getting into the mouth'),line('b',d.b,'through the snout and tube'),line('',d.t,'by the lower box'));tip.hidden=false;
+const w=box.clientWidth-tip.offsetWidth,y=r.offsetTop-tip.offsetHeight-6;tip.style.left=Math.max(0,Math.min(w,x))+'px';tip.style.top=(y<-60?r.offsetTop+r.offsetHeight+6:y)+'px'};
+const hide=()=>{tip.hidden=true};
+for(const r of box.querySelectorAll('.r')){r.addEventListener('pointermove',e=>show(r,e.clientX-box.getBoundingClientRect().left+14));r.addEventListener('pointerleave',hide);
+r.addEventListener('focus',()=>show(r,box.clientWidth*.4));r.addEventListener('blur',hide)}
+box.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
+</script>
+<p>I haven&rsquo;t worked out why my snout comes out ahead. Its mouth is shorter, it stands taller above the radiator support and its cap has a lip inside. That inner lip isn&rsquo;t the reason, because the new cap without one did just as well.</p>
 
 <h2 id="limits">What this does not show</h2>
 <ul class="tight">
