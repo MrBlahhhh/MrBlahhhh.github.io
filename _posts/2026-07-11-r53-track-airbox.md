@@ -114,17 +114,15 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 
 <div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/#full-windscreen/windscreen" title="Airflow into the R53 cowl in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
-*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air ends up in the airbox, blue goes over the windscreen and roof, green goes round the side and white goes under. [Open it full screen](/r53-cowl-3d/).*
+*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air ends up in the airbox, blue goes over the windscreen and roof, green goes round the side, white goes under, and tan stalls or rolls up against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
 
 | In the cowl | Pressure lost at the airbox port | Opening |
 |---|---:|---:|
 | **Full-length scoop, facing the bonnet** | **387 ± 33 Pa** | 12,700 mm² |
 | **Full-length scoop, facing the windscreen** | **445 ± 11 Pa** | 13,000 mm² |
 | Factory grille | 597 ± 10 Pa | 11,000 mm² |
-| My first scoop, facing the windscreen | 1,610 ± 39 Pa | 7,900 mm² |
-| My first scoop, facing the bonnet | 1,747 ± 101 Pa | 7,900 mm² |
 
-The size of the opening matters most. My first scoop was smaller than the gaps in the factory grille, and it would have cost me 2 to 3 hp. The new ones run the full length of the vent.
+The size of the opening matters most. Both scoops run the full length of the vent, so they open up more area than the gaps in the factory grille.
 
 Direction is close to a tie. I simulated the whole driver's half of the car, from the road to well above the roof, to see why. Most of the air clears the bonnet and goes up the windscreen. The layer closest to the car rolls back when it reaches the glass and circles over the vent, so there isn't much for a forward-facing mouth to ram. The bonnet-facing one averages slightly better but swings around more. The windscreen-facing one is steadier, and it doesn't take rain and bugs head on.
 

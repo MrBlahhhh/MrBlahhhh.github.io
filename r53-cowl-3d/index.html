@@ -33,6 +33,7 @@ header #note { color: var(--accent); }
   padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(6px); }
 #panel h2 { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.row[hidden] { display: none; }
 .row label { flex: 1; cursor: pointer; }
 .parts { display: grid; gap: 5px; }
 .sw { width: 11px; height: 11px; border-radius: 2px; flex: none; border: 1px solid rgba(255,255,255,.25); }
@@ -48,7 +49,8 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .num { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 46px; text-align: right; }
 #legend canvas { width: 100%; height: 10px; border-radius: 2px; display: block; }
-.ticks { display: flex; justify-content: space-between; font-family: var(--f-num); font-size: 11px; color: var(--muted); margin-top: 3px; }
+.ticks { position: relative; height: 14px; font-family: var(--f-num); font-size: 11px; color: var(--muted); margin-top: 3px; }
+.ticks span { position: absolute; }
 #stats { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 12.5px; }
 #stats dt { color: var(--muted); }
 #stats dd { margin: 0; text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 12px; }
@@ -94,13 +96,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     <div class="row"><input type="range" id="slow" min="10" max="400" step="5" value="60"></div>
     <div class="btns"><button id="pause">Pause</button><button id="reset">Reset view</button></div>
   </section>
-  <section id="legend" hidden><h2>Air speed, mph</h2><canvas id="bar" width="256" height="10" aria-hidden="true"></canvas><div class="ticks" id="ticks"></div></section>
+  <section id="legend" hidden><h2 id="legendTitle"></h2><canvas id="bar" width="256" height="10" aria-hidden="true"></canvas><div class="ticks" id="ticks"></div></section>
   <section>
     <h2>Parts</h2>
     <div class="parts" id="parts"></div>
     <div class="row" style="margin-top:5px"><input type="checkbox" id="showLabels" checked><label for="showLabels">Labels</label></div>
   </section>
-  <p class="note">Averaged steady CFD, 2 to 2.7 million cells. Only the driver's half was solved, so the other half of the car has no arrows. The front grilles are closed. The chamber under the vent is a guess at the real one. The scoops are simplified here. In the wide views the lines start on an even 20 mm grid ahead of the car, so each one stands for the same amount of air. About 6 in 100 end in slow air against the body and aren't drawn. Scoop and Cutaway add extra lines at the vent.</p>
+  <p class="note">Averaged steady CFD, 2 to 2.7 million cells. Only the driver's half was solved, so the other half of the car has no arrows. The front grilles are closed. The chamber under the vent is a guess at the real one. The scoops are simplified here. In the wide views the lines start on an even 20 mm grid ahead of the car, so each one stands for the same amount of air. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there. Scoop and Cutaway use a finer grid, 8 mm, across the bonnet just ahead of the vent. In Cutaway the yellow lines start at the airbox port instead. Pressure is mirrored onto the far side of the car.</p>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -109,32 +111,31 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   const DESIGNS = {
     'full-windscreen': { name: 'Full scoop, to the windscreen', pressure: '\u2212445 \u00b1 11 Pa', gain: '152 Pa better', opening: '13,000 mm\u00b2' },
     'full-bonnet': { name: 'Full scoop, to the bonnet', pressure: '\u2212387 \u00b1 33 Pa', gain: '210 Pa better', opening: '12,700 mm\u00b2' },
-    'stock': { name: 'Factory grille', pressure: '\u2212597 \u00b1 10 Pa', gain: '\u2013', opening: '11,000 mm\u00b2' },
-    'rearward': { name: 'First scoop, to the windscreen', pressure: '\u22121,610 \u00b1 39 Pa', gain: '1,013 Pa worse', opening: '7,900 mm\u00b2' },
-    'forward': { name: 'First scoop, to the bonnet', pressure: '\u22121,747 \u00b1 101 Pa', gain: '1,150 Pa worse', opening: '7,900 mm\u00b2' }
+    'stock': { name: 'Factory grille', pressure: '\u2212597 \u00b1 10 Pa', gain: '\u2013', opening: '11,000 mm\u00b2' }
   };
   // Car frame in metres: +x to the back, +y up, +z to the driver's side.
   const CUT_Z = 0.2725;            // the same fore-aft cut as the still pictures
   // The cut views keep only the air within `slab` metres behind the cut.
   const VIEWS = {
-    front: { name: 'Front half', target: [-1.15, 0.80, 0.42], from: [-3.6, 2.0, 2.9], width: 2.5, arrow: 1.8, past: true },
-    headon: { name: 'Head-on', target: [-1.6, 0.86, 0.35], from: [-6, 1.15, 0.45], width: 2.2, arrow: 1.8, past: true },
-    scoop: { name: 'Scoop', target: [-1.13, 0.98, 0.34], from: [-1.72, 1.50, 1.12], width: 0.68, arrow: 1.1, past: false },
-    cutaway: { name: 'Cutaway', target: [-1.17, 0.93, CUT_Z], from: [-1.30, 1.02, 1.65], width: 0.62, arrow: 1, past: false, cut: true, slab: 0.09 },
-    windscreen: { name: 'Nose to roof', target: [-1.08, 0.88, CUT_Z], from: [-1.15, 0.97, 5], width: 2.1, arrow: 1.8, past: true, cut: true, slab: 0.2 },
-    car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, past: true }
+    front: { name: 'Front half', target: [-1.15, 0.80, 0.42], from: [-3.6, 2.0, 2.9], width: 2.5, arrow: 1.8, sheet: 'wide' },
+    headon: { name: 'Head-on', target: [-1.6, 0.86, 0.35], from: [-6, 1.15, 0.45], width: 2.2, arrow: 1.8, sheet: 'wide' },
+    scoop: { name: 'Scoop', target: [-1.17, 0.98, 0.32], from: [-1.95, 1.62, 1.02], width: 0.92, arrow: 1, sheet: 'near' },
+    cutaway: { name: 'Cutaway', target: [-1.17, 0.93, CUT_Z], from: [-1.30, 1.02, 1.65], width: 0.8, arrow: 1, sheet: 'near', cut: true, slab: 0.09 },
+    windscreen: { name: 'Nose to roof', target: [-1.08, 0.88, CUT_Z], from: [-1.15, 0.97, 5], width: 2.1, arrow: 1.8, sheet: 'wide', cut: true, slab: 0.2 },
+    car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, sheet: 'wide' }
   };
   const LABELS = [['Airbox port', [-1.40, 0.83, 0.345], true], ['Chamber', [-1.12, 0.78, 0.30], true], ['Wiper', [-1.06, 1.035, 0.12], false]];
   const UNIT = 1 / 5000, TIME_STEP = 1e-5, SPEED_STEP = 0.25, MPH = 2.23694, TOP_MPH = 100;
   // Arrow length in metres, and seconds of travel between arrows on one path.
-  const FAMILIES = [
-    { name: 'Into the airbox', colour: '#ffd23f', length: 0.024, gap: 0.02, light: 1 },
-    { name: 'Over the windscreen and roof', colour: '#3987e5', length: 0.024, gap: 0.03, light: 0.2 },
-    { name: 'Round the side', colour: '#199e70', length: 0.024, gap: 0.03, light: 0.2 },
-    { name: 'Under the car', colour: '#c9d2dc', length: 0.024, gap: 0.03, light: 0.2 },
-    // Extra lines started at the vent. Close-ups only: in a wide view they'd make that air look denser than the rest.
-    { name: 'Into the airbox', colour: '#ffd23f', length: 0.011, gap: 0.008, light: 0.35, closeUp: true }
+  const PLACES = [
+    { name: 'Into the airbox', colour: '#ffd23f' }, { name: 'Over the windscreen and roof', colour: '#3987e5' }, { name: 'Round the side', colour: '#199e70' },
+    { name: 'Under the car', colour: '#c9d2dc' }, { name: 'Through the radiator', colour: '#d55181' }, { name: 'Stalls or rolls up against the car', colour: '#b08968' }
   ];
+  // Three even sheets of lines, never mixed: the wide one, a finer one across the bonnet for the close-ups, and one through the airbox.
+  // `code` is what export_viewer.py writes. Mixing sheets would make some air look denser than the rest.
+  const wide = place => ({ code: place, place, sheet: 'wide', length: 0.024, gap: place ? 0.03 : 0.02, light: place ? 0.2 : 1 });
+  const near = place => ({ code: 8 + place, place, sheet: 'near', length: 0.011, gap: 0.012, light: place ? 0.25 : 1 });
+  const FAMILIES = [0, 1, 2, 3, 4, 5].map(wide).concat([0, 1, 2, 3, 4, 5].map(near), { code: 16, place: 0, sheet: 'inside', length: 0.011, gap: 0.008, light: 0.6 });
   const $ = id => document.getElementById(id), small = window.matchMedia('(max-width: 720px)');
   let design = 'full-windscreen', view = 'front', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
 
@@ -160,9 +161,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     return out.setRGB(Math.min(1, Math.max(0, r)), Math.min(1, Math.max(0, g)), Math.min(1, Math.max(0, b)));
   }
   const speedColour = (metresPerSecond, out) => turbo(0.06 + 0.9 * metresPerSecond * MPH / TOP_MPH, out);
-  { const c = $('bar'), x = c.getContext('2d'), colour = new THREE.Color();
-    for (let i = 0; i < c.width; i++) { speedColour(i / (c.width - 1) * TOP_MPH / MPH, colour); x.fillStyle = '#' + colour.getHexString(); x.fillRect(i, 0, 1, c.height); }
-    for (let i = 0; i <= 5; i++) { const s = document.createElement('span'); s.textContent = TOP_MPH * i / 5; $('ticks').appendChild(s); } }
+  // Pressure against open air: grey is none, red is pushing, blue then violet is suction. The scale stretches further down, where the intake is.
+  const PRESSURES = [-2000, -600, -150, 0, 150, 600], PRESSURE_COLOURS = ['#a03fe0', '#2f6df0', '#69b4ea', '#66717c', '#f0a08a', '#f02f2b'].map(c => new THREE.Color(c));
+  function pressureColour(pascals, out) {
+    const p = Math.min(PRESSURES[5], Math.max(PRESSURES[0], pascals)); let i = 0; while (p > PRESSURES[i + 1]) i++;
+    return out.copy(PRESSURE_COLOURS[i]).lerp(PRESSURE_COLOURS[i + 1], (p - PRESSURES[i]) / (PRESSURES[i + 1] - PRESSURES[i]));
+  }
+  const LEGENDS = {
+    speed: { title: 'Air speed, mph', low: 0, high: TOP_MPH, ticks: [0, 20, 40, 60, 80, 100], colour: (v, out) => speedColour(v / MPH, out) },
+    pressure: { title: 'Air pressure, Pa against open air', low: PRESSURES[0], high: PRESSURES[5], ticks: [-2000, -1000, 0, 600], colour: pressureColour }
+  };
+  function drawLegend(id) {
+    const legend = LEGENDS[id]; $('legend').hidden = !legend; if (!legend) return;
+    const c = $('bar'), x = c.getContext('2d'), colour = new THREE.Color(); $('legendTitle').textContent = legend.title; $('ticks').textContent = '';
+    for (let i = 0; i < c.width; i++) { legend.colour(legend.low + i / (c.width - 1) * (legend.high - legend.low), colour); x.fillStyle = '#' + colour.getHexString(); x.fillRect(i, 0, 1, c.height); }
+    for (const v of legend.ticks) { const s = document.createElement('span'), at = (v - legend.low) / (legend.high - legend.low) * 100; s.textContent = String(v).replace('-', '\u2212'); s.style.left = at + '%'; s.style.transform = `translateX(${-at}%)`; $('ticks').appendChild(s); }
+  }
 
   const get = (url, kind) => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r[kind](); });
   async function loadParts(folder) {
@@ -179,32 +193,34 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
       const group = new THREE.Group(); group.add(new THREE.Mesh(geometry, material));
       if (p.name === 'Car' || p.name === 'Wheels' || p.name === 'Wiper') { const other = new THREE.Mesh(geometry, material); other.scale.z = -1; group.add(other); }
       group.renderOrder = glass ? 2 : 0;
-      return { name: p.name, colour: p.color, group, material };
+      return { name: p.name, colour: p.color, group, material, geometry, count: p.nV };
     });
   }
 
   async function loadAir(folder) {
-    const bin = await get('data/' + folder + '/lines.bin', 'arrayBuffer'), view = new DataView(bin), families = FAMILIES.map(() => []);
+    const bin = await get('data/' + folder + '/lines.bin', 'arrayBuffer'), view = new DataView(bin), families = FAMILIES.map(() => []), row = new Map(FAMILIES.map((f, i) => [f.code, i]));
     for (let at = 0; at < bin.byteLength;) {
-      const n = view.getUint16(at, true), family = view.getUint8(at + 2); at += 3;
-      const place = new Float32Array(n * 3), time = new Float32Array(n), speed = new Float32Array(n);
-      for (let i = 0; i < n; i++, at += 9) {
+      const n = view.getUint16(at, true), family = row.get(view.getUint8(at + 2)); at += 3;
+      const place = new Float32Array(n * 3), time = new Float32Array(n), speed = new Float32Array(n), pressure = new Float32Array(n);
+      for (let i = 0; i < n; i++, at += 11) {
         for (let k = 0; k < 3; k++) place[3 * i + k] = view.getInt16(at + 2 * k, true) * UNIT;
-        time[i] = view.getUint16(at + 6, true) * TIME_STEP; speed[i] = view.getUint8(at + 8) * SPEED_STEP;
+        time[i] = view.getUint16(at + 6, true) * TIME_STEP; speed[i] = view.getUint8(at + 8) * SPEED_STEP; pressure[i] = view.getInt16(at + 9, true);
       }
-      families[family].push({ place, time, speed, n });
+      families[family].push({ place, time, speed, pressure, n });
     }
     return families.map((paths, f) => drawFamily(paths, FAMILIES[f]));
   }
 
   function drawFamily(paths, style) {
-    const group = new THREE.Group(), points = [], colours = [], colour = new THREE.Color(), lightPaths = Math.ceil(paths.length * style.light), plain = new THREE.Color(style.colour), fates = []; let lightCount = 0;
-    for (const [k, p] of paths.entries()) { if (k === lightPaths) lightCount = points.length / 3; for (let i = 0; i + 1 < p.n; i++) for (const j of [i, i + 1]) {
-      points.push(p.place[3 * j], p.place[3 * j + 1], p.place[3 * j + 2]); speedColour(p.speed[j], colour); colours.push(colour.r, colour.g, colour.b); fates.push(plain.r, plain.g, plain.b);
-    } }
+    const group = new THREE.Group(), points = [], shades = { fate: [], speed: [], pressure: [] }, colour = new THREE.Color(), lightPaths = Math.ceil(paths.length * style.light), plain = new THREE.Color(PLACES[style.place].colour);
+    for (const p of paths) for (let i = 0; i + 1 < p.n; i++) for (const j of [i, i + 1]) {
+      points.push(p.place[3 * j], p.place[3 * j + 1], p.place[3 * j + 2]); shades.fate.push(plain.r, plain.g, plain.b);
+      speedColour(p.speed[j], colour); shades.speed.push(colour.r, colour.g, colour.b); pressureColour(p.pressure[j], colour); shades.pressure.push(colour.r, colour.g, colour.b);
+    }
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3)); 
-    const speedShade = new THREE.Float32BufferAttribute(colours, 3), fateShade = new THREE.Float32BufferAttribute(fates, 3); geometry.setAttribute('color', fateShade);
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    for (const id in shades) shades[id] = new THREE.Float32BufferAttribute(shades[id], 3);
+    geometry.setAttribute('color', shades.fate);
     const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false }));
     let most = 0; for (const p of paths) most += Math.ceil(p.time[p.n - 1] / style.gap) + 1;
     const size = style.length, shaft = new THREE.CylinderGeometry(0.06 * size, 0.06 * size, 0.62 * size, 5), tip = new THREE.ConeGeometry(0.19 * size, 0.38 * size, 7);
@@ -213,7 +229,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     const arrows = [shaft, tip].map(g => { const m = new THREE.InstancedMesh(g, material, most); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, colour); m.frustumCulled = false; m.count = 0; return m; });
     group.add(lines, ...arrows);
     let seed = 3; const phase = paths.map(() => { seed = seed * 16807 % 2147483647; return seed / 2147483647 * style.gap; });
-    return { group, lines, arrows, paths, phase, style, lightPaths, lightCount, plain, speedShade, fateShade };
+    return { group, lines, arrows, paths, phase, style, lightPaths, plain, shades };
   }
 
   const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), heading = new THREE.Vector3(),
@@ -231,7 +247,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
         if (heading.lengthSq() < 1e-12) continue;
         spot.set(p.place[a], p.place[a + 1], p.place[a + 2]).addScaledVector(heading, part);
         matrix.compose(spot, turn.setFromUnitVectors(up, heading.normalize()), arrowScale);
-        if (bySpeed) speedColour(p.speed[i] + (p.speed[i + 1] - p.speed[i]) * part, tint); else tint.copy(family.plain);
+        if (colouring === 'speed') speedColour(p.speed[i] + (p.speed[i + 1] - p.speed[i]) * part, tint);
+        else if (colouring === 'pressure') pressureColour(p.pressure[i] + (p.pressure[i + 1] - p.pressure[i]) * part, tint); else tint.copy(family.plain);
         for (const m of [shaft, tip]) { m.setMatrixAt(count, matrix); m.setColorAt(count, tint); }
         count++;
       }
@@ -239,23 +256,28 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     for (const m of [shaft, tip]) { m.count = count; m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }
   }
 
-  let bySpeed = false; const familyOn = FAMILIES.map(() => true);
-  const familyBoxes = FAMILIES.filter(f => !f.closeUp).map((f, i) => {
+  let colouring = 'fate'; const placeOn = PLACES.map(() => true);
+  PLACES.forEach((f, i) => {
     const row = document.createElement('div'), box = document.createElement('input'), swatch = document.createElement('span'), label = document.createElement('label');
     row.className = 'row'; box.type = 'checkbox'; box.checked = true; box.id = 'air-' + i; swatch.className = 'sw'; swatch.style.background = f.colour; label.htmlFor = box.id; label.textContent = f.name;
-    box.addEventListener('change', () => { familyOn[i] = box.checked; applyLook(); }); row.append(box, swatch, label); $('families').appendChild(row); return box;
+    box.addEventListener('change', () => { placeOn[i] = box.checked; applyLook(); }); row.append(box, swatch, label); row.dataset.place = i; $('families').appendChild(row);
   });
   function colourBy(id) {
-    bySpeed = id === 'speed'; $('legend').hidden = !bySpeed;
+    colouring = id; drawLegend(id);
     document.querySelectorAll('#colouring button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id))); applyLook();
   }
 
   let car = null; const loaded = {}, hidden = new Set();
   async function load(id) {
     car = car || loadParts('car').then(parts => { parts.forEach(p => scene.add(p.group)); return parts; });
-    loaded[id] = loaded[id] || Promise.all([loadParts(id), loadAir(id)]).then(([parts, air]) => ({ id, parts, air }));
+    loaded[id] = loaded[id] || Promise.all([loadParts(id), loadAir(id), get('data/' + id + '/pressure.bin', 'arrayBuffer')]).then(([parts, air, bin]) => ({ id, parts, air, pressure: new Int16Array(bin) }));
     const [carParts, run] = await Promise.all([car, loaded[id]]);
-    return { ...run, parts: [...run.parts, ...carParts] };
+    const parts = [...run.parts, ...carParts], colour = new THREE.Color(); let at = 0;
+    run.surface = run.surface || parts.map(p => {
+      const shade = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { pressureColour(run.pressure[at++], colour); colour.toArray(shade, 3 * i); }
+      return new THREE.BufferAttribute(shade, 3);
+    });
+    return { ...run, parts };
   }
 
   const labels = LABELS.map(([text, at, inside]) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = text; el.hidden = true; $('labels').appendChild(el); return { el, at: new THREE.Vector3(...at), inside }; });
@@ -264,14 +286,19 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     if (!shown) return;
     const v = VIEWS[view]; renderer.localClippingEnabled = !!v.cut; airCut[1].constant = (v.slab || 0) - CUT_Z;
     for (const p of shown.parts) { p.group.visible = !hidden.has(p.name === 'Factory grille' ? 'Scoop' : p.name); p.material.clippingPlanes = [cut]; }
+    shown.parts.forEach((p, i) => {
+      const pressed = colouring === 'pressure'; p.geometry.setAttribute('color', shown.surface[i]);
+      if (p.material.vertexColors !== pressed) { p.material.vertexColors = pressed; p.material.color.set(pressed ? '#ffffff' : p.colour); p.material.needsUpdate = true; }
+    });
     for (const family of shown.air) {
-      const close = view === 'scoop' || view === 'cutaway';
-      family.group.visible = family.style.closeUp ? close && familyOn[0] : familyOn[FAMILIES.indexOf(family.style)]; family.lines.visible = $('showPaths').checked;
+      const close = v.sheet !== 'wide', { place, sheet } = family.style;
+      // The lines through the airbox start at the port, so the cutaway uses them for its intake air. Everywhere else shows whole sheets.
+      const wanted = view === 'cutaway' && !place ? 'inside' : v.sheet;
+      family.group.visible = sheet === wanted && placeOn[place]; family.lines.visible = $('showPaths').checked;
       family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = airCut; });
       family.lines.material.clippingPlanes = airCut;
-      const intake = family.style.name === FAMILIES[0].name;
-      family.lines.geometry.setDrawRange(0, family.style.closeUp ? family.lightCount : Infinity);
-      family.lines.geometry.setAttribute('color', bySpeed ? family.speedShade : family.fateShade); family.lines.material.opacity = intake ? (close ? 0.5 : 1) : v.cut ? 0.3 : 0.1; family.lines.renderOrder = intake ? 3 : 1;
+      family.lines.geometry.setAttribute('color', family.shades[colouring]);
+      family.lines.material.opacity = !place ? (view === 'scoop' ? 0.28 : close ? 0.6 : 1) : v.cut ? 0.3 : close ? 0.22 : colouring === 'fate' ? 0.1 : 0.16; family.lines.renderOrder = place ? 1 : 3;
     }
   }
 
@@ -283,7 +310,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     const distance = Math.max(v.width / across, 0.72 * v.width / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
     controls.target.copy(target); camera.position.copy(target).addScaledVector(away, distance); controls.update();
     document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-    for (let i = 1; i < familyBoxes.length; i++) familyBoxes[i].checked = familyOn[i] = v.past; applyLook(); remember();
+    applyLook(); remember();
   }
   const remember = () => history.replaceState(null, '', '#' + design + (view === 'front' ? '' : '/' + view));
 
@@ -318,13 +345,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     for (const [name, value] of [['Pressure at the port', d.pressure], ['Against the grille', d.gain], ['Opening', d.opening]]) {
       const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = name; dd.textContent = value; $('stats').append(dt, dd);
     }
+    document.querySelectorAll('#families .row').forEach(row => { row.hidden = !run.air.some(f => f.style.place === +row.dataset.place && f.paths.length); });
     listParts(); applyLook(); remember();
   }
 
   function buttons(box, items, pick) {
     for (const [id, item] of Object.entries(items)) { const b = document.createElement('button'); b.textContent = item.name; b.dataset.id = id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(id)); $(box).appendChild(b); }
   }
-  buttons('designs', DESIGNS, show); buttons('views', VIEWS, setView); buttons('colouring', { fate: { name: 'Colour by place' }, speed: { name: 'By speed' } }, colourBy); colourBy('fate');
+  buttons('designs', DESIGNS, show); buttons('views', VIEWS, setView); buttons('colouring', { fate: { name: 'Where it goes' }, speed: { name: 'Speed' }, pressure: { name: 'Pressure' } }, colourBy); colourBy('fate');
   for (const id of ['showArrows', 'showPaths']) $(id).addEventListener('change', applyLook);
   const showSlow = () => { slow = +$('slow').value; $('slowVal').textContent = slow + '\u00d7'; }; $('slow').addEventListener('input', showSlow); showSlow();
   const setPaused = on => { paused = on; $('pause').textContent = on ? 'Play' : 'Pause'; };
