@@ -99,8 +99,8 @@ f56-cold-air-intake-cfd:
   image: f56-intake/cad-top.jpg
   alt: "The F56 intake housing and duct model"
 f56-push-pull-paddle:
-  image: f56-push-pull-paddle/exploded.jpg
-  alt: "Exploded view of the paddle mechanism"
+  image: f56-push-pull-paddle/inside.jpg
+  alt: "See-through view of the paddle: steel bar, magnets, switches and pivot"
 r53-intake-factory-vs-printed-cfd:
   image: r53-intake-cfd/case2-snout-closed.jpg
   alt: "Airflow paths through the R53 intake simulation"

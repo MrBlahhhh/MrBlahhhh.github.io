@@ -1,43 +1,46 @@
 WEBVTT
 
-00:00.000 --> 00:02.000
-F56 push/pull paddle prototype, shown in an exploded CAD view.
+00:00.000 --> 00:02.400
+Three printed pieces: a box, a blade and a hinge, shown apart with their hardware.
 
-00:02.000 --> 00:04.000
-Two switches and two resistor paths enter the housing.
+00:02.400 --> 00:04.400
+Two disc magnets press into the box from underneath.
 
-00:04.000 --> 00:06.000
-Two disc magnets load into each turret from underneath, followed by a plug.
+00:04.400 --> 00:06.400
+Two switches drop into the box, one for each direction, each held by one small screw.
 
-00:06.000 --> 00:08.000
-RC bearings, shims and two screws that each carry a steel nut go into the blade, away from the box.
+00:06.400 --> 00:07.600
+Four rubber rings go on the stops.
 
-00:08.000 --> 00:09.000
-The blade and its hardware move over the box together.
+00:07.600 --> 00:10.200
+With the blade face down, the hinge goes on and three countersunk screws hold it.
 
-00:09.000 --> 00:11.000
-The blade lowers and each steel nut lands on the skin over its magnets.
+00:10.200 --> 00:11.600
+The click magnet slides into the tongue of the hinge.
 
-00:11.000 --> 00:12.000
-Two short pivot screws slide in from the sides to complete the assembly.
+00:11.600 --> 00:13.000
+A loose steel bar slides in over the tongue.
 
-00:12.000 --> 00:14.000
-The middle stays open for access to the original mounting screw.
+00:13.000 --> 00:16.000
+The blade turns over and lowers into the box, and the bar lands on the two box magnets.
 
-00:14.000 --> 00:16.000
-The shells become transparent to reveal the switches and magnets.
+00:16.000 --> 00:18.200
+A shoulder screw goes in from each side, with bearings and shims.
 
-00:16.000 --> 00:19.000
-Pull. One magnet lets go. [Illustrative click] The pull channel closes, then opens as the blade returns.
+00:18.200 --> 00:20.600
+The assembled paddle.
 
-00:19.000 --> 00:20.000
-Neutral. The nut is back on its magnets and both channels are open.
+00:20.600 --> 00:22.200
+The shells turn transparent. Magnets hold the steel bar from both sides.
 
-00:20.000 --> 00:23.000
-Push. The other magnet lets go. [Illustrative click] The push channel closes, then opens as the blade returns.
+00:22.200 --> 00:26.000
+Pull, in slow motion. The tongue tears away from the bar. [Illustrative click] The pull switch closes, then opens as the blade returns.
 
-00:23.000 --> 00:25.000
-Neutral. Both channels are open again.
+00:26.000 --> 00:29.800
+Push, in slow motion. The tongue lifts the same bar off the box. [Illustrative click] The push switch closes, then opens as the blade returns.
 
-00:25.000 --> 00:28.000
-P05 CAD prototype. Wheel fit and physical testing are next.
+00:29.800 --> 00:33.200
+Pull, push and pull again at full speed. [Illustrative clicks]
+
+00:33.200 --> 00:35.500
+This is the CAD model. Fit and click get tested on printed parts next.

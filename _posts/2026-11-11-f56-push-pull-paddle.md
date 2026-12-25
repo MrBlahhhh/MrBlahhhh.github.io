@@ -1,11 +1,12 @@
 ---
-title: "A push-pull shift paddle for my F56 MINI"
+title: "F56 push/pull paddle: one blade, two clicks"
 date: 2026-11-11 00:00:00 -0500
+last_modified_at: 2026-12-25 16:26:00 -0500
 categories: car tech
-tags: [mini, f56, paddle-shifter, solidcraft, 3d-printing, paht-cf]
+tags: [mini, f56, paddle-shifter, claude, solidcraft, 3d-printing, paht-cf, asa]
 cover: /assets/images/f56-push-pull-paddle/hero.jpg
 lightbox: true
-excerpt: "Four magnets, two switches and one blade. Watch the CAD assembly move both ways and see what still needs a bench test."
+excerpt: "A printed two-way F56 paddle with a much stronger click: one loose steel bar, three magnets, and nothing to adjust. Watch the new design go together, then pull and push."
 article_header:
   type: overlay
   theme: dark
@@ -15,115 +16,90 @@ article_header:
     src: /assets/images/f56-push-pull-paddle/hero.jpg
 ---
 
-The stock paddle on my F56 only pulls. I wanted to shift both ways with the same hand, with a click in each direction and a positive return to center.
-
 <!--more-->
 
 ## One paddle, both shifts
 
-I scanned the paddle and the area around the wheel, then used those shapes to build a SolidCraft prototype.
+The original paddle on my F56 only pulls. I want the same blade to work in both directions: pull for one shift, push for the other, with a clear click each way and a clean return to the middle.
 
-The blade pivots over a fixed box that holds two switches, four small magnets and the resistors. I’ll mirror the printed parts for the other side.
+**Updated 25 December 2026.** This is a new design from the ground up. The click now comes from a loose steel bar caught between magnets, the way race car paddles use a magnet to hold until you mean it and then let go all at once. The video, pictures and parts list below all show the new version.
 
-In the November 11 revision I traded the centering springs for magnets and switched to the less expensive pin-terminal version of the Omron switch.
-
-## What changed
-
-| | First version | Now |
-|---|---|---|
-| Centering | Two opposed springs | Two pairs of magnets, each holding a steel nut |
-| Feel | No resistance at neutral, rising to about 1.5 N at the stop | About 3.4 N to break away, falling to about 0.9 N at the stop |
-| Neutral | Wherever the springs balance | A hard seat, set with two screws from the blade face |
-| Switches | Omron D2HW-C201M, prewired, about $6.40 each | Omron D2HW-A201D, same sealed switch with pins, about $2.35 each |
-| Switch mounting | M3 screw, nut and washer through a tab | Drop-in cradle and one small hold-down screw |
-| Blade face | One opening, for the wheel screw | Three: the wheel screw and two adjusters |
-
-**CAD prototype.** All force figures are calculations. I haven’t printed the assembly yet.
-
-![First version, with springs: transparent CAD view with the pull switch highlighted](/assets/images/f56-push-pull-paddle/p02-pull-click.jpg){:.img-lg}
-*Before: two coil springs, one beside each switch, push the blade back to center.*
-
-![Current version, with magnets: one steel nut lifted off its magnets while the opposite switch closes](/assets/images/f56-push-pull-paddle/pull-click.jpg){:.img-lg}
-*Now: the springs are gone. A steel nut on each side sits on a pair of magnets. Pulling the blade lifts one nut (orange) while the switch on the other side closes.*
+![The blade and hinge beside the box, with the switches, magnets, steel bar and screws spread out](/assets/images/f56-push-pull-paddle/exploded.jpg){:.img-lg}
+*Three printed pieces: the box, the blade (face down here) and the hinge. The red discs are magnets and the grey block is the steel bar.*
 
 ## Watch it assemble and click
 
-The animation follows the assembly order. The switches, resistors and magnets go into the box. The bearings, shims and two adjustment screws go into the blade. The pivot screws join them. Watch the shells turn transparent to see one magnet pair release as the opposite switch closes.
+The animation uses the real CAD shapes. It builds the paddle in the order I would build it on the bench, then turns the shells transparent and shows a pull and a push in slow motion before running them at full speed.
 
 {% include f56-paddle-video.html %}
 
-*The assembly paths are an exploded-view illustration. The click sounds are synthesized cues, not recordings of a finished paddle. The mechanism moves through its nominal CAD travel; this is not a physical test.*
+*The assembly paths are an illustration, and the click sounds are synthesized, not recorded from a finished paddle.*
 
-## Small RC parts make a useful pivot
+## One steel bar does both clicks
 
-Two miniature **MR84ZZ bearings** form the pivot. Each measures 4 mm inside, 8 mm outside and 3 mm across. I used **XRAY 372297** RC shims on both sides to set the spacing.
+A steel bar, 35 mm long, lies loose across two magnets in the box. A third magnet sits right under it, in a tongue on the hinge that moves with the blade. At rest the bar is held from both sides, so the paddle sits still in the middle.
 
-![The blade lifted above its housing, with bearings, pivot screws and the two detent screws separated](/assets/images/f56-push-pull-paddle/exploded.jpg){:.img-lg}
-*The bearings sit in the blade. Two short shoulder screws support the pivot from opposite sides of the fixed box. The two taller screws carry the steel nuts for the magnets.*
+![Cut view at rest, on a pull and on a push: the tongue drops away from the bar on a pull and lifts it on a push](/assets/images/f56-push-pull-paddle/click-states.jpg){:.img-lg}
+*The same cut through the middle, three times. Red is the magnet in the tongue, light grey is the steel bar.*
 
-I split the pivot into two short screws so a T25 driver can reach the original wheel fastener through the blade. I still need to measure the BMW screw’s shank, head and under-head length before I finalize the mounting bore and thread engagement.
+- **Pull:** the tongue tears away from the bar. The bar stays on the box.
+- **Push:** the tongue takes the bar with it and lifts it off the box.
 
-## Magnets instead of springs
+Every shift has to break exactly one magnetic grip. Steel sitting on a magnet is held hardest at the very start and the hold drops off quickly with distance, so the paddle resists, lets go and snaps through to the switch. Letting go pulls everything back together, and that is the middle position. There are no springs, and there is nothing to adjust.
 
-With opposed springs the blade was easiest to move at neutral and hardest to move near the stop. I wanted the resistance up front, followed by a clean release.
+![Pull with the shells transparent: the bar stays on the box magnets while the tongue drops away](/assets/images/f56-push-pull-paddle/pull-click.jpg){:.img-lg}
+*Pull: the bar stays put on its two magnets and the pull switch closes.*
 
-A magnet pulls hardest when the steel nut is closest to it. As the gap opens, the force drops and the blade moves on to the switch.
+![Push with the shells transparent: the bar is lifted clear of the box magnets](/assets/images/f56-push-pull-paddle/push-click.jpg){:.img-lg}
+*Push: the bar comes up with the tongue and the push switch closes.*
 
-![Force at the finger through one stroke: springs rise from 0 to 1.5 N, magnets start at 3.4 N and fall to 0.9 N](/assets/images/f56-push-pull-paddle/force-comparison.png){:.img-lg}
-*Calculated at a 30 mm lever arm. Expect the real magnets to give somewhat less than the model.*
+## A much stronger click
 
-Each side of the box has two **8 × 3 mm disc magnets** stacked in a chamber, closed on top by a 0.6 mm printed skin. In the blade, an **M4 screw** hangs through a hole with a **steel M4 locknut** on its end. The nut sits on the skin, held down by the magnets.
+My first version was centered by springs, which start at nothing and get heavier the further you go. The second used small magnets under steel nuts. The bar gives the magnets far more steel to hold on to, and on paper that makes the click about four times stronger.
 
-![Section through both magnet stations: screw heads in the blade, steel nuts on a thin skin, two magnets and a plug below each](/assets/images/f56-push-pull-paddle/detent-section-cad.png){:.img-lg}
-*Section through both magnet stations. The pull-off load bears on the printed skin, not on glue, and the magnets never take an impact.*
+![Force at the finger through one pull: the steel bar starts at 17 N and falls to 3.7 N, the first magnets start at 4.2 N, springs rise from 0 to 1.8 N](/assets/images/f56-push-pull-paddle/force-comparison.png){:.img-lg}
+*Calculated, not measured, and with ideal magnets. I expect about 13 to 16 N from real ones.*
 
-As the blade rocks, the rising side catches its screw head and lifts the nut. The other side slides down its own screw. When I let go, the lifted nut lands back on the printed skin and centers the blade.
+The feel can still be tuned. By the same calculation, each 0.1 mm layer of tape on a magnet takes off about 1.5 N.
 
-I can take up neutral play with a hex key through the blade face. The model predicts about **2.1 N** to break away with one magnet per side, or **4.3 N** with two stronger N52 magnets.
+## A pivot from RC car parts
 
-I specified zinc-plated steel locknuts because the magnets need to attract them reliably.
+The blade turns on two **4 mm shoulder screws**, one from each side, running in **MR84ZZ** bearings. These are ordinary RC car bearings: 4 mm inside, 8 mm outside, 3 mm wide. There are two on each side, with thin shims so nothing rubs.
 
-## What happens during a click
+![The shoulder screws, bearings and shims lined up on both sides of the box](/assets/images/f56-push-pull-paddle/pivot-screws.jpg){:.img-lg}
+*One shoulder screw, two bearings and two shims per side.*
 
-Pulling the blade releases the nut on one side and presses the opposite switch. Pushing reverses the action. The printed stops limit travel to about **6.5° each way** and should take the load before a switch bottoms out.
+The paddle swings about **6.5 degrees each way**. Each switch closes at about 4.4 degrees, and small rubber rings soften the end of the travel.
 
-Each direction has its own **6.5 kΩ path to ground**. Both should be open at neutral. I still need to verify the pinout, signal current and shift direction on the car.
+## A clean blade face
 
-## The same switch for a third of the price
+The original T25 screw goes in from the front of the wheel and threads into the box, so the blade needs no access hole. All you see on the face is three countersunk screws, which hold the blade to the hinge. A different blade shape only means reprinting the blade.
 
-The Omron **D2HW-C201M** comes with wires and a mounting tab for about $6.40. The **D2HW-A201D** keeps the same click heights and stroke, with pins and no tab, for about $2.35. Across four switches that brings the cost down from about $26 to $9.
-
-![Section through both switches: each sits in a cradle under the rocker, with its pins in a well in the floor](/assets/images/f56-push-pull-paddle/switch-section-cad.png){:.img-lg}
-*Each switch drops into a cradle and its pins hang into a well in the floor, where the wires are soldered on. One small screw holds it down.*
-
-I also tried a mouse switch. It had just 0.25 mm of travel after the click, so each switch needed an adjustment screw. The longer Omron stroke let me leave those out.
+The switches are two **Omron D2HW-A201D**, sealed and with a long stroke, one for each direction. They sit in pockets in the box and their wires leave through a tunnel in the floor.
 
 ## Parts for one paddle
 
-| Part | Quantity | Starting specification | Since the first version |
-|---|---:|---|---|
-| Printed housing and blade | 1 each | PAHT-CF; mirror for the other side | Changed |
-| Printed magnet plugs | 2 | PAHT-CF | New |
-| [Avid **MR84ZZ** bearings](https://www.avidrc.com/product/p/15/4x8x3-Metal) | 2 | 4 × 8 × 3 mm, non-flanged; also sold on [Amazon in packs of 10](https://us.amazon.com/Double-Shielded-Ball-Bearing/dp/B091MYK22R) | Same |
-| [XRAY **372297** shims](https://monacorc.com/en/3029-372297-xray-alu-shim-4x6x10mm-10.html) | 4 | 4 × 6 × 1 mm; ten per pack | Same |
-| **AMPG STR601M4X8** shoulder screws | 2 | 4 mm shoulder × 8 mm long, M3 thread; a similar screw is on [Amazon in packs of 5](https://www.amazon.com/Shoulder-Screw-M3x0-50x8mm-L-Pk5/dp/B01LY79TC9) | Same |
-| M3 pivot locknuts | 2 | Check pocket fit and thread engagement | Same |
-| **D2HW-A201D** microswitches | 2 | Sealed SPDT pin-plunger type with pins; from [electronics distributors](https://www.findchips.com/detail/d2hw-a201d/OMRON-Electronic-Components-LLC) | Changed |
-| M2 × 8 pan head screws | 2 | One holds each switch down | New |
-| 8 × 3 mm neodymium disc magnets | 4 | N42 or stronger; [K&J D52](https://www.kjmagnetics.com/d52-neodymium-disc-magnet) or [Amazon packs](https://www.amazon.com/8x3mm-n52-magnets/s?k=8x3mm+n52+magnets) | New |
-| M4 × 10 socket head screws | 2 | Alloy steel; [Amazon](https://www.amazon.com/clp/B015A351WS) | New |
-| M4 nylon-insert locknuts | 2 | Zinc-plated steel, not stainless; [Amazon](https://www.amazon.com/Carbon-Plated-Threads-Self-Locking-M4-0-70/dp/B000NBKLKA) | New |
-| 6.5 kΩ resistors | 2 | One per channel; verify package and power rating | Same |
-| Original BMW mounting screw | 1 reused | T25 drive; dimensions to confirm | Same |
+| Part | Qty | Notes |
+|---|---:|---|
+| Printed box, blade and hinge | 1 each | Mirror all three for the other side |
+| Steel flat bar, ½ × ¼ in | 35 mm | Plain steel, not stainless: [OnlineMetals](https://www.onlinemetals.com/en/buy/carbon-steel/0-25-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/7462) or [Amazon](https://www.amazon.com/dp/B01MYGARZ8) |
+| 10 × 3 mm N52 disc magnet | 1 | In the tongue: [Amazon](https://www.amazon.com/dp/B0H6J971B7) or [AliExpress](https://www.aliexpress.us/item/3256813535467575.html) |
+| 5/16 × 1/8 in N52 disc magnets | 2 | In the box |
+| Shoulder screws, 4 mm × 12 mm, M3 thread | 2 | [Amazon](https://www.amazon.com/dp/B0FDQB7CX1) or [AliExpress](https://www.aliexpress.us/item/3256806235064092.html) |
+| MR84ZZ bearings, 4 × 8 × 3 mm | 4 | [Amazon, packs of 10](https://us.amazon.com/Double-Shielded-Ball-Bearing/dp/B091MYK22R) |
+| Shims, 4 × 6 mm, 1 mm per position | 4 | Two 0.5 mm shims together also work |
+| M4 × 20 countersunk screws | 3 | [Amazon](https://www.amazon.com/dp/B0GV3Z5THV) or [AliExpress](https://www.aliexpress.us/item/3256808642166413.html) |
+| Omron D2HW-A201D switches | 2 | From [electronics distributors](https://www.findchips.com/detail/d2hw-a201d/OMRON-Electronic-Components-LLC) |
+| M2 × 8 pan head screws | 2 | One holds each switch |
+| O-rings, 4 × 1.5 mm | 4 | Soft stops: [Amazon](https://www.amazon.com/dp/B0C3MDBBRM) |
+| Original T25 wheel screw | 1 | Reused |
 
-No longer needed: the two **LC 018B 05 M** springs, and the M3 × 16 screws, washers and plain nuts that held the first switches.
+You also need M3 and M4 taps for the hinge, epoxy for the magnets and a flexible glue for the screw threads. The magnet in the tongue has to face the **opposite way** from the two in the box: stack all three, dot the top faces, and fit the big one with its dot pointing the other way.
 
-The pair needs twice these quantities; one ten-pack of the XRAY shims covers both paddles. Heat-shrink, strain relief and the correct wiring terminals complete the electrical assembly. The shoulder screws are not ordinary M3 × 8 screws—the smooth bearing surface is **4 mm** in diameter. I found the Amazon listings by search and have not ordered from them.
+## Printing and what comes next
 
-## Printing and the next fit check
+I print on a Bambu Lab X2D. The first set is in black **ASA**, solid with six walls and 0.12 mm layers, about 61 g and eight and a half hours for all three parts. It is there to check the fit and feel the click on the bench. The version for the car will be **PAHT-CF** with ASA supports, and I want more strength in the hinge and the box before it goes on the wheel.
 
-I plan to print the box, blade and two plugs separately in PAHT-CF with ASA supports on my X2D. The housing measures **38 × 52 × 23 mm** and the blade spans about **116 × 61 mm**.
+The box is about **42 × 53 × 28 mm** and the blade about **116 × 62 mm**.
 
-The three printable meshes are watertight. In CAD an **8 mm driver** reaches the center screw and the blade reaches both stops without hitting the magnet hardware.
-
-First I’ll print the magnet chambers. The thickness of the skin over each magnet sets the click force. Then I’ll check the bearing seats and retaining lips, measure breakaway force, set neutral and verify that both switches release. The mounting face and anti-rotation features still need a fit check before I test the assembly and wiring in the car.
+On the bench I will check that the bearings slide in, the bar lands flat, each switch clicks and releases cleanly, and how hard the click really is. The size of the wheel screw, the connector pins and the resistor values still have to be confirmed on the car.

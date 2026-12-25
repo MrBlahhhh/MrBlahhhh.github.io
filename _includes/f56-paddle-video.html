@@ -15,7 +15,7 @@
   </video>
   <div class="video-jumps" hidden>
     <button type="button" data-start="0">Play assembly</button>
-    <button type="button" data-start="14">See it click</button>
+    <button type="button" data-start="20.6">See it click</button>
   </div>
   <p class="video-status" aria-live="polite">Play with sound to hear the illustrative clicks.</p>
 </div>
@@ -37,7 +37,7 @@
         }
         video.currentTime = Number(button.dataset.start);
         await video.play();
-        status.textContent = button.dataset.start === '0' ? 'Playing the assembly, followed by pull and push.' : 'Playing the transparent view: each magnet letting go and both switch clicks.';
+        status.textContent = button.dataset.start === '0' ? 'Playing the assembly, followed by pull and push.' : 'Playing the transparent view: a pull, a push, then both at full speed.';
       } catch {
         status.textContent = 'Use the video Play control to start the animation.';
       }
