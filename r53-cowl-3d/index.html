@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R53 Cowl Scoop Airflow</title>
+<style>
+:root {
+  --bg: #06090d; --bg-top: #1a2533; --panel: rgba(16, 24, 34, 0.86); --line: #2b3a4c;
+  --fg: #e6edf4; --muted: #9db0c3; --accent: #ff8a3d; --focus: #8fb4d8;
+  --f-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-ui); overflow: hidden; }
+#stage { position: fixed; inset: 0; background: linear-gradient(to bottom, var(--bg-top), var(--bg)); }
+#stage canvas { display: block; touch-action: none; }
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.lbl { position: absolute; transform: translate(-50%, -120%); padding: 3px 7px; border-radius: 4px; font-size: 12px;
+  background: rgba(16, 24, 34, 0.78); color: var(--fg); white-space: nowrap; letter-spacing: .01em; }
+.lbl::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 5px; height: 5px; margin-left: -2.5px;
+  border-radius: 50%; background: var(--fg); }
+header { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); left: max(16px, env(safe-area-inset-left, 0px));
+  right: 340px; pointer-events: none; }
+header h1, header p { width: fit-content; background: rgba(9, 14, 20, 0.72); padding: 3px 8px; border-radius: 5px; }
+header h1 { margin: 0; font-size: 17px; font-weight: 600; text-wrap: balance; }
+header p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); max-width: 62ch; }
+header #note { color: var(--accent); }
+#panel { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, env(safe-area-inset-right, 0px));
+  width: 300px; max-height: calc(100% - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(6px); }
+#panel h2 { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.row label { flex: 1; cursor: pointer; }
+.parts { display: grid; gap: 5px; }
+.sw { width: 11px; height: 11px; border-radius: 2px; flex: none; border: 1px solid rgba(255,255,255,.25); }
+input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+input[type="range"] { flex: 1; accent-color: var(--accent); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg + .seg { margin-top: 6px; }
+.seg button { flex: 1; background: transparent; color: var(--muted); border: 0; padding: 7px 6px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--line); color: var(--fg); }
+.btns { display: flex; gap: 6px; }
+.btns button { flex: 1; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 6px; font: inherit; font-size: 12.5px; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 46px; text-align: right; }
+#legend canvas { width: 100%; height: 10px; border-radius: 2px; display: block; }
+.ticks { display: flex; justify-content: space-between; font-family: var(--f-num); font-size: 11px; color: var(--muted); margin-top: 3px; }
+#stats { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 12.5px; }
+#stats dt { color: var(--muted); }
+#stats dd { margin: 0; text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 12px; }
+.note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 0; }
+#status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 13px; color: var(--muted); }
+.seg.stack { flex-direction: column; }
+.seg.stack button { text-align: left; padding: 7px 10px; }
+.seg.stack button + button { border-top: 1px solid var(--line); }
+#toggle { display: none; }
+@media (max-width: 720px) {
+  header { right: max(16px, env(safe-area-inset-right, 0px)); }
+  header p { display: none; }
+  #panel { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px)); width: auto; max-height: 52%; }
+  #panel.closed > :not(#toggle) { display: none; }
+  #toggle { display: block; background: transparent; color: var(--fg); border: 0; font: inherit; font-size: 13px; text-align: left; padding: 0; cursor: pointer; }
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600&display=swap">
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<header>
+  <h1 id="title">R53 cowl airflow</h1>
+  <p>70 mph, with the engine pulling what it needs for 240 whp. Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</p>
+</header>
+<div id="status" role="status">Loading the car&hellip;</div>
+<aside id="panel" aria-label="View controls">
+  <button id="toggle" aria-expanded="false">Controls &#9652;</button>
+  <section><h2>What's in the cowl</h2><div class="seg stack" id="designs" role="group" aria-label="What's in the cowl"></div></section>
+  <section><h2>This run</h2><dl id="stats"></dl></section>
+  <section><h2>View</h2><div class="seg" id="views" role="group" aria-label="View"></div></section>
+  <section>
+    <h2>Air</h2>
+    <div class="row"><input type="checkbox" id="showIntake" checked><label for="showIntake">Into the intake</label></div>
+    <div class="row"><input type="checkbox" id="showPast"><label for="showPast">Past the car</label></div>
+    <div class="row"><input type="checkbox" id="showAll"><label for="showAll">Every path</label></div>
+    <div class="row"><input type="checkbox" id="showArrows" checked><label for="showArrows">Moving arrows</label></div>
+    <div class="row"><input type="checkbox" id="showPaths" checked><label for="showPaths">Path lines</label></div>
+    <div class="row"><label for="slow">Slow motion</label><span class="num" id="slowVal"></span></div>
+    <div class="row"><input type="range" id="slow" min="10" max="400" step="5" value="60"></div>
+    <div class="btns"><button id="pause">Pause</button><button id="reset">Reset view</button></div>
+  </section>
+  <section id="legend"><h2>Air speed, mph</h2><canvas id="bar" width="256" height="10" aria-hidden="true"></canvas><div class="ticks" id="ticks"></div></section>
+  <section>
+    <h2>Parts</h2>
+    <div class="parts" id="parts"></div>
+    <div class="row" style="margin-top:5px"><input type="checkbox" id="showLabels" checked><label for="showLabels">Labels</label></div>
+  </section>
+  <p class="note">Averaged steady CFD, 2 to 2.7 million cells. Only the driver's half was solved, so the other half of the car has no arrows. The chamber under the vent is a guess at the real one. How many lines there are says nothing about how much air flows.</p>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+  const DESIGNS = {
+    'full-windscreen': { name: 'Full scoop, to the windscreen', pressure: '\u2212445 \u00b1 11 Pa', gain: '152 Pa better', opening: '13,000 mm\u00b2' },
+    'full-bonnet': { name: 'Full scoop, to the bonnet', pressure: '\u2212387 \u00b1 33 Pa', gain: '210 Pa better', opening: '12,700 mm\u00b2' },
+    'stock': { name: 'Factory grille', pressure: '\u2212597 \u00b1 10 Pa', gain: '\u2013', opening: '11,000 mm\u00b2' },
+    'rearward': { name: 'First scoop, to the windscreen', pressure: '\u22121,610 \u00b1 39 Pa', gain: '1,013 Pa worse', opening: '7,900 mm\u00b2' },
+    'forward': { name: 'First scoop, to the bonnet', pressure: '\u22121,747 \u00b1 101 Pa', gain: '1,150 Pa worse', opening: '7,900 mm\u00b2' }
+  };
+  // Car frame in metres: +x to the back, +y up, +z to the driver's side.
+  const CUT_Z = 0.2725;            // the same fore-aft cut as the still pictures
+  const VIEWS = {
+    scoop: { name: 'Scoop', target: [-1.13, 0.98, 0.34], from: [-1.72, 1.50, 1.12], width: 0.68, arrow: 1.1, past: false },
+    cutaway: { name: 'Cutaway', target: [-1.17, 0.93, CUT_Z], from: [-1.30, 1.02, 1.65], width: 0.62, arrow: 1, past: false },
+    car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, past: true }
+  };
+  const SLAB = 0.09;               // the cutaway keeps only the air this close behind the cut
+  const LABELS = [['Airbox port', [-1.40, 0.83, 0.345], true], ['Chamber', [-1.12, 0.78, 0.30], true], ['Wiper', [-1.06, 1.035, 0.12], false]];
+  const UNIT = 1 / 5000, TIME_STEP = 1e-5, SPEED_STEP = 0.25, MPH = 2.23694, TOP_MPH = 100;
+  // Arrow length in metres, and seconds of travel between arrows on one path.
+  const FAMILIES = [{ toggle: 'showIntake', length: 0.011, gap: 0.008, light: 0.35 }, { toggle: 'showPast', length: 0.026, gap: 0.016, light: 0.6 }];
+  const $ = id => document.getElementById(id), small = window.matchMedia('(max-width: 720px)');
+  let design = 'full-windscreen', view = 'scoop', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { $('status').textContent = 'This view needs WebGL, and this browser has it turned off.'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  $('stage').appendChild(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.02, 60);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.15; controls.maxDistance = 14;
+  scene.add(new THREE.HemisphereLight(0xdfe9f5, 0x1a2533, 0.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(-2, 4, 3); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x9fb6cc, 0.3); fill.position.set(2, 1, -3); scene.add(fill);
+  const cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), CUT_Z), airCut = [new THREE.Plane(new THREE.Vector3(0, 0, -1), CUT_Z + 0.01), new THREE.Plane(new THREE.Vector3(0, 0, 1), SLAB - CUT_Z)];
+
+  // turbo colour map (Google's polynomial fit), t in 0..1
+  function turbo(t, out) {
+    t = Math.min(1, Math.max(0, t));
+    const r = 0.13572138 + t * (4.6153926 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))));
+    const g = 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))));
+    const b = 0.1066733 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))));
+    return out.setRGB(Math.min(1, Math.max(0, r)), Math.min(1, Math.max(0, g)), Math.min(1, Math.max(0, b)));
+  }
+  const speedColour = (metresPerSecond, out) => turbo(0.06 + 0.9 * metresPerSecond * MPH / TOP_MPH, out);
+  { const c = $('bar'), x = c.getContext('2d'), colour = new THREE.Color();
+    for (let i = 0; i < c.width; i++) { speedColour(i / (c.width - 1) * TOP_MPH / MPH, colour); x.fillStyle = '#' + colour.getHexString(); x.fillRect(i, 0, 1, c.height); }
+    for (let i = 0; i <= 5; i++) { const s = document.createElement('span'); s.textContent = TOP_MPH * i / 5; $('ticks').appendChild(s); } }
+
+  const get = (url, kind) => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r[kind](); });
+  async function loadParts(folder) {
+    const [list, bin] = await Promise.all([get('data/' + folder + '/parts.json', 'json'), get('data/' + folder + '/parts.bin', 'arrayBuffer')]);
+    return list.map(p => {
+      const units = new Int16Array(bin, p.vOff, p.nV * 3), metres = Float32Array.from(units, v => v * UNIT);
+      let geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(metres, 3)); geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bin, p.iOff, p.nI), 1));
+      const glass = p.opacity < 1;
+      // Flat shading keeps the printed part's edges crisp; averaged normals smear them.
+      const material = new THREE.MeshStandardMaterial({ color: p.color, transparent: glass, opacity: p.opacity, roughness: 0.6, metalness: 0.05,
+        side: THREE.DoubleSide, depthWrite: !glass, flatShading: folder !== 'car' });
+      if (folder === 'car') geometry.computeVertexNormals();
+      const group = new THREE.Group(); group.add(new THREE.Mesh(geometry, material));
+      if (p.name === 'Car' || p.name === 'Wheels' || p.name === 'Wiper') { const other = new THREE.Mesh(geometry, material); other.scale.z = -1; group.add(other); }
+      group.renderOrder = glass ? 2 : 0;
+      return { name: p.name, colour: p.color, group, material };
+    });
+  }
+
+  async function loadAir(folder) {
+    const bin = await get('data/' + folder + '/lines.bin', 'arrayBuffer'), view = new DataView(bin), families = [[], []];
+    for (let at = 0; at < bin.byteLength;) {
+      const n = view.getUint16(at, true), family = view.getUint8(at + 2); at += 3;
+      const place = new Float32Array(n * 3), time = new Float32Array(n), speed = new Float32Array(n);
+      for (let i = 0; i < n; i++, at += 9) {
+        for (let k = 0; k < 3; k++) place[3 * i + k] = view.getInt16(at + 2 * k, true) * UNIT;
+        time[i] = view.getUint16(at + 6, true) * TIME_STEP; speed[i] = view.getUint8(at + 8) * SPEED_STEP;
+      }
+      families[family].push({ place, time, speed, n });
+    }
+    return families.map((paths, f) => drawFamily(paths, FAMILIES[f]));
+  }
+
+  function drawFamily(paths, style) {
+    const group = new THREE.Group(), points = [], colours = [], colour = new THREE.Color(), lightPaths = Math.ceil(paths.length * style.light); let lightCount = 0;
+    for (const [k, p] of paths.entries()) { if (k === lightPaths) lightCount = points.length / 3; for (let i = 0; i + 1 < p.n; i++) for (const j of [i, i + 1]) {
+      points.push(p.place[3 * j], p.place[3 * j + 1], p.place[3 * j + 2]); speedColour(p.speed[j], colour); colours.push(colour.r, colour.g, colour.b);
+    } }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3)); geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+    const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false }));
+    let most = 0; for (const p of paths) most += Math.ceil(p.time[p.n - 1] / style.gap) + 1;
+    const size = style.length, shaft = new THREE.CylinderGeometry(0.06 * size, 0.06 * size, 0.62 * size, 5), tip = new THREE.ConeGeometry(0.19 * size, 0.38 * size, 7);
+    shaft.translate(0, -0.19 * size, 0); tip.translate(0, 0.31 * size, 0);
+    const material = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+    const arrows = [shaft, tip].map(g => { const m = new THREE.InstancedMesh(g, material, most); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, colour); m.frustumCulled = false; m.count = 0; return m; });
+    group.add(lines, ...arrows);
+    let seed = 3; const phase = paths.map(() => { seed = seed * 16807 % 2147483647; return seed / 2147483647 * style.gap; });
+    return { group, lines, arrows, paths, phase, style, lightPaths, lightCount };
+  }
+
+  const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), heading = new THREE.Vector3(),
+    spot = new THREE.Vector3(), arrowScale = new THREE.Vector3(1, 1, 1), tint = new THREE.Color();
+  function placeArrows(family, now) {
+    let count = 0; const [shaft, tip] = family.arrows, gap = family.style.gap;
+    arrowScale.setScalar(VIEWS[view].arrow);
+    const paths = $('showAll').checked ? family.paths : family.paths.slice(0, family.lightPaths);
+    paths.forEach((p, k) => {
+      let i = 0;
+      for (let t = (now + family.phase[k]) % gap; t < p.time[p.n - 1]; t += gap) {
+        while (i < p.n - 2 && p.time[i + 1] < t) i++;
+        const span = p.time[i + 1] - p.time[i], part = span > 0 ? (t - p.time[i]) / span : 0, a = 3 * i;
+        heading.set(p.place[a + 3] - p.place[a], p.place[a + 4] - p.place[a + 1], p.place[a + 5] - p.place[a + 2]);
+        if (heading.lengthSq() < 1e-12) continue;
+        spot.set(p.place[a], p.place[a + 1], p.place[a + 2]).addScaledVector(heading, part);
+        matrix.compose(spot, turn.setFromUnitVectors(up, heading.normalize()), arrowScale);
+        speedColour(p.speed[i] + (p.speed[i + 1] - p.speed[i]) * part, tint);
+        for (const m of [shaft, tip]) { m.setMatrixAt(count, matrix); m.setColorAt(count, tint); }
+        count++;
+      }
+    });
+    for (const m of [shaft, tip]) { m.count = count; m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }
+  }
+
+  let car = null; const loaded = {}, hidden = new Set();
+  async function load(id) {
+    car = car || loadParts('car').then(parts => { parts.forEach(p => scene.add(p.group)); return parts; });
+    loaded[id] = loaded[id] || Promise.all([loadParts(id), loadAir(id)]).then(([parts, air]) => ({ id, parts, air }));
+    const [carParts, run] = await Promise.all([car, loaded[id]]);
+    return { ...run, parts: [...run.parts, ...carParts] };
+  }
+
+  const labels = LABELS.map(([text, at, inside]) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = text; el.hidden = true; $('labels').appendChild(el); return { el, at: new THREE.Vector3(...at), inside }; });
+
+  function applyLook() {
+    if (!shown) return;
+    const inside = view === 'cutaway';
+    renderer.localClippingEnabled = inside;
+    for (const p of shown.parts) { p.group.visible = !hidden.has(p.name === 'Factory grille' ? 'Scoop' : p.name); p.material.clippingPlanes = [cut]; }
+    for (const family of shown.air) {
+      family.group.visible = $(family.style.toggle).checked; family.lines.visible = $('showPaths').checked;
+      family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = airCut; });
+      family.lines.material.clippingPlanes = airCut;
+      family.lines.geometry.setDrawRange(0, $('showAll').checked ? Infinity : family.lightCount);
+    }
+  }
+
+  function setView(id) {
+    view = id; const v = VIEWS[id];
+    const target = new THREE.Vector3(...v.target), away = new THREE.Vector3(...v.from).sub(target).normalize();
+    const usable = small.matches ? 0.95 : (window.innerWidth - 320) / window.innerWidth;
+    const across = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * usable;
+    const distance = Math.max(v.width / across, 0.72 * v.width / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
+    controls.target.copy(target); camera.position.copy(target).addScaledVector(away, distance); controls.update();
+    document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    $('showPast').checked = v.past; applyLook(); remember();
+  }
+  const remember = () => history.replaceState(null, '', '#' + design + (view === 'scoop' ? '' : '/' + view));
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h); camera.aspect = w / h;
+    if (!small.matches) camera.setViewOffset(w, h, 160, 0, w, h); else camera.clearViewOffset();      // centre it in the space beside the panel
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function listParts() {
+    $('parts').textContent = '';
+    for (const p of shown.parts) {
+      const key = p.name === 'Factory grille' ? 'Scoop' : p.name, row = document.createElement('div'), box = document.createElement('input'), swatch = document.createElement('span'), label = document.createElement('label');
+      row.className = 'row'; box.type = 'checkbox'; box.id = 'part-' + key.replace(/ /g, '-'); box.checked = !hidden.has(key);
+      box.addEventListener('change', () => { if (box.checked) hidden.delete(key); else hidden.add(key); applyLook(); });
+      swatch.className = 'sw'; swatch.style.background = p.colour; label.htmlFor = box.id; label.textContent = p.name; row.append(box, swatch, label); $('parts').appendChild(row);
+    }
+  }
+
+  async function show(id) {
+    design = id; const d = DESIGNS[id];
+    document.querySelectorAll('#designs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    $('status').hidden = false; $('status').textContent = 'Loading the airflow\u2026';
+    let run;
+    try { run = await load(id); } catch (e) { car = null; delete loaded[id]; if (id === design) $('status').textContent = 'That run didn\u2019t load. Pick it again to retry.'; return; }
+    if (id !== design) return;     // another one was picked while this loaded
+    if (shown) { shown.air.forEach(f => scene.remove(f.group)); shown.parts.filter(p => p.name === 'Scoop' || p.name === 'Factory grille').forEach(p => scene.remove(p.group)); }
+    shown = run; run.air.forEach(f => scene.add(f.group)); scene.add(run.parts[0].group);
+    $('status').hidden = true; $('title').textContent = d.name; $('stats').textContent = '';
+    for (const [name, value] of [['Pressure at the port', d.pressure], ['Against the grille', d.gain], ['Opening', d.opening]]) {
+      const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = name; dd.textContent = value; $('stats').append(dt, dd);
+    }
+    listParts(); applyLook(); remember();
+  }
+
+  function buttons(box, items, pick) {
+    for (const [id, item] of Object.entries(items)) { const b = document.createElement('button'); b.textContent = item.name; b.dataset.id = id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(id)); $(box).appendChild(b); }
+  }
+  buttons('designs', DESIGNS, show); buttons('views', VIEWS, setView);
+  for (const id of ['showIntake', 'showPast', 'showAll', 'showArrows', 'showPaths']) $(id).addEventListener('change', applyLook);
+  const showSlow = () => { slow = +$('slow').value; $('slowVal').textContent = slow + '\u00d7'; }; $('slow').addEventListener('input', showSlow); showSlow();
+  const setPaused = on => { paused = on; $('pause').textContent = on ? 'Play' : 'Pause'; };
+  $('pause').addEventListener('click', () => setPaused(!paused)); $('reset').addEventListener('click', () => setView(view));
+  if (small.matches) $('panel').classList.add('closed');
+  $('toggle').addEventListener('click', () => { const open = !$('panel').classList.toggle('closed'); $('toggle').setAttribute('aria-expanded', String(open)); $('toggle').textContent = 'Controls ' + (open ? '\u25be' : '\u25b4'); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+
+  const screenSpot = new THREE.Vector3();
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!paused) simTime += dt / slow;
+    controls.update();
+    if (shown) {
+      for (const family of shown.air) if (family.group.visible && family.arrows[0].visible) placeArrows(family, simTime);
+      for (const l of labels) {
+        screenSpot.copy(l.at).project(camera);
+        const visible = $('showLabels').checked && view !== 'car' && (!l.inside || view === 'cutaway') && screenSpot.z < 1 && Math.abs(screenSpot.x) < 1 && Math.abs(screenSpot.y) < 1;
+        l.el.hidden = !visible;
+        if (visible) { l.el.style.left = (screenSpot.x + 1) / 2 * window.innerWidth + 'px'; l.el.style.top = (1 - screenSpot.y) / 2 * window.innerHeight + 'px'; }
+      }
+    }
+    renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  function fromLink() {
+    const [run, where] = location.hash.slice(1).split('/');
+    if (DESIGNS[run]) design = run; setView(VIEWS[where] ? where : 'scoop'); show(design);
+  }
+  window.addEventListener('hashchange', fromLink); fromLink(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
