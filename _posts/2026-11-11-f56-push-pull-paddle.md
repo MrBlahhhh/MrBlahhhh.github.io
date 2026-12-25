@@ -82,7 +82,7 @@ The switches are two **Omron D2HW-A201D**, sealed and with a long stroke, one fo
 | Part | Qty | Notes |
 |---|---:|---|
 | Printed box, blade and hinge | 1 each | Mirror all three for the other side |
-| Steel flat bar, ½ × ¼ in | 35 mm | Plain steel, not stainless: [OnlineMetals](https://www.onlinemetals.com/en/buy/carbon-steel/0-25-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/7462) or [Amazon](https://www.amazon.com/dp/B01MYGARZ8) |
+| Steel flat bar, ½ × ¼ in | 35 mm | Plain steel, not stainless: [Amazon](https://www.amazon.com/dp/B01MYGARZ8). Or epoxy two pieces of [¼ in square key stock](https://www.amazon.com/dp/B0FV3HH3FV) side by side |
 | 10 × 3 mm N52 disc magnet | 1 | In the tongue: [Amazon](https://www.amazon.com/dp/B0H6J971B7) or [AliExpress](https://www.aliexpress.us/item/3256813535467575.html) |
 | 5/16 × 1/8 in N52 disc magnets | 2 | In the box |
 | Shoulder screws, 4 mm × 12 mm, M3 thread | 2 | [Amazon](https://www.amazon.com/dp/B0FDQB7CX1) or [AliExpress](https://www.aliexpress.us/item/3256806235064092.html) |
