@@ -114,6 +114,8 @@
 .pcn .lv-plot .cur{top:0;bottom:0;width:1px;background:var(--mute)}
 .pcn .lv-plot .tip{right:0;bottom:0;padding:6px 10px;border-radius:8px;background:#0f1416;border:1px solid var(--line2);color:var(--ink);font-size:13px}
 .pcn .lv-plot .tip b{display:block}
+.pcn .more{margin:14px 0 0}
+.pcn .more summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:15px}
 .pcn .lv details{margin-top:12px}
 .pcn .lv summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:14px}
 .pcn .lv td{padding:4px 12px;font-variant-numeric:tabular-nums}
@@ -122,27 +124,27 @@
 
 <div class="pcn">
 <section class="hero">
-<span class="k">Helmet hardware · Student IMSA Adaptor · Rev B · 23 December 2026</span>
+<span class="k">Helmet hardware · Student IMSA Adaptor · Rev C · 25 December 2026</span>
 <h1>A wireless class-D amp that rides on the student's lead.</h1>
 {% include board-film.html id="sia"
-   src="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b"
-   poster="/assets/images/student-imsa-adaptor/film-poster.jpg?v=rev-b"
+   src="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c"
+   poster="/assets/images/student-imsa-adaptor/film-poster.jpg?v=rev-c"
    seconds=58
-   label="Silent 58-second animation of the Student IMSA Adaptor Rev B: headset plug, keys, volume range, end caps, antenna, board, battery protection, copper layers, BOOT button and phone update"
+   label="Silent 58-second animation of the Student IMSA Adaptor Rev C: headset plug, keys, volume range, end caps, antenna, board, battery protection, copper layers, BOOT button and phone update"
    caption="A 58-second tour, rendered from the case model and the KiCad board. Nothing in it is a photo, because nothing is built yet." %}
 <nav class="jump chapters" id="sia-chapters" aria-label="Play a video chapter">
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=0"><time datetime="PT0S">0:00</time> Overview</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=4"><time datetime="PT4S">0:04</time> Headset socket</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=8.4"><time datetime="PT8.4S">0:08.4</time> Keys and light</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=13.4"><time datetime="PT13.4S">0:13.4</time> Volume</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=20"><time datetime="PT20S">0:20</time> Caps</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=23.8"><time datetime="PT23.8S">0:23.8</time> Antenna</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=31"><time datetime="PT31S">0:31</time> Board and cell</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=35.2"><time datetime="PT35.2S">0:35.2</time> Protection</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=39.4"><time datetime="PT39.4S">0:39.4</time> Layers</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=43.4"><time datetime="PT43.4S">0:43.4</time> BOOT</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=47.6"><time datetime="PT47.6S">0:47.6</time> Phone update</a>
-  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-b#t=54"><time datetime="PT54S">0:54</time> Closed</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=0"><time datetime="PT0S">0:00</time> Overview</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=4"><time datetime="PT4S">0:04</time> Headset socket</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=8.4"><time datetime="PT8.4S">0:08.4</time> Keys and light</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=13.4"><time datetime="PT13.4S">0:13.4</time> Volume</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=20"><time datetime="PT20S">0:20</time> Caps</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=23.8"><time datetime="PT23.8S">0:23.8</time> Antenna</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=31"><time datetime="PT31S">0:31</time> Board and cell</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=35.2"><time datetime="PT35.2S">0:35.2</time> Protection</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=39.4"><time datetime="PT39.4S">0:39.4</time> Layers</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=43.4"><time datetime="PT43.4S">0:43.4</time> BOOT</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=47.6"><time datetime="PT47.6S">0:47.6</time> Phone update</a>
+  <a href="/assets/images/student-imsa-adaptor/assembly.mp4?v=rev-c#t=54"><time datetime="PT54S">0:54</time> Closed</a>
 </nav>
 <script>
   (() => {
@@ -164,19 +166,38 @@
     });
   })();
 </script>
-<p class="sub">The student keeps their own IMSA helmet. I hand them a short adaptor on a lead: their headset plugs into one end, three keys sit on top, and USB-C is at the tail. It plays the instructor's voice and sends the student's boom microphone back. Rev B gets louder than a Speedcom, protects its own battery and takes new firmware from any phone.</p>
+<p class="sub">The student keeps their own IMSA helmet. I hand them a short adaptor on a lead: their headset plugs into one end, three keys sit on top, and USB-C is at the tail. It plays the instructor's voice and sends the student's boom microphone back. It gets louder than a Speedcom, protects its own battery and takes new firmware from any phone. Rev C fixes faults I found in Rev B before a single board was made.</p>
 <div class="stats">
   <div class="stat"><b>+9 to +11 dB</b><span>over a Speedcom at its cleanest full volume, calculated</span></div>
   <div class="stat"><b>126.5 mm</b><span>long, 34.7 × 31.3 mm across; 243.5 mm with the lead straight</span></div>
-  <div class="stat"><b>26 × 117 mm</b><span>six-layer board, all 155 machine-placed parts on top</span></div>
+  <div class="stat"><b>26 × 117 mm</b><span>six-layer board, all 160 machine-placed parts on top</span></div>
   <div class="stat"><b>0 / 0 / 0</b><span>ERC · DRC · parity</span></div>
   <div class="stat"><b>11,118</b><span>host checks passed, plus 13 scenarios in an ESP32 emulator</span></div>
 </div>
 <nav class="jump" aria-label="Sections"><a href="#new">What changed</a><a href="#loud">Loudness</a><a href="#how">How it works</a><a href="#update">Updates</a><a href="#inside">Case</a><a href="#schematic">Schematics</a><a href="#pcb">Board</a><a href="#parts">Parts</a><a href="#verified">What's verified</a></nav>
 </section>
 
-<h2 id="new">What changed in Rev B</h2>
-<p class="lead">I reviewed Rev A once more before ordering it, and ended up not ordering it. These are the changes.</p>
+<h2 id="new">What changed in Rev C</h2>
+<p class="lead">I never ordered Rev B. My own helmet board uses the same circuits, and when I went through that one part by part, I found faults that this board shared. These are the fixes.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>What</th><th>Rev B</th><th>Rev C</th></tr></thead>
+<tbody>
+<tr><td>Power button</td><td data-label="Rev B">Each press sent a pulse of 3.3 A through a button made for 0.05 A</td><td data-label="Rev C">8 mA, thanks to one small resistor</td></tr>
+<tr><td>Plugging in USB</td><td data-label="Rev B">The same pulse went through a tiny diode</td><td data-label="Rev C">Under 1 mA</td></tr>
+<tr><td>Hung firmware</td><td data-label="Rev B">Holding the power button resets the chip. That could happen after 2 s, just as long as it takes to switch off</td><td data-label="Rev C">About 10 s, and never before 3.9 s on a first press</td></tr>
+<tr><td>3.3 V for the radio</td><td data-label="Rev B">140 mΩ of copper on the way. With a hot board and a nearly empty cell the voltage could dip too low</td><td data-label="Rev C">34 mΩ</td></tr>
+<tr><td>Updates over USB</td><td data-label="Rev B">The "0" from the USB chip was barely low enough for the ESP32, so some boards might have refused</td><td data-label="Rev C">Low enough, with room to spare</td></tr>
+<tr><td>Microphone input</td><td data-label="Rev B">Nothing at the codec to damp radio pickup</td><td data-label="Rev C">A resistor at each pin</td></tr>
+<tr><td>Microphone filter L301</td><td data-label="Rev B">A quarter turn wrong in the placement file, so no microphone</td><td data-label="Rev C">Turned the right way</td></tr>
+<tr><td>Amplifier supply</td><td data-label="Rev B">Close to ringing</td><td data-label="Rev C">One more capacitor keeps it steady</td></tr>
+<tr><td>Charging</td><td data-label="Rev B">The processor stayed awake and warmed the cell</td><td data-label="Rev C">It sleeps between short looks at the power key</td></tr>
+<tr><td>Update files</td><td data-label="Rev B">Refusing a very large wrong file could restart the adaptor</td><td data-label="Rev C">It stays on and says no</td></tr>
+</tbody>
+</table>
+</div>
+<p>All of these numbers are calculated or simulated. Rev B missed 14 limits in the electrical check. Rev C misses none. The case, the keys and the loudness are the same as before.</p>
+<details class="more"><summary>What Rev B had already changed from Rev A</summary>
 <div class="tablewrap">
 <table>
 <thead><tr><th>What</th><th>Rev A</th><th>Rev B</th></tr></thead>
@@ -192,6 +213,7 @@
 </tbody>
 </table>
 </div>
+</details>
 
 <h2 id="loud">How loud it gets</h2>
 <p class="lead">It had to get louder than the Speedcom I use now, without blasting anyone at power-on. So it always starts at step 5 of 16, and each step up adds 4 dB until the limiter takes hold.</p>
@@ -261,7 +283,7 @@
 <div class="tile"><b>One ordinary cell</b><p>A single 18650 of 2 Ah or more. A bare one is fine, even from a tool pack, as long as it is healthy.</p></div>
 </div>
 
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/keys.jpg?v=rev-b" alt="Top of the adaptor with labels: antenna end, volume plus, power, status light, volume minus and the dimple over BOOT" width="2000" height="1160" loading="lazy"><figcaption><b>Keys for gloves.</b> The volume keys stand 1.7 mm proud. The power key sits 1.5 mm below the surface, so a helmet bag cannot press it. Hold it for about a second to switch on, and 2 s to switch off.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/keys.jpg?v=rev-c" alt="Top of the adaptor with labels: antenna end, volume plus, power, status light, volume minus and the dimple over BOOT" width="2000" height="1160" loading="lazy"><figcaption><b>Keys for gloves.</b> The volume keys stand 1.7 mm proud. The power key sits 1.5 mm below the surface, so a helmet bag cannot press it. Hold it for about a second to switch on, and 2 s to switch off. If the firmware ever hangs, about 10 s resets it.</figcaption></figure>
 <div class="tablewrap">
 <table>
 <thead><tr><th>Light</th><th>Meaning</th></tr></thead>
@@ -283,7 +305,7 @@
 <p>The TLV320AIC3104 codec runs at 48 kHz and drives the MAX98306 amplifier, set to <strong>+9 dB</strong>. The amplifier drives the speaker from both ends. Each side goes through the same filter as my track intercom: bead, 15 µH coil, 2.2 µF capacitor, bead and a clamp against static, with a corner at 27.7 kHz. A limiter in the firmware holds every peak at <strong>−2.4 dBFS</strong>, just under the point where the amplifier would clip into 14 Ω. That is 3.89 V peak at the helmet, or about 0.54 W.</p>
 
 <h3>Student to instructor</h3>
-<p>The boom microphone is a floating 146 Ω dynamic capsule. It makes its own signal and gets no bias voltage. Both of its wires pass the same clamps, common-mode choke, beads and capacitors on the way to the codec, because the radio transmits a few centimetres away.</p>
+<p>The boom microphone is a floating 146 Ω dynamic capsule. It makes its own signal and gets no bias voltage. Both of its wires pass the same clamps, common-mode choke, beads and capacitors on the way to the codec, because the radio transmits a few centimetres away. A 470 Ω resistor right at each codec pin damps what is left. In a simulation from 0.6 to 4.2 GHz the microphone input shows no spike.</p>
 
 <h3>The radio link, SI/1</h3>
 <p>The ESP32-WROVER-IE opens a WPA2 network on channel 6 called <code>IMSA-XXXXXX</code> that takes one client, the base. Audio then runs both ways over UDP in 10 ms pieces, 16 kHz mono, about 531 kbit/s in all. The adaptor buffers about 30 ms, bridges small gaps and goes quiet after 80 ms without new audio. If the base disappears for a second, the session ends in silence.</p>
@@ -303,12 +325,13 @@
 <div class="note"><p><strong>The base is still to come.</strong> It will hold the Bluetooth link to the instructor's helmet, the touchscreen and this Wi-Fi link. The adaptor's side of all of it is written. The base software is not.</p></div>
 
 <h3>Power</h3>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/protection.jpg?v=rev-b" alt="The board above its 18650 cell, with the battery protection chip U8 and the cell labelled" width="2000" height="1160" loading="lazy"><figcaption><b>Battery protection on the board.</b> U8 sits in the cell's negative lead. By its data sheet it disconnects at 4.25–4.35 V while charging, at 2.3–2.5 V while discharging, at about 9 A and on a short.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/protection.jpg?v=rev-c" alt="The board above its 18650 cell, with the battery protection chip U8 and the cell labelled" width="2000" height="1160" loading="lazy"><figcaption><b>Battery protection on the board.</b> U8 sits in the cell's negative lead. By its data sheet it disconnects at 4.25–4.35 V while charging, at 2.3–2.5 V while discharging, at about 9 A and on a short.</figcaption></figure>
 <p>USB-C charges the cell at a nominal 445 mA. The firmware switches the adaptor off at 3.20 V, well before U8 has to. After fitting a cell, plug in USB once, because U8 can stay off until a charger wakes it. The cell's minus is not the board's ground, so the two must not be joined. A 2 Ah cell should last 6.4 h at an average of 250 mA, or 4 h at 400 mA. Those are planning figures.</p>
+<div class="note"><p><strong>Charge it switched off, uncovered and out of the sun.</strong> In a 77 °F room I calculate 97 °F for the cell. Under a glove or in a bag it is 111 °F, and 113 °F if the adaptor is in use at the same time. Most cells may charge up to 113 °F. The charger pauses by itself at about 122 °F.</p></div>
 
 <h2 id="update">New firmware from a phone</h2>
 <p class="lead">Whoever uses the adaptor has to be able to update it, without a laptop full of tools.</p>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/phone.jpg?v=rev-b" alt="The adaptor with its light purple beside a phone that shows the update page installing version 0.2.1" width="2000" height="1160" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/phone.jpg?v=rev-c" alt="The adaptor with its light purple beside a phone that shows the update page installing version 0.3.0" width="2000" height="1160" loading="lazy"></figure>
 <ol class="steps">
 <li>Download the new firmware file to the phone from <a href="https://mrblahhhh.github.io/flasher/#student-imsa/rev-b">my flasher page</a>.</li>
 <li>With the adaptor off, hold <strong>−</strong> and the power key together until the light turns purple.</li>
@@ -316,29 +339,29 @@
 <li>Open <code>192.168.4.1</code> in the browser, choose the file and press Install.</li>
 </ol>
 <div class="pages">
-<figure><img src="/assets/images/student-imsa-adaptor/update-1.png?v=rev-b" alt="Update page showing installed version 0.2.0 and a button to choose the update file" width="780" height="900" loading="lazy"><figcaption>The page comes from the adaptor itself. No app, no internet.</figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/update-2.png?v=rev-b" alt="Update page refusing a tampered file and keeping the old version" width="780" height="900" loading="lazy"><figcaption>A file that is damaged or not signed with my key is refused.</figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/update-3.png?v=rev-b" alt="Update page with its progress bar almost full" width="780" height="900" loading="lazy"><figcaption>The light blinks purple while the file goes in.</figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/update-4.png?v=rev-b" alt="Update page saying version 0.2.1 is installed and the adaptor is restarting" width="780" height="900" loading="lazy"><figcaption>If the new version does not work, the old one comes back.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/update-1.png?v=rev-c" alt="Update page showing installed version 0.2.0 and a button to choose the update file" width="780" height="900" loading="lazy"><figcaption>The page comes from the adaptor itself. No app, no internet.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/update-2.png?v=rev-c" alt="Update page refusing a tampered file and keeping the old version" width="780" height="900" loading="lazy"><figcaption>A file that is damaged or not signed with my key is refused.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/update-3.png?v=rev-c" alt="Update page with its progress bar almost full" width="780" height="900" loading="lazy"><figcaption>The light blinks purple while the file goes in.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/update-4.png?v=rev-c" alt="Update page saying version 0.3.0 is installed and the adaptor is restarting" width="780" height="900" loading="lazy"><figcaption>If the new version does not work, the old one comes back.</figcaption></figure>
 </div>
 <div class="three">
 <div class="tile"><b>Over USB</b><p><a href="https://mrblahhhh.github.io/flasher/#student-imsa/rev-b">The same page</a> installs it in Chrome or Edge on a computer. It also fills a blank new board.</p></div>
 <div class="tile"><b>From the base</b><p>The base can send the same file over the link it already has. The adaptor is ready for that, the base software is not written yet.</p></div>
 <div class="tile"><b>If it goes wrong</b><p>New firmware is on trial for 30 s with working audio. If it crashes, hangs or loses power before that, the previous version starts.</p></div>
 </div>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/boot.jpg?v=rev-b" alt="USB end of the board with the BOOT button SW4, the CH340K and the USB-C socket labelled" width="2000" height="1160" loading="lazy"><figcaption><b>The BOOT button.</b> The USB page normally starts the chip's built-in loader by itself, even when the firmware keeps crashing. SW4 is for the day that fails. It sits behind a dimple in the tail cap, under a 0.3 mm skin you open with a 1 mm drill bit turned by hand.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/boot.jpg?v=rev-c" alt="USB end of the board with the BOOT button SW4, the CH340K and the USB-C socket labelled" width="2000" height="1160" loading="lazy"><figcaption><b>The BOOT button.</b> The USB page normally starts the chip's built-in loader by itself, even when the firmware keeps crashing. SW4 is for the day that fails. It sits behind a dimple in the tail cap, under a 0.3 mm skin you open with a 1 mm drill bit turned by hand.</figcaption></figure>
 
 <h2 id="inside">The case</h2>
 <p class="lead">I was not happy with the first case, so I started over. It is now a tube with two caps that push on and snap. No screws, no clips on the outside.</p>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/closed.jpg?v=rev-b" alt="Student IMSA Adaptor Rev B: dark grey tube, orange end caps, clear keys with a green light, and the headset socket on its short lead" width="2000" height="1160" loading="lazy"></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/closed.jpg?v=rev-c" alt="Student IMSA Adaptor Rev C: dark grey tube, orange end caps, clear keys with a green light, and the headset socket on its short lead" width="2000" height="1160" loading="lazy"></figure>
 <div class="two">
-<figure><img src="/assets/images/student-imsa-adaptor/use.jpg?v=rev-b" alt="The adaptor strapped along a headset cable that loops back into its socket" width="2000" height="1200" loading="lazy"><figcaption><b>In use.</b> Strapped to a supported part of the student's lead, below the helmet. Not on the boom or the plug.</figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/underside.jpg?v=rev-b" alt="Underside of the adaptor with a strap slot in each cap holding the headset cable" width="2000" height="1200" loading="lazy"><figcaption><b>Underside.</b> A slot in each cap takes a soft strap up to 10 × 1.5 mm.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/use.jpg?v=rev-c" alt="The adaptor strapped along a headset cable that loops back into its socket" width="2000" height="1200" loading="lazy"><figcaption><b>In use.</b> Strapped to a supported part of the student's lead, below the helmet. Not on the boom or the plug.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/underside.jpg?v=rev-c" alt="Underside of the adaptor with a strap slot in each cap holding the headset cable" width="2000" height="1200" loading="lazy"><figcaption><b>Underside.</b> A slot in each cap takes a soft strap up to 10 × 1.5 mm.</figcaption></figure>
 </div>
 <h3>Where the antenna goes</h3>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/antenna.jpg?v=rev-b" alt="Inside of the orange nose cap: the flat antenna sits in a pocket marked ANTENNA, its cable runs to the plug on the radio" width="2000" height="1240" loading="lazy"><figcaption><b>In the nose.</b> Peel it, stick it in the pocket marked ANTENNA, press its plug onto the radio. The outside of the cap carries radio waves as a reminder to keep metal away.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/antenna.jpg?v=rev-c" alt="Inside of the orange nose cap: the flat antenna sits in a pocket marked ANTENNA, its cable runs to the plug on the radio" width="2000" height="1240" loading="lazy"><figcaption><b>In the nose.</b> Peel it, stick it in the pocket marked ANTENNA, press its plug onto the radio. The outside of the cap carries radio waves as a reminder to keep metal away.</figcaption></figure>
 <p>In Rev A it lay about 8 mm above the metal can of the radio, which costs range. Molex asks for at least <a href="https://media.distrelec.com/Web/Downloads/sp/ec/Molex_2069940100_appl_spec.pdf">10 mm to metal lying parallel to it and 5 mm to metal beside it</a>. In the nose only the end of the cell lies parallel, 22.6 mm behind it. The board points its edge at it from 7.1 mm. Range still has to be measured.</p>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/exploded.jpg?v=rev-b" alt="Exploded view with labels: tube, clear key pad, board, 18650 cell, nose cap, tail cap, antenna and cable gland" width="2000" height="1320" loading="lazy"><figcaption><b>Five printed parts.</b> The tube and caps are ASA, the key pad and the gland are soft TPU. The board slides in on two rails with the cell under it. A bead of electronics silicone closes the joints.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/exploded.jpg?v=rev-c" alt="Exploded view with labels: tube, clear key pad, board, 18650 cell, nose cap, tail cap, antenna and cable gland" width="2000" height="1320" loading="lazy"><figcaption><b>Five printed parts.</b> The tube and caps are ASA, the key pad and the gland are soft TPU. The board slides in on two rails with the cell under it. A bead of electronics silicone closes the joints.</figcaption></figure>
 <div class="tablewrap">
 <table>
 <thead><tr><th>Size</th><th>From the CAD model</th></tr></thead>
@@ -352,10 +375,10 @@
 </table>
 </div>
 <p>Keep the adaptor, plug and cable clear of the helmet, HANS posts, tethers and harness through full head movement and when getting out. That needs a check in the parked car with the real kit.</p>
-<figure class="shot"><img src="/assets/images/student-imsa-adaptor/interfaces.png?v=rev-b" alt="Dimensioned drawing of the Rev B case with its keys, USB-C opening, cable gland, strap slots, antenna pocket and BOOT dimple" width="1275" height="1650" loading="lazy"><figcaption><b>Interface drawing.</b> All outside dimensions, the strap slots, the antenna pocket and the BOOT dimple.</figcaption></figure>
+<figure class="shot"><img src="/assets/images/student-imsa-adaptor/interfaces.png?v=rev-c" alt="Dimensioned drawing of the case with its keys, USB-C opening, cable gland, strap slots, antenna pocket and BOOT dimple" width="1275" height="1650" loading="lazy"><figcaption><b>Interface drawing.</b> All outside dimensions, the strap slots, the antenna pocket and the BOOT dimple.</figcaption></figure>
 
 <h2 id="schematic">Schematics</h2>
-<p class="lead">Drawn by function, with the board's real part numbers, values and pins. Every one of the 163 parts is on exactly one sheet, and every pin was checked against the board's netlist. Click a block to jump to its sheet. A number in brackets says where a line continues.</p>
+<p class="lead">Drawn by function, with the board's real part numbers, values and pins. Every one of the 168 parts is on exactly one sheet, and every pin was checked against the board's netlist. Click a block to jump to its sheet. A number in brackets says where a line continues.</p>
 {% include student-imsa-schematics.html %}
 <script>
   (() => {
@@ -380,34 +403,34 @@
 
 <h2 id="pcb">The board</h2>
 <div class="two">
-<figure><img src="/assets/images/student-imsa-adaptor/board-top.jpg?v=rev-b" alt="Top of the red 26 by 117 millimetre board with all parts fitted" width="1064" height="1904" loading="lazy"><figcaption><b>Top.</b> Every machine-placed part is on this side: the radio at the antenna end, the keys and codec in the middle, amplifier and USB at the tail.</figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/board-bottom.jpg?v=rev-b" alt="Bottom of the red board with its white labels" width="1064" height="1904" loading="lazy"><figcaption><b>Bottom.</b> No parts, only labels for the wires that get soldered by hand. The cell sits under this side.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/board-top.jpg?v=rev-c" alt="Top of the red 26 by 117 millimetre board with all parts fitted" width="1064" height="1904" loading="lazy"><figcaption><b>Top.</b> Every machine-placed part is on this side: the radio at the antenna end, the keys and codec in the middle, amplifier and USB at the tail.</figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/board-bottom.jpg?v=rev-c" alt="Bottom of the red board with its white labels" width="1064" height="1904" loading="lazy"><figcaption><b>Bottom.</b> No parts, only labels for the wires that get soldered by hand. The cell sits under this side.</figcaption></figure>
 </div>
 <h3>Six copper layers</h3>
 <div class="layers">
-<figure><img src="/assets/images/student-imsa-adaptor/layer-1.jpg?v=rev-b" alt="Copper layer 1 of 6: Top, parts and signals" width="432" height="1944" loading="lazy"><figcaption>1 Top<span>parts and signals</span></figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/layer-2.jpg?v=rev-b" alt="Copper layer 2 of 6: Ground, solid" width="432" height="1944" loading="lazy"><figcaption>2 Ground<span>solid</span></figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/layer-3.jpg?v=rev-b" alt="Copper layer 3 of 6: Signals, and power" width="432" height="1944" loading="lazy"><figcaption>3 Signals<span>and power</span></figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/layer-4.jpg?v=rev-b" alt="Copper layer 4 of 6: Signals, and power" width="432" height="1944" loading="lazy"><figcaption>4 Signals<span>and power</span></figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/layer-5.jpg?v=rev-b" alt="Copper layer 5 of 6: Ground, solid" width="432" height="1944" loading="lazy"><figcaption>5 Ground<span>solid</span></figcaption></figure>
-<figure><img src="/assets/images/student-imsa-adaptor/layer-6.jpg?v=rev-b" alt="Copper layer 6 of 6: Bottom, signals and ground" width="432" height="1944" loading="lazy"><figcaption>6 Bottom<span>signals and ground</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-1.jpg?v=rev-c" alt="Copper layer 1 of 6: Top, parts and signals" width="432" height="1944" loading="lazy"><figcaption>1 Top<span>parts and signals</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-2.jpg?v=rev-c" alt="Copper layer 2 of 6: Ground, solid" width="432" height="1944" loading="lazy"><figcaption>2 Ground<span>solid</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-3.jpg?v=rev-c" alt="Copper layer 3 of 6: Signals, and power" width="432" height="1944" loading="lazy"><figcaption>3 Signals<span>and power</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-4.jpg?v=rev-c" alt="Copper layer 4 of 6: Signals, and power" width="432" height="1944" loading="lazy"><figcaption>4 Signals<span>and power</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-5.jpg?v=rev-c" alt="Copper layer 5 of 6: Ground, solid" width="432" height="1944" loading="lazy"><figcaption>5 Ground<span>solid</span></figcaption></figure>
+<figure><img src="/assets/images/student-imsa-adaptor/layer-6.jpg?v=rev-c" alt="Copper layer 6 of 6: Bottom, signals and ground" width="432" height="1944" loading="lazy"><figcaption>6 Bottom<span>signals and ground</span></figcaption></figure>
 </div>
-<p class="cap">All seen from above, with USB at the bottom. The two solid ground layers shield the signals between them.</p>
+<p class="cap">All six are seen from above, with USB at the bottom. The two solid ground layers shield the signals between them. The wide areas in layers 3 and 4 carry the 3.3 V to the radio.</p>
 <div class="tablewrap">
 <table>
-<thead><tr><th>Item</th><th>Rev B</th></tr></thead>
+<thead><tr><th>Item</th><th>Rev C</th></tr></thead>
 <tbody>
-<tr><td>Outline</td><td data-label="Rev B">26 × 117 mm, six layers, 1.6 mm FR-4, red mask, white legend, ENIG, 1 oz outer and 0.5 oz inner copper</td></tr>
-<tr><td>Holes</td><td data-label="Rev B">314 vias, 0.20 mm. The 20 under exposed pads have to be filled and capped with copper</td></tr>
-<tr><td>Machine assembly</td><td data-label="Rev B">155 placements, 62 part codes, one side</td></tr>
-<tr><td>By hand</td><td data-label="Rev B">Cell, temperature sensor, microphone pair, speaker pair and the antenna plug</td></tr>
+<tr><td>Outline</td><td data-label="Rev C">26 × 117 mm, six layers, 1.6 mm FR-4, red mask, white legend, ENIG, 1 oz outer and 0.5 oz inner copper</td></tr>
+<tr><td>Holes</td><td data-label="Rev C">321 vias, 0.20 mm. The 20 under exposed pads have to be filled and capped with copper</td></tr>
+<tr><td>Machine assembly</td><td data-label="Rev C">160 placements, 65 part codes, one side</td></tr>
+<tr><td>By hand</td><td data-label="Rev C">Cell, temperature sensor, microphone pair, speaker pair and the antenna plug</td></tr>
 </tbody>
 </table>
 </div>
-<p>The order is a set of Gerbers, a parts list and a placement file, made for JLCPCB's standard assembly, top side only. In the placement preview I check pin 1 of the chips, U8 and the BOOT button first, and that L301 lies across the board. New boards arrive blank and get their first firmware over USB.</p>
+<p>The order is a set of Gerbers, a parts list and a placement file, made for JLCPCB's standard assembly, top side only. Before I pay, I hold the placement preview beside a drawing of where pin 1 of every chip has to be. L301 has to lie across the board. New boards arrive blank and get their first firmware over USB.</p>
 
 <h2 id="parts">Parts list</h2>
-<p class="lead">All 155 machine-placed parts have an LCSC code: <strong>62 rows, 62 codes</strong>. The other eight references are four pairs of solder pads and four test pads.</p>
+<p class="lead">All 160 machine-placed parts have an LCSC code: <strong>65 rows, 65 codes</strong>. All of them were in stock on 25 December 2026. The other eight references are four pairs of solder pads and four test pads.</p>
 <div class="tablewrap">
 <table>
 <thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
@@ -436,10 +459,10 @@
 
 <h2 id="verified">What's verified, and what isn't</h2>
 <div class="two">
-<div class="tile"><b>Checked on the computer</b><p>KiCad ERC, DRC and parity are all zero across 163 references. The drawn schematic matches the netlist on every pin. <strong>11,118</strong> host checks pass: 8,411 for voice, limiter, controls and codec, 2,528 for audio timing and 179 for updates. 13 scenarios pass in Espressif's ESP32 emulator, among them crashes, hangs, power loss during an update and forged files. Firmware 0.2.0 leaves 71% of its slot free. The case check compares 24 solids in 276 pairs, plus the board sliding in, the caps going on and the keys pressed.</p></div>
+<div class="tile"><b>Checked on the computer</b><p>KiCad ERC, DRC and parity are all zero across 168 references. The drawn schematic matches the netlist on every pin. <strong>11,118</strong> host checks pass: 8,411 for voice, limiter, controls and codec, 2,528 for audio timing and 179 for updates. 13 scenarios pass in Espressif's ESP32 emulator, among them crashes, hangs, power loss during an update and forged files. Firmware 0.3.0 leaves 71% of its slot free. The electrical check reads the resistance of the copper from the board file and simulates the power button, plugging in USB, the forced reset and both supplies. A separate simulation looks for radio pickup at the audio inputs. The case check compares 24 solids in 276 pairs, plus the board sliding in, the caps going on and the keys pressed.</p></div>
 <div class="tile"><b>Tests on the first real one</b><p>Continuity of all four contacts before anything is powered. Cell polarity with a meter, rails on a limited supply, charging and the temperature sensor. The amplifier on a dummy load, with a scope that does not ground it. Then level at the ear, starting low. Range with the case closed, battery life, a phone update on real Wi-Fi, a print test of the snaps and keys, and the fit with helmet, HANS and harness.</p></div>
 </div>
-<p class="it-status"><strong>No board, cell or case has been built or tested yet.</strong> Loudness, range, battery life, sealing and fit are calculated or drawn, not measured.</p>
+<p class="it-status"><strong>No board, cell or case has been built or tested yet.</strong> Loudness, currents, heat, radio pickup, range, battery life, sealing and fit are calculated or drawn, not measured.</p>
 </div>
 <script>
   (() => {

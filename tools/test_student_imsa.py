@@ -35,10 +35,10 @@ class StudentImsa(unittest.TestCase):
                 kind, low = re.fullmatch(r"([A-Z]+)(\d+)", first).groups()
                 high = last[len(kind):] if last else low
                 refs += [f"{kind}{n}" for n in range(int(low), int(high) + 1)]
-        self.assertEqual(len(refs), 163)
-        self.assertEqual(len(set(refs)), 163)
+        self.assertEqual(len(refs), 168)
+        self.assertEqual(len(set(refs)), 168)
         placed = {r for cell in re.findall(r'data-label="Refs">([^<]*)<', BOM) for r in re.split(r",\s*", cell)}
-        self.assertEqual(len(placed), 155)
+        self.assertEqual(len(placed), 160)
         self.assertLessEqual(placed, set(refs))
         ids = {sheet for sheet, _ in sheets}
         self.assertLessEqual(set(re.findall(r'href="#(sch-[^"]+)"', SCHEMATIC)), ids)
@@ -50,10 +50,10 @@ class StudentImsa(unittest.TestCase):
 
     def test_parts_are_all_mapped(self):
         rows = re.findall(r"<tr>", BOM)
-        self.assertEqual(len(rows), 62)
+        self.assertEqual(len(rows), 65)
         codes = re.findall(r'product-detail/(C\d+)\.html', BOM)
-        self.assertEqual(len(codes), 62)
-        self.assertEqual(len(set(codes)), 62)
+        self.assertEqual(len(codes), 65)
+        self.assertEqual(len(set(codes)), 65)
 
     def test_no_private_paths(self):
         for text in (POST, ARTICLE, BOM, SCHEMATIC):

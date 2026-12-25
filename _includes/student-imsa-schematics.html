@@ -167,10 +167,10 @@
 <text class="val" x="243" y="260" text-anchor="start">PESD5V0U1BL</text>
 <text class="ref" x="343" y="247" text-anchor="start">D402</text>
 <text class="val" x="343" y="260" text-anchor="start">PESD5V0U1BL</text>
-<text class="ref" x="457.1" y="157" text-anchor="middle">R408</text>
-<text class="val" x="487.4" y="157" text-anchor="middle">22R</text>
-<text class="ref" x="457.1" y="197" text-anchor="middle">R409</text>
-<text class="val" x="487.4" y="197" text-anchor="middle">22R</text>
+<text class="ref" x="460.4" y="157" text-anchor="middle">R408</text>
+<text class="val" x="487.4" y="157" text-anchor="middle">0R</text>
+<text class="ref" x="460.4" y="197" text-anchor="middle">R409</text>
+<text class="val" x="487.4" y="197" text-anchor="middle">0R</text>
 <text class="ref" x="433" y="327" text-anchor="start">R101</text>
 <text class="val" x="433" y="340" text-anchor="start">5.1k</text>
 <text class="ref" x="493" y="327" text-anchor="start">D403</text>
@@ -207,8 +207,8 @@
 <text class="val" x="533" y="110" text-anchor="start">100nF</text>
 <text class="ref" x="593" y="97" text-anchor="start">C402</text>
 <text class="val" x="593" y="110" text-anchor="start">4.7µF</text>
-<text class="ref" x="860.4" y="157" text-anchor="middle">R404</text>
-<text class="val" x="887.4" y="157" text-anchor="middle">1k</text>
+<text class="ref" x="853.8" y="157" text-anchor="middle">R404</text>
+<text class="val" x="887.4" y="157" text-anchor="middle">100R</text>
 <text class="ref" x="853.8" y="197" text-anchor="middle">R405</text>
 <text class="val" x="887.4" y="197" text-anchor="middle">100R</text>
 <text class="ref" x="943" y="127" text-anchor="start">R410</text>
@@ -219,7 +219,7 @@
 <text class="tagt" x="961" y="214" text-anchor="start">TX0 [5]</text>
 <text class="tagt" x="849" y="274" text-anchor="start">DTR_N [5]</text>
 <text class="tagt" x="849" y="314" text-anchor="start">RTS_N [5]</text>
-</svg></div><figcaption>The socket takes 5 V for charging and data for updates. U401 turns USB into a serial port. Its DTR and RTS lines go to sheet 5 and start the update mode by themselves. D101 and D401–D404 catch static at the socket, and F101 is a fuse that resets itself.</figcaption></figure></section>
+</svg></div><figcaption>The socket takes 5 V for charging and data for updates. U401 turns USB into a serial port. Its DTR and RTS lines go to sheet 5 and start the update mode by themselves. D101 and D401–D404 catch static at the socket, and F101 is a fuse that resets itself. New in Rev C: R404 is 100 Ω, so a "0" from U401 is low enough for the ESP32 to read.</figcaption></figure></section>
 <section class="sheet" id="sch-cell"><div class="tb"><span class="no">2</span><h3>Cell, protection, charger and gauge</h3><span class="refs">J102 · U7 · U8 · U101 · R108–R113 · R142 · C102–C104 · C115 · C116 · TH101 · TP3 · TP4</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1080 480" role="img" aria-label="The 18650 cell with its protection chip U8 in the negative lead, the BQ24074 charger U101 with its programming resistors, and the MAX17048 fuel gauge U7" style="min-width:760px">
 <path class="w r" d="M60 60V110"/>
 <path class="w r" d="M60 150V200"/>
@@ -445,8 +445,8 @@
 <text class="tagt r" x="861" y="174" text-anchor="start">VBAT [4]</text>
 <text class="tagt" x="956" y="284" text-anchor="start">USB_PRESENT_N [5]</text>
 <text class="tagt" x="956" y="319" text-anchor="start">CHARGE_N [5]</text>
-</svg></div><figcaption>New in Rev B: U8 sits in the cell's negative lead and disconnects the cell on overcharge, overdischarge or a short, so a bare 18650 is fine. The cell's minus is therefore not the board's ground. U101 charges at 445 mA and TH101 watches the cell's temperature. U7 estimates the charge for the light.</figcaption></figure></section>
-<section class="sheet" id="sch-3v3"><div class="tb"><span class="no">3</span><h3>3.3 V supply and power key</h3><span class="refs">U102 · Q101 · Q102 · L101 · D102–D105 · R121 · R130 · R132–R136 · C106–C111 · SW2 · TP5</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1000 650" role="img" aria-label="The TPS63001 converter U102 with its coil and capacitors, and the power key SW2 with the diodes that hold the converter on and the transistor that resets the ESP32" style="min-width:760px">
+</svg></div><figcaption>U8 sits in the cell's negative lead and disconnects the cell on overcharge, overdischarge or a short, so a bare 18650 is fine. The cell's minus is therefore not the board's ground. U101 charges at 445 mA and TH101 watches the cell's temperature. U7 estimates the charge for the light.</figcaption></figure></section>
+<section class="sheet" id="sch-3v3"><div class="tb"><span class="no">3</span><h3>3.3 V supply and power key</h3><span class="refs">U102 · Q101 · Q102 · L101 · D102–D105 · R121 · R130 · R132–R138 · C106–C111 · SW2 · TP5</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1000 650" role="img" aria-label="The TPS63001 converter U102 with its coil and capacitors, and the power key SW2 with the diodes that hold the converter on and the transistor that resets the ESP32" style="min-width:760px">
 <path class="w" d="M515 82V50H535"/>
 <path class="w" d="M595 82V50H575"/>
 <path class="w r" d="M170 140H300"/>
@@ -468,16 +468,18 @@
 <path class="w r" d="M730 140V150"/>
 <path class="w r" d="M790 140V150"/>
 <path class="w r" d="M850 140V114"/>
-<path class="w r" d="M180 300H120"/>
-<path class="w" d="M220 300H260"/>
-<path class="w" d="M260 300H310"/>
-<path class="w" d="M310 300H375"/>
-<path class="w" d="M375 300H452"/>
-<path class="w" d="M220 370H260"/>
-<path class="w" d="M260 300V370"/>
-<path class="w" d="M260 370V470H220"/>
-<path class="w" d="M310 300V310"/>
-<path class="w" d="M375 300V310"/>
+<path class="w r" d="M140 300H120"/>
+<path class="w" d="M180 300H210"/>
+<path class="w" d="M250 300H280"/>
+<path class="w" d="M280 300H325"/>
+<path class="w" d="M325 300H385"/>
+<path class="w" d="M385 300H452"/>
+<path class="w" d="M220 370H280"/>
+<path class="w" d="M280 300V370"/>
+<path class="w" d="M280 370V410"/>
+<path class="w" d="M280 450V470H220"/>
+<path class="w" d="M325 300V310"/>
+<path class="w" d="M385 300V310"/>
 <path class="w" d="M140 370H180"/>
 <path class="w" d="M140 370H120"/>
 <path class="w" d="M140 370V380"/>
@@ -533,17 +535,19 @@
 <g transform="translate(790 170) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M790 190V198M782 198H798M785 202H795M788 206H792"/>
 <circle class="b" cx="850" cy="114" r="4.5"/>
-<g transform="translate(200 300) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s" d="M5 -7V7"/></g>
+<g transform="translate(160 300) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s" d="M5 -7V7"/></g>
 <g transform="translate(200 370) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s" d="M5 -7V7"/></g>
 <g transform="translate(200 470) rotate(0)"><path class="s" d="M-20 0H-7M5 0H20"/><polygon class="f" points="-7,-7 -7,7 5,0"/><path class="s" d="M5 -7V7"/></g>
-<circle class="dot" cx="260" cy="300" r="3"/>
-<circle class="dot" cx="310" cy="300" r="3"/>
-<circle class="dot" cx="375" cy="300" r="3"/>
-<circle class="dot" cx="260" cy="370" r="3"/>
-<g transform="translate(310 330) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M310 350V358M302 358H318M305 362H315M308 366H312"/>
-<g transform="translate(375 330) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
-<path class="s" d="M375 350V358M367 358H383M370 362H380M373 366H377"/>
+<g transform="translate(230 300) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(280 430) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<circle class="dot" cx="280" cy="300" r="3"/>
+<circle class="dot" cx="325" cy="300" r="3"/>
+<circle class="dot" cx="385" cy="300" r="3"/>
+<circle class="dot" cx="280" cy="370" r="3"/>
+<g transform="translate(325 330) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M325 350V358M317 358H333M320 362H330M323 366H327"/>
+<g transform="translate(385 330) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<path class="s" d="M385 350V358M377 358H393M380 362H390M383 366H387"/>
 <circle class="dot" cx="140" cy="370" r="3"/>
 <g transform="translate(140 400) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <path class="s" d="M140 420V424M132 424H148M135 428H145M138 432H142"/>
@@ -607,19 +611,23 @@
 <text class="ref" x="803" y="167" text-anchor="start">C108</text>
 <text class="val" x="803" y="180" text-anchor="start">10µF</text>
 <text class="ref" x="860" y="118" text-anchor="start">TP5</text>
-<text class="ref" x="200" y="275" text-anchor="middle">D103</text>
-<text class="val" x="200" y="287" text-anchor="middle">1N4148WS</text>
+<text class="ref" x="160" y="275" text-anchor="middle">D103</text>
+<text class="val" x="160" y="287" text-anchor="middle">1N4148WS</text>
 <text class="ref" x="200" y="345" text-anchor="middle">D104</text>
 <text class="val" x="200" y="357" text-anchor="middle">1N4148WS</text>
 <text class="ref" x="200" y="445" text-anchor="middle">D102</text>
 <text class="val" x="200" y="457" text-anchor="middle">1N4148WS</text>
-<text class="ref" x="323" y="327" text-anchor="start">C110</text>
-<text class="val" x="323" y="340" text-anchor="start">2.2µF</text>
-<text class="ref" x="388" y="327" text-anchor="start">R130</text>
-<text class="val" x="388" y="340" text-anchor="start">1M</text>
+<text class="ref" x="217.1" y="287" text-anchor="middle">R138</text>
+<text class="val" x="247.4" y="287" text-anchor="middle">10k</text>
+<text class="ref" x="293" y="427" text-anchor="start">R137</text>
+<text class="val" x="293" y="440" text-anchor="start">470R</text>
+<text class="ref" x="338" y="327" text-anchor="start">C110</text>
+<text class="val" x="338" y="340" text-anchor="start">2.2µF</text>
+<text class="ref" x="398" y="327" text-anchor="start">R130</text>
+<text class="val" x="398" y="340" text-anchor="start">1M</text>
 <text class="ref" x="127" y="397" text-anchor="end">R134</text>
 <text class="val" x="127" y="410" text-anchor="end">100k</text>
-<text class="net" x="392" y="294" text-anchor="start">PWR_EN</text>
+<text class="net" x="400" y="294" text-anchor="start">PWR_EN</text>
 <text class="ref" x="100" y="489" text-anchor="middle">SW2</text>
 <text class="val" x="100" y="501" text-anchor="middle">power key</text>
 <text class="rail" x="60" y="455" text-anchor="middle">VSYS</text>
@@ -634,7 +642,7 @@
 <text class="val" x="460" y="415" text-anchor="end">10k</text>
 <text class="rail" x="473" y="370" text-anchor="middle">3V3</text>
 <text class="ref" x="660.4" y="547" text-anchor="middle">R135</text>
-<text class="val" x="687.4" y="547" text-anchor="middle">1M</text>
+<text class="val" x="687.4" y="547" text-anchor="middle">2M</text>
 <text class="ref" x="670" y="475" text-anchor="middle">D105</text>
 <text class="val" x="670" y="487" text-anchor="middle">1N4148WS</text>
 <text class="ref" x="753" y="587" text-anchor="start">C111</text>
@@ -647,8 +655,8 @@
 <text class="tagt" x="109" y="374" text-anchor="end">PWR_HOLD [5]</text>
 <text class="tagt" x="504" y="439" text-anchor="start">BTN_MFB [5]</text>
 <text class="tagt" x="869" y="519" text-anchor="start">EN [5]</text>
-</svg></div><figcaption>U102 makes 3.3 V from full to empty cell. The key SW2 pulls PWR_EN up through D102, the ESP32 then keeps itself on through D104, and USB does the same through D103. Holding the key charges C111 through R135 until Q101 resets the ESP32, which gets the adaptor out of any hang.</figcaption></figure></section>
-<section class="sheet" id="sch-boost"><div class="tb"><span class="no">4</span><h3>Amplifier supply</h3><span class="refs">U6 · F102 · L305 · R350–R353 · C340–C342 · C346 · TP6</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1000 390" role="img" aria-label="The TPS61023 boost converter U6 with its fuse F102, coil L305, output capacitors and the resistors that set 4.92 volts" style="min-width:760px">
+</svg></div><figcaption>U102 makes 3.3 V from full to empty cell. The key SW2 pulls PWR_EN up through D102, the ESP32 then keeps itself on through D104, and USB does the same through D103. Holding the key for about 10 s charges C111 through R135 until Q101 resets the ESP32, which gets the adaptor out of any hang. New in Rev C: R137 and R138 slow the rush of current into C110, which used to go through the key, D102 and D103 all at once.</figcaption></figure></section>
+<section class="sheet" id="sch-boost"><div class="tb"><span class="no">4</span><h3>Amplifier supply</h3><span class="refs">U6 · F102 · L305 · R350–R353 · C340–C342 · C346 · C347 · TP6</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1060 390" role="img" aria-label="The TPS61023 boost converter U6 with its fuse F102, coil L305, output capacitors and the resistors that set 4.92 volts" style="min-width:760px">
 <path class="w r" d="M140 170H110"/>
 <path class="w r" d="M180 170H230"/>
 <path class="w r" d="M230 170H295"/>
@@ -662,17 +670,20 @@
 <path class="w" d="M360 270H300"/>
 <path class="w" d="M360 270V280"/>
 <path class="w r" d="M628 170H670"/>
-<path class="w r" d="M670 170H740"/>
-<path class="w r" d="M740 170H800"/>
+<path class="w r" d="M670 170H735"/>
+<path class="w r" d="M735 170H800"/>
 <path class="w r" d="M800 170H860"/>
-<path class="w r" d="M860 170H880"/>
+<path class="w r" d="M860 170H915"/>
+<path class="w r" d="M915 170H935"/>
 <path class="w r" d="M670 170V180"/>
 <path class="w" d="M670 260V270"/>
 <path class="w" d="M628 270H670"/>
 <path class="w" d="M670 270V280"/>
-<path class="w r" d="M740 170V180"/>
+<path class="w r" d="M735 170V200"/>
+<path class="w" d="M735 240V270H670"/>
 <path class="w r" d="M800 170V180"/>
-<path class="w r" d="M860 170V144"/>
+<path class="w r" d="M860 170V180"/>
+<path class="w r" d="M915 170V144"/>
 <rect class="b ic" x="440" y="130" width="170" height="180" rx="3"/>
 <path class="s" d="M422 170L440 170"/>
 <path class="s" d="M422 270L440 270"/>
@@ -694,22 +705,24 @@
 <g transform="translate(360 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <path class="s" d="M360 320V328M352 328H368M355 332H365M358 336H362"/>
 <circle class="dot r" cx="670" cy="170" r="3"/>
-<circle class="dot r" cx="740" cy="170" r="3"/>
+<circle class="dot r" cx="735" cy="170" r="3"/>
 <circle class="dot r" cx="800" cy="170" r="3"/>
 <circle class="dot r" cx="860" cy="170" r="3"/>
+<circle class="dot r" cx="915" cy="170" r="3"/>
 <g transform="translate(670 200) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <g transform="translate(670 240) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <circle class="dot" cx="670" cy="270" r="3"/>
 <g transform="translate(670 300) rotate(90)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <path class="s" d="M670 320V328M662 328H678M665 332H675M668 336H672"/>
-<g transform="translate(740 200) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
-<path class="s" d="M740 220V228M732 228H748M735 232H745M738 236H742"/>
+<g transform="translate(735 220) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <g transform="translate(800 200) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M800 220V228M792 228H808M795 232H805M798 236H802"/>
-<circle class="b" cx="860" cy="144" r="4.5"/>
+<g transform="translate(860 200) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
+<path class="s" d="M860 220V228M852 228H868M855 232H865M858 236H862"/>
+<circle class="b" cx="915" cy="144" r="4.5"/>
 <polygon class="tag r" points="110,170 103,162 38.8,162 38.8,178 103,178"/>
 <polygon class="tag" points="300,270 293,262 204.8,262 204.8,278 293,278"/>
-<polygon class="tag r" points="880,170 887,162 951.2,162 951.2,178 887,178"/>
+<polygon class="tag r" points="935,170 942,162 1006.2,162 1006.2,178 942,178"/>
 <text class="pn" x="431" y="166" text-anchor="middle">3</text>
 <text class="pnm" x="446" y="174" text-anchor="start">VIN</text>
 <text class="pn" x="431" y="266" text-anchor="middle">2</text>
@@ -742,16 +755,18 @@
 <text class="val" x="683" y="250" text-anchor="start">2k</text>
 <text class="ref" x="683" y="297" text-anchor="start">R352</text>
 <text class="val" x="683" y="310" text-anchor="start">6.8k</text>
-<text class="ref" x="753" y="197" text-anchor="start">C340</text>
-<text class="val" x="753" y="210" text-anchor="start">47µF</text>
-<text class="ref" x="813" y="197" text-anchor="start">C341</text>
+<text class="ref" x="748" y="217" text-anchor="start">C347</text>
+<text class="val" x="748" y="230" text-anchor="start">3.3nF</text>
+<text class="ref" x="813" y="197" text-anchor="start">C340</text>
 <text class="val" x="813" y="210" text-anchor="start">47µF</text>
-<text class="ref" x="870" y="148" text-anchor="start">TP6</text>
-<text class="note" x="880" y="200" text-anchor="start">4.92 V</text>
+<text class="ref" x="873" y="197" text-anchor="start">C341</text>
+<text class="val" x="873" y="210" text-anchor="start">47µF</text>
+<text class="ref" x="925" y="148" text-anchor="start">TP6</text>
+<text class="note" x="935" y="200" text-anchor="start">4.92 V</text>
 <text class="tagt r" x="99" y="174" text-anchor="end">VBAT [2]</text>
 <text class="tagt" x="289" y="274" text-anchor="end">AMP_EN [5,8]</text>
-<text class="tagt r" x="891" y="174" text-anchor="start">PVDD [8]</text>
-</svg></div><figcaption>New in Rev B: the amplifier draws straight from the cell through its own 2 A fuse, F102. In Rev A it went through the charger, which can cut out at 2 A. U6 raises the cell voltage to a steady 4.92 V, so the speech stays as loud when the cell runs down. It is on only while the amplifier is.</figcaption></figure></section>
+<text class="tagt r" x="946" y="174" text-anchor="start">PVDD [8]</text>
+</svg></div><figcaption>The amplifier draws straight from the cell through its own 2 A fuse, F102, because the charger can cut out at 2 A. U6 raises the cell voltage to a steady 4.92 V, so the speech stays as loud when the cell runs down. It is on only while the amplifier is. New in Rev C: C347 keeps U6 from ringing when the load changes.</figcaption></figure></section>
 <section class="sheet" id="sch-radio"><div class="tb"><span class="no">5</span><h3>ESP32, BOOT button, keys and light</h3><span class="refs">U1 · FB501 · Q401 · Q402 · D1 · R1–R3 · R406 · R407 · R501 · R502 · C501–C504 · SW1 · SW3 · SW4</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1080 700" role="img" aria-label="The ESP32 radio module U1 with its supply filter, the reset and BOOT circuit with button SW4, the volume keys SW1 and SW3 and the three-colour light D1" style="min-width:760px">
 <path class="w r" d="M600 82V50"/>
 <path class="w r" d="M600 50H740"/>
@@ -1030,8 +1045,8 @@
 <text class="tagt" x="749" y="264" text-anchor="start">SDA [2,6]</text>
 <text class="tagt" x="749" y="298" text-anchor="start">CODEC_RST_N [6]</text>
 <text class="tagt" x="749" y="322" text-anchor="start">AMP_EN [4,8]</text>
-</svg></div><figcaption>New in Rev B: SW4 is the BOOT button. Q401 and Q402 normally do the same job from the USB side, so it is only there for the day they cannot. The antenna plugs onto the module itself. SW1 and SW3 are the volume keys, D1 is the light in the case.</figcaption></figure></section>
-<section class="sheet" id="sch-codec"><div class="tb"><span class="no">6</span><h3>Audio codec and its supplies</h3><span class="refs">U201–U203 · FB201 · R202–R207 · C201–C209 · C215 · C216 · C221 · C222</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1080 700" role="img" aria-label="The TLV320AIC3104 codec U201 with its regulators U203 for 3.0 volts and U202 for 1.8 volts, supply capacitors, I2S and I2C lines" style="min-width:760px">
+</svg></div><figcaption>SW4 is the BOOT button. Q401 and Q402 normally do the same job from the USB side, so it is only there for the day they cannot. The antenna plugs onto the module itself. SW1 and SW3 are the volume keys, D1 is the light in the case.</figcaption></figure></section>
+<section class="sheet" id="sch-codec"><div class="tb"><span class="no">6</span><h3>Audio codec and its supplies</h3><span class="refs">U201–U203 · FB201 · R202–R207 · R217 · R218 · C201–C209 · C215 · C216 · C221 · C222</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1080 700" role="img" aria-label="The TLV320AIC3104 codec U201 with its regulators U203 for 3.0 volts and U202 for 1.8 volts, supply capacitors, I2S and I2C lines" style="min-width:760px">
 <path class="w r" d="M60 80V70M52 70H68"/>
 <path class="w r" d="M60 80H90"/>
 <path class="w r" d="M130 80H165"/>
@@ -1098,8 +1113,10 @@
 <path class="w" d="M305 575H290"/>
 <path class="w" d="M305 575V585"/>
 <path class="w" d="M360 575V585"/>
-<path class="w" d="M678 370H698"/>
-<path class="w" d="M678 396H698"/>
+<path class="w" d="M678 370H695"/>
+<path class="w" d="M735 370H830"/>
+<path class="w" d="M678 396H770"/>
+<path class="w" d="M810 396H830"/>
 <path class="w" d="M678 430H698"/>
 <path class="w" d="M678 456H698"/>
 <g transform="translate(110 80) rotate(0)"><path class="s" d="M-20 0H-8M8 0H20"/><rect class="b" x="-9" y="-5.5" width="18" height="11" transform="rotate(-28)"/></g>
@@ -1203,6 +1220,8 @@
 <g transform="translate(360 605) rotate(90)"><path class="s" d="M-20 0H-3M3 0H20M-3 -9V9M3 -9V9"/></g>
 <path class="s" d="M360 625V633M352 633H368M355 637H365M358 641H362"/>
 <path class="s" d="M412 600V606M404 606H420M407 610H417M410 614H414"/>
+<g transform="translate(715 370) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
+<g transform="translate(790 396) rotate(0)"><path class="s" d="M-20 0H-12M12 0H20"/><rect class="b" x="-12" y="-5" width="24" height="10"/></g>
 <polygon class="tag" points="210,450 203,442 114.8,442 114.8,458 203,458"/>
 <polygon class="tag" points="210,480 203,472 128,472 128,488 203,488"/>
 <polygon class="tag" points="210,510 203,502 88.4,502 88.4,518 203,518"/>
@@ -1210,8 +1229,8 @@
 <polygon class="tag" points="170,385 163,377 94.6,377 94.6,393 163,393"/>
 <polygon class="tag" points="170,410 163,402 94.6,402 94.6,418 163,418"/>
 <polygon class="tag" points="290,575 283,567 175,567 175,583 283,583"/>
-<polygon class="tag" points="698,370 705,362 806.4,362 806.4,378 705,378"/>
-<polygon class="tag" points="698,396 705,388 806.4,388 806.4,404 705,404"/>
+<polygon class="tag" points="830,370 837,362 938.4,362 938.4,378 837,378"/>
+<polygon class="tag" points="830,396 837,388 938.4,388 938.4,404 837,404"/>
 <polygon class="tag" points="698,430 705,422 793.2,422 793.2,438 705,438"/>
 <polygon class="tag" points="698,456 705,448 793.2,448 793.2,464 705,464"/>
 <text class="rail" x="60" y="65" text-anchor="middle">3V3</text>
@@ -1334,6 +1353,10 @@
 <text class="val" x="318" y="615" text-anchor="start">10k</text>
 <text class="ref" x="373" y="602" text-anchor="start">C221</text>
 <text class="val" x="373" y="615" text-anchor="start">1nF</text>
+<text class="ref" x="698.8" y="357" text-anchor="middle">R217</text>
+<text class="val" x="732.4" y="357" text-anchor="middle">470R</text>
+<text class="ref" x="773.8" y="383" text-anchor="middle">R218</text>
+<text class="val" x="807.4" y="383" text-anchor="middle">470R</text>
 <text class="tagt" x="199" y="454" text-anchor="end">I2S_BCLK [5]</text>
 <text class="tagt" x="199" y="484" text-anchor="end">I2S_WS [5]</text>
 <text class="tagt" x="199" y="514" text-anchor="end">I2S_TO_CODEC [5]</text>
@@ -1341,11 +1364,11 @@
 <text class="tagt" x="159" y="389" text-anchor="end">SCL [2,5]</text>
 <text class="tagt" x="159" y="414" text-anchor="end">SDA [2,5]</text>
 <text class="tagt" x="279" y="579" text-anchor="end">CODEC_RST_N [5]</text>
-<text class="tagt" x="709" y="374" text-anchor="start">CODEC_LINP [7]</text>
-<text class="tagt" x="709" y="400" text-anchor="start">CODEC_LINN [7]</text>
+<text class="tagt" x="841" y="374" text-anchor="start">CODEC_LINP [7]</text>
+<text class="tagt" x="841" y="400" text-anchor="start">CODEC_LINN [7]</text>
 <text class="tagt" x="709" y="434" text-anchor="start">LINE_L_P [8]</text>
 <text class="tagt" x="709" y="460" text-anchor="start">LINE_L_N [8]</text>
-</svg></div><figcaption>U201 digitises the microphone and plays the instructor's voice. It gets a separate quiet 3.0 V supply from U203, so radio bursts do not reach the audio. The headphone outputs and the right channel stay open.</figcaption></figure></section>
+</svg></div><figcaption>U201 digitises the microphone and plays the instructor's voice. It gets a separate quiet 3.0 V supply from U203, so radio bursts do not reach the audio. The headphone outputs and the right channel stay open. New in Rev C: R217 and R218 at the two microphone pins damp radio pickup.</figcaption></figure></section>
 <section class="sheet" id="sch-mic"><div class="tb"><span class="no">7</span><h3>Microphone input</h3><span class="refs">J302 · FB301–FB304 · L301 · D301 · D302 · R303–R306 · C210 · C211 · C217 · C218 · C301–C303 · C311 · C312</span></div><figure class="sch"><div class="scroll" tabindex="0"><svg viewBox="0 0 1080 450" role="img" aria-label="The student&#x27;s microphone on J302 passes clamps D301 and D302, the common-mode choke L301, four beads and matched filters to the codec" style="min-width:760px">
 <path class="w" d="M148 120H190"/>
 <path class="w" d="M148 200H290"/>
