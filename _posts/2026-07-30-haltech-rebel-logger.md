@@ -2,7 +2,7 @@
 title: "What a 10 Hz Haltech logger can tell me about my engine"
 date: 2026-07-30 00:00:00 -0400
 categories: car tech
-tags: [haltech, rebel-ls, android, datalogger, telemetry, predictive-maintenance, ls, v8]
+tags: [135i, haltech, rebel-ls, android, datalogger, telemetry, predictive-maintenance, ls, v8]
 cover: /assets/images/haltech-rebel-logger/graphs-live.jpg
 lightbox: true
 excerpt: "I built an Android logger for my Rebel LS and a Python tool to separate sudden cylinder problems from slow changes in oil pressure."

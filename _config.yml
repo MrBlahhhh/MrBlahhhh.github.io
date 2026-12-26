@@ -68,7 +68,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: article
+      layout: project
       sharing: true
       license: true
       aside:

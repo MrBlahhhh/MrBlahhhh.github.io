@@ -3,7 +3,7 @@ title: "A six-channel CAN pressure logger"
 date: 2026-11-16 00:00:00 -0500
 last_modified_at: 2026-12-12 10:40:00 -0500
 categories: car tech
-tags: [pcb, can-bus, esp32, esp32-s3, pressure, barometer, aero, airbox, data-logging, kicad, sensors, bluetooth, android, pwm]
+tags: [f56, pcb, can-bus, esp32, esp32-s3, pressure, barometer, aero, airbox, data-logging, kicad, sensors, bluetooth, android, pwm]
 cover: /assets/images/pressure-node/cover.jpg
 lightbox: true
 excerpt: "My pressure node combines six sensors, a barometer and eight analog inputs. See the first boards, bench checks, schematics and open-source firmware."

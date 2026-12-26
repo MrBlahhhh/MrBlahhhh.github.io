@@ -1,5 +1,4 @@
 ---
-layout: article
 title: "Bronco Diagnostics for Android"
 date: 2026-12-25 00:00:00 -0500
 categories: car tech

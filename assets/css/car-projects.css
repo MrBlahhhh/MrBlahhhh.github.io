@@ -1,0 +1,97 @@
+/* Shared by TeXt articles and the standalone aero layout. */
+.car-jump, .car-projects {
+  --car-line: #304050;
+  --car-accent: #d6fa48;
+  --car-link: #94e1ea;
+  color: #edf3fa;
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.car-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.3em;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--car-line);
+  margin: 0 0 1.2rem;
+  font-size: 14px;
+  font-weight: 650;
+}
+.car-jump a, .car-projects a {
+  text-decoration: none;
+  color: var(--car-link);
+  background: none;
+}
+.car-jump a { padding: 9px 0; }
+.car-jump a[href^="#"], .car-links span { color: var(--car-accent); }
+.car-jump a:hover, .car-projects a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.car-jump a:focus-visible, .car-projects a:focus-visible {
+  outline: 2px solid var(--car-accent);
+  outline-offset: 3px;
+}
+.car-projects { margin: 3rem 0 1.5rem; border-top: 2px solid var(--car-line); }
+.car-projects h2 {
+  margin: 0;
+  padding: 24px 0 18px;
+  border: 0;
+  color: inherit;
+  font: 750 clamp(24px, 3vw, 32px)/1.15 system-ui, sans-serif;
+  letter-spacing: -.035em;
+  text-transform: none;
+  scroll-margin-top: 5rem;
+}
+.car-apps, .car-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 16px;
+}
+.car-apps { margin-bottom: 20px; }
+.car-app {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--car-line);
+  background: #131f2d;
+  border-radius: 10px;
+}
+.car-app h3 {
+  font: 750 21px/1.25 system-ui, sans-serif;
+  letter-spacing: -.025em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.car-app h3 a { color: #fff; }
+.car-app p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #d2dbe6; }
+.car-app .car-price { color: #fff; font-weight: 600; margin: auto 0 0; padding-top: 14px; }
+.car-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px; margin-top: 16px; }
+.car-actions a { font-weight: 650; font-size: 14px; padding: 10px 0; }
+.car-actions a.car-install {
+  padding: 11px 15px;
+  border-radius: 6px;
+  background: var(--car-accent);
+  color: #0c121a;
+  font-weight: 750;
+}
+.car-actions a.car-install:hover { color: #0c121a; background: #efffa7; text-decoration: none; }
+.car-links { gap: 0 28px; }
+.car-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--car-line);
+  padding: 12px 0;
+  font-size: 15px;
+}
+@media (max-width: 520px) {
+  .car-jump { gap: 0 14px; }
+  .car-actions { gap: 4px 12px; }
+  .car-app { padding: 16px; }
+}
+@media print { .car-projects, .car-jump { display: none; } }

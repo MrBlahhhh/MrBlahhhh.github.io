@@ -7,7 +7,7 @@ redirect_from:
   - /car/tech/2026/07/12/trackday-pyrometer-helper-july-update.html
   - /car/tech/2026/07/12/trackday-pyrometer-helper-manual.html
   - /car/tech/2026/07/22/trackday-pyrometer-helper-play-store.html
-tags: [android, esp32, pyrometer, proform, tpms, ble, track-day, corner-balance, manual, stl, 3d-print, hardware, 125khz, play-store]
+tags: [135i, android, esp32, pyrometer, proform, tpms, ble, track-day, corner-balance, manual, stl, 3d-print, hardware, 125khz, play-store]
 cover: /assets/images/trackday-pyrometer-helper/tiretemp-home.jpg
 lightbox: true
 excerpt: "How I built a Bluetooth tire pyrometer and an Android app to track pressures, heat cycles and corner weights. Includes setup, firmware and printable parts."

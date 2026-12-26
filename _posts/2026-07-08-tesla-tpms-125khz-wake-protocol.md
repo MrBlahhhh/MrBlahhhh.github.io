@@ -2,7 +2,7 @@
 title: "Waking Tesla TPMS sensors with my PyroTC pyrometer"
 date: 2026-07-08 00:00:00 -0400
 categories: car tech
-tags: [tpms, esp32, pyrotc, tesla, continental, "125khz", ble, reverse-engineering]
+tags: [135i, tpms, esp32, pyrotc, tesla, continental, "125khz", ble, reverse-engineering]
 cover: /assets/images/tpms-lf-wake-protocol/scope-125khz-burst.jpg
 lightbox: true
 excerpt: "A Continental signal from a 2008 BMW woke the sensors on my 135i. I captured it, measured the timing and built a 125 kHz coil driver."

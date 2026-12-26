@@ -26,6 +26,8 @@ My airbox takes a JCW-style dry cone with a **3.5″ inlet**. I left out the JCW
 
 I posted the early logs and tune changes on NAM when I moved to a 64 mm throttle body and enabled the factory overboost code.
 
+I also [compared the printed intake with the factory one]({% post_url 2026-11-15-r53-intake-factory-vs-printed-cfd %}) to see where each one loses pressure.
+
 ## The factory snorkel problem
 
 The original tabs popped loose at the radiator shroud, even on young cars. The replacement needed a better anchor.
@@ -124,6 +126,8 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 | Factory grille, rear port closed | 8.27 ± 0.23 kPa | none | 269 g/s |
 
 With the rear port open, about two thirds of the air comes through the cowl and a third through the snorkel. The snorkel sits right behind the grille, where 70 mph of air pushes into it. When one way in flows a bit less, the other makes up for it, so changing the grille barely moves the total.
+
+**Want to compare two intakes on your R53?** [R53 Logger Flasher]({% post_url 2026-08-18-r53-logger-august-update %}#log-it) records intake temperature, air mass and boost together. Compare runs at the same RPM and load. [Check your cable]({% post_url 2026-08-18-r53-logger-august-update %}#hardware) or [see both R53 Android apps and prices](#more-r53).
 
 An earlier version of this section said the scoops were worth 0.3 to 0.5 hp. That test pulled all the air through the cowl and left the snorkel out. With the snorkel in, the difference between the three is about as big as the wobble in the simulation.
 

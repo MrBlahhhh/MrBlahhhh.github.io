@@ -2,7 +2,7 @@
 title: "TrackEncoder turns a $150 Android phone into a track coach"
 date: 2026-08-21 00:00:00 -0400
 categories: car tech
-tags: [trackencoder, android, telemetry, racecapture, can, datalogger, vehicle-dynamics, track, cmp, vir, nccar, telegram, tts, coaching, garmin-catalyst, llm, yaw-rate, understeer-gradient]
+tags: [135i, r53, trackencoder, android, telemetry, racecapture, can, datalogger, vehicle-dynamics, track, cmp, vir, nccar, telegram, tts, coaching, garmin-catalyst, llm, yaw-rate, understeer-gradient]
 cover: /assets/images/trackencoder-metrics/hud-nccar.jpg
 lightbox: true
 excerpt: "Follow three laps at NCCAR, then see how I set up the camera, read the telemetry overlay and compare my line with a ghost lap."

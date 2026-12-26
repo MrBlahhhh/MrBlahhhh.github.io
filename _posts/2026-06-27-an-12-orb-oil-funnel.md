@@ -2,7 +2,7 @@
 title: "A swivel oil funnel for the AN-12 ORB fill port"
 date: 2026-06-27 00:00:00 -0400
 categories: car tech
-tags: [3d-printing, fusion-360, an-12, orb, ls3, oil-change, cults3d]
+tags: [135i, 3d-printing, fusion-360, an-12, orb, ls3, oil-change, cults3d]
 cover: /assets/images/an-12-orb-oil-funnel/installed.jpg
 lightbox: true
 excerpt: "I printed a threaded base that spins independently, so the funnel stays level on my angled BTR valve cover."

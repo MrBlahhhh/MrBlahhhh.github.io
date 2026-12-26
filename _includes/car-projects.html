@@ -1,0 +1,67 @@
+{%- assign garage = site.data.car_projects -%}
+{%- assign matched = "" | split: "" -%}
+{%- for car in garage.cars -%}
+  {%- if page.tags contains car.tag and site.tags[car.tag].size > 1 -%}
+    {%- assign matched = matched | push: car -%}
+  {%- endif -%}
+{%- endfor -%}
+{% if matched.size > 0 %}
+{% if include.position == 'top' %}
+<nav class="car-jump" aria-label="Project shortcuts">
+  {% for car in matched %}
+    <a href="#more-{{ car.tag }}">{{ car.name }} projects <span aria-hidden="true">↓</span></a>
+    {% if matched.size == 1 %}
+      {% for app in car.apps %}
+        {% assign guide = site.tags[car.tag] | where: "slug", app.slug | first %}
+        {% if guide and guide.url != page.url %}
+          <a href="{{ guide.url | relative_url }}">{{ app.shortcut | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+</nav>
+{% else %}
+{% for car in matched %}
+  {% assign projects = site.tags[car.tag] | where_exp: "item", "item.url != page.url" %}
+  {% assign app_slugs = car.apps | map: "slug" %}
+  <nav class="car-projects" aria-labelledby="more-{{ car.tag }}" data-car="{{ car.tag }}">
+    <h2 id="more-{{ car.tag }}">More {{ car.name }} projects</h2>
+    {% if car.apps %}
+      {% capture promotions %}
+        {% for app in car.apps %}
+          {% assign guide = projects | where: "slug", app.slug | first %}
+          {% if guide %}
+            <div class="car-app">
+              <h3><a href="{{ guide.url | relative_url }}">{{ app.name }}</a></h3>
+              <p>{{ app.copy | escape }}</p>
+              <p class="car-price">{{ app.price | escape }}</p>
+              <div class="car-actions">
+                {% if app.play %}
+                  <a class="car-install" href="https://play.google.com/store/apps/details?id={{ app.play }}" aria-label="Get {{ app.name }} on Google Play">Get on Google Play</a>
+                {% else %}
+                  <a class="car-install" href="{{ guide.url | relative_url }}#{{ app.signup }}">Join the Android test</a>
+                {% endif %}
+                <a href="{{ guide.url | relative_url }}" aria-label="{{ app.name }} setup guide">Setup guide</a>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign promotions = promotions | strip %}
+      {% unless promotions == empty %}<div class="car-apps">{{ promotions }}</div>{% endunless %}
+    {% endif %}
+    <div class="car-links">
+      {% for project in projects %}
+        {% unless app_slugs contains project.slug %}
+          {% assign destination = project.url | relative_url %}
+          {% if project.slug == 'r53-esp32-shift-light' and car.shift_section %}
+            {% assign destination = destination | append: '#' | append: car.shift_section %}
+          {% endif %}
+          <a href="{{ destination }}">{{ garage.labels[project.slug] | default: project.title | escape }}<span aria-hidden="true">→</span></a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </nav>
+{% endfor %}
+{% endif %}
+{% endif %}

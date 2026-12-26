@@ -38,6 +38,7 @@
   {% assign post_art = site.data.post_art[page.slug] %}
   <link rel="preload" as="font" crossorigin href="{{ '/assets/fonts/barlow/BarlowCondensed-ExtraBoldItalic.ttf' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/posts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/car-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <style>
     :root {
       --art: url("{% if post_art %}{{ post_art.image | prepend: '/assets/images/' | relative_url }}{% else %}{{ page.cover | relative_url }}{% endif %}");

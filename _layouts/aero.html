@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://logs.geekopolis.com">
   <link rel="preload" as="font" crossorigin href="/assets/fonts/barlow/BarlowCondensed-ExtraBoldItalic.ttf">
   <link rel="stylesheet" href="/assets/css/aero.css?v=splitter1">
+  <link rel="stylesheet" href="/assets/css/car-projects.css?v={{ site.time | date: '%s' }}">
   <script src="/assets/aero.js" defer></script>
 </head>
 <body>
@@ -30,7 +31,11 @@
       <a href="/" class="back">All posts <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main class="wrap">{{ content }}</main>
+  <main class="wrap">
+    {% include car-projects.html position="top" %}
+    {{ content }}
+    {% include car-projects.html position="bottom" %}
+  </main>
   <footer class="wrap"><a class="brand" href="/"><i aria-hidden="true"></i>Garage &amp; Code</a><a href="#viewer">Back to 3D ↑</a></footer>
 </body>
 </html>

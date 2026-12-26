@@ -1,0 +1,68 @@
+# A post joins a group through its car tag. Only special links and short labels live here.
+cars:
+  - tag: r53
+    name: R53
+    shift_section: the-r53
+    apps:
+      - slug: r53-logger-august-update
+        name: R53 Logger Flasher
+        shortcut: ECU flashing
+        copy: Back up your ECU for free. Log boost, intake temperature and knock, or check which JCW and GP1 tunes match your hardware.
+        price: Logging costs $25. Flashing starts at $75 total.
+        play: com.geekopolis.r53logger
+      - slug: r53-coding
+        name: R53 Coding
+        shortcut: Module coding
+        copy: Read and back up your settings for free. Change how the lights, windows and locks work from your phone.
+        price: Writing to the car costs $30 once.
+        play: com.geekopolis.r53code
+  - tag: f56
+    name: F56
+    shift_section: the-f56
+    apps:
+      - slug: f5x-code
+        name: F5X Code
+        shortcut: Flashing & coding
+        copy: Read engine faults for free. Log boost, code modules and compare settings before you write. Engine and transmission flashing are in beta.
+        price: The app unlock costs $45. Flashing is sold separately.
+        signup: get-it
+  - tag: 135i
+    name: BMW 135i
+    shift_section: more-cars
+  - tag: bronco
+    name: Bronco
+
+# New posts fall back to their title.
+labels:
+  r53-track-airbox: Airbox, snorkel and cowl scoops
+  r53-intake-factory-vs-printed-cfd: Factory vs. printed intake airflow
+  r53-airbox-printed-parts-for-sale: Order a printed airbox or snorkel
+  r53-jarvis: Explore the front suspension in 3D
+  r53-bridge-dash-screen: Touchscreen gauges and SD logging
+  r53-can-bus-wire-colours: Find the CAN wires at the cluster
+  r53-kline-canbus-bridge-hardware: K-line and CAN bridge
+  r53-mini-ecu-cover: Printable ECU cover
+  r53-esp32-shift-light: CAN shift light
+  trackencoder-metrics-explained: TrackEncoder lap data and coaching
+  methanol-injection-controller: Water and methanol injection
+  f56-front-brake-3d: Explore the MINI in 3D
+  f56-cold-air-intake-cfd: Cold air intake and airflow tests
+  f56-push-pull-paddle: Push/pull shift paddle
+  f56-brake-duct-cap: Printable brake duct cap
+  f56-transmission-tune: My transmission tune vs. stock
+  f56-aero: Underbody airflow at 70 mph
+  pressure-can-node: Six-channel pressure logger
+  135i-l92-track-build: My L92 V8 track build
+  135i-front-brake-air-shields: Aluminum brake air shields
+  135i-brake-cooling-ducts: Front and rear brake ducts
+  135i-air-oil-separator-cfd: Testing the catch can
+  135i-front-canards-cfd: Front canards and aero balance
+  e82-n54-intake-cfd: N54 intake duct
+  ls3-collector: LS3 intake collector
+  haltech-rebel-logger: Haltech engine logger
+  pipboy-check-engine-display: Pip-Boy warning display
+  an-12-orb-oil-funnel: Swivel oil funnel
+  nccar-gladiator-tires: Gladiator tires at NCCAR
+  trackday-pyrometer-helper: Tire temperatures and corner weights
+  tesla-tpms-125khz-wake-protocol: Waking the tire pressure sensors
+  touge-offline-routing-and-recording: Touge offline routes and group drives
