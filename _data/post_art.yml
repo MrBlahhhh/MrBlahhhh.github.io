@@ -143,3 +143,6 @@ helmet-headset:
   image: helmet-headset/cover.jpg
   alt: "Compact D helmet pod with red buttons tilted above the magnetic IMSA frame"
   position: "50% 50%"
+bronco-diagnostics:
+  image: bronco-diagnostics/cover.webp
+  alt: "An orange four-door Bronco against the layered cliffs of the Badlands theme"
