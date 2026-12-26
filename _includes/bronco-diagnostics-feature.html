@@ -19,6 +19,8 @@
 .bdpost .steps span{padding-bottom:8px}
 .bdpost .shots{align-items:start}
 .bdpost figure{padding:0;margin:0;min-width:0}
+.bdpost .parts-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#08131e;border-radius:10px;box-shadow:0 0 0 1px var(--edge)}
+.bdpost .parts-film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
 .bdpost .shots img,.bdpost .side img{width:100%;max-width:320px;height:auto;display:block;border-radius:10px;margin:0 auto;box-shadow:0 0 0 1px var(--edge)}
 .bdpost figcaption,.bdpost .note{color:#b9c7d6;font-size:15px;line-height:1.5;margin-top:12px}
 .bdpost .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,29%);align-items:center;gap:26px;margin:20px 0}
@@ -84,10 +86,19 @@
 .bdpost #bd-view-wipers:checked~.view-wipers,.bdpost #bd-view-pin:checked~.view-pin,.bdpost #bd-view-motorpart:checked~.view-motorpart,.bdpost #bd-view-v6:checked~.view-v6{display:block}
 </style>
 <div class="bdpost">
+<h2 id="parts">Parts in 3D</h2>
+<p>My favorite thing to do in <strong>Bronco Diagnostics</strong> is pull the rear axle apart with one tap. Watch the wheels fade away, then look at the driver’s side. The disc, pads and caliper light up one at a time.</p>
+<figure class="parts-film">
+<video width="1920" height="1080" controls playsinline muted loop preload="none" poster="/assets/images/bronco-diagnostics/rear-axle.webp" aria-label="Parts in 3D demo of the Bronco rear axle and brakes" aria-describedby="parts-caption">
+<source src="/assets/images/bronco-diagnostics/bronco-rear-axle-and-brakes.mp4" type="video/mp4">
+</video>
+<figcaption id="parts-caption"><span>The rear axle separates and comes back together in this silent demo.</span><a href="/assets/images/bronco-diagnostics/bronco-rear-axle-and-brakes.mp4" download>Download MP4 · 1080p · 20 seconds</a></figcaption>
+</figure>
+<p>To try it in the app, open <strong>Parts in 3D</strong> and choose <strong>Rear axle and brakes</strong>. Drag to rotate the view, tap a part to inspect it or hold it to see where it fits. Tap <strong>Assemble</strong> to put it back together. The video uses the app’s 3D models with a moving camera and fewer labels so you can follow the brake parts.</p>
+<nav class="jump" aria-label="Bronco Diagnostics sections"><a href="#features">Wiper test</a><a href="#live">Live readings</a><a href="#tools">Settings and tires</a><a href="#themes">Themes</a><a href="#adapter">Adapter guide</a><a href="#join">Join the test</a></nav>
 <h2 id="features">From a warning light to the next check</h2>
 <p>If the wipers on my Bronco only work on High, I want to know whether the truck can see me turn the knob. I built <strong>Bronco Diagnostics</strong> for my 2021 Ford Bronco so I could go from a symptom to a code, see which module reported it and run a test right there on my phone.</p>
 <p>I can scan the modules, watch live readings, pull apart a 3D view of the truck and check how a change in tire size affects the speedometer. The scan results and readings here come from <strong>Practice mode</strong>. You can try the same faults without an adapter.</p>
-<nav class="jump" aria-label="Bronco Diagnostics sections"><a href="#parts">Parts in 3D</a><a href="#live">Live readings</a><a href="#tools">Settings and tires</a><a href="#themes">Themes</a><a href="#adapter">Adapter guide</a><a href="#join">Join the test</a></nav>
 <p class="note swipe">Swipe through each row of screenshots to see the next screen.</p>
 
 <div class="shots" role="group" tabindex="0" aria-label="Practice scan, modules and code explanation. Swipe for more screenshots.">
@@ -104,9 +115,9 @@
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/22-knob-test.webp" alt="Practice test showing the knob in Low and no status from the wiper motor" loading="lazy"><figcaption>In this example the switch reads Low, but there’s no motor status.</figcaption></figure>
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/parts.webp" alt="The offline 3D Bronco viewer with selectable assemblies and a Find button" loading="lazy"><figcaption>In Parts in 3D, choose an assembly or use Find to look up a part, connector or code.</figcaption></figure>
 </div>
-<h2 id="parts">Parts in 3D</h2>
+<h3>Trace the wiper wire in 3D</h3>
 <p>Tap <strong>See the part in 3D</strong> in the wiper guide and the viewer takes you to the data wire. High has its own wire. That’s why the wipers can still run on High even when the motor isn’t getting the commands for Low or Intermittent.</p>
-<p>Switch between the screenshots below to see the assembly, trace the wire and open the motor’s details. In the app, tap a part to inspect it or hold it to see where it fits on the truck.</p>
+<p>Switch between the screenshots below to see the assembly, trace the wire and open the motor’s details.</p>
 <div class="picker" role="group" aria-label="Choose a Parts in 3D screenshot">
 <input type="radio" name="bd-part" id="bd-view-wipers" checked><label for="bd-view-wipers">Wipers</label>
 <input type="radio" name="bd-part" id="bd-view-pin"><label for="bd-view-pin">Data wire</label>
