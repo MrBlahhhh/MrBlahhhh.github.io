@@ -123,13 +123,17 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 | **Scoop facing the bonnet** | **1.36 ± 0.11 kPa** | 188 g/s | 82 g/s |
 | **Scoop facing the windscreen** | **1.44 ± 0.05 kPa** | 181 g/s | 88 g/s |
 | Factory grille | 1.46 ± 0.06 kPa | 178 g/s | 91 g/s |
+| Flush cover with one rounded slot | 1.47 ± 0.06 kPa | 178 g/s | 90 g/s |
+| Factory grille, 3 in round rear port | 2.26 ± 0.06 kPa | 148 g/s | 120 g/s |
 | Factory grille, rear port closed | 8.27 ± 0.23 kPa | none | 269 g/s |
 
-With the rear port open, about two thirds of the air comes through the cowl and a third through the snorkel. The snorkel sits right behind the grille, where 70 mph of air pushes into it. When one way in flows a bit less, the other makes up for it, so changing the grille barely moves the total.
+**The size of the rear port matters more than the cover.** A 3 in round port costs about 0.8 kPa against my 152 x 106 mm one, because the air has to squeeze through at about 27 m/s instead of 9. It's still 6 kPa better than a closed box. The flush cover has one 36 x 200 mm slot with its edge rolled down like a velocity stack. It ties the factory grille with nothing sticking up. These two runs aren't in the 3D view.
+
+With the rear port open, about two thirds of the air comes through the cowl and a third through the snorkel. The snorkel sits right behind the grille, where 70 mph of air pushes into it. When one way in flows a bit less, the other makes up for it, so changing the cover barely moves the total.
 
 **Want to compare two intakes on your R53?** [R53 Logger Flasher]({% post_url 2026-08-18-r53-logger-august-update %}#log-it) records intake temperature, air mass and boost together. Compare runs at the same RPM and load. [Check your cable]({% post_url 2026-08-18-r53-logger-august-update %}#hardware) or [see both R53 Android apps and prices](#more-r53).
 
-An earlier version of this section said the scoops were worth 0.3 to 0.5 hp. That test pulled all the air through the cowl and left the snorkel out. With the snorkel in, the difference between the three is about as big as the wobble in the simulation.
+An earlier version of this section said the scoops were worth 0.3 to 0.5 hp. That test pulled all the air through the cowl and left the snorkel out. With the snorkel in, the difference between the scoops and the grille is about as big as the wobble in the simulation.
 
 Direction is a tie as well. Most of the air clears the bonnet and goes up the windscreen. The layer closest to the car rolls back when it reaches the glass and circles over the vent, so there isn't much for a forward-facing mouth to ram. Pick by looks. The windscreen-facing one doesn't take rain and bugs head on.
 
@@ -151,11 +155,11 @@ Each scoop prints in one piece on an H2S: about 11 hours and 245 g of ASA for th
 
 I haven’t fitted either scoop to the car yet. I still need to check the clamp grip, the full wiper sweep and the clearance when I open the bonnet.
 
-The space under the vent, the filter's resistance and the airflow through the radiator are my estimates. They're the same in all four runs, so the comparison holds up better than the exact numbers.
+The space under the vent, the filter's resistance and the airflow through the radiator are my estimates. They're the same in all six runs, so the comparison holds up better than the exact numbers.
 
 ### How the simulation is set up
 
-All four runs use the same setup. Only the part in the cowl changes.
+All six runs use the same setup. Only the part in the cowl or the rear port changes.
 
 | Setting | What I used |
 |---|---|
@@ -169,7 +173,7 @@ All four runs use the same setup. Only the part in the cowl changes.
 | Engine airflow | 269 g/s, enough for 240 whp |
 | Radiator | 0.45 m³/s through each half |
 | Filter | 500 Pa across the cone at that airflow |
-| Mesh | 3.2 to 3.5 million cells per run |
+| Mesh | 3.1 to 3.5 million cells per run |
 | Cell size | 10 to 20 mm on the body, 5 mm on the cowl, 2.5 mm in the airbox, the snorkel and around the scoop, 1.25 mm on the scoop |
 | Layers of thin cells on the surface | 3 on the body, 4 on the cowl |
 | Accuracy | Second order for air speed, first order for turbulence |
