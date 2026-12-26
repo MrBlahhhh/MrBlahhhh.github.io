@@ -15,6 +15,8 @@ Bronco Diagnostics (BroncoDiag) is an Android app from MrBlahh. It works without
 
 The app uses Bluetooth or USB to communicate with the diagnostic adapter you select. On Android 12 and later, it requests Nearby devices access for Bluetooth. Older Android versions may require location permission to discover Bluetooth devices. The app does not use Bluetooth scans to determine your location or track your movements.
 
+If you start speedometer calibration, the app requests precise location to compare GPS speed with the speed reported by the vehicle. It uses speed, bearing and accuracy readings on your device. It does not save a route or send your location to us. You can decline location access and skip calibration. On older Android versions, declining location access may also prevent Bluetooth discovery.
+
 While connected, the app can read vehicle information including the VIN, module identifiers, fault codes, live readings and configuration values. It uses these to display results, help troubleshoot problems and back up settings before changes.
 
 ## What stays on your device
