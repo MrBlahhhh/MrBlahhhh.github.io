@@ -6,7 +6,7 @@ categories: car tech
 tags: [bronco, ford, android, app, obd2, can-bus, diagnostics, bluetooth, play-store]
 cover: /assets/images/bronco-diagnostics/cover.webp
 lightbox: true
-excerpt: "I built an Android app for my 2021 Bronco. Follow a fault code to a test and a 3D view of the part, pick the right USB or Bluetooth adapter, and join the $9.99 closed test."
+excerpt: "I built an Android app for my 2021 Bronco. Compare fuel pressure with its target, watch boost and tire pressures, and trace a wiper fault. See all four themes and find the right adapter."
 article_header:
   type: overlay
   theme: dark

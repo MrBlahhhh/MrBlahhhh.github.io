@@ -53,19 +53,120 @@
 .bdpost .side figure{max-width:245px;margin:auto}
 .bdpost .shots:focus-visible{outline:2px solid var(--ice)}
 }
+
+.bdpost .jump{display:flex;flex-wrap:wrap;gap:6px 20px;margin:1em 0;font-size:16px}
+.bdpost .picker{margin:18px 0 26px;min-width:0}
+.bdpost .picker>input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.bdpost .picker>label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;border:1px solid #53647a;padding:6px 14px;border-radius:7px;margin:3px 5px 3px 0;font-size:16px;line-height:1.2;font-weight:650;color:#dae4f0;background:#15202e}
+.bdpost .picker>input:checked+label{background:#ffb27b;color:#20160f;border-color:#ffb27b}
+.bdpost .picker>input:focus-visible+label{outline:3px solid #84dcf0;outline-offset:3px}
+.bdpost .picker>label:hover{border-color:#ffb27b}
+.bdpost .picker>.shots,.bdpost .picker>.looks{display:none;margin:16px 0 0}
+.bdpost #bd-fuel:checked~.fuel,.bdpost #bd-engine:checked~.engine,.bdpost #bd-electrical:checked~.electrical{display:grid}
+.bdpost #bd-sun:checked~.sun,.bdpost #bd-night:checked~.night{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bdpost .looks img{display:block;width:100%;height:auto;max-width:320px;margin:0 auto;box-shadow:0 0 0 1px var(--edge)}
+.bdpost .looks figcaption{margin:0 0 10px;text-align:center;font-weight:bold;color:#fff}
+.bdpost .channels{margin:1em 0}
+.bdpost .channels div{border-bottom:1px solid var(--edge);padding:12px 0;display:grid;grid-template-columns:28% 1fr;gap:14px}
+.bdpost .channels dt,.bdpost .channels dd{margin:0;padding:0;font-style:normal}
+.bdpost .channels dt{color:var(--orange);font-weight:700}
+.bdpost .swipe{display:none}
+@media(max-width:690px){
+.bdpost #bd-fuel:checked~.fuel,.bdpost #bd-engine:checked~.engine,.bdpost #bd-electrical:checked~.electrical{display:flex}
+.bdpost #bd-sun:checked~.sun,.bdpost #bd-night:checked~.night{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.bdpost .picker>label{font-size:14px;padding:6px 9px;margin-right:2px}
+.bdpost .channels div{grid-template-columns:1fr;gap:3px}
+.bdpost .swipe{display:block}
+}
+@media print{.bdpost .picker>.shots,.bdpost .picker>.looks{display:grid!important;grid-template-columns:repeat(3,1fr)}.bdpost .picker>label{display:none}}
 </style>
 <div class="bdpost">
-<h2 id="join">Join the Bronco Diagnostics test</h2>
+<h2 id="features">From a warning light to the next check</h2>
 <p>If the wipers on my Bronco only work on High, I want to know whether the truck can see me turn the knob. I built <strong>Bronco Diagnostics</strong> for my 2021 Ford Bronco so I could go from a symptom to a code, see which module reported it and run a test right there on my phone.</p>
-<p>It’s a <strong>$9.99 one-time purchase in the US</strong>, including during closed testing. Google Play shows the local price in other countries. Joining the group is free. You’ll need Android 8 or newer. The adapter is separate.</p>
-<p>Use the <strong>same Google account</strong> for all three steps, including the Play Store on your phone.</p>
-<ol class="steps">
-<li><strong>Join the group</strong><span>Open Bronco Diagnostics Testers and choose <b>Join group</b>. Anyone can join.</span><a href="https://groups.google.com/g/broncodiag" target="_blank" rel="noopener">Join Google Group</a></li>
-<li><strong>Opt in on Google Play</strong><span>Open the test page and choose <b>Become a tester</b>. This is a separate step.</span><a href="https://play.google.com/apps/testing/com.geekopolis.broncodiag" target="_blank" rel="noopener">Become a tester</a></li>
-<li><strong>Install on Android</strong><span>Open the store listing, check the price, then purchase and install the app.</span><a href="https://play.google.com/store/apps/details?id=com.geekopolis.broncodiag" target="_blank" rel="noopener">Open Google Play</a></li>
-</ol>
-<p class="note">Google was reviewing the first build when I posted this. You can join the group now. If the test page says the app is unavailable, check which account you’re signed into, give group membership a few minutes to update and try again once the release is live.</p>
-<p><a href="#adapter">Which cable do I need?</a> &nbsp;·&nbsp; <a href="#wipers">Try the wiper test</a> &nbsp;·&nbsp; <a href="#tools">Settings and tire sizes</a></p>
+<p>I can scan the modules, watch live readings, pull apart a 3D view of the truck and check how a change in tire size affects the speedometer. The scan results and readings here come from <strong>Practice mode</strong>. You can try the same faults without an adapter.</p>
+<nav class="jump" aria-label="Bronco Diagnostics sections"><a href="#live">Live readings</a><a href="#tools">Settings and tires</a><a href="#themes">Themes</a><a href="#adapter">Adapter guide</a><a href="#join">Join the test</a></nav>
+<p class="note swipe">Swipe through each row of screenshots to see the next screen.</p>
+
+<div class="shots" role="group" tabindex="0" aria-label="Practice scan, modules and code explanation. Swipe for more screenshots.">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-armor-dark-home.webp" alt="Practice scan in Sasquatch armor showing 18 module responses, an active wiper fault and a stored low voltage code" loading="lazy"><figcaption>All 18 simulated modules answered. The wiper fault is active. The low voltage code is stored.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/65-modules.webp" alt="Module list with the gateway, steering column and body control module, part numbers and codes" loading="lazy"><figcaption>Tap the module list to see which computer reported each fault.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/04-codes.webp" alt="Codes screen explaining B1131:08 from the steering column module and linking to the wiper guide" loading="lazy"><figcaption>The steering column module reports B1131:08. It sent a command and didn’t hear back from the wiper motor.</figcaption></figure>
+</div>
+<h3 id="wipers">Try the wiper test without a truck</h3>
+<p>Tap <strong>Practice mode</strong> on the home screen. You can change the simulated fault under <strong>Tools → Practice controls</strong>.</p>
+<p>In <strong>Codes</strong>, tap <strong>Fix it: Wipers only work on High</strong>. You can also search the 76 guides by symptom. Type <strong>wipers only high</strong> into <strong>Diagnose</strong>. Both routes take you to the same guide.</p>
+<p>Here’s the part I wanted to see. Does the truck see Low when I turn the knob to Low? Does the motor report anything back? The knob test puts those two readings together. If the switch position changes but the motor stays silent, I know which end to investigate next.</p>
+<div class="shots" role="group" tabindex="0" aria-label="Wiper guide, knob test and 3D viewer. Swipe for more screenshots.">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/20-guide.webp" alt="Wiper troubleshooting guide linking a fault code to the 3D part and the knob test" loading="lazy"><figcaption>The guide connects the symptom to the code and the part.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/22-knob-test.webp" alt="Practice test showing the knob in Low and no status from the wiper motor" loading="lazy"><figcaption>In this example the switch reads Low, but there’s no motor status.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/parts.webp" alt="The offline 3D Bronco viewer with selectable assemblies and a Find button" loading="lazy"><figcaption>In Parts in 3D, choose an assembly or use Find to look up a part, connector or code.</figcaption></figure>
+</div>
+<p>The 3D viewer works offline. I modeled the four-door Badlands with the Sasquatch package, 2.7L engine and automatic. You can pull assemblies apart and tap a component for its connectors, pins, related codes and guides.</p>
+
+
+<h2 id="live">What can I see live?</h2>
+<p>When the engine cuts out, I want to see the fuel pressure the computer asked for right next to what it got. In <strong>Diagnose → Engine → The engine quits while driving</strong>, scroll to <strong>Live readings</strong> and tap <strong>Start reading</strong>.</p>
+<p>Compare the first two screenshots. At the same 700 rpm, the pump in the first example delivers the requested 63 psi at 42% effort. With the simulated fault, it’s working at 88% and only delivering 28 psi. Rail pressure falls short too.</p>
+<div class="picker" role="group" aria-label="Choose a set of live readings">
+<input type="radio" id="bd-fuel" name="bd-readings" checked><label for="bd-fuel">Fuel</label>
+<input type="radio" id="bd-engine" name="bd-readings"><label for="bd-engine">Boost &amp; cooling</label>
+<input type="radio" id="bd-electrical" name="bd-readings"><label for="bd-electrical">Battery &amp; 4×4</label>
+<div class="shots fuel" role="group" tabindex="0" aria-label="Fuel pressure comparison and fuel trims">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-stalls.webp" alt="63 psi from the tank and 1,500 psi at the rail, both on target" loading="lazy"><figcaption>Both pressures are keeping up with demand.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-fault.webp" alt="28 psi instead of 63 at the tank and 435 psi instead of 1,500 at the rail" loading="lazy"><figcaption>Same guide with Fuel pressure too low selected in Practice controls.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-engine-light.webp" alt="Bank 1 and bank 2 short-term and learned fuel corrections" loading="lazy"><figcaption>Compare short-term and long-term fuel trims for both banks.</figcaption></figure>
+</div>
+<div class="shots engine" role="group" tabindex="0" aria-label="Boost, cooling and air conditioning">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-low-power.webp" alt="Boost at minus 9.1 psi and requested boost at minus 9.2 psi at idle" loading="lazy"><figcaption>The turbo guide shows boost, its target and intake air temperature.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-overheating.webp" alt="Coolant at 196 degrees Fahrenheit, cylinder head at 201 and transmission at 180" loading="lazy"><figcaption>The cooling guide also shows the requested fan speed.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-ac-warm.webp" alt="A/C pressure at 80 psi, compressor off, outside temperature 64 degrees Fahrenheit" loading="lazy"><figcaption>Check A/C pressure and whether the compressor is on.</figcaption></figure>
+</div>
+<div class="shots electrical" role="group" tabindex="0" aria-label="Charging, parked battery drain and 4×4 readings">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-battery-light.webp" alt="Charging voltage at 14.2 volts, alternator output 62 amps and battery current 8 amps" loading="lazy"><figcaption>Compare charging voltage to the target and see how much current reaches the battery.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-battery-dies.webp" alt="Battery at 86 percent charge with 25 milliamps of reported parked drain" loading="lazy"><figcaption>The battery guide shows the truck’s reported drain while parked.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-4x4-fault.webp" alt="Transfer case temperature of 113 degrees Fahrenheit and four tire pressures" loading="lazy"><figcaption>One tire reads 31 psi. The other three read 38 psi.</figcaption></figure>
+</div>
+</div>
+<h3>37 readings across 45 guides</h3>
+<p>Each guide shows the readings that fit the symptom. When a value moves, you can see its low and high for that session. If a module doesn’t supply a value, the app marks it <strong>Not shared by this truck</strong>. Tap <strong>Share as CSV</strong> to look at the readings later.</p>
+<dl class="channels">
+<div><dt>Engine and boost</dt><dd>RPM, actual and requested boost, intake air temperature, oil life remaining and miles driven with the check engine light on.</dd></div>
+<div><dt>Fuel system</dt><dd>Tank level, pump effort, actual and requested pressure from the tank and at the fuel rail, plus short-term and long-term fuel trims for each bank.</dd></div>
+<div><dt>Cooling and A/C</dt><dd>Coolant, cylinder head, engine oil and outside temperatures, requested fan speed, grille shutter position, A/C pressure and compressor status.</dd></div>
+<div><dt>Battery and charging</dt><dd>Voltage, state of charge, battery current, parked drain, battery age, alternator output and requested charging voltage.</dd></div>
+<div><dt>Drivetrain and tires</dt><dd>Transmission and transfer case temperatures, plus the pressure at each of the four wheels.</dd></div>
+</dl>
+<p>For a cylinder-by-cylinder breakdown, the misfire guide has a separate <strong>Read the counts</strong> button. It shows the count for this drive alongside the average. The battery test records voltage at rest, during cranking and with the engine running. You’ll also find emissions readiness, fuses and recalls under <strong>Diagnose</strong>.</p>
+
+<h2 id="tools">Module settings, tire sizes and CAN messages</h2>
+<p>On the <strong>Features</strong> tab you can see settings such as auto start/stop and the double honk when you get out with the engine running. The app saves the original value on your phone before changing it. <strong>I’ve only tested module changes in simulation so far.</strong> Try them in Practice mode first.</p>
+<div class="shots" role="group" tabindex="0" aria-label="Features, speedometer calibration and live data. Swipe for more screenshots.">
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-trail-light-features.webp" alt="Trail map theme showing auto start/stop, double honk and chime settings" loading="lazy"><figcaption>Expand Technical details to see the module and the setting behind each switch.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/91-speedo-calibrated.webp" alt="Simulated GPS speed of 63.5 mph compared with a truck reading of 59.8 mph" loading="lazy"><figcaption>Practice mode shows how a tire size change can leave the speedometer reading low.</figcaption></figure>
+<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-strata-dark-live.webp" alt="Live data in the Strata theme with wiper, battery and ignition messages and Share as CSV" loading="lazy"><figcaption>Filter live messages down to the ones you need, then share a CSV.</figcaption></figure>
+</div>
+<p>If you’ve changed tires, <strong>Tools → Speedometer calibration</strong> compares the speed reported by the Bronco with GPS speed from the phone. In the simulation, the truck reads 59.8 mph when GPS says 63.5. You can see the difference and the suggested rolling circumference before deciding whether to change anything. Set up the test while parked and stop before checking the results.</p>
+<p>To see individual CAN messages, open <strong>Tools → Live data</strong>. Pick an available CAN network and tap <strong>Start listening</strong>. The app highlights bytes as they change. I can filter down to the wiper, ignition and battery messages and save a CSV. What’s visible depends on the adapter and what the gateway passes through.</p>
+
+<h2 id="themes">Four themes, one Bronco</h2>
+<p>Open <strong>Tools → Theme</strong> to change the look and pick your truck’s paint color. In the app, light and dark follow your phone. Switch between them here to compare the same home screen in all four themes.</p>
+<div class="picker" role="group" aria-label="Compare light and dark themes">
+<input type="radio" id="bd-sun" name="bd-light" checked><label for="bd-sun">Light</label>
+<input type="radio" id="bd-night" name="bd-light"><label for="bd-night">Dark</label>
+<div class="looks sun">
+<figure><figcaption>Badlands</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/01-first-open.webp" alt="Badlands home screen in light mode with layered desert cliffs"></figure>
+<figure><figcaption>Sasquatch armor</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-armor-light-first-open.webp" alt="Sasquatch armor home screen in light mode with a steel bumper and headlights"></figure>
+<figure><figcaption>Trail map</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-trail-light-first-open.webp" alt="Trail map home screen in light mode with a Bronco climbing across contour lines"></figure>
+<figure><figcaption>Strata</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-strata-light-first-open.webp" alt="Strata home screen in light mode with a stepped rock skyline"></figure>
+</div>
+<div class="looks night">
+<figure><figcaption>Badlands</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-badlands-dark-first-open.webp" alt="Badlands home screen in dark mode with layered desert cliffs"></figure>
+<figure><figcaption>Sasquatch armor</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-armor-dark-first-open.webp" alt="Sasquatch armor home screen in dark mode with a steel bumper and headlights"></figure>
+<figure><figcaption>Trail map</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-trail-dark-first-open.webp" alt="Trail map home screen in dark mode with a Bronco climbing across contour lines"></figure>
+<figure><figcaption>Strata</figcaption><img class="img-sm" loading="lazy" src="/assets/images/bronco-diagnostics/look-strata-dark-first-open.webp" alt="Strata home screen in dark mode with a stepped rock skyline"></figure>
+</div>
+</div>
+<p>Watch the headlights in Sasquatch armor. They light up when you connect to the truck.</p>
 
 <h2 id="adapter">Which adapter do I need to scan all the modules?</h2>
 <p>For USB, I’d use the <strong>Vgate vLinker FS</strong> or <strong>OBDLink EX</strong>. For Bluetooth, I’d use the <strong>OBDLink MX+</strong>. These three let Bronco Diagnostics check both pairs of CAN wires. That’s what you want for the widest coverage.</p>
@@ -109,36 +210,20 @@
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/78-elm.webp" alt="Adapter screen showing Reads codes and live data, Can't change settings and HS-CAN" loading="lazy"><figcaption>This adapter reads codes on the main pair. The app disables settings changes.</figcaption></figure>
 </div>
 
-<h2 id="wipers">Try the wiper test without a truck</h2>
-<p>Open <strong>Practice mode</strong> on the home screen. It gives you a simulated Bronco with faults you can pick under <strong>Tools → Practice controls</strong>. You can run through a scan, follow a guide and try a setting without plugging anything in.</p>
-<div class="shots" role="group" tabindex="0" aria-label="Home, practice scan and code explanation. Swipe for more screenshots.">
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/01-first-open.webp" alt="Bronco Diagnostics home screen with Find my adapter, Diagnose a problem, Parts in 3D, Recalls and Practice mode" loading="lazy"><figcaption>Pick Practice mode at the bottom, or use Find my adapter at the truck.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-armor-dark-home.webp" alt="Practice scan in Sasquatch armor showing 18 module responses, an active wiper fault and a stored low voltage code" loading="lazy"><figcaption>All 18 simulated modules answered. The wiper fault is active. The low voltage code is stored.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/04-codes.webp" alt="Codes screen explaining B1131:08 from the steering column module and linking to the wiper guide" loading="lazy"><figcaption>The steering column module reports B1131:08. It sent a command and didn’t hear back from the wiper motor.</figcaption></figure>
-</div>
-<p>In <strong>Codes</strong>, tap <strong>Fix it: Wipers only work on High</strong>. You can also search the 76 guides by symptom. Type <strong>wipers only high</strong> into <strong>Diagnose</strong>. Both routes take you to the same guide.</p>
-<p>Here’s the part I wanted to see. Does the truck see Low when I turn the knob to Low? Does the motor report anything back? The knob test puts those two readings together. If the switch position changes but the motor stays silent, I know which end to investigate next.</p>
-<div class="shots" role="group" tabindex="0" aria-label="Wiper guide, knob test and 3D viewer. Swipe for more screenshots.">
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/20-guide.webp" alt="Wiper troubleshooting guide linking a fault code to the 3D part and the knob test" loading="lazy"><figcaption>The guide connects the symptom to the code and the part.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/22-knob-test.webp" alt="Practice test showing the knob in Low and no status from the wiper motor" loading="lazy"><figcaption>In this example the switch reads Low, but there’s no motor status.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/parts.webp" alt="The offline 3D Bronco viewer with selectable assemblies and a Find button" loading="lazy"><figcaption>In Parts in 3D, choose an assembly or use Find to look up a part, connector or code.</figcaption></figure>
-</div>
-<p>The 3D viewer works offline. I modeled the four-door Badlands with the Sasquatch package, 2.7L engine and automatic. You can pull assemblies apart and tap a component for its connectors, pins, related codes and guides.</p>
 
-<h2 id="tools">Settings, tire sizes and live data</h2>
-<p>On the <strong>Features</strong> tab you can see settings such as auto start/stop and the double honk when you get out with the engine running. The app saves the original value on your phone before changing it. <strong>I’ve only tested module changes in simulation so far.</strong> Try them in Practice mode first.</p>
-<div class="shots" role="group" tabindex="0" aria-label="Features, speedometer calibration and live data. Swipe for more screenshots.">
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-trail-light-features.webp" alt="Trail map theme showing auto start/stop, double honk and chime settings" loading="lazy"><figcaption>Expand Technical details to see the module and the setting behind each switch.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/91-speedo-calibrated.webp" alt="Simulated GPS speed of 63.5 mph compared with a truck reading of 59.8 mph" loading="lazy"><figcaption>Practice mode shows how a tire size change can leave the speedometer reading low.</figcaption></figure>
-<figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-strata-dark-live.webp" alt="Live data in the Strata theme with wiper, battery and ignition messages and Share as CSV" loading="lazy"><figcaption>Filter live messages down to the ones you need, then share a CSV.</figcaption></figure>
-</div>
-<p>If you’ve changed tires, <strong>Tools → Speedometer calibration</strong> compares the speed reported by the Bronco with GPS speed from the phone. In the simulation, the truck reads 59.8 mph when GPS says 63.5. You can see the difference and the suggested rolling circumference before deciding whether to change anything. Set up the test while parked and stop before checking the results.</p>
-<p>Under <strong>Diagnose</strong> you’ll also find battery and misfire tests, emissions readiness, fuses and recalls. In <strong>Tools</strong> you can inspect the module list, view Ford’s As-Built configuration data and export a session log.</p>
-<p>The screenshots show the four looks under <strong>Tools → Theme</strong>. Choose Badlands, Sasquatch armor, Trail map or Strata and pick a paint color for the truck.</p>
+<h2 id="join">Join the Bronco Diagnostics test</h2>
+<p>It’s a <strong>$9.99 one-time purchase in the US</strong>, including during closed testing. Google Play shows the local price in other countries. Joining the group is free. You’ll need Android 8 or newer. The adapter is separate.</p>
+<p>Use the <strong>same Google account</strong> for all three steps, including the Play Store on your phone.</p>
+<ol class="steps">
+<li><strong>Join the group</strong><span>Open Bronco Diagnostics Testers and choose <b>Join group</b>. Anyone can join.</span><a href="https://groups.google.com/g/broncodiag" target="_blank" rel="noopener">Join Google Group</a></li>
+<li><strong>Opt in on Google Play</strong><span>Open the test page and choose <b>Become a tester</b>. This is a separate step.</span><a href="https://play.google.com/apps/testing/com.geekopolis.broncodiag" target="_blank" rel="noopener">Become a tester</a></li>
+<li><strong>Install on Android</strong><span>Open the store listing, check the price, then purchase and install the app.</span><a href="https://play.google.com/store/apps/details?id=com.geekopolis.broncodiag" target="_blank" rel="noopener">Open Google Play</a></li>
+</ol>
+<p class="note">Google was reviewing the first build when I posted this. You can join the group now. If the test page says the app is unavailable, check which account you’re signed into, give group membership a few minutes to update and try again once the release is live.</p>
 
 <div class="end">
 <h2>Tell me what your Bronco sees</h2>
-<p><a href="#join">Join the closed test</a> and let me know which adapter you’re using, your model year and trim, and which modules answered. If one is missing, <strong>Tools → Share a debug report</strong> puts the module list, codes and session log together. Review the report before emailing it to <a href="mailto:matt@geekopolis.com">matt@geekopolis.com</a>.</p>
+<p>Once you’ve tried it, let me know which adapter you’re using, your model year and trim, and which modules answered. If one is missing, <strong>Tools → Share a debug report</strong> puts the module list, codes and session log together. Review the report before emailing it to <a href="mailto:matt@geekopolis.com">matt@geekopolis.com</a>.</p>
 <p class="note">Bronco Diagnostics is an independent app for the 2021 Ford Bronco. Ford Motor Company has no affiliation with the app and hasn’t endorsed it. <a href="/broncodiag/privacy/">Privacy policy</a></p>
 </div>
 </div>
