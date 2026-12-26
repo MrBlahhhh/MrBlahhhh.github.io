@@ -26,7 +26,7 @@
 .bdpost .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,29%);align-items:center;gap:26px;margin:20px 0}
 .bdpost table.gear{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin:1em 0;font-size:16px;line-height:1.35;color:#e1e9f2}
 .bdpost .gear tr{background:transparent}
-.bdpost .gear th,.bdpost .gear td{padding:12px 10px;vertical-align:middle;text-align:left;border:0;border-bottom:1px solid var(--edge);background:transparent}
+.bdpost .gear th,.bdpost .gear td{padding:12px 10px;vertical-align:middle;text-align:left;border:0;border-bottom:1px solid var(--edge);background:transparent;overflow-wrap:anywhere}
 .bdpost .gear thead th{background:#243346;color:#fff;font-weight:700}
 .bdpost .gear th:first-child{width:34%}
 .bdpost .gear th:nth-child(2){width:25%}
@@ -95,11 +95,32 @@
 <figcaption id="parts-caption"><span>The rear axle separates and comes back together in this silent demo.</span><a href="/assets/images/bronco-diagnostics/bronco-rear-axle-and-brakes.mp4" download>Download MP4 · 1080p · 20 seconds</a></figcaption>
 </figure>
 <p>To try it in the app, open <strong>Parts in 3D</strong> and choose <strong>Rear axle and brakes</strong>. Drag to rotate the view, tap a part to inspect it or hold it to see where it fits. Tap <strong>Assemble</strong> to put it back together. The video uses the app’s 3D models with a moving camera and fewer labels so you can follow the brake parts.</p>
-<nav class="jump" aria-label="Bronco Diagnostics sections"><a href="#features">Wiper test</a><a href="#live">Live readings</a><a href="#tools">Settings and tires</a><a href="#themes">Themes</a><a href="#adapter">Adapter guide</a><a href="#join">Join the test</a></nav>
+<nav class="jump" aria-label="Bronco Diagnostics sections"><a href="#dashboard">Dashboard &amp; logging</a><a href="#logging">Replay in 3D</a><a href="#features">Wiper test</a><a href="#live">Live readings</a><a href="#tools">Settings and tires</a><a href="#themes">Themes</a><a href="#adapter">Adapter guide</a><a href="#ble">Vgate BLE setup</a><a href="#join">Join the test</a></nav>
+
+<h2 id="dashboard">Live dashboard and drive logging</h2>
+<p>If my 2.7 hesitates halfway up a hill, I want to know how much boost the engine asked for and what it actually got. I can record the climb and go back to those few seconds once I’m parked. You can try this without an adapter using the simulated readings in <strong>Practice mode</strong>, just like I did here.</p>
+<p class="note">The dashboard, drive logs and <a href="#ble">Vgate BLE connections</a> are new in <strong>1.6.0</strong>. If you’re on 1.5.0, look for the update in the Google Play closed test.</p>
+<p>Open <strong>Dashboard → Gauges</strong> from Home or Tools. Try one of five presets (<strong>EcoBoost</strong>, <strong>Fuel</strong>, <strong>Heat</strong>, <strong>Trail</strong> and <strong>Charging</strong>) or pick up to eight of the 40 readings yourself. Which ones work depends on the truck and adapter. Fewer gauges can update faster.</p>
+<p>Tap a gauge to graph the last minute. Tap <strong>Record drive</strong> before setting off. A passenger can tap <strong>Mark event</strong> when they feel the hesitation. Once parked, tap <strong>Stop &amp; save</strong> to keep the whole drive on your phone.</p>
+<p class="note swipe">Swipe through each row of screenshots to see the next screen.</p>
+<div class="shots" role="group" tabindex="0" aria-label="Trail gauges, EcoBoost recording and saved drive data. Swipe for more screenshots.">
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-trail.png" alt="Trail dashboard with transmission and transfer case temperatures, four tire pressures, coolant temperature and battery voltage"><figcaption>On the Trail dashboard, one tire stands out. The left rear reads 31 psi and the other three read 38.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-record.png" alt="EcoBoost recording with two event markers on a 20-second graph of boost and target boost"><figcaption>Here I switched to EcoBoost. The solid line is actual boost, the dashed line is the target and the two vertical lines are my marks.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-export.png" alt="Saved drive showing RPM, speed, fuel rail pressure and target, intake air, coolant, and buttons to compare drives or share a CSV"><figcaption>Scroll down in the replay to see what the other gauges read at that instant. I saved 53 samples on this short run.</figcaption></figure>
+</div>
+<h3 id="logging">From a mark in the log to the turbos in 3D</h3>
+<p>Open <strong>Saved drives</strong>, tap <strong>Replay</strong> and drag the slider or use <strong>Jump to mark</strong>. At my first mark, four seconds in, boost was <strong>7.9 psi</strong> against a <strong>6.0 psi</strong> target. Tap <strong>Turbo in 3D</strong> and those same numbers stay above the engine as you rotate it.</p>
+<div class="shots" role="group" tabindex="0" aria-label="Replay a marked boost reading, locate the turbos and open parts and service information. Swipe for more screenshots.">
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-replay.png" alt="Replay paused at the first event, 00:04, with a shortcut to the next mark at 00:15"><figcaption>I paused at the first mark. One tap takes me to the next one at 15 seconds.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-turbo.png" alt="Both turbochargers highlighted on the 2.7L V6 in 3D with 7.9 psi boost and a 6.0 psi target at 00:04"><figcaption>Both turbos light up on the 2.7L V6. Tap <strong>Play</strong> to watch the readings change with the replay.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1560" src="/assets/images/bronco-diagnostics/dash-service.png" alt="Turbochargers page with links to a parts diagram, Ford parts, workshop references and service notices"><figcaption><strong>Parts &amp; service</strong> opens the links for this assembly. Check fitment and bulletin applicability against your own Bronco.</figcaption></figure>
+</div>
+<p>To see what changed between two runs, tap <strong>Compare drives</strong>. The app lines up the same gauge by elapsed time. Practice runs stay separate from truck logs. A gap in the graph means the app didn’t get a reading.</p>
+<p>Tap <strong>Share as CSV</strong> for a file you can open in a spreadsheet. It includes the start time in UTC, elapsed milliseconds, event marks and readings with units. It also tells you whether the run was in Practice mode. The file leaves out your VIN and location.</p>
+
 <h2 id="features">From a warning light to the next check</h2>
 <p>If the wipers on my Bronco only work on High, I want to know whether the truck can see me turn the knob. I built <strong>Bronco Diagnostics</strong> for my 2021 Ford Bronco so I could go from a symptom to a code, see which module reported it and run a test right there on my phone.</p>
-<p>I can scan the modules, watch live readings, pull apart a 3D view of the truck and check how a change in tire size affects the speedometer. The scan results and readings here come from <strong>Practice mode</strong>. You can try the same faults without an adapter.</p>
-<p class="note swipe">Swipe through each row of screenshots to see the next screen.</p>
+<p>On a first scan the app checks 12 main modules and looks for up to 16 more, depending on equipment. The scan results and readings here come from <strong>Practice mode</strong>. You can try the same faults without an adapter.</p>
 
 <div class="shots" role="group" tabindex="0" aria-label="Practice scan, modules and code explanation. Swipe for more screenshots.">
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/look-armor-dark-home.webp" alt="Practice scan in Sasquatch armor showing 18 module responses, an active wiper fault and a stored low voltage code" loading="lazy"><figcaption>All 18 simulated modules answered. The wiper fault is active. The low voltage code is stored.</figcaption></figure>
@@ -152,7 +173,7 @@
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/guide-4x4-fault.webp" alt="Transfer case temperature of 113 degrees Fahrenheit and four tire pressures" loading="lazy"><figcaption>One tire reads 31 psi. The other three read 38 psi.</figcaption></figure>
 </div>
 </div>
-<h3>37 readings across 45 guides</h3>
+<h3>37 live readings across 45 diagnostic guides</h3>
 <p>Each guide shows the readings that fit the symptom. When a value moves, you can see its low and high for that session. If a module doesn’t supply a value, the app marks it <strong>Not shared by this truck</strong>. Tap <strong>Share as CSV</strong> to look at the readings later.</p>
 <dl class="channels">
 <div><dt>Engine and boost</dt><dd>RPM, actual and requested boost, intake air temperature, oil life remaining and miles driven with the check engine light on.</dd></div>
@@ -194,24 +215,37 @@
 <p>Watch the headlights in Sasquatch armor. They light up when you connect to the truck.</p>
 
 <h2 id="adapter">Which adapter do I need to scan all the modules?</h2>
-<p>For USB, I’d use the <strong>Vgate vLinker FS</strong> or <strong>OBDLink EX</strong>. For Bluetooth, I’d use the <strong>OBDLink MX+</strong>. These three let Bronco Diagnostics check both pairs of CAN wires. That’s what you want for the widest coverage.</p>
-<table class="gear" aria-label="Adapter coverage in Bronco Diagnostics 1.5.0">
-<thead><tr><th scope="col">Adapter</th><th scope="col">Phone link</th><th scope="col">For a full module scan?</th></tr></thead>
+<p>For the widest coverage, look for an adapter that can switch between both pairs of CAN wires. My USB choices are the <strong>vLinker FS</strong> and <strong>OBDLink EX</strong>. Wireless options include the <strong>OBDLink MX+</strong> and, in version 1.6.0, the <strong>Vgate vLinker MS</strong> and <strong>MC+</strong> over Bluetooth Low Energy (BLE).</p>
+<p>The dashboard and drive recorder also support the <strong>iCar Pro BLE</strong> and <strong>iCar Pro 2S</strong>. They use the main CAN pair, so they can miss modules that need the second pair. I’ve tested the new BLE connections with simulated adapters so far.</p>
+<table class="gear" aria-label="Adapter coverage in Bronco Diagnostics 1.6.0">
+<thead><tr><th scope="col">Adapter</th><th scope="col">Phone link</th><th scope="col">Can it scan both CAN pairs?</th></tr></thead>
 <tbody>
-<tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-19/">Vgate vLinker FS</a></th><td>USB</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
+<tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-79/">Vgate vLinker MS</a></th><td>BLE</td><td><b>Yes</b><span>If bus switching passes the connection check</span></td></tr>
+<tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-5/">Vgate vLinker MC+</a></th><td>BLE</td><td><b>Yes</b><span>If bus switching passes the connection check</span></td></tr>
+<tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-19/">Vgate vLinker FS</a></th><td>USB</td><td><b>Yes</b><span>If bus switching passes the connection check</span></td></tr>
 <tr class="full"><th scope="row"><a href="https://www.obdlink.com/products/obdlink-ex/">OBDLink EX</a></th><td>USB</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
 <tr class="full"><th scope="row"><a href="https://www.obdlink.com/products/obdlink-mxp/">OBDLink MX+</a></th><td>Bluetooth</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
-<tr><th scope="row">OBDLink CX</th><td>Bluetooth LE</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-9/">Vgate iCar Pro BLE</a></th><td>BLE</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-80/">Vgate iCar Pro 2S</a></th><td>BLE</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row">OBDLink CX</th><td>BLE</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
 <tr><th scope="row">OBDLink LX</th><td>Bluetooth</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
 <tr><th scope="row">OBDLink SX</th><td>USB</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
 <tr><th scope="row">Generic ELM327</th><td>USB or Bluetooth</td><td><b>No</b><span>No automatic switching</span></td></tr>
 </tbody>
 </table>
-<p>I’ve read codes on my 2021 Bronco with the <strong>vLinker FS</strong>. A full scan means the app can try both CAN pairs for the modules it supports. Which modules answer depends on the truck’s equipment and gateway. I haven’t verified every module with each adapter.</p>
-<p>If you already have one of the other adapters, you can still read codes and live data from the modules it reaches. A manual toggle on an ELM327 won’t let the app switch networks automatically. Wi-Fi adapters aren’t supported.</p>
-<h3>Connecting to the truck</h3>
-<p>Plug the adapter into the OBD-II socket under the driver’s side of the dash. For a USB-C phone and a USB-A cable, use a <strong>USB-C to USB-A female OTG adapter</strong> that carries data. Allow Android’s USB prompt. For the MX+, pair it in Android’s Bluetooth settings first.</p>
-<p>With the truck parked and the ignition on, close any other app using the adapter and tap <strong>Find my adapter</strong>. The scan checks 12 main modules and looks for up to 15 more, depending on equipment.</p>
+<p><strong>Yes</strong> means the app can try both CAN pairs. The truck’s equipment and gateway determine which modules actually answer. I’ve read codes on my 2021 Bronco with the <strong>vLinker FS</strong>.</p>
+<p>A manual toggle on an ELM327 won’t let the app switch networks automatically. Wi-Fi adapters aren’t supported.</p>
+<h3 id="ble">Connecting a Vgate over Bluetooth LE</h3>
+<p class="note">These screens show simulated adapters. See the <a href="#adapter">adapter table</a> for the differences between models.</p>
+<p>With the Bronco parked, plug the adapter into the OBD-II socket under the driver’s side of the dash and switch on the ignition. Close any other app using the adapter. Tap <strong>Find my adapter</strong>, allow the Bluetooth prompt and choose the entry marked <strong>Bluetooth LE (BLE)</strong>.</p>
+<p>On an iCar, that entry can be called <strong>IOS-Vlink</strong> even on Android. If your vLinker MS only appears as Classic, check <a href="https://forum.vgatemall.com/showthread.php?tid=6622">Vgate’s Android instructions</a> for <strong>BLE+BT</strong> mode. Close the updater and tap <strong>Search again</strong> in Bronco Diagnostics.</p>
+<div class="shots" role="group" tabindex="0" aria-label="Simulated Vgate Bluetooth LE connections. Swipe for more screenshots.">
+<figure><img class="img-sm" loading="lazy" width="720" height="1280" src="/assets/images/bronco-diagnostics/vgate-list.png" alt="Find your adapter lists IOS-Vlink and vLinker MS under Bluetooth LE"><figcaption>Both entries here use BLE. Tap the one that matches your adapter.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1280" src="/assets/images/bronco-diagnostics/vgate-ms.png" alt="Simulated vLinker MS connection reports HS-CAN and MS-CAN, with 500 and 125 kbps on pins 3 and 11"><figcaption>Tap <strong>Connected</strong> to check the second pair. This simulated MS accepted both speeds on pins 3 and 11.</figcaption></figure>
+<figure><img class="img-sm" loading="lazy" width="720" height="1280" src="/assets/images/bronco-diagnostics/vgate-icar.png" alt="Simulated IOS-Vlink connection shows HS-CAN, Reads codes and live data, and Can’t change settings"><figcaption>This simulated iCar can log readings on the main pair. Its firmware doesn’t support the command needed to change settings.</figcaption></figure>
+</div>
+<h3>Connecting a cable or an OBDLink MX+</h3>
+<p>For a USB-C phone and a USB-A cable, use a <strong>USB-C to USB-A female OTG adapter</strong> that carries data. Allow Android’s USB prompt. For the MX+, pair it in Android’s Bluetooth settings first. Then tap <strong>Find my adapter</strong>.</p>
 <h3>Why the engine can answer while a door module stays quiet</h3>
 <p>CAN is the network the truck’s computers use to talk to each other. USB or Bluetooth gets your phone talking to the adapter. The wiring inside the adapter determines which CAN networks it can reach through the diagnostic socket.</p>
 <figure class="port">
@@ -226,12 +260,12 @@
 {% else %}<text y="5" fill="#a4b2c4">{{ pin }}</text>{% endif %}</g>
 {% endfor %}
 </g></svg>
-<div class="keys"><div><b>6 + 14 · HS-CAN</b>High-speed CAN at 500 kbps. The app starts here for the engine, brakes and most other modules.</div><div><b>3 + 11 · Second pair</b>With a switching adapter, the app tries HS-CAN2 at 500 kbps, then medium-speed MS-CAN at 125 kbps if needed.</div></div>
+<div class="keys"><div><b>6 + 14 · HS-CAN</b>High-speed CAN at 500 kbps. The app starts here for the engine, brakes and most other modules.</div><div><b>3 + 11 · Second pair</b>When the adapter supports both speeds, the app tries HS-CAN2 at 500 kbps, then MS-CAN at 125 kbps if needed. Some adapters can only use 125 kbps on this pair.</div></div>
 <figcaption>Looking into the truck’s OBD-II socket, wide side up. The pin numbers identify the wires. The speed tells the adapter how to listen.</figcaption>
 </figure>
 <div class="side">
 <div><p>For example, the app tries the second pair first for the driver and passenger door modules. The truck’s gateway can also pass messages between networks, so the app checks the main pair too. A missing reply alone doesn’t tell you a module is bad. The truck may not have that option, or the adapter may not reach it.</p>
-<p>Tap <strong>Connected</strong> at the top of the screen. Look for <strong>HS-CAN and MS-CAN</strong> for automatic switching. Then look for <strong>Can change settings</strong>. That’s a separate check. Writing a configuration can take a longer message than the adapter uses to read a code. The app disables settings changes on a plain ELM327.</p></div>
+<p>Under <strong>Connected</strong>, look for <strong>HS-CAN and MS-CAN</strong> and read the line about pins 3 and 11. <strong>Can change settings</strong> is a separate check. Writing a configuration can take a longer message than reading a code. The app disables settings changes on a plain ELM327.</p></div>
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/78-elm.webp" alt="Adapter screen showing Reads codes and live data, Can't change settings and HS-CAN" loading="lazy"><figcaption>This adapter reads codes on the main pair. The app disables settings changes.</figcaption></figure>
 </div>
 
