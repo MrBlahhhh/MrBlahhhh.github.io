@@ -143,7 +143,9 @@ Direction is a tie as well. Most of the air clears the bonnet and goes up the wi
 
 Each scoop prints in one piece on an H2S: about 11 hours and 245 g of ASA for the windscreen one, 12.5 hours and 270 g for the bonnet one. Hooks hold one edge and four screw clamps hold the other.
 
-**Both versions will be on Cults3D as one download for $30.** They haven't been on a car yet, so I still have to check the fit, the wiper sweep and whether the bonnet opens past them.
+**[Get both R53 cowl scoops on Cults3D](https://cults3d.com/en/3d-model/tool/r53-mini-cooper-s-cowl-scoop-both-versions-forward-and-rear-facing) for $25 total.** The download includes the bonnet-facing and windscreen-facing designs, the clamps and the fitting notes.
+
+I haven’t fitted either scoop to the car yet. I still need to check the clamp grip, the full wiper sweep and the clearance when I open the bonnet.
 
 The space under the vent, the filter's resistance and the airflow through the radiator are my estimates. They're the same in all four runs, so the comparison holds up better than the exact numbers.
 
@@ -164,5 +166,6 @@ The space under the vent, the filter's resistance and the airflow through the ra
 |------|---------|-------|
 | **R53 airbox** (v3 + v4 + early prototype) | [R53 airbox](https://cults3d.com/en/3d-model/various/r53-airbox) | **$50** |
 | **Cold-air intake tube / snorkel** | [R53 cold air intake tube](https://cults3d.com/en/3d-model/various/r53-cold-air-intake-tube) | **$40** |
+| **Cowl scoops** (both directions, left-hand-drive R53) | [R53 cowl scoop set](https://cults3d.com/en/3d-model/tool/r53-mini-cooper-s-cowl-scoop-both-versions-forward-and-rear-facing) | **$25** |
 
-Both fit **R53 Mini** and **R52 Cooper S**. The airbox download includes the original rear-port prototype (`jcw_airbox_v1old`), v3, v4, rear port, and battery support bracket STLs.
+The airbox and snorkel fit **R53 Mini** and **R52 Cooper S**. The airbox download includes the original rear-port prototype (`jcw_airbox_v1old`), v3, v4, rear port, and battery support bracket STLs.
