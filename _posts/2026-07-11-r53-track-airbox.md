@@ -153,6 +153,29 @@ I haven’t fitted either scoop to the car yet. I still need to check the clamp 
 
 The space under the vent, the filter's resistance and the airflow through the radiator are my estimates. They're the same in all four runs, so the comparison holds up better than the exact numbers.
 
+### How the simulation is set up
+
+All four runs use the same setup. Only the part in the cowl changes.
+
+| Setting | What I used |
+|---|---|
+| Software | OpenFOAM v2412, steady flow |
+| Turbulence model | k-omega SST with wall functions |
+| Car | Left half, mirrored down the middle |
+| Speed | 70 mph (31.3 m/s), air density 1.20 kg/m³ |
+| Road and wheels | The road moves at 70 mph and the wheels turn at road speed |
+| Tunnel | 23.7 m long, 6.4 m tall and 6.4 m from the middle of the car to the side wall, with 7.5 m of it ahead of the nose |
+| Incoming air | 0.5% turbulence |
+| Engine airflow | 269 g/s, enough for 240 whp |
+| Radiator | 0.45 m³/s through each half |
+| Filter | 500 Pa across the cone at that airflow |
+| Mesh | 3.2 to 3.5 million cells per run |
+| Cell size | 10 to 20 mm on the body, 5 mm on the cowl, 2.5 mm in the airbox, the snorkel and around the scoop, 1.25 mm on the scoop |
+| Layers of thin cells on the surface | 3 on the body, 4 on the cowl |
+| Accuracy | Second order for air speed, first order for turbulence |
+| Length of each run | 6,000 iterations |
+| Numbers in the table above | Average of iterations 1,000 to 6,000. The ± is the spread over those iterations |
+
 *Car body in the 3D view: [Mini Cooper S MK1 2001-2008](https://sketchfab.com/3d-models/mini-cooper-s-mk1-2001-2008-63ca99a0ca064af0a5d2298997875f1d) by szymonpasterczyk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified for the simulation.*
 
 ## How to print it
