@@ -22,10 +22,22 @@
 .bdpost .shots img,.bdpost .side img{width:100%;max-width:320px;height:auto;display:block;border-radius:10px;margin:0 auto;box-shadow:0 0 0 1px var(--edge)}
 .bdpost figcaption,.bdpost .note{color:#b9c7d6;font-size:15px;line-height:1.5;margin-top:12px}
 .bdpost .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,29%);align-items:center;gap:26px;margin:20px 0}
-.bdpost .gear{margin:1em 0 1.5em}
-.bdpost .gear>div{display:grid;grid-template-columns:30% 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--edge)}
-.bdpost .gear dt,.bdpost .gear dd{margin:0;padding:0;font-style:normal}
-.bdpost .gear dt{font-weight:700;color:#fff}
+.bdpost table.gear{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin:1em 0;font-size:16px;line-height:1.35;color:#e1e9f2}
+.bdpost .gear tr{background:transparent}
+.bdpost .gear th,.bdpost .gear td{padding:12px 10px;vertical-align:middle;text-align:left;border:0;border-bottom:1px solid var(--edge);background:transparent}
+.bdpost .gear thead th{background:#243346;color:#fff;font-weight:700}
+.bdpost .gear th:first-child{width:34%}
+.bdpost .gear th:nth-child(2){width:25%}
+.bdpost .gear .full{background:#142c2c}
+.bdpost .gear .full b{color:#8de6ba}
+.bdpost .gear td b{color:var(--orange)}
+.bdpost .gear td span{display:block;color:#c7d1dc;font-size:.92em}
+@media(max-width:540px){
+.bdpost table.gear{font-size:14px}
+.bdpost .gear th,.bdpost .gear td{padding:10px 4px}
+.bdpost .gear th:first-child{width:32%}
+.bdpost .gear th:nth-child(2){width:27%}
+}
 .bdpost .port{background:#131e2b;border:1px solid var(--edge);border-radius:12px;padding:18px;margin:18px 0}
 .bdpost .port svg{display:block;width:100%;max-width:440px;margin:0 auto 12px}
 .bdpost .keys{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:16px}
@@ -33,7 +45,7 @@
 .bdpost .keys div+div b{color:var(--orange)}
 .bdpost .end{border-top:1px solid var(--edge);margin-top:32px;padding-top:14px}
 @media(max-width:690px){
-.bdpost .steps,.bdpost .side,.bdpost .gear>div,.bdpost .keys{grid-template-columns:1fr;gap:10px}
+.bdpost .steps,.bdpost .side,.bdpost .keys{grid-template-columns:1fr;gap:10px}
 .bdpost .steps li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px}
 .bdpost .steps span,.bdpost .steps a{grid-column:1/-1}
 .bdpost .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:2px 2px 12px;scrollbar-color:#ffae72 #263443}
@@ -55,15 +67,24 @@
 <p class="note">Google was reviewing the first build when I posted this. You can join the group now. If the test page says the app is unavailable, check which account you’re signed into, give group membership a few minutes to update and try again once the release is live.</p>
 <p><a href="#adapter">Which cable do I need?</a> &nbsp;·&nbsp; <a href="#wipers">Try the wiper test</a> &nbsp;·&nbsp; <a href="#tools">Settings and tire sizes</a></p>
 
-<h2 id="adapter">Which cable or Bluetooth adapter?</h2>
-<p><strong>I used a Vgate vLinker FS USB cable.</strong> I’ve read codes with it on my 2021 Bronco. For the widest module coverage, I’d use that cable, an OBDLink EX over USB or an OBDLink MX+ over Bluetooth. All three can switch between the two pairs of CAN wires. No adapter guarantees a reply from every module on every trim.</p>
-<dl class="gear">
-<div><dt><a href="https://www.vgatemall.com/products-detail/i-19/">Vgate vLinker FS</a><br>or <a href="https://www.obdlink.com/products/obdlink-ex/">OBDLink EX</a></dt><dd><strong>Wired.</strong> Plug the diagnostic end into the OBD-II socket under the driver’s side of the dash. For a USB-C phone and a USB-A cable, use a USB-C to USB-A female OTG adapter that carries data. Allow Android’s USB prompt.</dd></div>
-<div><dt><a href="https://www.obdlink.com/products/obdlink-mxp/">OBDLink MX+</a></dt><dd><strong>Wireless.</strong> Plug it into the same socket, pair it in Android’s Bluetooth settings and select it in the app. The MX+ supports the extra Ford network. The similarly named LX doesn’t.</dd></div>
-<div><dt>OBDLink CX, LX or SX</dt><dd><strong>Primary CAN only in this app.</strong> If you already have one, try it for codes and live data. Some modules may be out of reach. The CX and LX use Bluetooth. The SX uses USB.</dd></div>
-<div><dt>Generic ELM327</dt><dd><strong>Basic scans.</strong> A plain ELM327 can read codes and live data from modules it can reach. The app disables settings changes. A manual switch won’t give it the automatic switching or long-message support the app looks for. Wi-Fi adapters aren’t supported.</dd></div>
-</dl>
-
+<h2 id="adapter">Which adapter do I need to scan all the modules?</h2>
+<p>For USB, I’d use the <strong>Vgate vLinker FS</strong> or <strong>OBDLink EX</strong>. For Bluetooth, I’d use the <strong>OBDLink MX+</strong>. These three let Bronco Diagnostics check both pairs of CAN wires. That’s what you want for the widest coverage.</p>
+<table class="gear" aria-label="Adapter coverage in Bronco Diagnostics 1.5.0">
+<thead><tr><th scope="col">Adapter</th><th scope="col">Phone link</th><th scope="col">For a full module scan?</th></tr></thead>
+<tbody>
+<tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-19/">Vgate vLinker FS</a></th><td>USB</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
+<tr class="full"><th scope="row"><a href="https://www.obdlink.com/products/obdlink-ex/">OBDLink EX</a></th><td>USB</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
+<tr class="full"><th scope="row"><a href="https://www.obdlink.com/products/obdlink-mxp/">OBDLink MX+</a></th><td>Bluetooth</td><td><b>Yes</b><span>Both CAN pairs</span></td></tr>
+<tr><th scope="row">OBDLink CX</th><td>Bluetooth LE</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row">OBDLink LX</th><td>Bluetooth</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row">OBDLink SX</th><td>USB</td><td><b>No</b><span>Main CAN pair only</span></td></tr>
+<tr><th scope="row">Generic ELM327</th><td>USB or Bluetooth</td><td><b>No</b><span>No automatic switching</span></td></tr>
+</tbody>
+</table>
+<p>I’ve read codes on my 2021 Bronco with the <strong>vLinker FS</strong>. A full scan means the app can try both CAN pairs for the modules it supports. Which modules answer depends on the truck’s equipment and gateway. I haven’t verified every module with each adapter.</p>
+<p>If you already have one of the other adapters, you can still read codes and live data from the modules it reaches. A manual toggle on an ELM327 won’t let the app switch networks automatically. Wi-Fi adapters aren’t supported.</p>
+<h3>Connecting to the truck</h3>
+<p>Plug the adapter into the OBD-II socket under the driver’s side of the dash. For a USB-C phone and a USB-A cable, use a <strong>USB-C to USB-A female OTG adapter</strong> that carries data. Allow Android’s USB prompt. For the MX+, pair it in Android’s Bluetooth settings first.</p>
 <p>With the truck parked and the ignition on, close any other app using the adapter and tap <strong>Find my adapter</strong>. The scan checks 12 main modules and looks for up to 15 more, depending on equipment.</p>
 <h3>Why the engine can answer while a door module stays quiet</h3>
 <p>CAN is the network the truck’s computers use to talk to each other. USB or Bluetooth gets your phone talking to the adapter. The wiring inside the adapter determines which CAN networks it can reach through the diagnostic socket.</p>
@@ -84,7 +105,7 @@
 </figure>
 <div class="side">
 <div><p>For example, the app tries the second pair first for the driver and passenger door modules. The truck’s gateway can also pass messages between networks, so the app checks the main pair too. A missing reply alone doesn’t tell you a module is bad. The truck may not have that option, or the adapter may not reach it.</p>
-<p>Tap <strong>Connected</strong> at the top of the screen. Look for <strong>HS-CAN and MS-CAN</strong> for automatic switching. Then look for <strong>Can change settings</strong>. That’s a separate check. Writing a configuration can take a longer message than the adapter uses to read a code.</p></div>
+<p>Tap <strong>Connected</strong> at the top of the screen. Look for <strong>HS-CAN and MS-CAN</strong> for automatic switching. Then look for <strong>Can change settings</strong>. That’s a separate check. Writing a configuration can take a longer message than the adapter uses to read a code. The app disables settings changes on a plain ELM327.</p></div>
 <figure><img class="img-sm" src="/assets/images/bronco-diagnostics/78-elm.webp" alt="Adapter screen showing Reads codes and live data, Can't change settings and HS-CAN" loading="lazy"><figcaption>This adapter reads codes on the main pair. The app disables settings changes.</figcaption></figure>
 </div>
 
