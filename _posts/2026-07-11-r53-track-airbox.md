@@ -1,7 +1,7 @@
 ---
 title: "Ten years of airbox revisions on my R53 MINIs"
 date: 2026-07-11 00:00:00 -0400
-last_modified_at: 2026-12-25 13:30:00 -0500
+last_modified_at: 2026-12-26 00:00:00 -0500
 categories: car tech
 tags: [3d-printing, fusion-360, mini, r53, r52, airbox, intake, cowl, cfd, cults3d]
 cover: /assets/images/r53-airbox/installed-engine-bay.jpg
@@ -108,26 +108,32 @@ Listen through the helmet mic on this lap at **VIR North**.
 
 ## Cowl scoop
 
-The open rear on v4 can pull air from the cowl, through the vent at the base of the windscreen. I designed a printed scoop to replace the factory grille there, and simulated it at 70 mph with enough airflow for 240 whp.
+The open rear on v4 can pull air from the cowl, through the vent at the base of the windscreen. I designed a printed scoop to replace the factory grille there, in two versions, and simulated the whole intake at 70 mph with enough airflow for 240 whp: front grilles, radiator, my snorkel, the airbox and the cone filter.
 
-**The full-length scoop loses about 25 to 35% less pressure than the factory grille on the way to the airbox.** That's worth roughly 0.3 to 0.5 hp, scaled from the pressure.
+**The scoops and the factory grille flow about the same. Opening the back of the airbox to the cowl is what matters.** Close the rear port and the pressure lost on the way to the engine goes from about 1.5 kPa to 8.27 ± 0.23 kPa.
 
-<div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/#full-windscreen/windscreen" title="Airflow into the R53 cowl in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/#whole-windscreen/intake" title="Airflow through the R53 intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
-*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air ends up in the airbox, blue goes over the windscreen and roof, green goes round the side, white goes under, and tan stalls or rolls up against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
+*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air gets into the airbox through the cowl and orange through the snorkel. Blue goes over the windscreen and roof, green goes round the side, white goes under, pink goes through the radiator, and tan stalls or rolls up against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
 
-| In the cowl | Pressure lost at the airbox port | Opening |
-|---|---:|---:|
-| **Full-length scoop, facing the bonnet** | **387 ± 33 Pa** | 12,700 mm² |
-| **Full-length scoop, facing the windscreen** | **445 ± 11 Pa** | 13,000 mm² |
-| Factory grille | 597 ± 10 Pa | 11,000 mm² |
+| In the cowl | Pressure lost by the engine side of the airbox | Air through the cowl | Air through the snorkel |
+|---|---:|---:|---:|
+| **Scoop facing the bonnet** | **1.36 ± 0.11 kPa** | 188 g/s | 82 g/s |
+| **Scoop facing the windscreen** | **1.44 ± 0.05 kPa** | 181 g/s | 88 g/s |
+| Factory grille | 1.46 ± 0.06 kPa | 178 g/s | 91 g/s |
+| Factory grille, rear port closed | 8.27 ± 0.23 kPa | none | 269 g/s |
 
-The size of the opening matters most. Both scoops run the full length of the vent, so they open up more area than the gaps in the factory grille.
+With the rear port open, about two thirds of the air comes through the cowl and a third through the snorkel. The snorkel sits right behind the grille, where 70 mph of air pushes into it. When one way in flows a bit less, the other makes up for it, so changing the grille barely moves the total.
 
-Direction is close to a tie. I simulated the whole driver's half of the car, from the road to well above the roof, to see why. Most of the air clears the bonnet and goes up the windscreen. The layer closest to the car rolls back when it reaches the glass and circles over the vent, so there isn't much for a forward-facing mouth to ram. The bonnet-facing one averages slightly better but swings around more. The windscreen-facing one is steadier, and it doesn't take rain and bugs head on.
+An earlier version of this section said the scoops were worth 0.3 to 0.5 hp. That test pulled all the air through the cowl and left the snorkel out. With the snorkel in, the difference between the three is about as big as the wobble in the simulation.
+
+Direction is a tie as well. Most of the air clears the bonnet and goes up the windscreen. The layer closest to the car rolls back when it reaches the glass and circles over the vent, so there isn't much for a forward-facing mouth to ram. Pick by looks. The windscreen-facing one doesn't take rain and bugs head on.
+
+![The whole intake with the car cut away](/assets/images/r53-cowl-scoop/whole-intake.jpg){:.img-lg}
+*The car cut away, with the windscreen-facing scoop fitted. Yellow air comes in through the cowl, orange through the snorkel, and they meet in the airbox.*
 
 ![Air over the bonnet, the windscreen and the roof, cut in line with the vent](/assets/images/r53-cowl-scoop/nose-to-roof.jpg){:.img-lg}
-*Cut in line with the vent, with the full-length scoop facing the windscreen. The lines start on an even grid ahead of the car. Yellow goes into the airbox, blue goes over the roof.*
+*Cut in line with the vent, with the full-length scoop facing the windscreen. The lines start on an even grid ahead of the car. Yellow goes into the airbox through the cowl, blue goes over the roof.*
 
 ![Full-length scoop facing the windscreen](/assets/images/r53-cowl-scoop/scoop-windscreen.jpg){:.img-md}
 *Facing the windscreen. The parked wiper arm clears it by 10 mm in the model.*
@@ -135,9 +141,11 @@ Direction is close to a tie. I simulated the whole driver's half of the car, fro
 ![Full-length scoop facing the bonnet](/assets/images/r53-cowl-scoop/scoop-bonnet.jpg){:.img-md}
 *Facing the bonnet, with six struts holding the front edge.*
 
-Each scoop prints in one piece on an H2S, in about 235 g of ASA. Hooks hold one edge and four screw clamps hold the other.
+Each scoop prints in one piece on an H2S: about 11 hours and 245 g of ASA for the windscreen one, 12.5 hours and 270 g for the bonnet one. Hooks hold one edge and four screw clamps hold the other.
 
-**I'm going to sell both designs.** They haven't been on a car yet, so I still have to check the fit, the wiper sweep and whether the bonnet opens past them. The space under the vent in the simulation is my guess at the real one, and the front grilles were closed. The air that reaches the vent starts low on the nose, so open grilles could change the numbers.
+**Both versions will be on Cults3D as one download for $30.** They haven't been on a car yet, so I still have to check the fit, the wiper sweep and whether the bonnet opens past them.
+
+The space under the vent, the filter's resistance and the airflow through the radiator are my estimates. They're the same in all four runs, so the comparison holds up better than the exact numbers.
 
 *Car body in the 3D view: [Mini Cooper S MK1 2001-2008](https://sketchfab.com/3d-models/mini-cooper-s-mk1-2001-2008-63ca99a0ca064af0a5d2298997875f1d) by szymonpasterczyk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified for the simulation.*
 

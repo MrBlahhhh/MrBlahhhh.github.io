@@ -58,6 +58,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
 #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 13px; color: var(--muted); }
 .seg.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
 .seg.grid button { background: #101822; }
+.seg.grid button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .seg.stack { flex-direction: column; }
 .seg.stack button { text-align: left; padding: 7px 10px; }
 .seg.stack button + button { border-top: 1px solid var(--line); }
@@ -102,21 +103,24 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     <div class="parts" id="parts"></div>
     <div class="row" style="margin-top:5px"><input type="checkbox" id="showLabels" checked><label for="showLabels">Labels</label></div>
   </section>
-  <p class="note">Averaged steady CFD, 2 to 2.7 million cells. Only the driver's half was solved, so the other half of the car has no arrows. The front grilles are closed. The chamber under the vent is a guess at the real one. The scoops are simplified here. In the wide views the lines start on an even 20 mm grid ahead of the car, so each one stands for the same amount of air. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there. Scoop and Cutaway use a finer grid, 8 mm, across the bonnet just ahead of the vent. In Cutaway the yellow lines start at the airbox port instead. Pressure is mirrored onto the far side of the car.</p>
+  <p class="note">Averaged steady CFD, 3.2 to 3.5 million cells. Only the driver's half was solved, so the other half of the car has no arrows. It goes in through the open front grilles and the radiator, and through my snorkel, airbox and cone filter. The chamber under the vent, the filter&rsquo;s resistance and the radiator airflow are estimates. The scoops, airbox and snorkel are simplified here. In the wide views the lines start on an even 20 mm grid ahead of the car, so each one stands for the same amount of air. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there. Scoop and Cutaway use a finer grid, 8 mm, across the bonnet just ahead of the vent. In Whole intake and Cutaway the lines into the airbox are spread by flow, so each one is the same amount of air whichever way it came in. Pressure is mirrored onto the far side of the car.</p>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (() => {
   const DESIGNS = {
-    'full-windscreen': { name: 'Full scoop, to the windscreen', pressure: '\u2212445 \u00b1 11 Pa', gain: '152 Pa better', opening: '13,000 mm\u00b2' },
-    'full-bonnet': { name: 'Full scoop, to the bonnet', pressure: '\u2212387 \u00b1 33 Pa', gain: '210 Pa better', opening: '12,700 mm\u00b2' },
-    'stock': { name: 'Factory grille', pressure: '\u2212597 \u00b1 10 Pa', gain: '\u2013', opening: '11,000 mm\u00b2' }
+    'whole-windscreen': { name: 'Full scoop, to the windscreen', pressure: '\u22121.44 \u00b1 0.05 kPa', cowl: '181 g/s', snorkel: '88 g/s' },
+    'whole-bonnet': { name: 'Full scoop, to the bonnet', pressure: '\u22121.36 \u00b1 0.11 kPa', cowl: '188 g/s', snorkel: '82 g/s' },
+    'whole-stock': { name: 'Factory grille', pressure: '\u22121.46 \u00b1 0.06 kPa', cowl: '178 g/s', snorkel: '91 g/s' },
+    'whole-sealed': { name: 'Factory grille, rear port closed', pressure: '\u22128.27 \u00b1 0.23 kPa', cowl: 'none', snorkel: '269 g/s' }
   };
   // Car frame in metres: +x to the back, +y up, +z to the driver's side.
   const CUT_Z = 0.2725;            // the same fore-aft cut as the still pictures
   // The cut views keep only the air within `slab` metres behind the cut.
   const VIEWS = {
+    // `open` cuts only the car away and leaves the whole intake standing.
+    intake: { name: 'Whole intake', target: [-1.42, 0.74, 0.36], from: [-2.35, 1.45, 2.6], width: 1.15, arrow: 1.5, sheet: 'inside', cut: true, open: true },
     front: { name: 'Front half', target: [-1.15, 0.80, 0.42], from: [-3.6, 2.0, 2.9], width: 2.5, arrow: 1.8, sheet: 'wide' },
     headon: { name: 'Head-on', target: [-1.6, 0.86, 0.35], from: [-6, 1.15, 0.45], width: 2.2, arrow: 1.8, sheet: 'wide' },
     scoop: { name: 'Scoop', target: [-1.17, 0.98, 0.32], from: [-1.95, 1.62, 1.02], width: 0.92, arrow: 1, sheet: 'near' },
@@ -124,20 +128,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     windscreen: { name: 'Nose to roof', target: [-1.08, 0.88, CUT_Z], from: [-1.15, 0.97, 5], width: 2.1, arrow: 1.8, sheet: 'wide', cut: true, slab: 0.2 },
     car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, sheet: 'wide' }
   };
-  const LABELS = [['Airbox port', [-1.40, 0.83, 0.345], true], ['Chamber', [-1.12, 0.78, 0.30], true], ['Wiper', [-1.06, 1.035, 0.12], false]];
+  const LABELS = [['Rear port', [-1.222, 0.76, 0.345], true], ['Snorkel', [-1.80, 0.79, 0.35], true], ['Chamber', [-1.12, 0.78, 0.30], true], ['Wiper', [-1.06, 1.035, 0.12], false]];
   const UNIT = 1 / 5000, TIME_STEP = 1e-5, SPEED_STEP = 0.25, MPH = 2.23694, TOP_MPH = 100;
   // Arrow length in metres, and seconds of travel between arrows on one path.
   const PLACES = [
-    { name: 'Into the airbox', colour: '#ffd23f' }, { name: 'Over the windscreen and roof', colour: '#3987e5' }, { name: 'Round the side', colour: '#199e70' },
-    { name: 'Under the car', colour: '#c9d2dc' }, { name: 'Through the radiator', colour: '#d55181' }, { name: 'Stalls or rolls up against the car', colour: '#b08968' }
+    { name: 'Into the airbox by the cowl', colour: '#ffd23f' }, { name: 'Over the windscreen and roof', colour: '#3987e5' }, { name: 'Round the side', colour: '#199e70' },
+    { name: 'Under the car', colour: '#c9d2dc' }, { name: 'Through the radiator', colour: '#d55181' }, { name: 'Stalls or rolls up against the car', colour: '#b08968' }, { name: 'Into the airbox by the snorkel', colour: '#f26b1d' }
   ];
   // Three even sheets of lines, never mixed: the wide one, a finer one across the bonnet for the close-ups, and one through the airbox.
   // `code` is what export_viewer.py writes. Mixing sheets would make some air look denser than the rest.
-  const wide = place => ({ code: place, place, sheet: 'wide', length: 0.024, gap: place ? 0.03 : 0.02, light: place ? 0.2 : 1 });
-  const near = place => ({ code: 8 + place, place, sheet: 'near', length: 0.011, gap: 0.012, light: place ? 0.25 : 1 });
-  const FAMILIES = [0, 1, 2, 3, 4, 5].map(wide).concat([0, 1, 2, 3, 4, 5].map(near), { code: 16, place: 0, sheet: 'inside', length: 0.011, gap: 0.008, light: 0.6 });
+  const enters = place => place === 0 || place === 6;
+  const wide = place => ({ code: place, place, sheet: 'wide', length: 0.024, gap: enters(place) ? 0.02 : 0.03, light: enters(place) ? 1 : 0.2 });
+  const near = place => ({ code: 8 + place, place, sheet: 'near', length: 0.011, gap: 0.012, light: enters(place) ? 1 : 0.25 });
+  const inside = place => ({ code: 16 + place, place, sheet: 'inside', length: 0.011, gap: 0.008, light: 0.6 }), ALL = PLACES.map((p, i) => i);
+  const FAMILIES = [...ALL.map(wide), ...ALL.map(near), inside(0), inside(6)];
   const $ = id => document.getElementById(id), small = window.matchMedia('(max-width: 720px)');
-  let design = 'full-windscreen', view = 'front', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
+  let design = 'whole-windscreen', view = 'front', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
@@ -175,7 +181,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     const legend = LEGENDS[id]; $('legend').hidden = !legend; if (!legend) return;
     const c = $('bar'), x = c.getContext('2d'), colour = new THREE.Color(); $('legendTitle').textContent = legend.title; $('ticks').textContent = '';
     for (let i = 0; i < c.width; i++) { legend.colour(legend.low + i / (c.width - 1) * (legend.high - legend.low), colour); x.fillStyle = '#' + colour.getHexString(); x.fillRect(i, 0, 1, c.height); }
-    for (const v of legend.ticks) { const s = document.createElement('span'), at = (v - legend.low) / (legend.high - legend.low) * 100; s.textContent = String(v).replace('-', '\u2212'); s.style.left = at + '%'; s.style.transform = `translateX(${-at}%)`; $('ticks').appendChild(s); }
+    for (const v of legend.ticks) { const s = document.createElement('span'), at = (v - legend.low) / (legend.high - legend.low) * 100; s.textContent = (v === legend.low && v < 0 ? '\u2264 ' : '') + String(v).replace('-', '\u2212'); s.style.left = at + '%'; s.style.transform = `translateX(${-at}%)`; $('ticks').appendChild(s); }
   }
 
   const get = (url, kind) => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r[kind](); });
@@ -257,7 +263,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   }
 
   let colouring = 'fate'; const placeOn = PLACES.map(() => true);
-  PLACES.forEach((f, i) => {
+  [0, 6, 1, 2, 3, 4, 5].forEach(i => {
+    const f = PLACES[i];
     const row = document.createElement('div'), box = document.createElement('input'), swatch = document.createElement('span'), label = document.createElement('label');
     row.className = 'row'; box.type = 'checkbox'; box.checked = true; box.id = 'air-' + i; swatch.className = 'sw'; swatch.style.background = f.colour; label.htmlFor = box.id; label.textContent = f.name;
     box.addEventListener('change', () => { placeOn[i] = box.checked; applyLook(); }); row.append(box, swatch, label); row.dataset.place = i; $('families').appendChild(row);
@@ -277,7 +284,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
       const shade = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { pressureColour(run.pressure[at++], colour); colour.toArray(shade, 3 * i); }
       return new THREE.BufferAttribute(shade, 3);
     });
-    return { ...run, parts };
+    return { ...run, parts, own: run.parts };
   }
 
   const labels = LABELS.map(([text, at, inside]) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = text; el.hidden = true; $('labels').appendChild(el); return { el, at: new THREE.Vector3(...at), inside }; });
@@ -285,20 +292,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   function applyLook() {
     if (!shown) return;
     const v = VIEWS[view]; renderer.localClippingEnabled = !!v.cut; airCut[1].constant = (v.slab || 0) - CUT_Z;
-    for (const p of shown.parts) { p.group.visible = !hidden.has(p.name === 'Factory grille' ? 'Scoop' : p.name); p.material.clippingPlanes = [cut]; }
+    for (const p of shown.parts) { p.group.visible = !hidden.has(p.name === 'Factory grille' ? 'Scoop' : p.name); p.material.clippingPlanes = v.open && !['Car', 'Wheels', 'Wiper'].includes(p.name) ? [] : [cut]; }
     shown.parts.forEach((p, i) => {
       const pressed = colouring === 'pressure'; p.geometry.setAttribute('color', shown.surface[i]);
       if (p.material.vertexColors !== pressed) { p.material.vertexColors = pressed; p.material.color.set(pressed ? '#ffffff' : p.colour); p.material.needsUpdate = true; }
     });
     for (const family of shown.air) {
-      const close = v.sheet !== 'wide', { place, sheet } = family.style;
+      const close = v.sheet !== 'wide', { place, sheet } = family.style, into = enters(place), clip = v.open ? [] : airCut;
       // The lines through the airbox start at the port, so the cutaway uses them for its intake air. Everywhere else shows whole sheets.
-      const wanted = view === 'cutaway' && !place ? 'inside' : v.sheet;
+      const wanted = view === 'cutaway' && into ? 'inside' : v.sheet;
       family.group.visible = sheet === wanted && placeOn[place]; family.lines.visible = $('showPaths').checked;
-      family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = airCut; });
-      family.lines.material.clippingPlanes = airCut;
+      family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = clip; });
+      family.lines.material.clippingPlanes = clip;
       family.lines.geometry.setAttribute('color', family.shades[colouring]);
-      family.lines.material.opacity = !place ? (view === 'scoop' ? 0.28 : close ? 0.6 : 1) : v.cut ? 0.3 : close ? 0.22 : colouring === 'fate' ? 0.1 : 0.16; family.lines.renderOrder = place ? 1 : 3;
+      family.lines.material.opacity = into ? (view === 'scoop' ? 0.28 : close ? 0.6 : 1) : v.cut ? 0.3 : close ? 0.22 : colouring === 'fate' ? 0.1 : 0.16; family.lines.renderOrder = into ? 3 : 1;
     }
   }
 
@@ -339,10 +346,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     let run;
     try { run = await load(id); } catch (e) { car = null; delete loaded[id]; if (id === design) $('status').textContent = 'That run didn\u2019t load. Pick it again to retry.'; return; }
     if (id !== design) return;     // another one was picked while this loaded
-    if (shown) { shown.air.forEach(f => scene.remove(f.group)); shown.parts.filter(p => p.name === 'Scoop' || p.name === 'Factory grille').forEach(p => scene.remove(p.group)); }
-    shown = run; run.air.forEach(f => scene.add(f.group)); scene.add(run.parts[0].group);
+    if (shown) { shown.air.forEach(f => scene.remove(f.group)); shown.own.forEach(p => scene.remove(p.group)); }
+    shown = run; run.air.forEach(f => scene.add(f.group)); run.own.forEach(p => scene.add(p.group));
     $('status').hidden = true; $('title').textContent = d.name; $('stats').textContent = '';
-    for (const [name, value] of [['Pressure at the port', d.pressure], ['Against the grille', d.gain], ['Opening', d.opening]]) {
+    for (const [name, value] of [['Pressure at the engine side', d.pressure], ['In through the cowl', d.cowl], ['In through the snorkel', d.snorkel]]) {
       const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = name; dd.textContent = value; $('stats').append(dt, dd);
     }
     document.querySelectorAll('#families .row').forEach(row => { row.hidden = !run.air.some(f => f.style.place === +row.dataset.place && f.paths.length); });
