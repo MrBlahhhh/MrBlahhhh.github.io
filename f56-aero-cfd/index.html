@@ -4,73 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F56 Cooper S · 70 mph CFD viewer | Garage &amp; Code</title>
-<meta name="description" content="Compare five OpenFOAM runs on the MINI Cooper S. Rotate the pressure maps, look under the floor and see the air speed through the center of the car.">
-<link rel="stylesheet" href="viewer.css">
-<script src="viewer.js" defer></script>
+<meta name="description" content="Rotate the standard MINI F56 Cooper S at 70 mph to explore pressure on the body, air speed through the center of the car, drag and lift.">
+<link rel="stylesheet" href="viewer.css?v=2">
+<script src="viewer.js?v=2" defer></script>
 </head>
 <body>
 <main>
   <header>
-    <div><p class="eyebrow">MINI COOPER S &nbsp; / &nbsp; OPENFOAM</p>
-    <h1>F56 airflow <span>70 mph</span></h1></div>
-    <a target="_top" href="/car/tech/2026/12/22/f56-aero.html#cfd-tool">Build notes ↗</a>
+    <div>
+      <p class="eyebrow">MINI COOPER S &nbsp; / &nbsp; OPENFOAM</p>
+      <h1>F56 airflow <span>70 mph</span></h1>
+    </div>
+    <a target="_top" href="/car/tech/2026/12/22/f56-aero.html">F56 front design ↗</a>
   </header>
-  <noscript>Enable JavaScript to compare runs, or see the table in the build notes.</noscript>
-  <div class="cases" role="group" aria-label="Simulation">
-    <button data-run="F0">F0 <span>First body</span></button>
-    <button data-run="F1">F1 <span>Reference</span></button>
-    <button data-run="F2" aria-pressed="true">F2 <span>Smooth floor</span></button>
-    <button data-run="F3">F3 <span>Wheels still</span></button>
-    <button data-run="F4">F4 <span>Finer mesh</span></button>
-  </div>
-  <p id="note" aria-live="polite"></p>
+  <p class="scope">This simulation uses the <strong>standard body</strong> with rotating wheels and a moving road. The GP3-style front hasn’t been tested.</p>
   <section class="display" aria-label="Flow maps">
     <div class="views" role="group" aria-label="View">
-      <button data-view="under" aria-pressed="true">Underfloor</button>
-      <button data-view="body">Rotate</button>
-      <button data-view="top">Roof</button>
-      <button data-view="speed">Air speed</button>
+      <button data-view="body" aria-pressed="true">Rotate</button>
+      <button data-view="under" aria-pressed="false">Underfloor</button>
+      <button data-view="top" aria-pressed="false">Roof</button>
+      <button data-view="speed" aria-pressed="false">Air speed</button>
     </div>
-    <div id="scene">
-      <img id="map" width="1440" height="780" alt="" draggable="false">
-      <div id="overlay" hidden>
-        <img id="ref" width="1440" height="780" alt="F1 reference" draggable="false">
-        <b>F1</b><b id="other"></b>
-        <div class="divider"></div>
-        <input id="split" aria-label="Reveal F1 from the left" type="range" min="0" max="100" value="50">
-      </div>
-      <p id="problem" hidden role="alert">This map couldn't load. Try reloading the page.</p>
+    <div id="scene" class="turning">
+      <img id="map" width="1440" height="780" src="https://logs.geekopolis.com/blog/f56-aero/maps/F4-0.webp" alt="Body pressure, view 1 of 24" draggable="false">
+      <p id="problem" hidden role="alert">This map couldn’t load. Try reloading the page.</p>
     </div>
-    <div class="angle" hidden>
+    <div class="angle">
       <button id="prev" aria-label="Previous angle">←</button>
-      <input id="turn" type="range" aria-label="Body angle" min="0" max="23" value="0">
+      <input id="turn" type="range" aria-label="Body angle" min="0" max="23" value="0" aria-valuetext="View 1 of 24">
       <button id="next" aria-label="Next angle">→</button>
     </div>
-    <div class="tools">
-      <div id="legend">
-        <strong id="quantity"></strong>
-        <div class="scale"></div>
-        <div id="ticks"></div>
-      </div>
-      <button id="compare" aria-pressed="false">Compare F1</button>
+    <div id="legend">
+      <strong id="quantity">Pressure · Pa</strong>
+      <div class="scale"></div>
+      <div id="ticks"><span>−600</span><span>−300</span><span>0</span><span>+300</span><span>+600</span></div>
     </div>
-    <p id="hint"></p>
+    <p id="hint">Drag the car or use the arrows to rotate in 15° steps.</p>
+    <noscript>Enable JavaScript to rotate the car, switch views and change units.</noscript>
   </section>
-  <section aria-label="Force averages">
+  <section aria-labelledby="force-title">
     <div class="line">
-      <h2>Full car <span>Mean of iterations 501–1,000</span></h2>
+      <h2 id="force-title">Average forces</h2>
       <div class="units" role="group" aria-label="Force units">
-        <button data-unit="lb" aria-pressed="true">lb</button><button data-unit="N">N</button>
+        <button data-unit="lb" aria-pressed="true">lb</button>
+        <button data-unit="N" aria-pressed="false">N</button>
       </div>
     </div>
-    <div id="forces" aria-live="polite"></div>
+    <div id="forces" aria-live="polite">
+      <div>Drag <strong data-newtons="538.410918">121.0 lb</strong></div>
+      <div>Lift <strong data-newtons="188.632126">42.4 lb</strong></div>
+    </div>
   </section>
   <details>
-    <summary>How to read the maps and traces</summary>
-    <p>These are five saved 70 mph runs on the earlier body. The new GP3-style front is still at the fit stage. All five runs use a moving road. I mirrored the simulated half of the car and doubled the forces, including cooling resistance.</p>
-    <p>The maps show iteration 1,000. Body colors show relative pressure in pascals, with light shading to bring out the shape. Air speed shows the magnitude of the velocity on a slice down the middle of the car. Colors stop changing at the ends of each scale. The dark silhouette lies outside the air.</p>
-    <p>Each trace shows 500 solver iterations from left to right. The dashed line marks that run's mean. Each force has a common scale across all five runs. The fluctuations describe the calculation as it settles. They aren't a time history of the car on the road.</p>
-    <p>CFD views adapted from <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design’s 2014 MINI Cooper S</a>. I rescaled and rebuilt the body, changed the wheels and floor, and colored the results from OpenFOAM. These views share the original <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> license.</p>
+    <summary>Reading the maps and forces</summary>
+    <p>Blue shows lower pressure and red shows higher pressure relative to the surrounding air. The air speed view cuts through the center of the car. Colors stop changing at the ends of each scale.</p>
+    <p>Drag pushes backward and lift pushes upward. The values are for the whole car and include cooling drag.</p>
+    <p>Modified CFD views based on <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design’s 2014 MINI Cooper S</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
   </details>
 </main>
 </body>
