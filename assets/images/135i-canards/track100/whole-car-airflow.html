@@ -242,7 +242,7 @@ input[type=checkbox]{width:17px;height:17px}
   <p id="carChange"></p>
   <strong>Driver’s half · iterations 700–800</strong>
 </div>
-<p id="airHelp" class="hint" hidden>I color a path by the last opening it crosses, then by where it passes the rear wing or cabin if it misses the ports. I leave uncertain paths unresolved. A path can stop at a small opening. I use the flow across each section for CFM, so a sparse path display can still mean plenty of air.</p>
+<p id="airHelp" class="hint" hidden>In Canard I highlight the lines that pass within about 1.6 inches of the blade. Lower g/s shows more lines. I color a path by the last opening it crosses, then by where it passes the rear wing or cabin if it misses the ports. I leave uncertain paths unresolved. A path can stop at a small opening. I use the flow across each section for CFM, so a sparse path display can still mean plenty of air.</p>
 <div id="caseCooling" hidden class="cooling"><table><caption>Calculated cooling flow · driver’s half · mean CFM, iterations 700–800</caption><thead><tr><th>Radiator</th><th>Oil cooler</th><th>Fan outlet</th><th>Center vent</th><th>Side vent</th><th>Tunnel</th></tr></thead><tbody><tr><td id="cfm-radiator"></td><td id="cfm-oil"></td><td id="cfm-fan"></td><td id="cfm-center"></td><td id="cfm-side"></td><td id="cfm-tunnel"></td></tr></tbody></table></div>
 <p id="ductReadout" class="hint" aria-live="polite" hidden></p>
 <p class="hint" id="archived" hidden>The low-drag case is archived. This viewer opens on the selected high-downforce canard.</p><div class="readout" aria-live="polite"><div><small>Modeled half · mean drag</small><b id="drag">…</b></div><div id="deltaBox" hidden><small id="deltaLabel"></small><b id="delta">…</b></div><div><small>Modeled half · mean downforce</small><b id="downforce">…</b></div><div id="splitterDownforceBox"><small>Splitter and attached parts · downforce</small><b id="splitterDownforce">…</b></div><div><small>Canard alone · drag</small><b id="bladeDrag">…</b></div></div>
@@ -1655,15 +1655,56 @@ function unpackAir(buffer,chunk,kinds){
   return {n,m,xyz,age,speed,routes,offsets};
 }
 
+// Mark existing inlet paths, without adding any locally seeded lines or
+// changing their destination. Index the installed blade, including the
+// smaller canards, in 40 mm cells. Both inputs are in AIR1 position units.
+class CanardFocus{
+  constructor(blades){
+    // C4 and C5 each have two separate meshes on the modeled half.
+    const vertices=blades.flatMap(part=>part.verts);
+    this.points=Float32Array.from(vertices,v=>v*5000);
+    this.cells=new Map();
+    const bounds=new THREE.Box3().setFromArray(vertices);
+    this.center=bounds.getCenter(new THREE.Vector3());
+    this.bounds=bounds.expandByScalar(.04);
+    const p=this.points;
+    for(let i=0;i<p.length;i+=3){
+      const key=this.key(p[i],p[i+1],p[i+2]);
+      if(!this.cells.has(key))this.cells.set(key,[]);
+      this.cells.get(key).push(i);
+    }
+  }
+  key(x,y,z){return Math.floor(x/200)+256*Math.floor(y/200)+65536*Math.floor(z/200)}
+  near(xyz,a,b){
+    const {min,max}=this.bounds,p=this.points;
+    for(let i=a;i<b;i++){
+      const z=xyz[i*3+2];
+      if(z<min.z*5000 || z>max.z*5000)continue;
+      const x=xyz[i*3],y=xyz[i*3+1];
+      if(x<min.x*5000 || x>max.x*5000 || y<min.y*5000 || y>max.y*5000)continue;
+      const key=this.key(x,y,z);
+      for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)for(let w=-1;w<=1;w++){
+        const cell=this.cells.get(key+u+256*v+65536*w);
+        if(cell)for(const j of cell){
+          if((x-p[j])**2+(y-p[j+1])**2+(z-p[j+2])**2<=200**2)return i;
+        }
+      }
+    }
+    return -1;
+  }
+}
+
 class InletAir{
-  constructor(manifest,arrows,redraw,renderer){
+  constructor(manifest,arrows,redraw,renderer,blades){
+    this.canard=blades.length?new CanardFocus(blades):null;
+    this.focusInk={value:0};
     this.frame=new AirFrame(renderer);
     this.manifest=manifest;this.arrows=arrows;this.redraw=redraw;
     this.group=new THREE.Group();this.layers=[];this.loaded=0;
     this.bySpeed={value:false};
     this.materials=manifest.kinds.map(k=>new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,
-      uniforms:{bySpeed:this.bySpeed,ink:{value:0},
+      uniforms:{bySpeed:this.bySpeed,focusInk:this.focusInk,ink:{value:0},
         hue:{value:new THREE.Color(destinations[k][1])}},
       vertexShader:`
         attribute float speed,age,accent; varying float mph,t,highlight;
@@ -1672,7 +1713,7 @@ class InletAir{
           gl_Position=projectionMatrix*modelViewMatrix*vec4(position/5000.,1.);
         }`,
       fragmentShader:`
-        uniform bool bySpeed;uniform float ink;uniform vec3 hue;
+        uniform bool bySpeed;uniform float ink,focusInk;uniform vec3 hue;
         varying float mph,t,highlight;
         void main(){
           vec3 col=hue;
@@ -1683,7 +1724,9 @@ class InletAir{
             col=mix(col,vec3(250.,87.,126.),clamp(mph/55.-3.,0.,1.))/255.;
           }
           float pulse=smoothstep(.81,1.,cos(314.159*t));
-          gl_FragColor=vec4(col,ink*mix(.37,14.,highlight)*(.62+1.4*pulse));
+          float alpha=ink*mix(.37,14.,mod(highlight,2.));
+          if(focusInk>0.)alpha=highlight>=2.?focusInk:alpha*.15;
+          gl_FragColor=vec4(col,alpha*(.62+1.4*pulse));
         }`}));
     $('destinations').replaceChildren();
     for(const k of manifest.active){
@@ -1752,21 +1795,27 @@ class InletAir{
     let cursor=0;
     // One draw range per destination. Each remains in inlet order.
     this.manifest.kinds.forEach((key,material)=>{
-      const start=cursor,rank=[],end=[];
+      const start=cursor,rank=[],end=[],near=[];
       for(let i=0;i<n;i++){
         if(routes[i]!==material)continue;
         const a=offsets[i],b=offsets[i+1],id=this.loaded+i;
         // A fixed stride resonates with the R2 sequence and creates bands.
         const hash=Math.imul(id^(id>>>7),0x45d9f3b)>>>0;
-        if(!port(key) && (hash^(hash>>>16))%23===0)accent.fill(1,a,b);
+        const sample=this.canard?this.canard.near(xyz,a,b):-1;
+        const bright=!port(key) && (hash^(hash>>>16))%23===0;
+        // Bit 0 keeps the overview contrast. Bit 1 lights the entire path
+        // in the canard close-up only, using its original route color.
+        if(sample>=0)near.push(rank.length);
+        if(bright || sample>=0)accent.fill(Number(bright)+(sample>=0?2:0),a,b);
         for(let j=a+1;j<b;j++){indices[cursor++]=j-1;indices[cursor++]=j}
         rank.push(id);end.push(cursor-start);
-        if(id<Math.round(this.manifest.count/10) && id%(port(key)?3:89)===0 && age[b-1]>0){
-          this.arrows.rows.push({family:key,id,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
+        const overview=id%(port(key)?3:89)===0;
+        if(id<Math.round(this.manifest.count/10) && (overview || sample>=0) && age[b-1]>0){
+          this.arrows.rows.push({family:key,id,overview,canardTime:sample<0?null:age[sample]/50,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
             ts:Float32Array.from(age.subarray(a,b),v=>v/50),mph:speed.slice(a,b),phase:(id*.61803399)%1});
         }
       }
-      if(rank.length)groups.push({key,material,start,rank,end});
+      if(rank.length)groups.push({key,material,start,rank,end,near});
     });
     this.arrows.allocate();
     geo.setIndex(new THREE.BufferAttribute(indices,1));
@@ -1786,14 +1835,17 @@ class InletAir{
     this.arrows.material.uniforms.bySpeed.value=this.bySpeed.value;
     document.querySelector('.legend').hidden=!this.bySpeed.value;
     const wanted=moving?Math.min(this.wanted,1200):this.wanted;
-    let shown=0;
+    const focus=this.canard && $('view').value==='blade';
+    this.focusInk.value=focus?Math.min(.85,.66*Math.pow(grams/10,.55)):0;
+    let shown=0,nearby=0;
     for(const {geo,groups,line,mirror} of this.layers){
       geo.clearGroups();
-      for(const {key,material,start,rank,end} of groups){
+      for(const {key,material,start,rank,end,near} of groups){
         if(!this.selected.has(key))continue;
         let n=rank.length;
         while(n && rank[n-1]>=(moving && port(key)?Math.min(this.manifest.chunks[0].count,this.wanted):wanted))n--;
         if(!n)continue;
+        if(focus)for(const index of near){if(index>=n)break;nearby++}
         shown+=n;geo.addGroup(start,end[n-1],material);
         const mobile=stage.clientWidth<600;
         const strength=port(key)?.67:moving?.10:this.selected.size<=2?.085:mobile?.008:.014;
@@ -1807,7 +1859,9 @@ class InletAir{
     $('count').textContent=summary+(reflected?' + reflection':'')+' · '+grams+' g/s per line';
     const what=!pending && !shown && this.selected.size?'No selected paths at this spacing. Try 1 g/s':
       all?'All the air':ports?'Port paths only':this.selected.size?'Selected paths':'All paths hidden';
-    $('airNote').textContent=what+' · '+summary+' · I trace air up to 1.17 m from the centerline in a 1.58 m high window. Hidden air stays in the simulation.';
+    const detail=focus && nearby?nearby+' highlighted near the canard'+(reflected?' per half':'')+' · ':'';
+    if(focus && !nearby && !pending)$('notice').textContent='No selected air near the canard. Choose All the air.';
+    $('airNote').textContent=detail+what+' · '+summary+' · I trace air up to 1.17 m from the centerline in a 1.58 m high window. Hidden air stays in the simulation.';
     $('airNote').dataset.ready=String(!pending);
     if(moving)$('notice').textContent='Fewer paths while moving';
     $('cfmNote').hidden=!ports;
@@ -1980,16 +2034,20 @@ class DirectionArrows{
     const dirs=this.geo.getAttribute('tangent'),speed=this.geo.getAttribute('speed');
     let count=0;
     for(let k=0;k<this.rows.length;k++){
-      const {xyz,ts,mph,family,phase,window,reachesWake}=this.rows[k];
+      const {xyz,ts,mph,family,phase,window,reachesWake,id,overview,canardTime}=this.rows[k];
       if(air){
-        const id=this.rows[k].id;
+        if(air.focusInk.value?canardTime===null:!overview)continue;
         if(!air.selected.has(family) || id>=air.wanted)continue;
         const hue=air.materials[air.manifest.kinds.indexOf(family)].uniforms.hue.value;
         tint.setXYZ(count,hue.r,hue.g,hue.b);
         if(mirror)tint.setXYZ(count+1,hue.r,hue.g,hue.b);
       }else if(!enabled(family) || ((k*.61803399)%1)>Math.sqrt(fraction))continue;
       if(!air && ((throughDuct && !window) || (wake(family) && !reachesWake)))continue;
-      const t0=!air && throughDuct?window[0]:ts[0],duration=(!air && throughDuct?window[1]:ts[ts.length-1])-t0;
+      // Keep arrows on the actual path, close to the blade in its view.
+      const focus=air?.focusInk.value;
+      const t0=focus?Math.max(0,canardTime-1):!air && throughDuct?window[0]:ts[0];
+      const t1=focus?Math.min(ts[ts.length-1],canardTime+2):!air && throughDuct?window[1]:ts[ts.length-1];
+      const duration=t1-t0;
       const age=t0+(time/.005+phase*duration)%duration;
       let a=0,b=ts.length-1;
       while(b-a>1){const mid=(a+b)>>1;if(age<ts[mid])b=mid;else a=mid}
@@ -2377,6 +2435,7 @@ async function start(){
     const slope=Math.tan(camera.fov*Math.PI/360),axis=new THREE.Vector3(...direction).normalize();
     let d=Math.max(h,w/camera.aspect)/(2*slope);
     controls.target.fromArray(target);
+    if(air?.canard && $('view').value==='blade')controls.target.copy(air.canard.center);
     if(['side','roof','brakes'].includes($('view').value) || (air && $('view').value==='whole')){
       // Fit the complete seed plane and rear cutoff, including their near corners
       // in perspective, on both wide desktop and narrow phone viewports.
@@ -2637,7 +2696,7 @@ async function start(){
     $('notice').textContent='Loading airflow…';
     if(equal){
       scene.remove(arrows.obj);
-      air=new InletAir(equal,arrows,()=>{updateParts();followURL();draw()},renderer);
+      air=new InletAir(equal,arrows,()=>{updateParts();followURL();draw()},renderer,geometry.filter(p=>p.name==='blade'));
       scene.add(air.group);
       const flow=runs[id].cooling;
       const labels={radiator:'Radiator',oil:'Oil cooler',fan:'Fan',center:'Hood vent',side:'Side vent',tunnel:'Tunnel'};
