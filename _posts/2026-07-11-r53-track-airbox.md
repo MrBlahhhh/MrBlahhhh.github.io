@@ -114,9 +114,11 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 
 **The scoops and the factory grille flow about the same. Opening the back of the airbox to the cowl is what matters.** Close the rear port and the pressure lost on the way to the engine goes from about 1.5 kPa to 8.27 ± 0.23 kPa.
 
-<div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/#whole-windscreen/intake" title="Airflow through the R53 intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+**The simulation covers all the air hitting the car:** over it, under it, round the sides and through the grilles. The 3D view opens with all of it showing, coloured by where it ends up. Untick a colour to hide it, or pick **Only air into the ports** to follow just the air that reaches the airbox. Hidden air is still in the simulation.
 
-*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air gets into the airbox through the cowl and orange through the snorkel. Blue goes over the windscreen and roof, green goes round the side, white goes under, pink goes through the radiator, and tan stalls or rolls up against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
+<div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+
+*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air ends up in the airbox through the cowl and orange through the snorkel. Blue goes over the windscreen and roof, green goes round the side, white goes under, pink goes through the radiator, and tan stalls or swirls against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
 
 | In the cowl | Pressure lost by the engine side of the airbox | Air through the cowl | Air through the snorkel |
 |---|---:|---:|---:|
@@ -138,10 +140,10 @@ An earlier version of this section said the scoops were worth 0.3 to 0.5 hp. Tha
 Direction is a tie as well. Most of the air clears the bonnet and goes up the windscreen. The layer closest to the car rolls back when it reaches the glass and circles over the vent, so there isn't much for a forward-facing mouth to ram. Pick by looks. The windscreen-facing one doesn't take rain and bugs head on.
 
 ![The whole intake with the car cut away](/assets/images/r53-cowl-scoop/whole-intake.jpg){:.img-lg}
-*The car cut away, with the windscreen-facing scoop fitted. Yellow air comes in through the cowl, orange through the snorkel, and they meet in the airbox.*
+*This picture shows only the air that ends up in the airbox. The rest of the air around the car is in the simulation too, just hidden here. The car is cut away, with the windscreen-facing scoop fitted. Yellow air comes in through the cowl, orange through the snorkel, and they meet in the airbox.*
 
 ![Air over the bonnet, the windscreen and the roof, cut in line with the vent](/assets/images/r53-cowl-scoop/nose-to-roof.jpg){:.img-lg}
-*Cut in line with the vent, with the full-length scoop facing the windscreen. The lines start on an even grid ahead of the car. Yellow goes into the airbox through the cowl, blue goes over the roof.*
+*A slice through the air in line with the vent, with the full-length scoop facing the windscreen. The lines start on an even grid ahead of the car. Only the yellow ones go into the airbox through the cowl. Blue goes over the roof.*
 
 ![Full-length scoop facing the windscreen](/assets/images/r53-cowl-scoop/scoop-windscreen.jpg){:.img-md}
 *Facing the windscreen. The parked wiper arm clears it by 10 mm in the model.*

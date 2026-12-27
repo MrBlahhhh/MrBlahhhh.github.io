@@ -26,7 +26,7 @@ header { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); left:
 header h1, header p { width: fit-content; background: rgba(9, 14, 20, 0.72); padding: 3px 8px; border-radius: 5px; }
 header h1 { margin: 0; font-size: 17px; font-weight: 600; text-wrap: balance; }
 header p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); max-width: 62ch; }
-header #note { color: var(--accent); }
+header #note { color: var(--fg); }
 #panel { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(12px, env(safe-area-inset-right, 0px));
   width: 300px; max-height: calc(100% - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
@@ -41,6 +41,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 input[type="range"] { flex: 1; accent-color: var(--accent); }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .seg + .seg { margin-top: 6px; }
+#colouring button:first-child { flex: 1.7; }
 .seg button { flex: 1; background: transparent; color: var(--muted); border: 0; padding: 7px 6px; font: inherit; font-size: 12.5px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--line); color: var(--fg); }
 .btns { display: flex; gap: 6px; }
@@ -65,7 +66,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
 #toggle { display: none; }
 @media (max-width: 720px) {
   header { right: max(16px, env(safe-area-inset-right, 0px)); }
-  header p { display: none; }
+  header p:not(#note) { display: none; }
+  header #note { font-size: 12px; }
   #panel { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); left: max(10px, env(safe-area-inset-left, 0px));
     right: max(10px, env(safe-area-inset-right, 0px)); width: auto; max-height: 52%; }
   #panel.closed > :not(#toggle) { display: none; }
@@ -80,6 +82,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
 <header>
   <h1 id="title">R53 cowl airflow</h1>
   <p>70 mph, with the engine pulling what it needs for 240 whp. Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</p>
+  <p id="note" role="status"></p>
 </header>
 <div id="status" role="status">Loading the car&hellip;</div>
 <aside id="panel" aria-label="View controls">
@@ -88,9 +91,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   <section><h2>This run</h2><dl id="stats"></dl></section>
   <section><h2>View</h2><div class="seg grid" id="views" role="group" aria-label="View"></div></section>
   <section>
-    <h2>Where the air goes</h2>
+    <h2>Air to show</h2>
+    <div class="seg" id="presets" role="group" aria-label="Air to show" style="margin-bottom:8px"></div>
     <div class="parts" id="families"></div>
-    <div class="seg" id="colouring" role="group" aria-label="Colour the air by" style="margin:8px 0"></div>
+    <h2 style="margin-top:10px">Colour the air by</h2>
+    <div class="seg" id="colouring" role="group" aria-label="Colour the air by" style="margin-bottom:8px"></div>
     <div class="row"><input type="checkbox" id="showArrows" checked><label for="showArrows">Moving arrows</label></div>
     <div class="row"><input type="checkbox" id="showPaths" checked><label for="showPaths">Path lines</label></div>
     <div class="row"><label for="slow">Slow motion</label><span class="num" id="slowVal"></span></div>
@@ -103,7 +108,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     <div class="parts" id="parts"></div>
     <div class="row" style="margin-top:5px"><input type="checkbox" id="showLabels" checked><label for="showLabels">Labels</label></div>
   </section>
-  <p class="note">Averaged steady CFD, 3.2 to 3.5 million cells. Only the driver's half was solved, so the other half of the car has no arrows. It goes in through the open front grilles and the radiator, and through my snorkel, airbox and cone filter. The chamber under the vent, the filter&rsquo;s resistance and the radiator airflow are estimates. The scoops, airbox and snorkel are simplified here. In the wide views the lines start on an even 20 mm grid ahead of the car, so each one stands for the same amount of air. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there. Scoop and Cutaway use a finer grid, 8 mm, across the bonnet just ahead of the vent. In Whole intake and Cutaway the lines into the airbox are spread by flow, so each one is the same amount of air whichever way it came in. Pressure is mirrored onto the far side of the car.</p>
+  <p class="note">The simulation covers all the air around the car, inside a space 23.7 m long and 6.4 m tall. The lines are a sample of it, and the gaps between them are full of air too. Averaged steady CFD, 3.2 to 3.5 million cells. Only the driver's half was solved, so the other half of the car has no arrows. It goes in through the open front grilles and the radiator, and through my snorkel, airbox and cone filter. The chamber under the vent, the filter&rsquo;s resistance and the radiator airflow are estimates. The scoops, airbox and snorkel are simplified here. Lines into the airbox are packed much closer than the rest so you can follow them. They&rsquo;re spread by flow, so each of those stands for about the same amount of air whichever way it came in. The other lines start on an even 20 mm grid ahead of the car, or 8 mm across the bonnet in Scoop and Cutaway, so don&rsquo;t compare amounts by counting lines. Use the g/s figures above. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there. Pressure is mirrored onto the far side of the car.</p>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -119,21 +124,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   const CUT_Z = 0.2725;            // the same fore-aft cut as the still pictures
   // The cut views keep only the air within `slab` metres behind the cut.
   const VIEWS = {
+    car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, sheet: 'wide' },
     // `open` cuts only the car away and leaves the whole intake standing.
-    intake: { name: 'Whole intake', target: [-1.42, 0.74, 0.36], from: [-2.35, 1.45, 2.6], width: 1.15, arrow: 1.5, sheet: 'inside', cut: true, open: true },
+    intake: { name: 'Whole intake', target: [-1.42, 0.74, 0.36], from: [-2.35, 1.45, 2.6], width: 1.15, arrow: 1.5, sheet: 'wide', cut: true, open: true, slab: 0.2 },
     front: { name: 'Front half', target: [-1.15, 0.80, 0.42], from: [-3.6, 2.0, 2.9], width: 2.5, arrow: 1.8, sheet: 'wide' },
     headon: { name: 'Head-on', target: [-1.6, 0.86, 0.35], from: [-6, 1.15, 0.45], width: 2.2, arrow: 1.8, sheet: 'wide' },
     scoop: { name: 'Scoop', target: [-1.17, 0.98, 0.32], from: [-1.95, 1.62, 1.02], width: 0.92, arrow: 1, sheet: 'near' },
     cutaway: { name: 'Cutaway', target: [-1.17, 0.93, CUT_Z], from: [-1.30, 1.02, 1.65], width: 0.8, arrow: 1, sheet: 'near', cut: true, slab: 0.09 },
-    windscreen: { name: 'Nose to roof', target: [-1.08, 0.88, CUT_Z], from: [-1.15, 0.97, 5], width: 2.1, arrow: 1.8, sheet: 'wide', cut: true, slab: 0.2 },
-    car: { name: 'Whole car', target: [-0.45, 0.75, 0.1], from: [-4.3, 2.3, 4.3], width: 4.4, arrow: 2.6, sheet: 'wide' }
+    windscreen: { name: 'Nose to roof', target: [-1.08, 0.88, CUT_Z], from: [-1.15, 0.97, 5], width: 2.1, arrow: 1.8, sheet: 'wide', cut: true, slab: 0.2 }
   };
   const LABELS = [['Rear port', [-1.222, 0.76, 0.345], true], ['Snorkel', [-1.80, 0.79, 0.35], true], ['Chamber', [-1.12, 0.78, 0.30], true], ['Wiper', [-1.06, 1.035, 0.12], false]];
   const UNIT = 1 / 5000, TIME_STEP = 1e-5, SPEED_STEP = 0.25, MPH = 2.23694, TOP_MPH = 100;
+  const ARROW = 0.35;              // kept very small so the car shows through
   // Arrow length in metres, and seconds of travel between arrows on one path.
   const PLACES = [
     { name: 'Into the airbox by the cowl', colour: '#ffd23f' }, { name: 'Over the windscreen and roof', colour: '#3987e5' }, { name: 'Round the side', colour: '#199e70' },
-    { name: 'Under the car', colour: '#c9d2dc' }, { name: 'Through the radiator', colour: '#d55181' }, { name: 'Stalls or rolls up against the car', colour: '#b08968' }, { name: 'Into the airbox by the snorkel', colour: '#f26b1d' }
+    { name: 'Under the car', colour: '#c9d2dc' }, { name: 'Through the radiator', colour: '#d55181' }, { name: 'Stalls or swirls against the car', colour: '#b08968' }, { name: 'Into the airbox by the snorkel', colour: '#f26b1d' }
   ];
   // Three even sheets of lines, never mixed: the wide one, a finer one across the bonnet for the close-ups, and one through the airbox.
   // `code` is what export_viewer.py writes. Mixing sheets would make some air look denser than the rest.
@@ -143,7 +149,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   const inside = place => ({ code: 16 + place, place, sheet: 'inside', length: 0.011, gap: 0.008, light: 0.6 }), ALL = PLACES.map((p, i) => i);
   const FAMILIES = [...ALL.map(wide), ...ALL.map(near), inside(0), inside(6)];
   const $ = id => document.getElementById(id), small = window.matchMedia('(max-width: 720px)');
-  let design = 'whole-windscreen', view = 'front', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
+  let design = 'whole-windscreen', view = 'car', shown = null, simTime = 0, paused = false, slow = 60, last = performance.now();
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
@@ -206,13 +212,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   async function loadAir(folder) {
     const bin = await get('data/' + folder + '/lines.bin', 'arrayBuffer'), view = new DataView(bin), families = FAMILIES.map(() => []), row = new Map(FAMILIES.map((f, i) => [f.code, i]));
     for (let at = 0; at < bin.byteLength;) {
-      const n = view.getUint16(at, true), family = row.get(view.getUint8(at + 2)); at += 3;
+      const n = view.getUint16(at, true); let code = view.getUint8(at + 2); at += 3;
+      // Air that climbs out of the top of the drawn space ahead of the roof is on its way over the car.
+      if (code % 8 === 5 && view.getInt16(at + 11 * (n - 1) + 2, true) * UNIT > 1.9) code -= 4;
       const place = new Float32Array(n * 3), time = new Float32Array(n), speed = new Float32Array(n), pressure = new Float32Array(n);
       for (let i = 0; i < n; i++, at += 11) {
         for (let k = 0; k < 3; k++) place[3 * i + k] = view.getInt16(at + 2 * k, true) * UNIT;
         time[i] = view.getUint16(at + 6, true) * TIME_STEP; speed[i] = view.getUint8(at + 8) * SPEED_STEP; pressure[i] = view.getInt16(at + 9, true);
       }
-      families[family].push({ place, time, speed, pressure, n });
+      families[row.get(code)].push({ place, time, speed, pressure, n });
     }
     return families.map((paths, f) => drawFamily(paths, FAMILIES[f]));
   }
@@ -242,7 +250,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     spot = new THREE.Vector3(), arrowScale = new THREE.Vector3(1, 1, 1), tint = new THREE.Color();
   function placeArrows(family, now) {
     let count = 0; const [shaft, tip] = family.arrows, gap = family.style.gap;
-    arrowScale.setScalar(VIEWS[view].arrow);
+    arrowScale.setScalar(ARROW * VIEWS[view].arrow);
     const paths = family.paths.slice(0, family.lightPaths);
     paths.forEach((p, k) => {
       let i = 0;
@@ -267,11 +275,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     const f = PLACES[i];
     const row = document.createElement('div'), box = document.createElement('input'), swatch = document.createElement('span'), label = document.createElement('label');
     row.className = 'row'; box.type = 'checkbox'; box.checked = true; box.id = 'air-' + i; swatch.className = 'sw'; swatch.style.background = f.colour; label.htmlFor = box.id; label.textContent = f.name;
-    box.addEventListener('change', () => { placeOn[i] = box.checked; applyLook(); }); row.append(box, swatch, label); row.dataset.place = i; $('families').appendChild(row);
+    box.addEventListener('change', () => { placeOn[i] = box.checked; tellShown(); applyLook(); }); row.append(box, swatch, label); row.dataset.place = i; $('families').appendChild(row);
   });
+  // The line on screen always says whether some of the air is hidden, so a filtered view can't pass for the whole simulation.
+  const PRESETS = { all: { name: 'All the air', has: () => true }, ports: { name: 'Only air into the ports', has: enters } };
+  function tellShown() {
+    const there = PLACES.map((p, i) => i).filter(i => !document.querySelector(`#families [data-place="${i}"]`).hidden), on = there.filter(i => placeOn[i]);
+    document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', String(there.every(i => placeOn[i] === PRESETS[b.dataset.id].has(i)))));
+    $('note').textContent = on.length === there.length ? (VIEWS[view].cut ? 'The car is cut open here, with a slice of the air around it.' : 'Showing all the air around the car' + (colouring === 'fate' ? ', coloured by where it ends up.' : '.')) + ' Untick a kind of air to hide it.'
+      : !on.length ? 'All the air is hidden. Tick a kind of air to show it.'
+      : (on.every(enters) ? 'Showing only the air that goes into the ports.' : 'Showing only some of the air.') + ' The rest is hidden here, but it\u2019s all in the simulation.';
+  }
+  function preset(id) { PLACES.forEach((p, i) => { placeOn[i] = $('air-' + i).checked = PRESETS[id].has(i); }); tellShown(); applyLook(); }
   function colourBy(id) {
     colouring = id; drawLegend(id);
-    document.querySelectorAll('#colouring button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id))); applyLook();
+    document.querySelectorAll('#colouring button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id))); tellShown(); applyLook();
   }
 
   let car = null; const loaded = {}, hidden = new Set();
@@ -298,14 +316,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
       if (p.material.vertexColors !== pressed) { p.material.vertexColors = pressed; p.material.color.set(pressed ? '#ffffff' : p.colour); p.material.needsUpdate = true; }
     });
     for (const family of shown.air) {
-      const close = v.sheet !== 'wide', { place, sheet } = family.style, into = enters(place), clip = v.open ? [] : airCut;
-      // The lines through the airbox start at the port, so the cutaway uses them for its intake air. Everywhere else shows whole sheets.
-      const wanted = view === 'cutaway' && into ? 'inside' : v.sheet;
+      const close = v.sheet !== 'wide' || v.open, { place, sheet } = family.style, into = enters(place), clip = v.open && into ? [] : airCut;
+      // The even sheet puts only a handful of lines into the intake, which looks like hardly any air. So every view but the scoop's draws the finer set, spread over the ways into the airbox.
+      const wanted = into && view !== 'scoop' ? 'inside' : v.sheet;
       family.group.visible = sheet === wanted && placeOn[place]; family.lines.visible = $('showPaths').checked;
       family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = clip; });
       family.lines.material.clippingPlanes = clip;
       family.lines.geometry.setAttribute('color', family.shades[colouring]);
-      family.lines.material.opacity = into ? (view === 'scoop' ? 0.28 : close ? 0.6 : 1) : v.cut ? 0.3 : close ? 0.22 : colouring === 'fate' ? 0.1 : 0.16; family.lines.renderOrder = into ? 3 : 1;
+      family.lines.material.opacity = into ? (view === 'scoop' ? 0.28 : 0.6) : v.cut ? 0.3 : close ? 0.22 : (view === 'car' ? 0.4 : 1) * (small.matches ? 0.45 : 1) * (colouring === 'fate' ? 0.1 : 0.16); family.lines.renderOrder = into ? 3 : 1;
     }
   }
 
@@ -317,9 +335,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     const distance = Math.max(v.width / across, 0.72 * v.width / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
     controls.target.copy(target); camera.position.copy(target).addScaledVector(away, distance); controls.update();
     document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-    applyLook(); remember();
+    tellShown(); applyLook(); remember();
   }
-  const remember = () => history.replaceState(null, '', '#' + design + (view === 'front' ? '' : '/' + view));
+  const remember = () => history.replaceState(null, '', '#' + design + (view === 'car' ? '' : '/' + view));
 
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -353,13 +371,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
       const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = name; dd.textContent = value; $('stats').append(dt, dd);
     }
     document.querySelectorAll('#families .row').forEach(row => { row.hidden = !run.air.some(f => f.style.place === +row.dataset.place && f.paths.length); });
-    listParts(); applyLook(); remember();
+    tellShown(); listParts(); applyLook(); remember();
   }
 
   function buttons(box, items, pick) {
     for (const [id, item] of Object.entries(items)) { const b = document.createElement('button'); b.textContent = item.name; b.dataset.id = id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(id)); $(box).appendChild(b); }
   }
-  buttons('designs', DESIGNS, show); buttons('views', VIEWS, setView); buttons('colouring', { fate: { name: 'Where it goes' }, speed: { name: 'Speed' }, pressure: { name: 'Pressure' } }, colourBy); colourBy('fate');
+  buttons('designs', DESIGNS, show); buttons('presets', PRESETS, preset); tellShown(); buttons('views', VIEWS, setView); buttons('colouring', { fate: { name: 'Where it ends up' }, speed: { name: 'Speed' }, pressure: { name: 'Pressure' } }, colourBy); colourBy('fate');
   for (const id of ['showArrows', 'showPaths']) $(id).addEventListener('change', applyLook);
   const showSlow = () => { slow = +$('slow').value; $('slowVal').textContent = slow + '\u00d7'; }; $('slow').addEventListener('input', showSlow); showSlow();
   const setPaused = on => { paused = on; $('pause').textContent = on ? 'Play' : 'Pause'; };
@@ -385,7 +403,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
   }
   function fromLink() {
     const [run, where] = location.hash.slice(1).split('/');
-    if (DESIGNS[run]) design = run; setView(VIEWS[where] ? where : 'front'); show(design);
+    if (DESIGNS[run]) design = run; setView(VIEWS[where] ? where : 'car'); show(design);
   }
   window.addEventListener('hashchange', fromLink); fromLink(); requestAnimationFrame(frame);
 })();
