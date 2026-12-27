@@ -153,6 +153,8 @@ input[type=checkbox]{width:17px;height:17px}
 #inlet select,#inlet button{padding:6px 10px;min-height:34px}
 .airTools label{margin-left:10px}
 .airTools [aria-pressed=true]{border-color:#91d8d1;background:#1d4249;color:#c2fff2}
+#airBrightness{accent-color:var(--lime);width:120px;cursor:pointer;margin:0;height:28px}
+#airLevel{width:4ch;font-variant-numeric:tabular-nums}
 #destinations{max-width:850px;margin:7px auto 3px;column-gap:19px;row-gap:0}
 #destinations label:has(:not(:checked)){color:#91a3b2}
 #inlet p{font-size:12px;color:#bacbd9;text-align:center;margin:2px auto 0;line-height:1.4}
@@ -163,6 +165,9 @@ input[type=checkbox]{width:17px;height:17px}
  .airTools label{justify-content:space-between!important}
  .airTools label{margin:0}
  #inlet select,#inlet button{font-size:12px;min-height:34px;padding:6px}
+ .airTools .brightness{grid-column:1/-1}
+ #airBrightness{flex:1;min-width:50px}
+ #retryAir{grid-column:1/-1}
  #destinations{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3px;max-width:425px}
  #inlet label{font-size:12px;gap:4px;justify-content:flex-start}
  #destinations label{padding-left:3px;line-height:1.15}
@@ -212,6 +217,8 @@ input[type=checkbox]{width:17px;height:17px}
     <button id="allAir">All the air</button><button id="portsOnly">Only air into the ports</button>
     <label>Air per line <select id="grams"><option value="1">1 g/s</option><option value="5">5 g/s</option><option value="10" selected>10 g/s</option><option value="15">15 g/s</option><option value="20">20 g/s</option></select></label>
     <label>Color by <select id="colour"><option value="route">Destination</option><option value="speed">Speed</option></select></label>
+    <label class="brightness">Air brightness <input id="airBrightness" type="range" min="25" max="300" step="5" value="100"><output id="airLevel" for="airBrightness">100%</output></label>
+    <button id="retryAir" hidden>Retry airflow</button>
   </div>
   <div id="destinations" role="group" aria-label="Where the air goes"></div>
   <p id="airNote" role="status"></p><p id="cfmNote" hidden></p>
@@ -1694,27 +1701,53 @@ class CanardFocus{
   }
 }
 
+// Local contrast for close-ups. Coordinates are in the modeled half.
+// These soft-edged boxes affect opacity only, never path membership.
+const airRegions={
+  // Center, half extents and local line opacity.
+  front:    [[0,.3,.68],[.95,.52,.53],.009],
+  endplate: [[.36,-.025,.49],[.23,.12,.39],.37],
+  ramp:     [[0,-.09,.41],[.60,.10,.55],.075],
+  hood:     [[-.20,.71,.08],[.57,.23,.52],.032],
+  sideVent: [[.12,.68,.04],[.30,.21,.43],.09],
+  wing:     [[0,1.18,-3.52],[.57,.24,.63],.037],
+  glass:    [[0,1.19,-2.98],[.6,.30,1.08],.022]
+};
+const cameraRoutes={
+  arm:['arm'],rear:['rear'],ducts:['arm','bumper'],brakes:['arm','bumper','rear'],
+  wing:['aboveWing','belowWing'],glass:['aboveWing','belowWing'],ramp:['under']
+};
+
 class InletAir{
   constructor(manifest,arrows,redraw,renderer,blades){
     this.canard=blades.length?new CanardFocus(blades):null;
     this.focusInk={value:0};
+    this.brightness={value:1};
+    this.center={value:new THREE.Vector3()};
+    this.scale={value:new THREE.Vector3()};
     this.frame=new AirFrame(renderer);
     this.manifest=manifest;this.arrows=arrows;this.redraw=redraw;
     this.group=new THREE.Group();this.layers=[];this.loaded=0;
     this.bySpeed={value:false};
     this.materials=manifest.kinds.map(k=>new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,
-      uniforms:{bySpeed:this.bySpeed,focusInk:this.focusInk,ink:{value:0},
+      uniforms:{bySpeed:this.bySpeed,focusInk:this.focusInk,brightness:this.brightness,
+        center:this.center,regionScale:this.scale,ink:{value:0},contrast:{value:0},localInk:{value:0},
         hue:{value:new THREE.Color(destinations[k][1])}},
       vertexShader:`
-        attribute float speed,age,accent; varying float mph,t,highlight;
+        attribute float speed,age,accent;
+        uniform vec3 center,regionScale;
+        varying float mph,t,highlight,localWeight;
         void main(){
           mph=speed;t=age*.0001;highlight=accent;
-          gl_Position=projectionMatrix*modelViewMatrix*vec4(position/5000.,1.);
+          vec3 point=position/5000.;
+          vec3 offset=abs(point-center)*regionScale;
+          localWeight=1.-smoothstep(.55,1.,max(offset.x,max(offset.y,offset.z)));
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
         }`,
       fragmentShader:`
-        uniform bool bySpeed;uniform float ink,focusInk;uniform vec3 hue;
-        varying float mph,t,highlight;
+        uniform bool bySpeed;uniform float ink,focusInk,brightness,contrast,localInk;uniform vec3 hue;
+        varying float mph,t,highlight,localWeight;
         void main(){
           vec3 col=hue;
           if(bySpeed){
@@ -1724,9 +1757,11 @@ class InletAir{
             col=mix(col,vec3(250.,87.,126.),clamp(mph/55.-3.,0.,1.))/255.;
           }
           float pulse=smoothstep(.81,1.,cos(314.159*t));
-          float alpha=ink*mix(.37,14.,mod(highlight,2.));
-          if(focusInk>0.)alpha=highlight>=2.?focusInk:alpha*.15;
-          gl_FragColor=vec4(col,alpha*(.62+1.4*pulse));
+          float rank=mod(floor(highlight+.5),128.);
+          float alpha=max(ink,rank<contrast?.53:0.);
+          alpha=max(alpha,localInk*localWeight);
+          if(focusInk>0.)alpha=highlight>127.5?focusInk:ink*.08;
+          gl_FragColor=vec4(col,min(1.,brightness*alpha*(.84+.56*pulse)));
         }`}));
     $('destinations').replaceChildren();
     for(const k of manifest.active){
@@ -1758,11 +1793,20 @@ class InletAir{
       else this.load();
     };
     $('colour').onchange=redraw;
+    $('airBrightness').oninput=()=>{
+      $('airLevel').textContent=$('airBrightness').value+'%';
+      cancelAnimationFrame(this.brightnessFrame);
+      this.brightnessFrame=requestAnimationFrame(redraw);
+    };
+    $('retryAir').onclick=()=>this.load();
   }
   get wanted(){return Math.round(this.manifest.count/Number($('grams').value))}
   async load(){
     if(this.loading)return;
     this.loading=true;
+    const retry=this.failed;
+    this.failed=false;
+    $('retryAir').hidden=true;
     $('airNote').dataset.ready='false';
     this.progress();
     try{
@@ -1770,12 +1814,13 @@ class InletAir{
         const chunk=this.manifest.chunks[this.layers.length];
         this.controller=new AbortController();
         const response=localArchive?new Response(asset(chunk.file)):
-          await fetch(directory+chunk.file,{signal:this.controller.signal});
+          await fetch(directory+chunk.file,{signal:this.controller.signal,cache:retry?'reload':'default'});
         if(!response.ok)throw Error('Unavailable inlet data');
         const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
         if(this.disposed)return;
         this.add(unpackAir(buffer,chunk,this.manifest.kinds));
-        if(this.loaded>=this.wanted)this.redraw();
+        // Show the overview as soon as it arrives, even on a slow connection.
+        if(this.layers.length===1 || this.loaded>=this.wanted)this.redraw();
         else this.progress();
       }
     }catch(error){
@@ -1802,11 +1847,11 @@ class InletAir{
         // A fixed stride resonates with the R2 sequence and creates bands.
         const hash=Math.imul(id^(id>>>7),0x45d9f3b)>>>0;
         const sample=this.canard?this.canard.near(xyz,a,b):-1;
-        const bright=!port(key) && (hash^(hash>>>16))%23===0;
-        // Bit 0 keeps the overview contrast. Bit 1 lights the entire path
-        // in the canard close-up only, using its original route color.
+        // Keep a legible subset across densities, including on 8-bit
+        // render targets where the faintest lines can round down to zero.
+        const priority=id<Math.round(this.manifest.count/20)?(hash^(hash>>>16))&127:127;
         if(sample>=0)near.push(rank.length);
-        if(bright || sample>=0)accent.fill(Number(bright)+(sample>=0?2:0),a,b);
+        accent.fill(priority+(sample>=0?128:0),a,b);
         for(let j=a+1;j<b;j++){indices[cursor++]=j-1;indices[cursor++]=j}
         rank.push(id);end.push(cursor-start);
         const overview=id%(port(key)?3:89)===0;
@@ -1835,7 +1880,15 @@ class InletAir{
     this.arrows.material.uniforms.bySpeed.value=this.bySpeed.value;
     document.querySelector('.legend').hidden=!this.bySpeed.value;
     const wanted=moving?Math.min(this.wanted,1200):this.wanted;
-    const focus=this.canard && $('view').value==='blade';
+    const view=$('view').value,focus=this.canard && view==='blade';
+    const region=airRegions[view],density=grams/10,sparse=this.selected.size<=2;
+    const target=cameraRoutes[view];
+    const focusRoutes=target?.some(key=>this.selected.has(key));
+    if(region){
+      this.center.value.fromArray(region[0]);
+      this.scale.value.set(...region[1].map(v=>1/v));
+    }
+    this.brightness.value=Number($('airBrightness').value)/100;
     this.focusInk.value=focus?Math.min(.85,.66*Math.pow(grams/10,.55)):0;
     let shown=0,nearby=0;
     for(const {geo,groups,line,mirror} of this.layers){
@@ -1847,19 +1900,29 @@ class InletAir{
         if(!n)continue;
         if(focus)for(const index of near){if(index>=n)break;nearby++}
         shown+=n;geo.addGroup(start,end[n-1],material);
-        const mobile=stage.clientWidth<600;
-        const strength=port(key)?.67:moving?.10:this.selected.size<=2?.085:mobile?.008:.014;
-        this.materials[material].uniforms.ink.value=strength*Math.pow(grams/10,port(key)?.60:.94);
+        const u=this.materials[material].uniforms;
+        const relevant=!focusRoutes || target.includes(key);
+        u.contrast.value=port(key)?0:!relevant?1:sparse?18:region?5:2;
+        if(port(key)){
+          const accent=focusRoutes || ports || (region && view!=='front');
+          u.ink.value=(relevant?(accent?.96:.45):.075)*density**.62;
+        }else{
+          u.ink.value=(moving?.035:sparse?.028:region?.0018:.003)*density;
+        }
+        u.localInk.value=region && !port(key) && relevant?region[2]*density**.75:0;
       }
       line.visible=geo.groups.length>0;mirror.visible=line.visible && reflected;
     }
     const pending=this.loaded<wanted;
-    $('notice').textContent=pending?(this.failed?'Incomplete airflow · reload to retry':'Loading '+grams+' g/s…'):'';
+    $('retryAir').hidden=!(pending && this.failed);
+    $('notice').textContent=pending?(this.failed?'Airflow download interrupted':'Loading '+grams+' g/s…'):'';
     const summary=shown.toLocaleString('en-US')+' lines'+(reflected?' per half':'');
-    $('count').textContent=summary+(reflected?' + reflection':'')+' · '+grams+' g/s per line';
-    const what=!pending && !shown && this.selected.size?'No selected paths at this spacing. Try 1 g/s':
+    const spacing=pending?(this.failed?'Incomplete':'Loading '+grams+' g/s'):grams+' g/s per line';
+    $('count').textContent=summary+(reflected?' + reflection':'')+' · '+spacing;
+    const what=pending?(this.failed?'Tap Retry airflow':'Loading air'):!shown && this.selected.size?'No selected paths at this spacing. Try 1 g/s':
       all?'All the air':ports?'Port paths only':this.selected.size?'Selected paths':'All paths hidden';
     const detail=focus && nearby?nearby+' highlighted near the canard'+(reflected?' per half':'')+' · ':'';
+    if(!pending && !shown)$('notice').textContent=this.selected.size?'No paths at this spacing. Try 1 g/s.':'Air hidden. Choose All the air.';
     if(focus && !nearby && !pending)$('notice').textContent='No selected air near the canard. Choose All the air.';
     $('airNote').textContent=detail+what+' · '+summary+' · I trace air up to 1.17 m from the centerline in a 1.58 m high window. Hidden air stays in the simulation.';
     $('airNote').dataset.ready=String(!pending);
@@ -1867,6 +1930,9 @@ class InletAir{
     $('cfmNote').hidden=!ports;
   }
   dispose(){
+    cancelAnimationFrame(this.brightnessFrame);
+    $('airBrightness').oninput=$('retryAir').onclick=null;
+    $('retryAir').hidden=true;
     this.frame.dispose();this.disposed=true;this.controller?.abort();
     for(const {geo} of this.layers)geo.dispose();
     for(const material of this.materials)material.dispose();
