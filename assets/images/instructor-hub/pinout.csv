@@ -1,106 +1,361 @@
-port,pin,net,from_Hub,MCU_pad,LQFP100,function,AF,revision
-J1,1,PACK+,PWR,,,,,Hub B.1 pre-schematic unbuilt
-J1,2,PACK-,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J1,3,NTC,TS,,,,,Hub B.1 pre-schematic unbuilt
-J1,4,NTC_RET,TS,,,,,Hub B.1 pre-schematic unbuilt
-J2,A4+A9+B4+B9,VBUS_5V,IN,,,,,Hub B.1 pre-schematic unbuilt
-J2,A5,CC1,IO,,,,,Hub B.1 pre-schematic unbuilt
-J2,B5,CC2,IO,,,,,Hub B.1 pre-schematic unbuilt
-J2,A1+A12+B1+B12,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J2,A6+A7+B6+B7,D+/D-,NC,,,,,Hub B.1 pre-schematic unbuilt
-J2,A8+B8,SBU1/2,NC,,,,,Hub B.1 pre-schematic unbuilt
-J2,shell,SHIELD,ESD,,,,,Hub B.1 pre-schematic unbuilt
-J3,1,BIKE_5V,IN,,,,,Hub B.1 pre-schematic unbuilt
-J3,2,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J4,1,5V_PANEL,OUT,,,,,Hub B.1 pre-schematic unbuilt
-J4,2,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J4,3,PANEL_TX,OUT,PC6,63,USART6/TX,7,Hub B.1 pre-schematic unbuilt
-J4,4,PANEL_RX,IN,PC7,64,USART6/RX,7,Hub B.1 pre-schematic unbuilt
-J4,5,VIO_PANEL,SENSE,,,,,Hub B.1 pre-schematic unbuilt
-J4,6,PANEL_ID_N,IN,PC8,65,GPIO,,Hub B.1 pre-schematic unbuilt
-J4,7,3V3_OLED,OUT,,,,,Hub B.1 pre-schematic unbuilt
-J4,8,OLED_SCL,OD,PB8,95,I2C4/SCL,6,Hub B.1 pre-schematic unbuilt
-J4,9,OLED_SDA,OD,PB9,96,I2C4/SDA,6,Hub B.1 pre-schematic unbuilt
-J4,10,OLED_ID_N,IN,PC10,78,GPIO,,Hub B.1 pre-schematic unbuilt
-J5,1,5V_D,OUT,,,,,Hub B.1 pre-schematic unbuilt
-J5,2,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J5,3,D_TX,OUT,PD8,55,USART3/TX,7,Hub B.1 pre-schematic unbuilt
-J5,4,D_RX,IN,PD9,56,USART3/RX,7,Hub B.1 pre-schematic unbuilt
-J5,5,VIO_D,SENSE,,,,,Hub B.1 pre-schematic unbuilt
-J5,6,D_ID_N,IN,PC9,66,GPIO,,Hub B.1 pre-schematic unbuilt
-J5,7,D_RESET_N,OD,PC5,33,GPIO,,Hub B.1 pre-schematic unbuilt
-J5,8,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J6,1,3V3_GNSS,OUT,,,,,Hub B.1 pre-schematic unbuilt
-J6,2,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J6,3,GNSS_TX,OUT,PA0,22,UART4/TX,8,Hub B.1 pre-schematic unbuilt
-J6,4,GNSS_RX,IN,PA1,23,UART4/RX,8,Hub B.1 pre-schematic unbuilt
-J6,5,PPS,IN,PC4,32,GPIO,,Hub B.1 pre-schematic unbuilt
-J6,6,GNSS_ID_N,IN,PD10,57,GPIO,,Hub B.1 pre-schematic unbuilt
-J7,1,5V_ESB,OUT,,,,,Hub B.1 pre-schematic unbuilt
-J7,2,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J7,3,ESB_NSS,IN,PA4,28,SPI1/NSS,5,Hub B.1 pre-schematic unbuilt
-J7,4,ESB_SCK,IN,PA5,29,SPI1/SCK,5,Hub B.1 pre-schematic unbuilt
-J7,5,ESB_MOSI,IN,PA7,31,SPI1/MOSI,5,Hub B.1 pre-schematic unbuilt
-J7,6,ESB_MISO,OUT,PA6,30,SPI1/MISO,5,Hub B.1 pre-schematic unbuilt
-J7,7,ESB_ACK,IN,PC0,15,GPIO,,Hub B.1 pre-schematic unbuilt
-J7,8,ESB_SYNC48,OUT,PA8,67,TIM1/CH1,1,Hub B.1 pre-schematic unbuilt
-J7,9,VIO_ESB,SENSE,,,,,Hub B.1 pre-schematic unbuilt
-J7,10,ESB_ID_N,IN,PE10,40,GPIO,,Hub B.1 pre-schematic unbuilt
-J8,1,VTREF,SENSE_OUT,,,,,Hub B.1 pre-schematic unbuilt
-J8,2,SWDIO,IO,PA13,72,SWDIO,SYS,Hub B.1 pre-schematic unbuilt
-J8,3,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J8,4,SWCLK,IN,PA14,76,SWCLK,SYS,Hub B.1 pre-schematic unbuilt
-J8,5,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J8,6,SWO,OUT,PB3,89,SWO,SYS,Hub B.1 pre-schematic unbuilt
-J8,7,KEY,NC,,,,,Hub B.1 pre-schematic unbuilt
-J8,8,NC,NC,,,,,Hub B.1 pre-schematic unbuilt
-J8,9,GND_DETECT,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J8,10,NRST,OD,NRST,14,NRST,SYS,Hub B.1 pre-schematic unbuilt
-J9,1,GND,RETURN,,,,,Hub B.1 pre-schematic unbuilt
-J9,2,LOG_TX,OUT,PE1,98,UART8/TX,8,Hub B.1 pre-schematic unbuilt
-J9,3,LOG_RX,IN,PE0,97,UART8/RX,8,Hub B.1 pre-schematic unbuilt
-CORE,1,A_TX,OUT,PA9,68,USART1/TX,7,Hub B.1 pre-schematic unbuilt
-CORE,2,A_RX,IN,PA10,69,USART1/RX,7,Hub B.1 pre-schematic unbuilt
-CORE,3,B_TX,OUT,PA2,24,USART2/TX,7,Hub B.1 pre-schematic unbuilt
-CORE,4,B_RX,IN,PA3,25,USART2/RX,7,Hub B.1 pre-schematic unbuilt
-CORE,5,A_FS,OUT,PE4,3,SAI1/FS_A,6,Hub B.1 pre-schematic unbuilt
-CORE,6,A_CLK,OUT,PE5,4,SAI1/SCK_A,6,Hub B.1 pre-schematic unbuilt
-CORE,7,A_DATA,OUT,PE6,5,SAI1/SD_A,6,Hub B.1 pre-schematic unbuilt
-CORE,8,A_RETURN,IN,PE3,2,SAI1/SD_B,6,Hub B.1 pre-schematic unbuilt
-CORE,9,B_FS,OUT,PD12,59,SAI2/FS_A,10,Hub B.1 pre-schematic unbuilt
-CORE,10,B_CLK,OUT,PD13,60,SAI2/SCK_A,10,Hub B.1 pre-schematic unbuilt
-CORE,11,B_DATA,OUT,PD11,58,SAI2/SD_A,10,Hub B.1 pre-schematic unbuilt
-CORE,12,B_RETURN,IN,PE11,41,SAI2/SD_B,10,Hub B.1 pre-schematic unbuilt
-CORE,13,BAT_SCL,OD,PB6,92,I2C1/SCL,4,Hub B.1 pre-schematic unbuilt
-CORE,14,BAT_SDA,OD,PB7,93,I2C1/SDA,4,Hub B.1 pre-schematic unbuilt
-CORE,15,GAUGE_ALERT_N,IN,PC1,16,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,16,CHG_STAT_N,IN,PB0,34,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,17,CHG_PG_N,IN,PB1,35,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,18,CHG_INHIBIT,OUT,PB2,36,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,19,VOL_A_UP,IN,PE7,37,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,20,VOL_A_DN,IN,PE8,38,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,21,VOL_B_UP,IN,PE9,39,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,22,VOL_B_DN,IN,PE12,42,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,23,LED_A,OUT,PE13,43,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,24,LED_B,OUT,PE14,44,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,25,A_PWR,OUT,PD0,81,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,26,B_PWR,OUT,PD1,82,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,27,UI_PWR,OUT,PD2,83,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,28,D_PWR,OUT,PD3,84,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,29,GNSS_PWR,OUT,PD4,85,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,30,ESB_PWR,OUT,PD5,86,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,31,BIKE_ID_N,IN,PD6,87,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,32,KEY_PWR_N,IN,PD7,88,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,33,RUN_HOLD,OUT,PE15,45,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,34,A_EN,OUT,PB10,46,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,35,A_BOOT_N,OD,PB11,47,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,36,B_EN,OUT,PB12,51,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,37,B_BOOT_N,OD,PB13,52,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,38,EXT_FAULT_N,IN,PD14,61,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,39,AUX_PG,IN,PD15,62,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,40,BAT_LED_R,OUT,PC11,79,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,41,BAT_LED_G,OUT,PC12,80,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,42,CE_SENSE_N,IN,PB14,53,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,43,INPUT_OK,IN,PB15,54,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,44,OLED_PWR,OUT,PE2,1,GPIO,,Hub B.1 pre-schematic unbuilt
-CORE,45,OLED_BUS_EN,OUT,PA11,70,GPIO,,Hub B.1 pre-schematic unbuilt
+Port,Pin,Net,Pin_label,MCU_pad,LQFP100,MCU_dir,Function,AF,Control,Fit,Revision
+D1,1,GND,K,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+D1,2,ROLE_B,A,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+D2,1,GND,K,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+D2,2,ROLE_A,A,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+D3,1,GND,K,,,,,,,both,Hub C4 unbuilt
+D3,2,RED,A,,,,,,,both,Hub C4 unbuilt
+D4,1,GND,K,,,,,,,both,Hub C4 unbuilt
+D4,2,GREEN,A,,,,,,,both,Hub C4 unbuilt
+D10,1,CC1,K,,,,,,,both,Hub C4 unbuilt
+D10,2,GND,A,,,,,,,both,Hub C4 unbuilt
+D11,1,CC2,K,,,,,,,both,Hub C4 unbuilt
+D11,2,GND,A,,,,,,,both,Hub C4 unbuilt
+D12,1,USB,K,,,,,,,both,Hub C4 unbuilt
+D12,2,GND,A,,,,,,,both,Hub C4 unbuilt
+D13,1,HIGH_CUR,K,,,,,,,both,Hub C4 unbuilt
+D13,2,CC1_HI,A,,,,,,,both,Hub C4 unbuilt
+D14,1,HIGH_CUR,K,,,,,,,both,Hub C4 unbuilt
+D14,2,CC2_HI,A,,,,,,,both,Hub C4 unbuilt
+D15,1,HIGH_CUR,K,,,,,,,bike,Hub C4 unbuilt
+D15,2,AUX_DET,A,,,,,,,bike,Hub C4 unbuilt
+D16,1,BIAS,,,,,,,,both,Hub C4 unbuilt
+D16,2,GND,,,,,,,,both,Hub C4 unbuilt
+D17,1,USB_DM,IO,PA11,70,IO,USB_OTG_HS/DM,DIRECT,,both,Hub C4 unbuilt
+D17,2,GND,GND,,,,,,,both,Hub C4 unbuilt
+D18,1,USB_DP,IO,PA12,71,IO,USB_OTG_HS/DP,DIRECT,,both,Hub C4 unbuilt
+D18,2,GND,GND,,,,,,,both,Hub C4 unbuilt
+D20,1,RUN,K,,,,,,,both,Hub C4 unbuilt
+D20,2,WAKE,A,,,,,,,both,Hub C4 unbuilt
+D21,1,RUN,K,,,,,,,both,Hub C4 unbuilt
+D21,2,RUN_HOLD,A,PE15,45,OUT,GPIO,,,both,Hub C4 unbuilt
+D22,1,RUN,K,,,,,,,both,Hub C4 unbuilt
+D22,2,BIAS,A,,,,,,,both,Hub C4 unbuilt
+J1,1,RAW1,RAW1,,,,,,,both,Hub C4 unbuilt
+J1,2,CELL_N,CELL_N,,,,,,,both,Hub C4 unbuilt
+J1,3,RAW2,RAW2,,,,,,,both,Hub C4 unbuilt
+J1,4,CELL_N,CELL_N,,,,,,,both,Hub C4 unbuilt
+J2,A1,GND,,,,,,,,both,Hub C4 unbuilt
+J2,A4,USB,,,,,,,,both,Hub C4 unbuilt
+J2,A5,CC1,,,,,,,,both,Hub C4 unbuilt
+J2,A6,USB_DP,,PA12,71,IO,USB_OTG_HS/DP,DIRECT,,both,Hub C4 unbuilt
+J2,A7,USB_DM,,PA11,70,IO,USB_OTG_HS/DM,DIRECT,,both,Hub C4 unbuilt
+J2,A8,NC,,,,,,,,both,Hub C4 unbuilt
+J2,A9,USB,,,,,,,,both,Hub C4 unbuilt
+J2,A12,GND,,,,,,,,both,Hub C4 unbuilt
+J2,B1,GND,,,,,,,,both,Hub C4 unbuilt
+J2,B4,USB,,,,,,,,both,Hub C4 unbuilt
+J2,B5,CC2,,,,,,,,both,Hub C4 unbuilt
+J2,B6,USB_DP,,PA12,71,IO,USB_OTG_HS/DP,DIRECT,,both,Hub C4 unbuilt
+J2,B7,USB_DM,,PA11,70,IO,USB_OTG_HS/DM,DIRECT,,both,Hub C4 unbuilt
+J2,B8,NC,,,,,,,,both,Hub C4 unbuilt
+J2,B9,USB,,,,,,,,both,Hub C4 unbuilt
+J2,B12,GND,,,,,,,,both,Hub C4 unbuilt
+J2,SH,GND,,,,,,,,both,Hub C4 unbuilt
+J3,1,SELECT,SELECT,,,,,,,bike,Hub C4 unbuilt
+J3,2,GND,GND,,,,,,,bike,Hub C4 unbuilt
+J3,3,USB,USB,,,,,,,bike,Hub C4 unbuilt
+J3,4,AUX_DET,AUX_DET,,,,,,,bike,Hub C4 unbuilt
+J4,1,5V_PANEL,5V_PANEL,,,,,,Switched panel supply,bike,Hub C4 unbuilt
+J4,2,GND,GND,,,,,,Touch return,bike,Hub C4 unbuilt
+J4,3,PANEL_TX,PANEL_TX,PC6,63,OUT,USART6/TX,7,"J4.3 to touch RX / state, candidate and confirmation result",bike,Hub C4 unbuilt
+J4,4,PANEL_RX,PANEL_RX,PC7,64,IN,USART6/RX,7,"J4.4 from touch TX / gain, pair, confirm, cancel, disconnect",bike,Hub C4 unbuilt
+J4,5,VIO_PANEL,VIO_PANEL,,,,,,J4.5 3V3 reference test load only,bike,Hub C4 unbuilt
+J4,6,PANEL_ID_N,PANEL_ID_N,PC8,65,IN,GPIO,,J4.6 presence only / handshake required,bike,Hub C4 unbuilt
+J4,7,GND,GND,,,,,,Touch return,bike,Hub C4 unbuilt
+J4,8,PANEL_WAKE,PANEL_WAKE,PE2,1,OUT,,,J4.8 optional wake,bike,Hub C4 unbuilt
+J4,9,PANEL_RDY,PANEL_RDY,PB15,54,IN,GPIO,,J4.9 optional ready,bike,Hub C4 unbuilt
+J4,10,5V_PANEL,5V_PANEL,,,,,,Switched panel supply,bike,Hub C4 unbuilt
+J5,1,5V_D,5V_D,,,,,,,bike,Hub C4 unbuilt
+J5,2,GND,GND,,,,,,,bike,Hub C4 unbuilt
+J5,3,D_TX,D_TX,PD8,55,OUT,USART3/TX,7,,bike,Hub C4 unbuilt
+J5,4,D_RX,D_RX,PD9,56,IN,USART3/RX,7,,bike,Hub C4 unbuilt
+J5,5,VIO_D,VIO_D,,,,,,,bike,Hub C4 unbuilt
+J5,6,D_ID_N,D_ID_N,PC9,66,IN,GPIO,,,bike,Hub C4 unbuilt
+J5,7,D_RESET_N,D_RESET_N,PC5,33,OD,GPIO,,,bike,Hub C4 unbuilt
+J5,8,GND,GND,,,,,,,bike,Hub C4 unbuilt
+J6,1,3V3_GNSS,3V3_GNSS,,,,,,,bike,Hub C4 unbuilt
+J6,2,GND,GND,,,,,,,bike,Hub C4 unbuilt
+J6,3,GNSS_TX,GNSS_TX,PA0,22,OUT,UART4/TX,8,,bike,Hub C4 unbuilt
+J6,4,GNSS_RX,GNSS_RX,PA1,23,IN,UART4/RX,8,,bike,Hub C4 unbuilt
+J6,5,PPS,PPS,PC4,32,IN,GPIO,,,bike,Hub C4 unbuilt
+J6,6,GNSS_ID_N,GNSS_ID_N,PD10,57,IN,GPIO,,,bike,Hub C4 unbuilt
+J7,1,5V_ESB,5V_ESB,,,,,,,esb,Hub C4 unbuilt
+J7,2,GND,GND,,,,,,,esb,Hub C4 unbuilt
+J7,3,ESB_NSS,ESB_NSS,PA4,28,IN,SPI1/NSS,5,,esb,Hub C4 unbuilt
+J7,4,ESB_SCK,ESB_SCK,PA5,29,IN,SPI1/SCK,5,,esb,Hub C4 unbuilt
+J7,5,ESB_MOSI,ESB_MOSI,PA7,31,IN,SPI1/MOSI,5,,esb,Hub C4 unbuilt
+J7,6,ESB_MISO,ESB_MISO,PB4,90,OUT,SPI1/MISO,5,,esb,Hub C4 unbuilt
+J7,7,ESB_ACK,ESB_ACK,PC0,15,IN,GPIO,,,esb,Hub C4 unbuilt
+J7,8,ESB_SYNC48,ESB_SYNC48,PA8,67,OUT,TIM1/CH1,1,,esb,Hub C4 unbuilt
+J7,9,VIO_ESB,VIO_ESB,,,,,,,esb,Hub C4 unbuilt
+J7,10,ESB_ID_N,ESB_ID_N,PE10,40,IN,GPIO,,,esb,Hub C4 unbuilt
+J8,1,V3V3,VTREF,,,,,,,pads,Hub C4 unbuilt
+J8,2,SWDIO,SWDIO,PA13,72,IO,SWDIO,SYS,,pads,Hub C4 unbuilt
+J8,3,GND,GND,,,,,,,pads,Hub C4 unbuilt
+J8,4,SWCLK,SWCLK,PA14,76,IN,SWCLK,SYS,,pads,Hub C4 unbuilt
+J8,5,GND,GND,,,,,,,pads,Hub C4 unbuilt
+J8,6,SWO,SWO,PB3,89,OUT,SWO,SYS,,pads,Hub C4 unbuilt
+J8,7,NC,KEY,,,,,,,pads,Hub C4 unbuilt
+J8,8,NC,NC,,,,,,,pads,Hub C4 unbuilt
+J8,9,GND,DET,,,,,,,pads,Hub C4 unbuilt
+J8,10,NRST,NRST,NRST,14,OD,NRST,SYS,,pads,Hub C4 unbuilt
+J9,1,GND,GND,,,,,,,pads,Hub C4 unbuilt
+J9,2,LOG_TX,TX,PE1,98,OUT,UART8/TX,8,,pads,Hub C4 unbuilt
+J9,3,LOG_RX,RX,PE0,97,IN,UART8/RX,8,,pads,Hub C4 unbuilt
+J10,1,NTC1,NTC1,,,,,,,both,Hub C4 unbuilt
+J10,2,GND,GND,,,,,,,both,Hub C4 unbuilt
+J10,3,NTC2,NTC2,,,,,,,both,Hub C4 unbuilt
+J10,4,GND,GND,,,,,,,both,Hub C4 unbuilt
+J11,1,GND,GND,,,,,,Student LEFT / B,pads,Hub C4 unbuilt
+J11,2,B_TX,RX0,PA2,24,OUT,USART2/TX,7,Student LEFT / B,pads,Hub C4 unbuilt
+J11,3,B_RX,TX0,PA3,25,IN,USART2/RX,7,Student LEFT / B,pads,Hub C4 unbuilt
+J11,4,B_CHIP,EN,,,,,,Student LEFT / B,pads,Hub C4 unbuilt
+J11,5,B_BOOT_N,IO0,PD15,62,OD,GPIO,,Student LEFT / B,pads,Hub C4 unbuilt
+J11,6,V3V3,REF,,,,,,Student LEFT / B,pads,Hub C4 unbuilt
+J12,1,GND,GND,,,,,,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J12,2,A_TX,RX0,PA9,68,OUT,USART1/TX,7,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J12,3,A_RX,TX0,PA10,69,IN,USART1/RX,7,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J12,4,A_CHIP,EN,,,,,,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J12,5,A_BOOT_N,IO0,PB11,47,OD,GPIO,,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J12,6,V3V3,REF,,,,,,Instructor RIGHT / A,pads,Hub C4 unbuilt
+J13,1,OLED_TE,TE,PC14,8,IN,GPIO,,OSPTEK J1.1 / ST7801N frame sync input to U1,car,Hub C4 unbuilt
+J13,2,OLED_RST_N,RST,PB5,91,OUT,GPIO,,"OSPTEK J1.2 / ST7801N reset, idle low during power up",car,Hub C4 unbuilt
+J13,3,OLED_CS_N,CS,PC11,79,OUT,OCTOSPIM_P1/NCS,9,"OSPTEK J1.3 / ST7801N select, idle high",car,Hub C4 unbuilt
+J13,4,OLED_D3,D3,PA6,30,IO,OCTOSPIM_P1/IO3,6,OSPTEK J1.4 / OLED_D3,car,Hub C4 unbuilt
+J13,5,OLED_D2,D2,PB13,52,IO,OCTOSPIM_P1/IO2,4,OSPTEK J1.5 / OLED_D2,car,Hub C4 unbuilt
+J13,6,OLED_D1,D1,PC10,78,IO,OCTOSPIM_P1/IO1,9,OSPTEK J1.6 / OLED_D1,car,Hub C4 unbuilt
+J13,7,OLED_D0,D0,PB12,51,IO,OCTOSPIM_P1/IO0,12,OSPTEK J1.7 / OLED_D0,car,Hub C4 unbuilt
+J13,8,OLED_CLK,CLK,PB2,36,OUT,OCTOSPIM_P1/CLK,9,OSPTEK J1.8 / Via R200 from PB2,car,Hub C4 unbuilt
+J14,1,TOUCH_SCL,SCL,PB8,95,OD,I2C4/SCL,6,OSPTEK J2.1 / TOUCH_SCL,car,Hub C4 unbuilt
+J14,2,TOUCH_SDA,SDA,PB9,96,OD,I2C4/SDA,6,OSPTEK J2.2 / TOUCH_SDA,car,Hub C4 unbuilt
+J14,3,TOUCH_RST_N,RST,PC15,9,OUT,GPIO,,"OSPTEK J2.3 / CST820 reset, idle low during power up",car,Hub C4 unbuilt
+J14,4,TOUCH_INT,INT,PC13,7,IN,GPIO,,OSPTEK J2.4 / CST820 interrupt,car,Hub C4 unbuilt
+J14,5,NC,NC,,,,,,OSPTEK J2.5 / leave open,car,Hub C4 unbuilt
+J14,6,NC,NC,,,,,,OSPTEK J2.6 / leave open,car,Hub C4 unbuilt
+J14,7,GND,GND,,,,,,OSPTEK J2.7 / GND,car,Hub C4 unbuilt
+J14,8,OLED_3V3,3V3,,,,,,OSPTEK J2.8 / U13 switched 3.245 V to J14.8 only,car,Hub C4 unbuilt
+SW1,1,GND,COM,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+SW1,2,VOL_B_UP,NO,PE9,39,IN,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+SW2,1,GND,COM,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+SW2,2,VOL_B_DN,NO,PE12,42,IN,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+SW3,1,GND,COM,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+SW3,2,VOL_A_UP,NO,PE7,37,IN,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+SW4,1,GND,COM,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+SW4,2,VOL_A_DN,NO,PE8,38,IN,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+SW5,1,VSYS,COM,,,,,,,both,Hub C4 unbuilt
+SW5,2,WAKE,NO,,,,,,,both,Hub C4 unbuilt
+SW6,1,V3V3,COM,,,,,,,both,Hub C4 unbuilt
+SW6,2,BOOT0,NO,BOOT0,94,,,,,both,Hub C4 unbuilt
+SW7,1,GND,COM,,,,,,,both,Hub C4 unbuilt
+SW7,2,NRST,NO,NRST,14,OD,NRST,SYS,,both,Hub C4 unbuilt
+U1,1,PANEL_WAKE,PE2,PE2,1,OUT,,,J4.8 optional wake,both,Hub C4 unbuilt
+U1,2,A_RETURN,PE3,PE3,2,IN,SAI1/SD_B,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,3,A_FS,PE4,PE4,3,OUT,SAI1/FS_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,4,A_CLK,PE5,PE5,4,OUT,SAI1/SCK_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,5,A_DATA,PE6,PE6,5,OUT,SAI1/SD_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,6,V3V3,VBAT,VBAT,6,,,,,both,Hub C4 unbuilt
+U1,7,TOUCH_INT,PC13,PC13,7,IN,GPIO,,CST820 interrupt,both,Hub C4 unbuilt
+U1,8,OLED_TE,PC14,PC14,8,IN,GPIO,,ST7801N frame sync input to U1,both,Hub C4 unbuilt
+U1,9,TOUCH_RST_N,PC15,PC15,9,OUT,GPIO,,"CST820 reset, idle low during power up",both,Hub C4 unbuilt
+U1,10,GND,VSS,VSS,10,,,,,both,Hub C4 unbuilt
+U1,11,V3V3,VDD,VDD,11,,,,,both,Hub C4 unbuilt
+U1,12,HSE_IN,PH0,PH0,12,,,,,both,Hub C4 unbuilt
+U1,13,HSE_OUT,PH1,PH1,13,,,,,both,Hub C4 unbuilt
+U1,14,NRST,NRST,NRST,14,OD,NRST,SYS,,both,Hub C4 unbuilt
+U1,15,ESB_ACK,PC0,PC0,15,IN,GPIO,,,both,Hub C4 unbuilt
+U1,16,GAUGE_ALERT_N,PC1,PC1,16,IN,GPIO,,,both,Hub C4 unbuilt
+U1,17,NC,PC2_C,PC2_C,17,,,,,both,Hub C4 unbuilt
+U1,18,NC,PC3_C,PC3_C,18,,,,,both,Hub C4 unbuilt
+U1,19,GND,VSSA,VSSA,19,,,,,both,Hub C4 unbuilt
+U1,20,V3V3,VREF+,VREF+,20,,,,,both,Hub C4 unbuilt
+U1,21,V3V3,VDDA,VDDA,21,,,,,both,Hub C4 unbuilt
+U1,22,GNSS_TX,PA0,PA0,22,OUT,UART4/TX,8,,both,Hub C4 unbuilt
+U1,23,GNSS_RX,PA1,PA1,23,IN,UART4/RX,8,,both,Hub C4 unbuilt
+U1,24,B_TX,PA2,PA2,24,OUT,USART2/TX,7,Student LEFT / B,both,Hub C4 unbuilt
+U1,25,B_RX,PA3,PA3,25,IN,USART2/RX,7,Student LEFT / B,both,Hub C4 unbuilt
+U1,26,GND,VSS,VSS,26,,,,,both,Hub C4 unbuilt
+U1,27,V3V3,VDD,VDD,27,,,,,both,Hub C4 unbuilt
+U1,28,ESB_NSS,PA4,PA4,28,IN,SPI1/NSS,5,,both,Hub C4 unbuilt
+U1,29,ESB_SCK,PA5,PA5,29,IN,SPI1/SCK,5,,both,Hub C4 unbuilt
+U1,30,OLED_D3,PA6,PA6,30,IO,OCTOSPIM_P1/IO3,6,,both,Hub C4 unbuilt
+U1,31,ESB_MOSI,PA7,PA7,31,IN,SPI1/MOSI,5,,both,Hub C4 unbuilt
+U1,32,PPS,PC4,PC4,32,IN,GPIO,,,both,Hub C4 unbuilt
+U1,33,D_RESET_N,PC5,PC5,33,OD,GPIO,,,both,Hub C4 unbuilt
+U1,34,CHG_STAT_N,PB0,PB0,34,IN,GPIO,,,both,Hub C4 unbuilt
+U1,35,CHG_PG_N,PB1,PB1,35,IN,GPIO,,,both,Hub C4 unbuilt
+U1,36,OLED_SCK,PB2,PB2,36,OUT,OCTOSPIM_P1/CLK,9,33 ohms to J13.8,both,Hub C4 unbuilt
+U1,37,VOL_A_UP,PE7,PE7,37,IN,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,38,VOL_A_DN,PE8,PE8,38,IN,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,39,VOL_B_UP,PE9,PE9,39,IN,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U1,40,ESB_ID_N,PE10,PE10,40,IN,GPIO,,,both,Hub C4 unbuilt
+U1,41,B_RETURN,PE11,PE11,41,IN,SAI4/SD_B,10,Student LEFT / B,both,Hub C4 unbuilt
+U1,42,VOL_B_DN,PE12,PE12,42,IN,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U1,43,LED_A,PE13,PE13,43,OUT,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,44,LED_B,PE14,PE14,44,OUT,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U1,45,RUN_HOLD,PE15,PE15,45,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,46,BAT_LED_R,PB10,PB10,46,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,47,A_BOOT_N,PB11,PB11,47,OD,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,48,VCAP48,VCAP,VCAP,48,,,,,both,Hub C4 unbuilt
+U1,49,GND,VSS,VSS,49,,,,,both,Hub C4 unbuilt
+U1,50,V3V3,VDD,VDD,50,,,,,both,Hub C4 unbuilt
+U1,51,OLED_D0,PB12,PB12,51,IO,OCTOSPIM_P1/IO0,12,,both,Hub C4 unbuilt
+U1,52,OLED_D2,PB13,PB13,52,IO,OCTOSPIM_P1/IO2,4,,both,Hub C4 unbuilt
+U1,53,INHIBITED,PB14,PB14,53,IN,,,,both,Hub C4 unbuilt
+U1,54,PANEL_RDY,PB15,PB15,54,IN,GPIO,,J4.9 optional ready,both,Hub C4 unbuilt
+U1,55,D_TX,PD8,PD8,55,OUT,USART3/TX,7,,both,Hub C4 unbuilt
+U1,56,D_RX,PD9,PD9,56,IN,USART3/RX,7,,both,Hub C4 unbuilt
+U1,57,GNSS_ID_N,PD10,PD10,57,IN,GPIO,,,both,Hub C4 unbuilt
+U1,58,B_DATA,PD11,PD11,58,OUT,SAI4/SD_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U1,59,B_FS,PD12,PD12,59,OUT,SAI4/FS_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U1,60,B_CLK,PD13,PD13,60,OUT,SAI4/SCK_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U1,61,B_EN,PD14,PD14,61,OUT,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U1,62,B_BOOT_N,PD15,PD15,62,OD,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U1,63,PANEL_TX,PC6,PC6,63,OUT,USART6/TX,7,"J4.3 to touch RX / state, candidate and confirmation result",both,Hub C4 unbuilt
+U1,64,PANEL_RX,PC7,PC7,64,IN,USART6/RX,7,"J4.4 from touch TX / gain, pair, confirm, cancel, disconnect",both,Hub C4 unbuilt
+U1,65,PANEL_ID_N,PC8,PC8,65,IN,GPIO,,J4.6 presence only / handshake required,both,Hub C4 unbuilt
+U1,66,D_ID_N,PC9,PC9,66,IN,GPIO,,,both,Hub C4 unbuilt
+U1,67,ESB_SYNC48,PA8,PA8,67,OUT,TIM1/CH1,1,,both,Hub C4 unbuilt
+U1,68,A_TX,PA9,PA9,68,OUT,USART1/TX,7,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,69,A_RX,PA10,PA10,69,IN,USART1/RX,7,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,70,USB_DM,PA11,PA11,70,IO,USB_OTG_HS/DM,DIRECT,,both,Hub C4 unbuilt
+U1,71,USB_DP,PA12,PA12,71,IO,USB_OTG_HS/DP,DIRECT,,both,Hub C4 unbuilt
+U1,72,SWDIO,PA13,PA13,72,IO,SWDIO,SYS,,both,Hub C4 unbuilt
+U1,73,VCAP73,VCAP,VCAP,73,,,,,both,Hub C4 unbuilt
+U1,74,GND,VSS,VSS,74,,,,,both,Hub C4 unbuilt
+U1,75,V3V3,VDD,VDD,75,,,,,both,Hub C4 unbuilt
+U1,76,SWCLK,PA14,PA14,76,IN,SWCLK,SYS,,both,Hub C4 unbuilt
+U1,77,KEY_PWR_N,PA15,PA15,77,IN,GPIO,,,both,Hub C4 unbuilt
+U1,78,OLED_D1,PC10,PC10,78,IO,OCTOSPIM_P1/IO1,9,,both,Hub C4 unbuilt
+U1,79,OLED_CS_N,PC11,PC11,79,OUT,OCTOSPIM_P1/NCS,9,"ST7801N select, idle high",both,Hub C4 unbuilt
+U1,80,BAT_LED_G,PC12,PC12,80,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,81,A_EN,PD0,PD0,81,OUT,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U1,82,BOOST_EN,PD1,PD1,82,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,83,UI_PWR,PD2,PD2,83,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,84,D_PWR,PD3,PD3,84,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,85,GNSS_PWR,PD4,PD4,85,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,86,ESB_PWR,PD5,PD5,86,OUT,GPIO,,,both,Hub C4 unbuilt
+U1,87,BIKE_ID_N,PD6,PD6,87,IN,GPIO,,,both,Hub C4 unbuilt
+U1,88,KEY_PWR_N,PD7,PD7,88,IN,GPIO,,,both,Hub C4 unbuilt
+U1,89,SWO,PB3,PB3,89,OUT,SWO,SYS,,both,Hub C4 unbuilt
+U1,90,ESB_MISO,PB4,PB4,90,OUT,SPI1/MISO,5,,both,Hub C4 unbuilt
+U1,91,OLED_RST_N,PB5,PB5,91,OUT,GPIO,,"ST7801N reset, idle low during power up",both,Hub C4 unbuilt
+U1,92,BAT_SCL,PB6,PB6,92,OD,I2C1/SCL,4,,both,Hub C4 unbuilt
+U1,93,BAT_SDA,PB7,PB7,93,OD,I2C1/SDA,4,,both,Hub C4 unbuilt
+U1,94,BOOT0,BOOT0,BOOT0,94,,,,,both,Hub C4 unbuilt
+U1,95,TOUCH_SCL,PB8,PB8,95,OD,I2C4/SCL,6,,both,Hub C4 unbuilt
+U1,96,TOUCH_SDA,PB9,PB9,96,OD,I2C4/SDA,6,,both,Hub C4 unbuilt
+U1,97,LOG_RX,PE0,PE0,97,IN,UART8/RX,8,,both,Hub C4 unbuilt
+U1,98,LOG_TX,PE1,PE1,98,OUT,UART8/TX,8,,both,Hub C4 unbuilt
+U1,99,GND,VSS,VSS,99,,,,,both,Hub C4 unbuilt
+U1,100,V3V3,VDD,VDD,100,,,,,both,Hub C4 unbuilt
+U2,1,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,2,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,3,V3V3,3V3,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,4,NC,I36,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,5,NC,I37,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,6,NC,I38,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,7,NC,I39,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,8,B_CHIP,EN,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,9,NC,I34,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,10,NC,I35,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,11,NC,IO32,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,12,B_RETURN,IO33,PE11,41,IN,SAI4/SD_B,10,Student LEFT / B,both,Hub C4 unbuilt
+U2,13,B_FS,IO25,PD12,59,OUT,SAI4/FS_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U2,14,B_CLK,IO26,PD13,60,OUT,SAI4/SCK_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U2,15,B_DATA,IO27,PD11,58,OUT,SAI4/SD_A,10,Student LEFT / B,both,Hub C4 unbuilt
+U2,16,NC,IO14,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,17,B_MTDI,IO12,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,18,NC,IO13,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,19,NC,IO15,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,20,B_IO2,IO2,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,21,B_BOOT_N,IO0,PD15,62,OD,GPIO,,Student LEFT / B,both,Hub C4 unbuilt
+U2,22,NC,IO4,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,23,NC,NC,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,24,NC,NC,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,25,NC,IO9,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,26,NC,IO10,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,27,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,28,NC,NC,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,29,NC,IO5,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,30,NC,IO18,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,31,NC,IO23,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,32,NC,IO19,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,33,NC,IO22,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,34,NC,IO21,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,35,B_TX,RXD0,PA2,24,OUT,USART2/TX,7,Student LEFT / B,both,Hub C4 unbuilt
+U2,36,B_RX,TXD0,PA3,25,IN,USART2/RX,7,Student LEFT / B,both,Hub C4 unbuilt
+U2,37,NC,NC,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,38,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,39,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,40,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,41,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,42,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,43,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,44,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,45,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,46,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,47,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,48,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,49,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,50,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,51,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,52,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,53,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,54,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U2,55,GND,GND,,,,,,Student LEFT / B,both,Hub C4 unbuilt
+U3,1,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,2,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,3,V3V3,3V3,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,4,NC,I36,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,5,NC,I37,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,6,NC,I38,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,7,NC,I39,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,8,A_CHIP,EN,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,9,NC,I34,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,10,NC,I35,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,11,NC,IO32,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,12,A_RETURN,IO33,PE3,2,IN,SAI1/SD_B,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,13,A_FS,IO25,PE4,3,OUT,SAI1/FS_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,14,A_CLK,IO26,PE5,4,OUT,SAI1/SCK_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,15,A_DATA,IO27,PE6,5,OUT,SAI1/SD_A,6,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,16,NC,IO14,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,17,A_MTDI,IO12,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,18,NC,IO13,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,19,NC,IO15,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,20,A_IO2,IO2,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,21,A_BOOT_N,IO0,PB11,47,OD,GPIO,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,22,NC,IO4,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,23,NC,NC,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,24,NC,NC,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,25,NC,IO9,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,26,NC,IO10,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,27,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,28,NC,NC,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,29,NC,IO5,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,30,NC,IO18,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,31,NC,IO23,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,32,NC,IO19,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,33,NC,IO22,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,34,NC,IO21,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,35,A_TX,RXD0,PA9,68,OUT,USART1/TX,7,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,36,A_RX,TXD0,PA10,69,IN,USART1/RX,7,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,37,NC,NC,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,38,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,39,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,40,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,41,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,42,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,43,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,44,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,45,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,46,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,47,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,48,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,49,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,50,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,51,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,52,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,53,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,54,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt
+U3,55,GND,GND,,,,,,Instructor RIGHT / A,both,Hub C4 unbuilt

@@ -1,0 +1,20 @@
+Item,Quantity,Fit,Specification,Procurement_or_gate
+Cells,2,both,Molicel INR-18650-P28A unprotected matched same-lot tabbed pair,Integrator qualification required
+Branch links,2,both,Individually fused at each positive tab,Verify fault current interrupt rating and coordination
+Thermal interruption,2,both,Independent thermal disconnect per branch,Integrator selection required
+Cell probes,2,both,Insulated 10k at 25 C B3380 bead R and beta within 1 percent,Verify thermal contact and J10 wiring
+Retention kit,1,both,Dielectric cradle and lid with two nonconductive straps,Inert mock-up only
+Cell harness,1,both,Keyed 4-way XH to J1 and separate 4-way PH to J10,Check polarity strain relief and ampacity
+2.4 GHz antennas,2,both,Straight screw-on stubs with short 50 ohm micro-coax to sealed bulkheads,Confirm approved gain mating connector and enclosure separation
+User interface hardware,1,both,Four volume actuators plus recessed wake under a gasketed membrane,Check switch travel and lens for role and battery lights
+Handheld screen,1,car,OSPTEK AM196Q410502LK2 default 1.96-inch 410 x 502 QSPI touch AMOLED ST7801N and CST820,Buy separately. Verify LK2 marking and ST7801N commands. Brightness and current unmeasured
+OLED adapter,1,car,OSPTEK ADP-AMOLED-196&213-QSPI-24P V1.0 with 1.96 socket populated,Match the LK2 socket and dry-fit both rows to the C4 template before power
+Display cable,1,bike,J4 10-pin PH switched 5 V and 3.3 V UART touch events and state,Confirm bridge isolation
+Alternate handheld screen,1,car option,2.4-inch touch AMOLED R53 2.41 class model 241,On hand. Requires UART fit change and different bezel. Check driver and harness
+Bike screen,1,bike,4-inch Guition 4848S040 square ST7701S GT911 touch,On hand. Required touch. Verify CH340 isolation
+Case,1,both,Separate car or bike housing with USB cap and gasketed lens and coax penetrations,Validate retention seals venting and heat
+External feed,1,bike,Fused regulated 5 V converter plus interlocked two-pole source selector to J3,Qualify against vehicle transients
+Telemetry and private radio,1,bike,Heltec WiFi LoRa 32 V4 and region-matched antennas plus J5 harness,Verify current and module revision
+Position,1,bike,3.3 V UART GNSS receiver plus PPS antenna and J6 harness,Receiver selection open
+Nordic radio,1,esb,XIAO nRF52840 Sense on a coded J7 SPI adapter,Only for Nordic groups
+Fixture,1,bench,Isolated source and sink battery emulator plus SWD and serial probes,No production fit

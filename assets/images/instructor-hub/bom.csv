@@ -1,51 +1,90 @@
-ref,part_or_requirements,fit,handheld,bike,state,revision
-PK1,NX MGL00850 based protected 1S2P 6.7 Ah pack with safety PCM and isolated 10k NTC,Common,1,1,Vendor-finished sealed assembly required - hold,Hub B.1 pre-schematic unbuilt
-F0,Pack maker coordinated positive lead fuse plus cell fault containment and insulated harness,Common,1,1,Interrupt rating and coordination open,Hub B.1 pre-schematic unbuilt
-J1,Keyed latching pack connector 4 positions rated above 3.4 A at temperature,Common,1,1,Vendor terminated polarity and NTC pair open,Hub B.1 pre-schematic unbuilt
-J2,GCT USB4720 family sealed Type-C with compression gasket and tethered cap,Common,1,1,Exact suffix and sealing stack open,Hub B.1 pre-schematic unbuilt
-U_CC,TUSB320LAI UFP only with VBUS-derived protected bias,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
-USB_PROT,VBUS TVS and low capacitance CC ESD and OVP and UVLO and controlled inrush,Common,1 set,1 set,Open,Hub B.1 pre-schematic unbuilt
-U_LIM,TPS2553 class source-side limit behind OVP with independent gate,Common,1,1,Select to worst-case 1.45 A total ceiling,Hub B.1 pre-schematic unbuilt
-J3,Keyed two-way 5 V AUX input behind sealed bike pigtail,Bike,0,1,Harness and sealing open,Hub B.1 pre-schematic unbuilt
-EXT1,Fused automotive DC/DC transient protected 5 V at least 2 A at J3,Bike,0,1,External - select to vehicle,Hub B.1 pre-schematic unbuilt
-AUX_PROT,Aux TVS reverse polarity UVLO OVP fuse and priority mux channel,Bike,0,1 set,Open,Hub B.1 pre-schematic unbuilt
-U_MUX,TPS2121 reverse-blocking mux AUX priority,Common,1,1,Disable and isolate channel 1 when AUX omitted,Hub B.1 pre-schematic unbuilt
-U_CHG,BQ25616 non-J switch-mode 1S PowerPath charger,Common,1,1,Evaluation only with hardware charge lockout,Hub B.1 pre-schematic unbuilt
-RV1-4,10.0k 1 percent VSET series-parallel network,Common,4,4,Provisional,Hub B.1 pre-schematic unbuilt
-RISET,562 ohm 1 percent charge current,Common,1,1,1.2 A fast profile requires pack sign-off,Hub B.1 pre-schematic unbuilt
-RILIM,402 ohm 1 percent source setting,Common,1,1,Verify unknown-adapter path,Hub B.1 pre-schematic unbuilt
-RT1,7.15k 1 percent REGN to TS,Common,1,1,Hold for actual NTC curve,Hub B.1 pre-schematic unbuilt
-RT2,200k 1 percent TS to ground,Common,1,1,Hold for actual NTC curve,Hub B.1 pre-schematic unbuilt
-CHG_PASS,Charger inductor ceramics bootstrap CE interlock OTG strap status and compensation,Common,1 set,1 set,Size for ripple fault and thermals,Hub B.1 pre-schematic unbuilt
-U_FG,MAX17055 one-cell ModelGauge on isolated I2C1 0x36 plus ALRT to PC1,Common,1,1,Candidate with 4.10 V characterization,Hub B.1 pre-schematic unbuilt
-RS1,10 milliohm four-terminal 1 percent 0.5 W low-side shunt,Common,1,1,Check pulse and Kelvin layout,Hub B.1 pre-schematic unbuilt
-SAFE1,Independent pack overcurrent and undervoltage run latch plus charge qualification and second thermal cutoff,Common,1 set,1 set,Comparator thresholds and fault tests open,Hub B.1 pre-schematic unbuilt
-U_CORE,TPS63802 buck-boost 3.3 V logic and keys,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
-U_RF,TPS63802 buck-boost 3.3 V RF with separate A and B switches,Common,1,1,Candidate,Hub B.1 pre-schematic unbuilt
-REG_PASS,Power stage inductors feedback bulk bypass power-good and default-off load switches,Common,1 set,1 set,Values and ratings open,Hub B.1 pre-schematic unbuilt
-A+B,ESP32-WROVER-IE-N16R8,Common,2,2,Classic gateways or B as OpenHelmet,Hub B.1 pre-schematic unbuilt
-C,STM32H743VIT6 LQFP100,Common,1,1,Pin reservations only,Hub B.1 pre-schematic unbuilt
-BASE_IO,Oscillators decoupling boot reset watchdog service pads and off-domain buffers,Common,1 set,1 set,Pending netlist,Hub B.1 pre-schematic unbuilt
-RF_AB,External 2.4 GHz straight stubs plus U.FL feeds and sealed bulkheads,Common,2,2,RF and mounting open,Hub B.1 pre-schematic unbuilt
-KEYS,Four volume keys plus recessed power/wake key and two separate role indicators,Common,1 set,1 set,Membrane and light pipes open,Hub B.1 pre-schematic unbuilt
-D_BAT,One diffused red/green common-anode LED with amber mix and dedicated battery light pipe,Common,1,1,Check daylight visibility and sealing at low current,Hub B.1 pre-schematic unbuilt
-LED_DRV,Two low-side FETs with gate pulldowns and individual LED resistors starting at 1.8k,Common,1 set,1 set,Trim color balance and qualify current and reset,Hub B.1 pre-schematic unbuilt
-STAT_PWR,Protected source-present and timed wake logic with CE sense isolation and input-good buffer,Common,1 set,1 set,Verify off-state monitoring and hardware fault priority,Hub B.1 pre-schematic unbuilt
-J8+CABLE,10-pin 1.27 mm Cortex SWD footprint,Common,pads,pads,Internal service fixture,Hub B.1 pre-schematic unbuilt
-J9,Three-pad 3.3 V UART8 service,Common,pads,pads,No power input,Hub B.1 pre-schematic unbuilt
-U_EXP,TPS61088 5 V boost and true disconnect branches for panel and D,Bike,0,1 set,Ratings and leakage open,Hub B.1 pre-schematic unbuilt
-U_PORT,SN74AXC2T245 class power-off isolation for J4 J5 J6 plus PPS reset and sense gates,Bike,0,1 set,Verify all off states,Hub B.1 pre-schematic unbuilt
-J4,10-way keyed shared display header with mutually exclusive ID straps,Common,1,1,No jumper between display power domains - housing adapters open,Hub B.1 pre-schematic unbuilt
-OLED,Waveshare 0.91 inch 128x32 SSD1306 OLED at 3.3 V plus keyed harness and sealed window,OLED,0 or 1,0,Optional handheld only - check address and module current,Hub B.1 pre-schematic unbuilt
-OLED_GATE,3.3 V slew-limited reverse-blocking load switch with discharge and hardware timeout,OLED,0 or 1,0,Optional handheld only - no optical load when asleep,Hub B.1 pre-schematic unbuilt
-OLED_BUF,TCA9517A I2C4 powered-off isolation plus pull-ups on each side and enable interlock,OLED,0 or 1,0,Optional handheld only - validate pull-ups and rise time,Hub B.1 pre-schematic unbuilt
-DISPLAY,Waveshare ESP32-S3-Touch-AMOLED-2.16 and rated power plus UART harness,Bike,0,1,Verify board revision and cutoff,Hub B.1 pre-schematic unbuilt
-J5,8-way keyed internal radio header,Bike,0,1,Header family open,Hub B.1 pre-schematic unbuilt
-D,Heltec WiFi LoRa 32 V4 assembly with ESP32-S3 and SX1262,Bike,0,1,Confirm revision region and consumption,Hub B.1 pre-schematic unbuilt
-RF_D,Separate Heltec 2.4 GHz and region-appropriate sub-GHz antenna paths,Bike,0,1 set,RF isolation open,Hub B.1 pre-schematic unbuilt
-J6,6-way differently keyed GNSS header and switched 3.3 V,Bike,0,1,Header family open,Hub B.1 pre-schematic unbuilt
-GNSS,3.3 V UART GNSS with PPS and sky-facing antenna,Bike,0,1,Model and antenna current open,Hub B.1 pre-schematic unbuilt
-J7,10-way keyed ESB header and gated SPI sync and power,ESB,0,0 or 1,Optional Nordic variant only,Hub B.1 pre-schematic unbuilt
-NORDIC,Seeed XIAO nRF52840 Sense with qualified power adapter,ESB,0,0 or 1,Only for ESB groups,Hub B.1 pre-schematic unbuilt
-CASE-H,Handheld cradle and gasketed shell with pack protection and vent,Handheld,1,0,Unbuilt,Hub B.1 pre-schematic unbuilt
-CASE-M,Vibration isolated bike mount and sealed display window with pack cradle and vent,Bike,0,1,Unbuilt,Hub B.1 pre-schematic unbuilt
+Designators,Count,Fit,Value,Maker,MPN,Footprint,LCSC,Library,Assembly,Extended_reason,Revision
+J10,1,both,B4B-PH-K,JST,B4B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,C131334,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+J3,1,bike,B4B-PH-K,JST,B4B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,C131334,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+J6,1,bike,B6B-PH-K,JST,B6B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+L1,1,both,DFE322512F-R47M=P2,Murata Electronics,DFE322512F-R47M=P2,Hub:Murata_DFE322512F,C1333683,Extended,top,Saturation current and DCR,Hub C4 unbuilt
+L3,1,car,DFE322512F-R47M=P2,Murata Electronics,DFE322512F-R47M=P2,Hub:Murata_DFE322512F,C1333683,Extended,top,Saturation current and DCR,Hub C4 unbuilt
+U10,1,both,BQ24079RGTR,Texas Instruments,BQ24079RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,C140287,Extended,top,USB power path with safety timer,Hub C4 unbuilt
+F1 F2,2,both,3A fast,Littelfuse,0466003.NRHF,Fuse:Fuse_1206_3216Metric,C14165,Extended,top,Fuse curve and interrupt rating,Hub C4 unbuilt
+J1,1,both,B4B-XH-A,JST,B4B-XH-A(LF)(SN),Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+C12 C20 C30 C50 C61 C62 C63 C64 C70,9,both,100n,YAGEO,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,C14663,Basic,top,,Hub C4 unbuilt
+Q23 Q24 Q26 Q27,4,both,AO3401A,Alpha & Omega Semicon,AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Basic,top,,Hub C4 unbuilt
+Q10 Q12 Q14,3,bike,AO3401A,Alpha & Omega Semicon,AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Basic,top,,Hub C4 unbuilt
+Q16,1,esb,AO3401A,Alpha & Omega Semicon,AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Basic,top,,Hub C4 unbuilt
+C1 C2 C3 C4 C5 C6 C7 C52,8,both,100nF,Samsung Electro-Mechanics,CL05B104KO5NNNC,Capacitor_SMD:C_0402_1005Metric,C1525,Basic,top,,Hub C4 unbuilt
+J5,1,bike,B8B-PH-K,JST,B8B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,C157974,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+J4,1,bike,B10B-PH-K,JST,B10B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,C158038,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+J7,1,esb,B10B-PH-K,JST,B10B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,C158038,Extended,hand,"Keyed, hand-fit harness. Do not replace by an unkeyed header.",Hub C4 unbuilt
+C8 C22 C32 C71 C72 C86,6,both,1u,Samsung Electro-Mechanics,CL10A105KB8NNNC,Capacitor_SMD:C_0603_1608Metric,C15849,Basic,top,,Hub C4 unbuilt
+C11 C73 C74,3,both,10u,Samsung Electro-Mechanics,CL21A106KAYNNNE,Capacitor_SMD:C_0805_2012Metric,C15850,Basic,top,,Hub C4 unbuilt
+C40 C41 C42 C83,4,bike,10u,Samsung Electro-Mechanics,CL21A106KAYNNNE,Capacitor_SMD:C_0805_2012Metric,C15850,Basic,top,,Hub C4 unbuilt
+C43,1,esb,10u,Samsung Electro-Mechanics,CL21A106KAYNNNE,Capacitor_SMD:C_0805_2012Metric,C15850,Basic,top,,Hub C4 unbuilt
+C51,1,both,470n,Samsung Electro-Mechanics,CL10B474KA8NNNC,Capacitor_SMD:C_0603_1608Metric,C1623,Basic,top,,Hub C4 unbuilt
+C13 C14,2,both,30p,FH (Guangdong Fenghua Advanced Tech),0603CG300J500NT,Capacitor_SMD:C_0603_1608Metric,C1658,Basic,top,,Hub C4 unbuilt
+R97,1,both,10mR Kelvin,Walter Elec,STE1206M1W0R010F,Resistor_SMD:R_1206_3216Metric,C201276,Extended,top,"1 W current shunt, 10 mOhm",Hub C4 unbuilt
+Q1 Q25 Q28,3,both,MMBT3904,"Jiangsu Changjing Electronics Technology Co., Ltd.",MMBT3904(RANGE:100-300),Package_TO_SOT_SMD:SOT-23,C20526,Basic,top,,Hub C4 unbuilt
+R130,1,car,0,UNI-ROYAL(Uniroyal Elec),0603WAF0000T5E,Resistor_SMD:R_0603_1608Metric,C21189,Basic,top,,Hub C4 unbuilt
+R66,1,bike,0,UNI-ROYAL(Uniroyal Elec),0603WAF0000T5E,Resistor_SMD:R_0603_1608Metric,C21189,Basic,top,,Hub C4 unbuilt
+R20 R30 R46 R96,4,both,1k,UNI-ROYAL(Uniroyal Elec),0603WAF1001T5E,Resistor_SMD:R_0603_1608Metric,C21190,Basic,top,,Hub C4 unbuilt
+R206,1,car,1k,UNI-ROYAL(Uniroyal Elec),0603WAF1001T5E,Resistor_SMD:R_0603_1608Metric,C21190,Basic,top,,Hub C4 unbuilt
+D13 D14 D20 D21 D22,5,both,1N4148WS,"Jiangsu Changjing Electronics Technology Co., Ltd.",1N4148WS,Diode_SMD:D_SOD-323,C2128,Basic,top,,Hub C4 unbuilt
+D15,1,bike,1N4148WS,"Jiangsu Changjing Electronics Technology Co., Ltd.",1N4148WS,Diode_SMD:D_SOD-323,C2128,Basic,top,,Hub C4 unbuilt
+F4,1,both,1206L150/16NR,LUTE,1206L150/16NR,Fuse:Fuse_1206_3216Metric,C22379952,Extended,top,Fuse curve and interrupt rating,Hub C4 unbuilt
+R142,1,both,1k2,UNI-ROYAL(Uniroyal Elec),0603WAF1201T5E,Resistor_SMD:R_0603_1608Metric,C22765,Basic,top,,Hub C4 unbuilt
+D3,1,both,Red,Hubei KENTO Elec,KT-0603R,LED_SMD:LED_0603_1608Metric,C2286,Basic,top,,Hub C4 unbuilt
+R140,1,both,220,UNI-ROYAL(Uniroyal Elec),0603WAF2200T5E,Resistor_SMD:R_0603_1608Metric,C22962,Basic,top,,Hub C4 unbuilt
+D1 D2 D4,3,both,Green,Hubei KENTO Elec,KT-0805G,LED_SMD:LED_0805_2012Metric,C2297,Basic,top,,Hub C4 unbuilt
+SW1 SW2 SW3 SW4 SW5 SW6 SW7,7,both,B3U-1000P,Omron Electronics,B3U-1000P,Button_Switch_SMD:SW_SPST_B3U-1000P,C231329,Extended,top,Membrane actuator height and footprint,Hub C4 unbuilt
+R44 R45 R47,3,both,330,UNI-ROYAL(Uniroyal Elec),0603WAF3300T5E,Resistor_SMD:R_0603_1608Metric,C23138,Basic,top,,Hub C4 unbuilt
+R200,1,car,33,UNI-ROYAL(Uniroyal Elec),0603WAF330JT5E,Resistor_SMD:R_0603_1608Metric,C23140,Basic,top,,Hub C4 unbuilt
+R100 R101 R102,3,both,4k7,UNI-ROYAL(Uniroyal Elec),0603WAF4701T5E,Resistor_SMD:R_0603_1608Metric,C23162,Basic,top,,Hub C4 unbuilt
+R131 R132,2,both,5k1,UNI-ROYAL(Uniroyal Elec),0603WAF5101T5E,Resistor_SMD:R_0603_1608Metric,C23186,Basic,top,,Hub C4 unbuilt
+R150,1,both,560k,UNI-ROYAL(Uniroyal Elec),0603WAF5603T5E,Resistor_SMD:R_0603_1608Metric,C23203,Extended,top,Divider ratio. Basic C23192 + C23196 in series on a respin gives 561k.,Hub C4 unbuilt
+R135,1,both,6k8,UNI-ROYAL(Uniroyal Elec),0603WAF6801T5E,Resistor_SMD:R_0603_1608Metric,C23212,Basic,top,,Hub C4 unbuilt
+R144,1,both,68k,UNI-ROYAL(Uniroyal Elec),0603WAF6802T5E,Resistor_SMD:R_0603_1608Metric,C23231,Basic,top,,Hub C4 unbuilt
+R152,1,bike,75k,UNI-ROYAL(Uniroyal Elec),0603WAF7502T5E,Resistor_SMD:R_0603_1608Metric,C23242,Basic,top,,Hub C4 unbuilt
+R48 R49 R71 R81 R82 R93 R95 R116 R117 R118 R119 R121 R122 R133 R134 R147 R151 R155,18,both,100k,UNI-ROYAL(Uniroyal Elec),0603WAF1003T5E,Resistor_SMD:R_0603_1608Metric,C25803,Basic,top,,Hub C4 unbuilt
+R70 R72 R73 R74 R75 R80 R139 R154,8,bike,100k,UNI-ROYAL(Uniroyal Elec),0603WAF1003T5E,Resistor_SMD:R_0603_1608Metric,C25803,Basic,top,,Hub C4 unbuilt
+R76 R77,2,esb,100k,UNI-ROYAL(Uniroyal Elec),0603WAF1003T5E,Resistor_SMD:R_0603_1608Metric,C25803,Basic,top,,Hub C4 unbuilt
+R1 R2 R21 R22 R23 R24 R31 R32 R33 R34 R40 R41 R42 R43 R50 R61 R62 R63 R64 R120 R141 R145 R146,23,both,10k,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,Resistor_SMD:R_0603_1608Metric,C25804,Basic,top,,Hub C4 unbuilt
+R201 R202 R203,3,car,10k,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,Resistor_SMD:R_0603_1608Metric,C25804,Basic,top,,Hub C4 unbuilt
+R60 R65,2,bike,10k,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,Resistor_SMD:R_0603_1608Metric,C25804,Basic,top,,Hub C4 unbuilt
+R92 R94 R138,3,both,47k,UNI-ROYAL(Uniroyal Elec),0603WAF4702T5E,Resistor_SMD:R_0603_1608Metric,C25819,Basic,top,,Hub C4 unbuilt
+D16,1,both,LBZT52C6V2T1G,LRC,LBZT52C6V2T1G,Diode_SMD:D_SOD-123,C27091,Extended,top,Transient suppression or bias clamp,Hub C4 unbuilt
+U4,1,both,XB8089D0,XySemi,XB8089D0,Hub:XySemi_SOP-8-EP_XB8089D0,C2760005,Extended,top,Cell protection with integrated FETs,Hub C4 unbuilt
+U11,1,both,TPS63802DLAR,Texas Instruments,TPS63802DLAR,Hub:TI_DLA0010A_VSON-10-HR_2x3mm_P0.5mm,C2845237,Extended,top,3.3 V buck-boost,Hub C4 unbuilt
+U13,1,car,TPS63802DLAR,Texas Instruments,TPS63802DLAR,Hub:TI_DLA0010A_VSON-10-HR_2x3mm_P0.5mm,C2845237,Extended,top,Switched 3.245 V high-brightness buck-boost from VSYS. Same device as U11.,Hub C4 unbuilt
+U6 U7 U8,3,both,TLV7012DDFR,Texas Instruments,TLV7012DDFR,Package_TO_SOT_SMD:SOT-23-8,C2871502,Extended,top,First cell window,Hub C4 unbuilt
+U2 U3,2,both,ESP32-MINI-1U-N4,Espressif Systems,ESP32-MINI-1U-N4,Hub:ESP32-MINI-1U,C2980304,Extended,top,Classic HFP and external antenna,Hub C4 unbuilt
+J13 J14,2,car,OLED J1,hanxia,HX PZ2.54-1x8P ZZ,Hub:OLED_1x08_P2.54mm_PTH,C32713274,Extended,hand or car-jlc-headers,Straight 8-position 2.54 mm male. C32713274 round holes to supplier drawing. Check alignment in assembly preview.,Hub C4 unbuilt
+C9 C10,2,both,2u2,Samsung Electro-Mechanics,CL21A225KBQNNNE,Capacitor_SMD:C_0805_2012Metric,C377773,Basic,top,,Hub C4 unbuilt
+U5,1,both,MAX17055ETB+,Analog Devices,MAX17055ETB+,Hub:Maxim_TDFN-10-1EP_2x2.5mm_P0.4mm_T102A2,C402925,Extended,top,Signed current and fuel estimate,Hub C4 unbuilt
+R143,1,both,1k8,UNI-ROYAL(Uniroyal Elec),0603WAF1801T5E,Resistor_SMD:R_0603_1608Metric,C4177,Basic,top,,Hub C4 unbuilt
+U9,1,both,LM4040C25IDBZR,Texas Instruments,LM4040C25IDBZR,Package_TO_SOT_SMD:SOT-23,C44215,Extended,top,Precision CC threshold,Hub C4 unbuilt
+C80,1,both,22u,Samsung Electro-Mechanics,CL21A226MAQNNNE,Capacitor_SMD:C_0805_2012Metric,C45783,Basic,top,,Hub C4 unbuilt
+C44,1,car,22u,Samsung Electro-Mechanics,CL21A226MAQNNNE,Capacitor_SMD:C_0805_2012Metric,C45783,Basic,top,,Hub C4 unbuilt
+D10 D11 D12,3,both,PESD5V0S1BA,"UMW(Youtai Semiconductor Co., Ltd.)",PESD5V0S1BA,Diode_SMD:D_SOD-323,C5158048,Extended,top,Transient suppression or bias clamp,Hub C4 unbuilt
+J2,1,both,USB-C 5V,Global Connector Technology,USB4105-GF-A-120,Hub:GCT_USB4105_C1,C5184243,Extended,top,USB-C mechanical datum,Hub C4 unbuilt
+R136,1,both,28k4/0.1%,Viking Tech,AR03BTCX2842A025,Resistor_SMD:R_0603_1608Metric,C55788215,Extended,top,0.1% qualification threshold. Basic 1% requires a new tolerance study.,Hub C4 unbuilt
+F3,1,both,5A fast,Littelfuse,0466005.NRHF,Fuse:Fuse_1206_3216Metric,C57525,Extended,top,Fuse curve and interrupt rating,Hub C4 unbuilt
+R113,1,both,5k62/0.1%,YAGEO,RP0603BRD075K62L,Resistor_SMD:R_0603_1608Metric,C5889719,Extended,top,0.1% qualification threshold. Basic 1% requires a new tolerance study.,Hub C4 unbuilt
+C21 C31 C81 C82,4,both,100u,Samsung Electro-Mechanics,CL21A107MQYNNWE,Capacitor_SMD:C_0805_2012Metric,C6882730,Extended,top,Local bulk. Basic C15850 requires a new parallel bank and bias check.,Hub C4 unbuilt
+C45 C46 C47,3,car,100u,Samsung Electro-Mechanics,CL21A107MQYNNWE,Capacitor_SMD:C_0805_2012Metric,C6882730,Extended,top,Local bulk. Basic C15850 requires a new parallel bank and bias check.,Hub C4 unbuilt
+R115,1,both,22k1/0.1%,YAGEO,RT0603BRD0722K1L,Resistor_SMD:R_0603_1608Metric,C723484,Extended,top,0.1% qualification threshold. Basic 1% requires a new tolerance study.,Hub C4 unbuilt
+R204,1,car,54k9/0.1%,YAGEO,RT0603BRD0754K9L,Resistor_SMD:R_0603_1608Metric,C728593,Extended,top,0.1% divider for the direct OLED converter. Check VDDIO limits and drift.,Hub C4 unbuilt
+U1,1,both,STM32H723VGT6,STMicroelectronics,STM32H723VGT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,C730142,Extended,top,SAI1 and SAI4 duplex with independent DMA and six serial links,Hub C4 unbuilt
+D17 D18,2,both,"PESD5V0U1BL,315",Nexperia,"PESD5V0U1BL,315",Hub:D_SOD-882_USB,C85389,Extended,top,"Low-capacitance bidirectional USB FS clamp, 2.9 pF typical. Power TVS parts unsuitable.",Hub C4 unbuilt
+Q2 Q30 Q31 Q32 Q33,5,both,2N7002,"Jiangsu Changjing Electronics Technology Co., Ltd.",2N7002,Package_TO_SOT_SMD:SOT-23,C8545,Basic,top,,Hub C4 unbuilt
+Q11 Q13 Q15,3,bike,2N7002,"Jiangsu Changjing Electronics Technology Co., Ltd.",2N7002,Package_TO_SOT_SMD:SOT-23,C8545,Basic,top,,Hub C4 unbuilt
+Q17,1,esb,2N7002,"Jiangsu Changjing Electronics Technology Co., Ltd.",2N7002,Package_TO_SOT_SMD:SOT-23,C8545,Basic,top,,Hub C4 unbuilt
+Y1,1,both,12MHz 20pF,YXC Crystal Oscillators,X322512MSB4SI,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C9002,Basic,top,,Hub C4 unbuilt
+U12,1,bike,TPS61023DRLR,Texas Instruments,TPS61023DRLR,Package_TO_SOT_SMD:SOT-563,C919459,Extended,top,Bike-only 5 V boost with disconnect,Hub C4 unbuilt
+R110 R111 R112 R114 R137,5,both,10k/0.1%,YAGEO,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,C95204,Extended,top,0.1% qualification threshold. Basic 1% requires a new tolerance study.,Hub C4 unbuilt
+R205,1,car,10k/0.1%,YAGEO,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,C95204,Extended,top,0.1% divider for the direct OLED converter. Check VDDIO limits and drift.,Hub C4 unbuilt
+R153,1,bike,10k/0.1%,YAGEO,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,C95204,Extended,top,Boost feedback margin. Same part already used in the thermal and CC dividers.,Hub C4 unbuilt
+C84 C85,2,bike,47u,Samsung Electro-Mechanics,CL31A476MPHNNNE,Capacitor_SMD:C_1206_3216Metric,C96123,Basic,top,,Hub C4 unbuilt
+L2,1,bike,WPN4020H1R0MT,Sunlord,WPN4020H1R0MT,Inductor_SMD:L_Sunlord_SWPA4020S,C98359,Extended,top,Saturation current and DCR,Hub C4 unbuilt
+J8,0,fixture,Cortex fixture,,bare pads,Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical,,N/A,DNP,No installed header,Hub C4 unbuilt
+J9,0,fixture,UART8,,bare pads,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,N/A,DNP,No installed header,Hub C4 unbuilt
+J11,0,fixture,B ROM,,bare pads,Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical,,N/A,DNP,No installed header,Hub C4 unbuilt
+J12,0,fixture,A ROM,,bare pads,Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical,,N/A,DNP,No installed header,Hub C4 unbuilt
