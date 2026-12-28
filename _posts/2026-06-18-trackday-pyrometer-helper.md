@@ -38,7 +38,7 @@ I do the slow work in the paddock before going out. Once I come in, the clock is
 3. **Back in the paddock**, pick a corner on PyroTC and probe **outside → middle → inside**. Tap **RECORD** for each reading. Repeat for all four corners, then **SYNC FROM PYROMETER** on the phone. All twelve temperatures come across in one shot.
 4. Tap **SYNC HOT PSI**. Each tire that reports a pressure gets a heat cycle. Check the bleed amount against the **HOT TARGET** you set for that tire model.
 
-![Session showing the tire on each corner, tread temperatures and pressure readings](/assets/images/pyrometer-helper-manual/session-card.png){:.img-md}
+![Trackday Pyrometer Helper 4.94 Tires tab showing Session 2 at Carolina Motorsports Park with twelve tread temperatures and PyroTC import](/assets/images/pyrometer-helper-manual/session-card.png){:.img-md}
 
 The log groups runs by track and day. A new session copies the last setup and numbers itself. The tire selector names the whole set. The corner cards show individual tires, even if they changed places between runs.
 
@@ -78,9 +78,9 @@ The **CAR** menu creates, renames and switches profiles. Each car keeps its own 
 
 ### The main screen
 
-![TIRES tab with track and day groups above the static camber fields](/assets/images/pyrometer-helper-manual/tires-home.png){:.img-md}
+![Tires tab in Dark mode showing the four-tab bar for Tires, Balance, TPMS and Monitor](/assets/images/pyrometer-helper-manual/tires-home.png){:.img-md}
 
-Use **TIRES** for sessions, **BALANCE** for scales and the top row for **TPMS**, **MON**, CSV export and **Settings**. A lit **● MON** means the monitor is running.
+Use the four tabs across the top for **Tires**, **Balance**, **TPMS** and **Monitor**, with CSV export and **Settings** in the upper right. The app supports both **Daylight** and **Dark** themes.
 
 ## Match the sensors to the wheels
 {: #first-time-setup-tpms-colors }
@@ -92,6 +92,8 @@ I paint each valve stem a different color with a Posca PC-3M. My spare is half r
 3. Save the layout under **SETS**. After a rotation, move the colors in **WHEELS** or use **Settings → Rotate tire set**. If a screw-on sensor moves to another tire, change its tire assignment too.
 
 ![Wheel map above the color-tagged TPMS sensor list](/assets/images/pyrometer-helper-manual/tpms-setup.png){:.img-md}
+
+![Rotate tire set screen mapping each painted valve-stem sensor to LF, RF, LR and RR](/assets/images/pyrometer-helper-manual/rotate-tire-set.png){:.img-md}
 
 ### Tire inventory and heat cycles
 
@@ -122,6 +124,8 @@ I carried this into the app from my [standalone TPMS monitor](/car/tech/2026/06/
 I use **ProForm 67644** scales. The four pads identify themselves as **VS800W17** and stream directly to the phone. With any other set, tap **BALANCE → MANUAL** and type in all four weights. Either way, I weigh the car in race trim, with the driver or ballast in place, fuel and pressures set, and the suspension settled.
 
 ### Reading the screen
+
+![Refreshed 4.94 Corner balance screen showing four corner weights and 50.02% cross weight on target](/assets/images/pyrometer-helper-manual/balance-494.png){:.img-md}
 
 ![Manual weight entry with the right-front and left-rear corners marked in amber](/assets/images/pyrometer-helper-manual/balance-manual.jpg){:.img-md}
 
