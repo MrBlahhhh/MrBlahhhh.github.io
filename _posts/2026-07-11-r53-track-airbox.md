@@ -116,7 +116,9 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 
 **The simulation covers all the air hitting the car:** over it, under it, round the sides and through the grilles. The 3D view opens with all of it showing, coloured by where it ends up. Untick a colour to hide it, or pick **Only air into the ports** to follow just the air that reaches the airbox. Hidden air is still in the simulation.
 
-<div class="cowl-view" style="position:relative;height:min(85svh,850px);min-height:720px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/?v=flow33" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div class="cowl-view" style="position:relative;height:min(85svh,850px);min-height:720px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/?v=flow33-r53-1" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+
+My airbox and snorkel are on the driver’s side. The passenger cowl is sealed off from the engine bay. I solved the driver’s half with a symmetry boundary down the middle, so I show airflow and pressure on that side only. The passenger grille and closed chamber are there for reference.
 
 *I drag to orbit and pinch or scroll to zoom. **Reverse flow** shows air moving toward the nose. I use **Pressure & intake** for a cutaway and the pressure map. I assume 269 g/s at the engine and 954 CFM through the radiator. I use the flow readings below to compare the openings because some paths end early. [Open the viewer full screen](/r53-cowl-3d/)*
 
@@ -167,13 +169,13 @@ All six runs use the same setup. Only the part in the cowl or the rear port chan
 |---|---|
 | Software | OpenFOAM v2412, steady flow |
 | Turbulence model | k-omega SST with wall functions |
-| Car | Left half, mirrored down the middle |
+| Car | Driver’s half with centerline symmetry |
 | Speed | 70 mph (31.3 m/s), air density 1.20 kg/m³ |
 | Road and wheels | The road moves at 70 mph and the wheels turn at road speed |
 | Tunnel | 23.7 m long, 6.4 m tall and 6.4 m from the middle of the car to the side wall, with 7.5 m of it ahead of the nose |
 | Incoming air | 0.5% turbulence |
 | Engine airflow | 269 g/s, enough for 240 whp |
-| Radiator | 0.45 m³/s through each half |
+| Radiator | 0.45 m³/s through the modeled half |
 | Filter | 500 Pa across the cone at that airflow |
 | Mesh | 3.1 to 3.5 million cells per run |
 | Cell size | 10 to 20 mm on the body, 5 mm on the cowl, 2.5 mm in the airbox, the snorkel and around the scoop, 1.25 mm on the scoop |

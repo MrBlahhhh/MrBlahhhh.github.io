@@ -1910,10 +1910,57 @@ class ReverseView {
   }
 }
 
+// The two R53 viewers use different coordinate frames. Assemble the parts
+// here in CFD metres (+z driver) before either viewer changes axes.
+const r53Parts = (() => {
+  const cache = new Map();
+  async function read(folder) {
+    async function file(ext, type) {
+      const path = 'data/' + folder + '/parts.' + ext;
+      const response = await fetch(path);
+      if (!response.ok) throw Error('Missing ' + path);
+      return response[type]();
+    }
+    const [list, bin] = await Promise.all([file('json', 'json'), file('bin', 'arrayBuffer')]);
+    return list.map(p => ({
+      ...p,
+      xyz: new Int16Array(bin, p.vOff, p.nV * 3),
+      faces: new Uint32Array(bin, p.iOff, p.nI)
+    }));
+  }
+  function load(folder) {
+    if (!cache.has(folder)) cache.set(folder, read(folder).catch(error => {
+      cache.delete(folder);
+      throw error;
+    }));
+    return cache.get(folder);
+  }
+  async function car() {
+    const [driver, stock, sealed] = await Promise.all([load('car'), load('whole-stock'), load('passenger')]);
+    // The front plenum has a snorkel cutout too. Share only symmetrical parts.
+    const shared = driver.filter(p => ['Car', 'Wheels', 'Wiper', 'Radiator'].includes(p.name));
+    const grille = stock.find(p => p.name === 'Factory grille');
+    const chamber = sealed.find(p => p.name === 'Sealed chamber');
+    if (!grille || !chamber) throw Error('Missing sealed passenger cowl');
+    const passenger = [...shared, {...grille, name:'Passenger grille', color:'#485863'}, chamber];
+    return [...driver, ...passenger.map(p => ({...p, passenger:true}))];
+  }
+  function geometry(part) {
+    const positions = Float32Array.from(part.xyz, u => u / 5000);
+    const mesh = new THREE.BufferGeometry();
+    mesh.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    mesh.setIndex(new THREE.BufferAttribute(part.faces, 1));
+    return mesh;
+  }
+  return {load, car, geometry};
+})();
+
 const $=id=>document.getElementById(id),stage=$('stage'),localArchive=null;
 const r53=document.body.dataset.car==='R53';
 const base=location.hostname==='mrblahhhh.github.io'?'https://logs.geekopolis.com/blog/135i-canards/track100/flow33/':'../';
 const directory=base+'mini/';
+// Only the driver half was solved. Keep all R53 flow layers on that side.
+const reflectFlow=()=>!r53 && $('mirror').checked;
 const setups=r53?{
   'whole-windscreen':['Scoop toward windshield',181,88],
   'whole-bonnet':['Scoop toward hood',188,82],
@@ -1956,29 +2003,24 @@ for(const [id,[name]] of Object.entries(cameras)){
     $('view').before(button);
   }
 }
-function shellMesh(group,geometry,color,opacity=1){
+function shellMesh(group,geometry,color,opacity=1,name=""){
   geometry.computeVertexNormals();
   const mesh=new THREE.Mesh(geometry,new THREE.MeshPhongMaterial({color,side:THREE.DoubleSide,shininess:22}));
-  mesh.userData.opacity=opacity;
+  mesh.name=name;mesh.userData.opacity=opacity;
   group.add(mesh);
 }
-async function publicParts(group,key){
-  const load=async(file,type)=>{
-    const res=await fetch('data/'+key+'/parts.'+file);
-    if(!res.ok)throw Error('Missing body');
-    return res[type]();
-  };
-  const [list,buffer]=await Promise.all([load('json','json'),load('bin','arrayBuffer')]);
-  for(const p of list){
-    const pos=new Int16Array(buffer,p.vOff,p.nV*3),xyz=new Float32Array(pos.length);
-    for(let i=0;i<pos.length;i+=3){
-      xyz[i]=pos[i+2]/5000-.441;xyz[i+1]=pos[i+1]/5000-.233;xyz[i+2]=-1.15-pos[i]/5000;
-    }
-    const geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.BufferAttribute(xyz,3));
-    geo.setIndex(new THREE.BufferAttribute(new Uint32Array(buffer,p.iOff,p.nI),1));
-    shellMesh(group,geo,p.name==='Car'?0x48657c:p.color,p.opacity);
+async function publicParts(group,passenger,id){
+  const [car,setup]=await Promise.all([r53Parts.car(),r53Parts.load(id)]);
+  for(const part of [...car,...setup]){
+    const geo=r53Parts.geometry(part);
+    // Rotate the CFD model into viewer space. Reflection is on the
+    // passenger group so Three.js also reverses face winding.
+    geo.rotateY(Math.PI/2);
+    geo.translate(-.441,-.233,-1.15);
+    const target=part.passenger?passenger:group;
+    shellMesh(target,geo,part.name==='Car'?0x48657c:part.color,part.opacity,part.name);
   }
+  passenger.scale.x=-1;passenger.position.x=-.882;
 }
 async function f56Parts(group){
   const [list,buffer]=await Promise.all([
@@ -2052,7 +2094,7 @@ async function startMini(){
   controls.minDistance=.1;controls.maxDistance=24;
   scene.add(new THREE.HemisphereLight(0xe3f3ff,0x829cba,.92));
   const light=new THREE.DirectionalLight(0xe1efff,.9);light.position.set(3,4,3);scene.add(light);
-  let air,arrows,shell,copy,seq=0,positioning=false,redrawId=0,timer,playing=true,moving=false,elapsed=0,previous=0,visible=true;
+  let air,arrows,shell,passenger,seq=0,positioning=false,redrawId=0,timer,playing=true,moving=false,elapsed=0,previous=0,visible=true;
   const reverse=new ReverseView(scene,base+'reverse/',refresh,regions,r53);
   function draw(fresh=true){
     if(fresh){
@@ -2062,17 +2104,17 @@ async function startMini(){
   function render(fresh){
     if(!air)return;
     if(reverse.active){renderer.render(scene,camera);return}
-    arrows.advance(elapsed,()=>true,$('mirror').checked,1,false,()=>false,air);
+    arrows.advance(elapsed,()=>true,reflectFlow(),1,false,()=>false,air);
     air.frame.render(renderer,scene,camera,arrows.obj,fresh);
   }
   function refresh(){
     if(!air)return;
-    const mirror=$('mirror').checked;
+    const mirror=reflectFlow();
     air.update(mirror,moving);
     reverse.update(air,mirror,renderer.getPixelRatio());
-    copy.visible=mirror && r53;
+    passenger.visible=r53 && $('mirror').checked;
     const cut=!reverse.active && ($('view').value==='intake'||(air.selected.size && [...air.selected].every(port)));
-    for(const mesh of shell.children){
+    for(const group of [shell,passenger])for(const mesh of group.children){
       const mat=mesh.material;
       mat.opacity=mesh.userData.opacity*(cut?.22:1);
       mat.transparent=mat.opacity<1;mat.depthWrite=!mat.transparent;
@@ -2104,7 +2146,7 @@ async function startMini(){
   controls.addEventListener('change',()=>{
     if(!air || positioning)return;
     if(reverse.active){draw();return}
-    clearTimeout(timer);moving=true;air.update($('mirror').checked,true);draw();
+    clearTimeout(timer);moving=true;air.update(reflectFlow(),true);draw();
     timer=setTimeout(()=>{moving=false;refresh()},160);
   });
   new ResizeObserver(resize).observe(stage);
@@ -2115,7 +2157,7 @@ async function startMini(){
     const serial=++seq,id=$('case').value;
     clearTimeout(timer);moving=false;
     if(air){
-      scene.remove(shell,copy,air.group);air.dispose();arrows.dispose();dispose(shell);air=null;
+      scene.remove(shell,passenger,air.group);air.dispose();arrows.dispose();dispose(shell);dispose(passenger);air=null;
       renderer.clear();
     }
     $('airNote').dataset.ready='false';
@@ -2124,12 +2166,12 @@ async function startMini(){
     const [,cowl,snorkel]=setups[id];
     $('measures').textContent=r53?'Calculated · Cowl '+cowl+' g/s · Snorkel '+snorkel+' g/s · Assumed · Engine 269 g/s · Radiator 954 CFM':
       'I show the standard body, rolling wheels and moving road. This run has no through-flow ports.';
-    const group=new THREE.Group();
-    if(r53)await Promise.all([publicParts(group,'car'),publicParts(group,id)]);
+    const group=new THREE.Group(),other=new THREE.Group();
+    if(r53)await publicParts(group,other,id);
     else await f56Parts(group);
-    if(serial!==seq){dispose(group);return}
-    shell=group;copy=shell.clone();copy.scale.x=-1;copy.position.x=-.882;
-    scene.add(shell,copy);
+    if(serial!==seq){dispose(group);dispose(other);return}
+    shell=group;passenger=other;
+    scene.add(shell,passenger);
     arrows=new DirectionArrows();arrows.material.uniforms.pixels.value=renderer.getPixelRatio()*2.35;
     air=new InletAir({...airRuns[id],mini:true},arrows,refresh,renderer,[]);
     scene.add(air.group);resize();air.load();
