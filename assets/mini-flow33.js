@@ -1983,7 +1983,7 @@ async function publicParts(group,key){
 async function f56Parts(group){
   const [list,buffer]=await Promise.all([
     fetch('data/car/parts.json').then(r=>r.json()),
-    fetch('data/car/parts.bin').then(r=>r.arrayBuffer())
+    fetch('data/car/parts.bin?v=35').then(r=>r.arrayBuffer())
   ]);
   for(const p of list){
     const xyz=new Float32Array(buffer,p.vOff,p.nV*3);
