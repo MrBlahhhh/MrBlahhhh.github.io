@@ -88,7 +88,8 @@ article_header:
 <div class="stat"><b>32</b><span>radio slots per ride</span></div>
 <div class="stat"><b>8</b><span>routes per leg</span></div>
 <div class="stat"><b>½ mi</b><span>police corridor</span></div>
-<div class="stat"><b>96</b><span>cars and bikes</span></div>
+<div class="stat"><b>638</b><span>vehicles</span></div>
+<div class="stat"><b>3</b><span>themes</span></div>
 <div class="stat"><b>100 mi</b><span>radar disc</span></div>
 <div class="stat"><b>0</b><span>accounts</span></div>
 </div>
@@ -114,7 +115,7 @@ article_header:
 <p class="note">If Play says Touge is unavailable, check that you’re using the account that joined the group. New members may need to wait a few more minutes.</p>
 </div>
 
-I planned the Tazewell and Floyd routes in Virginia on the bench. The group demo uses **three simulated cars**. The radios are real bench hardware. I captured the app on a Samsung tablet and a Moto phone, with Android Auto running through the desktop head unit.
+I planned the Tazewell and Floyd routes in Virginia on the bench. The group demo uses **three simulated cars**. The radios are real bench hardware. I captured the app on a Samsung tablet and an Android phone.
 
 Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
 
@@ -241,12 +242,12 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </div>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/icons.webp" alt="Profile screen: name, eighteen colour swatches, a search box and a grid of bikes: generic motorcycle, adventure bike, Ninja, R 1250 GS, R 1250 RT, Street Glide, Sportster, 690, Tracer 9 GT, Spyder RT, Ryker and Slingshot" loading="lazy"><figcaption>Choose from 96 car and bike icons.</figcaption></figure>
+<figure class="tall"><img src="/assets/images/touge/v3/icons.webp" alt="Map profile screen for Mini Cooper S R53 showing custom white hood stripes, body color swatches, and vehicle categories for Bikes, MINI, Sports and Daily drivers" loading="lazy"><figcaption>Choose from 638 vehicles, pick a colour and add MINI hood stripes.</figcaption></figure>
 <div>
 <span class="k">Your car</span>
 <ul class="tight">
-<li>Choose from 96 car and bike icons, including 13 bikes and trikes.</li>
-<li>Search by make or model, then pick a colour. The preview shows what others will see on their map.</li>
+<li>Choose from 638 vehicles across cars, bikes and trikes, including model-specific generations.</li>
+<li>Search by make or model, pick a body colour (plus custom hood stripes for MINIs) and preview what others will see on their map.</li>
 </ul>
 </div>
 </div>
@@ -280,11 +281,11 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">First setup covers your profile, the ride and offline maps.</p>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v2/wizard-ride.png" alt="Setup wizard step two: Ride together, with buttons to start a ride or join someone else's" loading="lazy"><figcaption>Start or join a ride during setup.</figcaption></figure>
+<figure class="tall"><img src="/assets/images/touge/v3/wizard-first-run.webp" alt="First-run setup screen step 1 of 4: Your map profile with name, vehicle search, category chips and colour picker" loading="lazy"><figcaption>First-run setup: pick your vehicle, colour, ride and offline maps.</figcaption></figure>
 <div>
 <span class="k">First run</span>
 <ul class="tight">
-<li>Set your name, vehicle and colour.</li>
+<li>Set your name, vehicle and colour, then follow the guided radio picker if you're using a Meshtastic node.</li>
 <li>Start or join a ride by link, QR code or radio invite. <b>Advertise</b> sends invites every 45 seconds for up to 15 minutes; anyone in radio range can join while it's running.</li>
 <li>Download maps if you want them offline. You can skip any setup step.</li>
 </ul>
@@ -352,12 +353,12 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">Pick the roads you want by adding points on the map.</p>
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/editor.webp" alt="Route editor with two numbered pins at Woolwine and Floyd, Virginia, and the routed line between them on VA 8, with Reverse, Close loop, Save and Start below" loading="lazy"><figcaption>Drag points onto the roads you want to take.</figcaption></figure>
+<figure class="tall"><img src="/assets/images/touge/v3/editor.webp" alt="Route editor in dark Cockpit theme with Snap to roads enabled and six numbered pins traced through Floyd, Virginia, with Reverse, Close loop, Save and Start along the bottom" loading="lazy"><figcaption>Snap to roads: tap along the map and drag pins onto the roads you want.</figcaption></figure>
 <div>
 <span class="k">Route editor</span>
 <ul class="tight">
-<li>Long-press to add a stop or shaping point. Drag it to another road, or tap to edit or remove it.</li>
-<li>Reverse the route or close it into a loop.</li>
+<li>Tap to drop pins along the road with <b>Snap to roads</b> on, or drag any pin onto another road.</li>
+<li>Reverse the route, undo a pin or close it into a loop.</li>
 <li>Save it as GPX or start navigation.</li>
 </ul>
 </div>
@@ -384,11 +385,12 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 ## Drive it
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/drive.webp" alt="Tablet on VA 16 climbing the mountain south of Tazewell, Virginia: turn card, Waze chip, group card with Dave, Ana and Kev behind, weather radar disc, the purple route through the switchbacks with the three cars on it, and the time, distance and twist strip" loading="lazy"><figcaption>The tablet layout during the demo ride on VA 16.</figcaption></figure>
+<figure><img src="/assets/images/touge/v3/drive-tablet-cockpit.webp" alt="Refreshed Cockpit theme on the tablet in Floyd, Virginia with 3D buildings, Asphalt surface chip, speed readout, right-hand Ride, Search, Routes, Calm and More rail, media tab and Report button" loading="lazy"><figcaption>Refreshed Cockpit theme on the tablet: clean map, single-column action rail and non-overlapping cards.</figcaption></figure>
 <div>
 <span class="k">Turn by turn</span>
 <ul class="tight">
 <li>Spoken directions briefly lower the music. Lane arrows appear where the map includes lane data.</li>
+<li>Choose between three full themes in Setup — <b>Cockpit</b>, <b>Rally</b> (roadbook pages, tulips and dash dials) and <b>Anime</b> (ink, screentone and speed lines) — each with day and night palettes.</li>
 <li>The map follows your direction of travel and holds its heading when you stop.</li>
 <li>Speed limits work offline on a planned route. Without a route, Touge needs the server to look them up.</li>
 <li>The ETA, remaining distance and TWIST score update as you drive.</li>
@@ -429,11 +431,12 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 </div>
 
-<div class="grid3 four">
+<div class="grid3">
 <div class="tile"><b>Silent</b><p>On-screen directions only.</p></div>
 <div class="tile"><b>Calm</b><p>Standard spoken directions.</p></div>
 <div class="tile"><b>Brief</b><p>Just the direction and road name.</p></div>
 <div class="tile"><b>Touge</b><p>Short, shouted Japanese corner calls. Requires a Japanese voice installed.</p></div>
+<div class="tile"><b>Rally</b><p>Pace notes graded 1–6 by corner radius, with hairpins, crests, dips and cautions timed before turn-in.</p></div>
 </div>
 
 ## Weather and road reports
@@ -464,13 +467,13 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 ## Alerts you control
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/alerts.webp" alt="Alerts screen: one row per kind with a map toggle and a voice toggle" loading="lazy"><figcaption>Separate map and voice switches for each alert type.</figcaption></figure>
+<figure class="tall"><img src="/assets/images/touge/v3/alerts.webp" alt="Alerts screen in dark theme listing Police and cameras, Crashes, Hazards on the road, Closed roads, Traffic and Animals with separate Map and Voice buttons, Warn this far ahead chips and Chime before the words switch" loading="lazy"><figcaption>Separate map and voice switches for each alert type, plus lead distance and chime.</figcaption></figure>
 <div>
 <span class="k">Map and voice, separately</span>
 <ul class="tight">
 <li>Each report type has separate map and voice switches on one screen.</li>
 <li>Choose a warning distance from half a mile to two miles, with at least 20 seconds of notice at speed.</li>
-<li>An optional chime comes before speech. Silent mode disables spoken alerts.</li>
+<li>An optional chime comes before speech. Alerts with Voice on still play when turn guidance is silent.</li>
 </ul>
 </div>
 </div>
@@ -529,7 +532,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/search.webp" alt="Search results for Floyd Country: Floyd Country Store first, then its soda fountain, Great Oaks Country Club and Check Country Store, each with its town, county, state and ZIP and its distance" loading="lazy"><figcaption>Search results for Floyd Country.</figcaption></figure>
+<figure class="tall"><img src="/assets/images/touge/v3/search.webp" alt="Find a destination screen in dark theme with address search box and shortcut tiles for Fuel, Food, Coffee and Views" loading="lazy"><figcaption>Find a destination with one-tap Fuel, Food, Coffee and Views shortcuts.</figcaption></figure>
 <div>
 <span class="k">Search</span>
 <ul class="tight">
@@ -541,37 +544,10 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="grid3 four">
-<div class="tile"><b>Ride recording</b><p>Rides are recorded automatically as GPX and saved in Rides and routes.</p></div>
+<div class="tile"><b>Ride &amp; video recording</b><p>Rides record as GPX automatically. Connect a USB webcam, GoPro HERO10, DJI action cam or use the phone camera to record video with a live telemetry overlay (Cockpit, Rally or Anime look).</p></div>
+<div class="tile"><b>Manual camera exposure</b><p>Set a USB webcam's shutter, gain, gamma, contrast and sharpness against a live preview, with a draggable meter box, preview-only highlight zebras, one-shot exposure lock and Day/Overcast/Night presets.</p></div>
 <div class="tile"><b>Waze reports</b><p>Install the WzSabre proxy app for Waze reports through SABRE, the same connection used by JBV1.</p></div>
 <div class="tile"><b>Routing server</b><p>My Valhalla server covers four states, with FOSSGIS as a fallback elsewhere. A subscription of about $3/month covers the server, or you can enter your own Valhalla URL.</p></div>
-<div class="tile"><b>Android Auto</b><p>Show navigation, group positions, weather and relevant police reports on the head unit. Group, Routes, Search and Tires are available as car screens.</p></div>
-</div>
-
-## Search on Android Auto
-
-<p class="lead">Find a town or street address from the car's search screen.</p>
-
-<div class="row flip">
-<figure><img src="/assets/images/touge/android-auto/android-auto-tazewell-search.webp" alt="Touge on the Android Auto desktop head unit showing search results for Tazewell, VA above the keyboard" width="1920" height="1080" loading="lazy"><figcaption>Live Tazewell search, projected from the Moto to the desktop head unit.</figcaption></figure>
-<div>
-<span class="k">Town and state</span>
-<ul class="tight">
-<li>Include the state when a town shares its name with a local road. I tested <b>Tazewell, VA</b> and <b>Floyd, VA</b>.</li>
-<li>Touge checks downloaded places first and can search online without a local index.</li>
-<li>Starting a search clears the previous results. Clearing the text or leaving search cancels the lookup.</li>
-</ul>
-</div>
-</div>
-
-<div class="row">
-<figure><img src="/assets/images/touge/android-auto/android-auto-floyd-address-search.webp" alt="Android Auto search for 100 East Main Street, Floyd, VA returns Floyd County Courthouse" width="1920" height="1080" loading="lazy"><figcaption>A numbered street address finds Floyd County Courthouse. Desktop head-unit check; in-car drive validation is pending.</figcaption></figure>
-<div>
-<span class="k">Street addresses</span>
-<ul class="tight">
-<li>I entered <b>100 East Main Street, Floyd, VA</b> and got Floyd County Courthouse on the desktop head unit.</li>
-<li>If the address isn’t in the downloaded places, Touge needs a connection. An unavailable lookup returns <b>Nothing found.</b></li>
-</ul>
-</div>
 </div>
 
 ## The settings screen
@@ -609,8 +585,8 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="appicon">
-<img src="/assets/images/touge/v3/app-icon.svg" alt="Touge app icon: an orange hairpin road with a dashed centre line, a white car with its headlights on carving the top bend, under a navy night sky with a moon and stars">
-<p><b>The Touge icon:</b> a car on a mountain switchback at night.</p>
+<img src="/assets/images/touge/v3/app-icon.png" alt="Touge app icon: an orange S-curve mountain road on a dark charcoal background">
+<p><b>The Touge icon:</b> an orange switchback on a dark background.</p>
 </div>
 
 <div class="last">Want it? <a href="#get-it">Join the test group, then get the app</a>.</div>
