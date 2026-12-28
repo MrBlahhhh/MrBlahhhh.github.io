@@ -1980,6 +1980,19 @@ async function publicParts(group,key){
     shellMesh(group,geo,p.name==='Car'?0x48657c:p.color,p.opacity);
   }
 }
+async function f56Parts(group){
+  const [list,buffer]=await Promise.all([
+    fetch('data/car/parts.json').then(r=>r.json()),
+    fetch('data/car/parts.bin').then(r=>r.arrayBuffer())
+  ]);
+  for(const p of list){
+    const xyz=new Float32Array(buffer,p.vOff,p.nV*3);
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(xyz,3));
+    geo.setIndex(new THREE.BufferAttribute(new Uint32Array(buffer,p.iOff,p.nI),1));
+    shellMesh(group,geo,new THREE.Color(p.color).getHex(),p.opacity??1);
+  }
+}
 // A hand-drawn reference shell. Never ship the private F4 source mesh.
 function standardBody(group){
   const metal=0x456784,glass=0x1a3044;
@@ -2057,7 +2070,7 @@ async function startMini(){
     const mirror=$('mirror').checked;
     air.update(mirror,moving);
     reverse.update(air,mirror,renderer.getPixelRatio());
-    copy.visible=mirror;
+    copy.visible=mirror && r53;
     const cut=!reverse.active && ($('view').value==='intake'||(air.selected.size && [...air.selected].every(port)));
     for(const mesh of shell.children){
       const mat=mesh.material;
@@ -2113,7 +2126,7 @@ async function startMini(){
       'I show the standard body, rolling wheels and moving road. This run has no through-flow ports.';
     const group=new THREE.Group();
     if(r53)await Promise.all([publicParts(group,'car'),publicParts(group,id)]);
-    else standardBody(group);
+    else await f56Parts(group);
     if(serial!==seq){dispose(group);return}
     shell=group;copy=shell.clone();copy.scale.x=-1;copy.position.x=-.882;
     scene.add(shell,copy);
