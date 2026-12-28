@@ -161,15 +161,16 @@ input[type=checkbox]{width:17px;height:17px}
 #inlet #cfmNote{color:#ffdc98}
 @media(max-width:690px){
  #inlet{padding:8px}
- .airTools{display:grid;grid-template-columns:auto auto;gap:6px 8px}
+ .airTools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #inlet .airTools button{grid-column:span 2;min-height:42px;white-space:normal;line-height:1.15;padding:4px}
+ #inlet .airTools label{grid-column:span 3;min-width:0}
+ #inlet .airTools label.brightness,#inlet .airTools #retryAir{grid-column:1/-1}
  .airTools label{justify-content:space-between!important}
  .airTools label{margin:0}
  #inlet select,#inlet button{font-size:12px;min-height:34px;padding:6px}
- .airTools .brightness{grid-column:1/-1}
  #airBrightness{flex:1;min-width:50px}
- #retryAir{grid-column:1/-1}
  #destinations{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3px;max-width:425px}
- #inlet label{font-size:12px;gap:4px;justify-content:flex-start}
+ #inlet label{min-height:27px;font-size:12px;gap:4px;justify-content:flex-start}
  #destinations label{padding-left:3px;line-height:1.15}
  #inlet p{font-size:11px}
 }
@@ -215,6 +216,7 @@ input[type=checkbox]{width:17px;height:17px}
 <section id="inlet" hidden aria-label="Inlet airflow">
   <div class="airTools">
     <button id="allAir">All the air</button><button id="portsOnly">Only air into the ports</button>
+    <button id="portsAero">Ports + canards + wing</button>
     <label>Air per line <select id="grams"><option value="1">1 g/s</option><option value="5">5 g/s</option><option value="10" selected>10 g/s</option><option value="15">15 g/s</option><option value="20">20 g/s</option></select></label>
     <label>Color by <select id="colour"><option value="route">Destination</option><option value="speed">Speed</option></select></label>
     <label class="brightness">Air brightness <input id="airBrightness" type="range" min="25" max="300" step="5" value="100"><output id="airLevel" for="airBrightness">100%</output></label>
@@ -249,7 +251,8 @@ input[type=checkbox]{width:17px;height:17px}
   <p id="carChange"></p>
   <strong>Driver’s half · iterations 700–800</strong>
 </div>
-<p id="airHelp" class="hint" hidden>In Canard I highlight the lines that pass within about 1.6 inches of the blade. Lower g/s shows more lines. I color a path by the last opening it crosses, then by where it passes the rear wing or cabin if it misses the ports. I leave uncertain paths unresolved. A path can stop at a small opening. I use the flow across each section for CFM, so a sparse path display can still mean plenty of air.</p>
+<p id="wheelNote" class="hint" hidden><span id="wheelInfo"></span> <button id="openWheels" hidden>Switch to open-spoke test (different setup)</button></p>
+<p id="airHelp" class="hint" hidden>I mark air passing within about 1.6 inches of a canard unless it crosses a port or passes the wing. Lower g/s shows more lines. I color a path by the last opening it crosses, then by where it passes the rear wing or cabin if it misses the ports. I leave uncertain paths unresolved. A path can stop at a small opening. I use the flow across each section for CFM, so a sparse path display can still mean plenty of air.</p>
 <div id="caseCooling" hidden class="cooling"><table><caption>Calculated cooling flow · driver’s half · mean CFM, iterations 700–800</caption><thead><tr><th>Radiator</th><th>Oil cooler</th><th>Fan outlet</th><th>Center vent</th><th>Side vent</th><th>Tunnel</th></tr></thead><tbody><tr><td id="cfm-radiator"></td><td id="cfm-oil"></td><td id="cfm-fan"></td><td id="cfm-center"></td><td id="cfm-side"></td><td id="cfm-tunnel"></td></tr></tbody></table></div>
 <p id="ductReadout" class="hint" aria-live="polite" hidden></p>
 <p class="hint" id="archived" hidden>The low-drag case is archived. This viewer opens on the selected high-downforce canard.</p><div class="readout" aria-live="polite"><div><small>Modeled half · mean drag</small><b id="drag">…</b></div><div id="deltaBox" hidden><small id="deltaLabel"></small><b id="delta">…</b></div><div><small>Modeled half · mean downforce</small><b id="downforce">…</b></div><div id="splitterDownforceBox"><small>Splitter and attached parts · downforce</small><b id="splitterDownforce">…</b></div><div><small>Canard alone · drag</small><b id="bladeDrag">…</b></div></div>
@@ -1633,13 +1636,15 @@ class DenseProjection {
 const airRuns={"track100": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "unknown"], "count": 92337, "chunks": [{"file": "track100-air0.bin", "count": 9234, "bytes": 2006615}, {"file": "track100-air9234.bin", "count": 9233, "bytes": 2011228}, {"file": "track100-air18467.bin", "count": 18468, "bytes": 3995327}, {"file": "track100-air36935.bin", "count": 18467, "bytes": 4012485}, {"file": "track100-air55402.bin", "count": 18468, "bytes": 3997422}, {"file": "track100-air73870.bin", "count": 18467, "bytes": 3991461}]}, "flat2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92359, "chunks": [{"file": "flat2-air0.bin", "count": 9236, "bytes": 2042312}, {"file": "flat2-air9236.bin", "count": 9236, "bytes": 2011671}, {"file": "flat2-air18472.bin", "count": 18472, "bytes": 4034729}, {"file": "flat2-air36944.bin", "count": 18471, "bytes": 4036689}, {"file": "flat2-air55415.bin", "count": 18472, "bytes": 4028917}, {"file": "flat2-air73887.bin", "count": 18472, "bytes": 4052689}]}, "flat4": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92356, "chunks": [{"file": "flat4-air0.bin", "count": 9236, "bytes": 2029671}, {"file": "flat4-air9236.bin", "count": 9235, "bytes": 2016443}, {"file": "flat4-air18471.bin", "count": 18471, "bytes": 4042208}, {"file": "flat4-air36942.bin", "count": 18472, "bytes": 4017515}, {"file": "flat4-air55414.bin", "count": 18471, "bytes": 4052957}, {"file": "flat4-air73885.bin", "count": 18471, "bytes": 4047915}]}, "cup2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92320, "chunks": [{"file": "cup2-air0.bin", "count": 9232, "bytes": 2011759}, {"file": "cup2-air9232.bin", "count": 9232, "bytes": 2018803}, {"file": "cup2-air18464.bin", "count": 18464, "bytes": 3991811}, {"file": "cup2-air36928.bin", "count": 18464, "bytes": 4017515}, {"file": "cup2-air55392.bin", "count": 18464, "bytes": 3997902}, {"file": "cup2-air73856.bin", "count": 18464, "bytes": 4007480}]}, "earlyHood": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92173, "chunks": [{"file": "earlyHood-air0.bin", "count": 9217, "bytes": 2025962}, {"file": "earlyHood-air9217.bin", "count": 9218, "bytes": 2011286}, {"file": "earlyHood-air18435.bin", "count": 18434, "bytes": 3981033}, {"file": "earlyHood-air36869.bin", "count": 18435, "bytes": 3989580}, {"file": "earlyHood-air55304.bin", "count": 18434, "bytes": 3995259}, {"file": "earlyHood-air73738.bin", "count": 18435, "bytes": 3974484}]}, "centerVent": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92175, "chunks": [{"file": "centerVent-air0.bin", "count": 9218, "bytes": 2075827}, {"file": "centerVent-air9218.bin", "count": 9217, "bytes": 2064847}, {"file": "centerVent-air18435.bin", "count": 18435, "bytes": 4130321}, {"file": "centerVent-air36870.bin", "count": 18435, "bytes": 4125649}, {"file": "centerVent-air55305.bin", "count": 18435, "bytes": 4122854}, {"file": "centerVent-air73740.bin", "count": 18435, "bytes": 4163944}]}, "gurney": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92349, "chunks": [{"file": "gurney-air0.bin", "count": 9235, "bytes": 2113025}, {"file": "gurney-air9235.bin", "count": 9235, "bytes": 2108275}, {"file": "gurney-air18470.bin", "count": 18470, "bytes": 4184358}, {"file": "gurney-air36940.bin", "count": 18469, "bytes": 4200882}, {"file": "gurney-air55409.bin", "count": 18470, "bytes": 4213697}, {"file": "gurney-air73879.bin", "count": 18470, "bytes": 4202333}]}, "gurneySquare": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92343, "chunks": [{"file": "gurneySquare-air0.bin", "count": 9234, "bytes": 2065136}, {"file": "gurneySquare-air9234.bin", "count": 9235, "bytes": 2072610}, {"file": "gurneySquare-air18469.bin", "count": 18468, "bytes": 4127563}, {"file": "gurneySquare-air36937.bin", "count": 18469, "bytes": 4135525}, {"file": "gurneySquare-air55406.bin", "count": 18468, "bytes": 4123561}, {"file": "gurneySquare-air73874.bin", "count": 18469, "bytes": 4116823}]}, "gurneyFins": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "unknown"], "count": 92339, "chunks": [{"file": "gurneyFins-air0.bin", "count": 9234, "bytes": 2081861}, {"file": "gurneyFins-air9234.bin", "count": 9234, "bytes": 2068498}, {"file": "gurneyFins-air18468.bin", "count": 18468, "bytes": 4118852}, {"file": "gurneyFins-air36936.bin", "count": 18467, "bytes": 4135571}, {"file": "gurneyFins-air55403.bin", "count": 18468, "bytes": 4129880}, {"file": "gurneyFins-air73871.bin", "count": 18468, "bytes": 4126558}]}, "gurneyDarts": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92321, "chunks": [{"file": "gurneyDarts-air0.bin", "count": 9232, "bytes": 2056219}, {"file": "gurneyDarts-air9232.bin", "count": 9232, "bytes": 2057927}, {"file": "gurneyDarts-air18464.bin", "count": 18464, "bytes": 4080239}, {"file": "gurneyDarts-air36928.bin", "count": 18465, "bytes": 4081957}, {"file": "gurneyDarts-air55393.bin", "count": 18464, "bytes": 4090627}, {"file": "gurneyDarts-air73857.bin", "count": 18464, "bytes": 4080463}]}, "gurneyWedge305": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "unknown"], "count": 92343, "chunks": [{"file": "gurneyWedge305-air0.bin", "count": 9234, "bytes": 2049002}, {"file": "gurneyWedge305-air9234.bin", "count": 9235, "bytes": 2046513}, {"file": "gurneyWedge305-air18469.bin", "count": 18468, "bytes": 4075322}, {"file": "gurneyWedge305-air36937.bin", "count": 18469, "bytes": 4077184}, {"file": "gurneyWedge305-air55406.bin", "count": 18468, "bytes": 4072886}, {"file": "gurneyWedge305-air73874.bin", "count": 18469, "bytes": 4077615}]}, "gurneyDart305": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92340, "chunks": [{"file": "gurneyDart305-air0.bin", "count": 9234, "bytes": 2082705}, {"file": "gurneyDart305-air9234.bin", "count": 9234, "bytes": 2077752}, {"file": "gurneyDart305-air18468.bin", "count": 18468, "bytes": 4135904}, {"file": "gurneyDart305-air36936.bin", "count": 18468, "bytes": 4160051}, {"file": "gurneyDart305-air55404.bin", "count": 18468, "bytes": 4127877}, {"file": "gurneyDart305-air73872.bin", "count": 18468, "bytes": 4159533}]}, "gurneyVane152": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "bumper", "arm", "rear", "slow", "unknown"], "count": 92344, "chunks": [{"file": "gurneyVane152-air0.bin", "count": 9234, "bytes": 2049457}, {"file": "gurneyVane152-air9234.bin", "count": 9235, "bytes": 2064002}, {"file": "gurneyVane152-air18469.bin", "count": 18469, "bytes": 4099376}, {"file": "gurneyVane152-air36938.bin", "count": 18468, "bytes": 4123888}, {"file": "gurneyVane152-air55406.bin", "count": 18469, "bytes": 4116774}, {"file": "gurneyVane152-air73875.bin", "count": 18469, "bytes": 4128988}]}, "side300": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "unknown"], "count": 92187, "chunks": [{"file": "side300-air0.bin", "count": 9219, "bytes": 2138461}, {"file": "side300-air9219.bin", "count": 9218, "bytes": 2133841}, {"file": "side300-air18437.bin", "count": 18438, "bytes": 4265866}, {"file": "side300-air36875.bin", "count": 18437, "bytes": 4265533}, {"file": "side300-air55312.bin", "count": 18438, "bytes": 4249101}, {"file": "side300-air73750.bin", "count": 18437, "bytes": 4261245}]}, "centerGurney": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 92169, "chunks": [{"file": "centerGurney-air0.bin", "count": 9217, "bytes": 2073399}, {"file": "centerGurney-air9217.bin", "count": 9217, "bytes": 2060235}, {"file": "centerGurney-air18434.bin", "count": 18434, "bytes": 4133907}, {"file": "centerGurney-air36868.bin", "count": 18433, "bytes": 4129691}, {"file": "centerGurney-air55301.bin", "count": 18434, "bytes": 4142756}, {"file": "centerGurney-air73735.bin", "count": 18434, "bytes": 4120725}]}, "side375": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "unknown"], "count": 92178, "chunks": [{"file": "side375-air0.bin", "count": 9218, "bytes": 2105832}, {"file": "side375-air9218.bin", "count": 9218, "bytes": 2111884}, {"file": "side375-air18436.bin", "count": 18435, "bytes": 4201411}, {"file": "side375-air36871.bin", "count": 18436, "bytes": 4191566}, {"file": "side375-air55307.bin", "count": 18435, "bytes": 4179639}, {"file": "side375-air73742.bin", "count": 18436, "bytes": 4201444}]}, "side375Lip": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "count": 92186, "chunks": [{"file": "side375Lip-air0.bin", "count": 9219, "bytes": 2119451}, {"file": "side375Lip-air9219.bin", "count": 9218, "bytes": 2104649}, {"file": "side375Lip-air18437.bin", "count": 18437, "bytes": 4195402}, {"file": "side375Lip-air36874.bin", "count": 18438, "bytes": 4203099}, {"file": "side375Lip-air55312.bin", "count": 18437, "bytes": 4196530}, {"file": "side375Lip-air73749.bin", "count": 18437, "bytes": 4211513}]}, "tunnelCenter": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 92182, "chunks": [{"file": "tunnelCenter-air0.bin", "count": 9218, "bytes": 2083295}, {"file": "tunnelCenter-air9218.bin", "count": 9218, "bytes": 2093904}, {"file": "tunnelCenter-air18436.bin", "count": 18437, "bytes": 4159403}, {"file": "tunnelCenter-air36873.bin", "count": 18436, "bytes": 4191391}, {"file": "tunnelCenter-air55309.bin", "count": 18437, "bytes": 4182774}, {"file": "tunnelCenter-air73746.bin", "count": 18436, "bytes": 4157107}]}, "tunnelCenter3in": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92163, "chunks": [{"file": "tunnelCenter3in-air0.bin", "count": 9216, "bytes": 2089447}, {"file": "tunnelCenter3in-air9216.bin", "count": 9217, "bytes": 2072177}, {"file": "tunnelCenter3in-air18433.bin", "count": 18432, "bytes": 4132789}, {"file": "tunnelCenter3in-air36865.bin", "count": 18433, "bytes": 4173230}, {"file": "tunnelCenter3in-air55298.bin", "count": 18432, "bytes": 4156429}, {"file": "tunnelCenter3in-air73730.bin", "count": 18433, "bytes": 4135546}]}, "auditDomain": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91951, "chunks": [{"file": "auditDomain-air0.bin", "count": 9195, "bytes": 2088456}, {"file": "auditDomain-air9195.bin", "count": 9195, "bytes": 2091808}, {"file": "auditDomain-air18390.bin", "count": 18390, "bytes": 4194453}, {"file": "auditDomain-air36780.bin", "count": 18391, "bytes": 4212764}, {"file": "auditDomain-air55171.bin", "count": 18390, "bytes": 4200223}, {"file": "auditDomain-air73561.bin", "count": 18390, "bytes": 4208285}]}, "auditWheels": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91890, "chunks": [{"file": "auditWheels-air0.bin", "count": 9189, "bytes": 2062756}, {"file": "auditWheels-air9189.bin", "count": 9189, "bytes": 2045198}, {"file": "auditWheels-air18378.bin", "count": 18378, "bytes": 4108403}, {"file": "auditWheels-air36756.bin", "count": 18378, "bytes": 4134241}, {"file": "auditWheels-air55134.bin", "count": 18378, "bytes": 4095043}, {"file": "auditWheels-air73512.bin", "count": 18378, "bytes": 4094249}]}, "tunnelWing": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92177, "chunks": [{"file": "tunnelWing-air0.bin", "count": 9218, "bytes": 2127683}, {"file": "tunnelWing-air9218.bin", "count": 9217, "bytes": 2121643}, {"file": "tunnelWing-air18435.bin", "count": 18436, "bytes": 4216096}, {"file": "tunnelWing-air36871.bin", "count": 18435, "bytes": 4239745}, {"file": "tunnelWing-air55306.bin", "count": 18436, "bytes": 4247325}, {"file": "tunnelWing-air73742.bin", "count": 18435, "bytes": 4229072}]}, "tunnelWingVgTall": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92207, "chunks": [{"file": "tunnelWingVgTall-air0.bin", "count": 9221, "bytes": 2128563}, {"file": "tunnelWingVgTall-air9221.bin", "count": 9220, "bytes": 2130974}, {"file": "tunnelWingVgTall-air18441.bin", "count": 18442, "bytes": 4252188}, {"file": "tunnelWingVgTall-air36883.bin", "count": 18441, "bytes": 4235219}, {"file": "tunnelWingVgTall-air55324.bin", "count": 18442, "bytes": 4258858}, {"file": "tunnelWingVgTall-air73766.bin", "count": 18441, "bytes": 4266660}]}, "tunnelWingVgHalf": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92180, "chunks": [{"file": "tunnelWingVgHalf-air0.bin", "count": 9218, "bytes": 2150822}, {"file": "tunnelWingVgHalf-air9218.bin", "count": 9218, "bytes": 2143737}, {"file": "tunnelWingVgHalf-air18436.bin", "count": 18436, "bytes": 4284415}, {"file": "tunnelWingVgHalf-air36872.bin", "count": 18436, "bytes": 4277250}, {"file": "tunnelWingVgHalf-air55308.bin", "count": 18436, "bytes": 4265616}, {"file": "tunnelWingVgHalf-air73744.bin", "count": 18436, "bytes": 4260082}]}, "tunnelWingVgSmall": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 92175, "chunks": [{"file": "tunnelWingVgSmall-air0.bin", "count": 9218, "bytes": 2172682}, {"file": "tunnelWingVgSmall-air9218.bin", "count": 9217, "bytes": 2161254}, {"file": "tunnelWingVgSmall-air18435.bin", "count": 18435, "bytes": 4292148}, {"file": "tunnelWingVgSmall-air36870.bin", "count": 18435, "bytes": 4304195}, {"file": "tunnelWingVgSmall-air55305.bin", "count": 18435, "bytes": 4308431}, {"file": "tunnelWingVgSmall-air73740.bin", "count": 18435, "bytes": 4288250}]}, "rampOriginal": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91881, "chunks": [{"file": "rampOriginal-air0.bin", "count": 9188, "bytes": 2126105}, {"file": "rampOriginal-air9188.bin", "count": 9188, "bytes": 2120755}, {"file": "rampOriginal-air18376.bin", "count": 18376, "bytes": 4230271}, {"file": "rampOriginal-air36752.bin", "count": 18377, "bytes": 4235884}, {"file": "rampOriginal-air55129.bin", "count": 18376, "bytes": 4228335}, {"file": "rampOriginal-air73505.bin", "count": 18376, "bytes": 4228968}]}, "rampBlank": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91920, "chunks": [{"file": "rampBlank-air0.bin", "count": 9192, "bytes": 2112899}, {"file": "rampBlank-air9192.bin", "count": 9192, "bytes": 2125813}, {"file": "rampBlank-air18384.bin", "count": 18384, "bytes": 4247173}, {"file": "rampBlank-air36768.bin", "count": 18384, "bytes": 4253663}, {"file": "rampBlank-air55152.bin", "count": 18384, "bytes": 4202305}, {"file": "rampBlank-air73536.bin", "count": 18384, "bytes": 4239805}]}, "rampR2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91903, "chunks": [{"file": "rampR2-air0.bin", "count": 9190, "bytes": 2165517}, {"file": "rampR2-air9190.bin", "count": 9191, "bytes": 2166626}, {"file": "rampR2-air18381.bin", "count": 18380, "bytes": 4296859}, {"file": "rampR2-air36761.bin", "count": 18381, "bytes": 4292582}, {"file": "rampR2-air55142.bin", "count": 18380, "bytes": 4291203}, {"file": "rampR2-air73522.bin", "count": 18381, "bytes": 4307675}]}, "trueWing": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91891, "chunks": [{"file": "trueWing-air0.bin", "count": 9189, "bytes": 2135518}, {"file": "trueWing-air9189.bin", "count": 9189, "bytes": 2144707}, {"file": "trueWing-air18378.bin", "count": 18378, "bytes": 4277066}, {"file": "trueWing-air36756.bin", "count": 18379, "bytes": 4269310}, {"file": "trueWing-air55135.bin", "count": 18378, "bytes": 4279499}, {"file": "trueWing-air73513.bin", "count": 18378, "bytes": 4268419}]}, "frontW0V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91904, "chunks": [{"file": "frontW0V2-air0.bin", "count": 9190, "bytes": 2129290}, {"file": "frontW0V2-air9190.bin", "count": 9191, "bytes": 2118791}, {"file": "frontW0V2-air18381.bin", "count": 18381, "bytes": 4209817}, {"file": "frontW0V2-air36762.bin", "count": 18380, "bytes": 4193452}, {"file": "frontW0V2-air55142.bin", "count": 18381, "bytes": 4209266}, {"file": "frontW0V2-air73523.bin", "count": 18381, "bytes": 4215297}]}, "wingInstalledW0": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91907, "chunks": [{"file": "wingInstalledW0-air0.bin", "count": 9191, "bytes": 2171121}, {"file": "wingInstalledW0-air9191.bin", "count": 9190, "bytes": 2182608}, {"file": "wingInstalledW0-air18381.bin", "count": 18382, "bytes": 4317844}, {"file": "wingInstalledW0-air36763.bin", "count": 18381, "bytes": 4339035}, {"file": "wingInstalledW0-air55144.bin", "count": 18382, "bytes": 4342597}, {"file": "wingInstalledW0-air73526.bin", "count": 18381, "bytes": 4303024}]}, "wingSteep4W0": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91900, "chunks": [{"file": "wingSteep4W0-air0.bin", "count": 9190, "bytes": 2224976}, {"file": "wingSteep4W0-air9190.bin", "count": 9190, "bytes": 2233592}, {"file": "wingSteep4W0-air18380.bin", "count": 18380, "bytes": 4413573}, {"file": "wingSteep4W0-air36760.bin", "count": 18380, "bytes": 4426753}, {"file": "wingSteep4W0-air55140.bin", "count": 18380, "bytes": 4426206}, {"file": "wingSteep4W0-air73520.bin", "count": 18380, "bytes": 4405523}]}, "wingCleanW0": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91924, "chunks": [{"file": "wingCleanW0-air0.bin", "count": 9192, "bytes": 2192263}, {"file": "wingCleanW0-air9192.bin", "count": 9193, "bytes": 2196414}, {"file": "wingCleanW0-air18385.bin", "count": 18385, "bytes": 4372891}, {"file": "wingCleanW0-air36770.bin", "count": 18384, "bytes": 4371036}, {"file": "wingCleanW0-air55154.bin", "count": 18385, "bytes": 4362202}, {"file": "wingCleanW0-air73539.bin", "count": 18385, "bytes": 4377499}]}, "wingPair7x18": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91896, "chunks": [{"file": "wingPair7x18-air0.bin", "count": 9190, "bytes": 2188047}, {"file": "wingPair7x18-air9190.bin", "count": 9189, "bytes": 2194202}, {"file": "wingPair7x18-air18379.bin", "count": 18379, "bytes": 4363131}, {"file": "wingPair7x18-air36758.bin", "count": 18380, "bytes": 4358632}, {"file": "wingPair7x18-air55138.bin", "count": 18379, "bytes": 4369244}, {"file": "wingPair7x18-air73517.bin", "count": 18379, "bytes": 4344459}]}, "wingChordW0": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91887, "chunks": [{"file": "wingChordW0-air0.bin", "count": 9189, "bytes": 2240596}, {"file": "wingChordW0-air9189.bin", "count": 9188, "bytes": 2221091}, {"file": "wingChordW0-air18377.bin", "count": 18378, "bytes": 4418506}, {"file": "wingChordW0-air36755.bin", "count": 18377, "bytes": 4423274}, {"file": "wingChordW0-air55132.bin", "count": 18378, "bytes": 4419407}, {"file": "wingChordW0-air73510.bin", "count": 18377, "bytes": 4422802}]}, "wingPair5x14": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91910, "chunks": [{"file": "wingPair5x14-air0.bin", "count": 9191, "bytes": 2251822}, {"file": "wingPair5x14-air9191.bin", "count": 9191, "bytes": 2246593}, {"file": "wingPair5x14-air18382.bin", "count": 18382, "bytes": 4470470}, {"file": "wingPair5x14-air36764.bin", "count": 18382, "bytes": 4457562}, {"file": "wingPair5x14-air55146.bin", "count": 18382, "bytes": 4441346}, {"file": "wingPair5x14-air73528.bin", "count": 18382, "bytes": 4451239}]}, "wingTabA": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91906, "chunks": [{"file": "wingTabA-air0.bin", "count": 9191, "bytes": 2193346}, {"file": "wingTabA-air9191.bin", "count": 9190, "bytes": 2207504}, {"file": "wingTabA-air18381.bin", "count": 18381, "bytes": 4373546}, {"file": "wingTabA-air36762.bin", "count": 18382, "bytes": 4348011}, {"file": "wingTabA-air55144.bin", "count": 18381, "bytes": 4367112}, {"file": "wingTabA-air73525.bin", "count": 18381, "bytes": 4382492}]}, "wingTabB": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91908, "chunks": [{"file": "wingTabB-air0.bin", "count": 9191, "bytes": 2200636}, {"file": "wingTabB-air9191.bin", "count": 9191, "bytes": 2190656}, {"file": "wingTabB-air18382.bin", "count": 18381, "bytes": 4368002}, {"file": "wingTabB-air36763.bin", "count": 18382, "bytes": 4384667}, {"file": "wingTabB-air55145.bin", "count": 18381, "bytes": 4388986}, {"file": "wingTabB-air73526.bin", "count": 18382, "bytes": 4385884}]}, "wingTabC": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91911, "chunks": [{"file": "wingTabC-air0.bin", "count": 9191, "bytes": 2189411}, {"file": "wingTabC-air9191.bin", "count": 9191, "bytes": 2202276}, {"file": "wingTabC-air18382.bin", "count": 18382, "bytes": 4401213}, {"file": "wingTabC-air36764.bin", "count": 18383, "bytes": 4400059}, {"file": "wingTabC-air55147.bin", "count": 18382, "bytes": 4399787}, {"file": "wingTabC-air73529.bin", "count": 18382, "bytes": 4380583}]}, "wingTabE": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91903, "chunks": [{"file": "wingTabE-air0.bin", "count": 9190, "bytes": 2211439}, {"file": "wingTabE-air9190.bin", "count": 9191, "bytes": 2231868}, {"file": "wingTabE-air18381.bin", "count": 18380, "bytes": 4418104}, {"file": "wingTabE-air36761.bin", "count": 18381, "bytes": 4411585}, {"file": "wingTabE-air55142.bin", "count": 18380, "bytes": 4397937}, {"file": "wingTabE-air73522.bin", "count": 18381, "bytes": 4429284}]}, "frontW1V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91907, "chunks": [{"file": "frontW1V2-air0.bin", "count": 9191, "bytes": 2095207}, {"file": "frontW1V2-air9191.bin", "count": 9190, "bytes": 2107690}, {"file": "frontW1V2-air18381.bin", "count": 18382, "bytes": 4187811}, {"file": "frontW1V2-air36763.bin", "count": 18381, "bytes": 4229045}, {"file": "frontW1V2-air55144.bin", "count": 18382, "bytes": 4203734}, {"file": "frontW1V2-air73526.bin", "count": 18381, "bytes": 4200648}]}, "frontW0C1": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91889, "chunks": [{"file": "frontW0C1-air0.bin", "count": 9189, "bytes": 2184522}, {"file": "frontW0C1-air9189.bin", "count": 9189, "bytes": 2164946}, {"file": "frontW0C1-air18378.bin", "count": 18378, "bytes": 4320676}, {"file": "frontW0C1-air36756.bin", "count": 18377, "bytes": 4326949}, {"file": "frontW0C1-air55133.bin", "count": 18378, "bytes": 4330995}, {"file": "frontW0C1-air73511.bin", "count": 18378, "bytes": 4328708}]}, "frontW3V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91900, "chunks": [{"file": "frontW3V2-air0.bin", "count": 9190, "bytes": 2076919}, {"file": "frontW3V2-air9190.bin", "count": 9190, "bytes": 2107421}, {"file": "frontW3V2-air18380.bin", "count": 18380, "bytes": 4152442}, {"file": "frontW3V2-air36760.bin", "count": 18380, "bytes": 4163064}, {"file": "frontW3V2-air55140.bin", "count": 18380, "bytes": 4178038}, {"file": "frontW3V2-air73520.bin", "count": 18380, "bytes": 4141263}]}, "frontW0C4": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91876, "chunks": [{"file": "frontW0C4-air0.bin", "count": 9188, "bytes": 2143847}, {"file": "frontW0C4-air9188.bin", "count": 9187, "bytes": 2134370}, {"file": "frontW0C4-air18375.bin", "count": 18375, "bytes": 4263929}, {"file": "frontW0C4-air36750.bin", "count": 18376, "bytes": 4229066}, {"file": "frontW0C4-air55126.bin", "count": 18375, "bytes": 4271943}, {"file": "frontW0C4-air73501.bin", "count": 18375, "bytes": 4249808}]}, "auditFine": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91973, "chunks": [{"file": "auditFine-air0.bin", "count": 9197, "bytes": 2119772}, {"file": "auditFine-air9197.bin", "count": 9198, "bytes": 2097015}, {"file": "auditFine-air18395.bin", "count": 18394, "bytes": 4225466}, {"file": "auditFine-air36789.bin", "count": 18395, "bytes": 4226395}, {"file": "auditFine-air55184.bin", "count": 18394, "bytes": 4200833}, {"file": "auditFine-air73578.bin", "count": 18395, "bytes": 4222818}]}, "frontW2V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91886, "chunks": [{"file": "frontW2V2-air0.bin", "count": 9189, "bytes": 2115991}, {"file": "frontW2V2-air9189.bin", "count": 9188, "bytes": 2120694}, {"file": "frontW2V2-air18377.bin", "count": 18377, "bytes": 4210506}, {"file": "frontW2V2-air36754.bin", "count": 18378, "bytes": 4263535}, {"file": "frontW2V2-air55132.bin", "count": 18377, "bytes": 4241195}, {"file": "frontW2V2-air73509.bin", "count": 18377, "bytes": 4244500}]}, "frontW4V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91880, "chunks": [{"file": "frontW4V2-air0.bin", "count": 9188, "bytes": 2120090}, {"file": "frontW4V2-air9188.bin", "count": 9188, "bytes": 2119292}, {"file": "frontW4V2-air18376.bin", "count": 18376, "bytes": 4212944}, {"file": "frontW4V2-air36752.bin", "count": 18376, "bytes": 4219532}, {"file": "frontW4V2-air55128.bin", "count": 18376, "bytes": 4192596}, {"file": "frontW4V2-air73504.bin", "count": 18376, "bytes": 4218682}]}, "frontW5V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91872, "chunks": [{"file": "frontW5V2-air0.bin", "count": 9187, "bytes": 2109006}, {"file": "frontW5V2-air9187.bin", "count": 9187, "bytes": 2146516}, {"file": "frontW5V2-air18374.bin", "count": 18375, "bytes": 4174812}, {"file": "frontW5V2-air36749.bin", "count": 18374, "bytes": 4214727}, {"file": "frontW5V2-air55123.bin", "count": 18375, "bytes": 4176232}, {"file": "frontW5V2-air73498.bin", "count": 18374, "bytes": 4214885}]}, "frontW6V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91883, "chunks": [{"file": "frontW6V2-air0.bin", "count": 9188, "bytes": 2146324}, {"file": "frontW6V2-air9188.bin", "count": 9189, "bytes": 2150086}, {"file": "frontW6V2-air18377.bin", "count": 18376, "bytes": 4268063}, {"file": "frontW6V2-air36753.bin", "count": 18377, "bytes": 4274287}, {"file": "frontW6V2-air55130.bin", "count": 18376, "bytes": 4287117}, {"file": "frontW6V2-air73506.bin", "count": 18377, "bytes": 4258861}]}, "frontW0C2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91878, "chunks": [{"file": "frontW0C2-air0.bin", "count": 9188, "bytes": 2153106}, {"file": "frontW0C2-air9188.bin", "count": 9188, "bytes": 2149191}, {"file": "frontW0C2-air18376.bin", "count": 18375, "bytes": 4271048}, {"file": "frontW0C2-air36751.bin", "count": 18376, "bytes": 4265823}, {"file": "frontW0C2-air55127.bin", "count": 18375, "bytes": 4270615}, {"file": "frontW0C2-air73502.bin", "count": 18376, "bytes": 4280505}]}, "frontW0C3": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91874, "chunks": [{"file": "frontW0C3-air0.bin", "count": 9187, "bytes": 2132813}, {"file": "frontW0C3-air9187.bin", "count": 9188, "bytes": 2107946}, {"file": "frontW0C3-air18375.bin", "count": 18375, "bytes": 4219117}, {"file": "frontW0C3-air36750.bin", "count": 18374, "bytes": 4246559}, {"file": "frontW0C3-air55124.bin", "count": 18375, "bytes": 4217347}, {"file": "frontW0C3-air73499.bin", "count": 18375, "bytes": 4222043}]}, "frontW0C5": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91885, "chunks": [{"file": "frontW0C5-air0.bin", "count": 9189, "bytes": 2177661}, {"file": "frontW0C5-air9189.bin", "count": 9188, "bytes": 2170801}, {"file": "frontW0C5-air18377.bin", "count": 18377, "bytes": 4328765}, {"file": "frontW0C5-air36754.bin", "count": 18377, "bytes": 4345328}, {"file": "frontW0C5-air55131.bin", "count": 18377, "bytes": 4296584}, {"file": "frontW0C5-air73508.bin", "count": 18377, "bytes": 4315706}]}, "fineW0V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91895, "chunks": [{"file": "fineW0V2-air0.bin", "count": 9190, "bytes": 2156230}, {"file": "fineW0V2-air9190.bin", "count": 9189, "bytes": 2148939}, {"file": "fineW0V2-air18379.bin", "count": 18379, "bytes": 4286968}, {"file": "fineW0V2-air36758.bin", "count": 18379, "bytes": 4275267}, {"file": "fineW0V2-air55137.bin", "count": 18379, "bytes": 4269022}, {"file": "fineW0V2-air73516.bin", "count": 18379, "bytes": 4289992}]}, "fineW5V2": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91895, "chunks": [{"file": "fineW5V2-air0.bin", "count": 9190, "bytes": 2132836}, {"file": "fineW5V2-air9190.bin", "count": 9189, "bytes": 2130516}, {"file": "fineW5V2-air18379.bin", "count": 18379, "bytes": 4242639}, {"file": "fineW5V2-air36758.bin", "count": 18379, "bytes": 4251057}, {"file": "fineW5V2-air55137.bin", "count": 18379, "bytes": 4257199}, {"file": "fineW5V2-air73516.bin", "count": 18379, "bytes": 4239608}]}, "fullW5Plain": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "slow", "unknown"], "count": 91887, "chunks": [{"file": "fullW5Plain-air0.bin", "count": 9189, "bytes": 2216382}, {"file": "fullW5Plain-air9189.bin", "count": 9188, "bytes": 2208113}, {"file": "fullW5Plain-air18377.bin", "count": 18378, "bytes": 4379326}, {"file": "fullW5Plain-air36755.bin", "count": 18377, "bytes": 4396188}, {"file": "fullW5Plain-air55132.bin", "count": 18378, "bytes": 4383686}, {"file": "fullW5Plain-air73510.bin", "count": 18377, "bytes": 4391996}]}, "fullW5TabA": {"kinds": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "sideVent", "bumper", "arm", "rear", "slow", "unknown"], "active": ["roof", "side", "under", "aboveWing", "belowWing", "radiator", "oil", "hood", "bumper", "arm", "rear", "unknown"], "count": 91892, "chunks": [{"file": "fullW5TabA-air0.bin", "count": 9189, "bytes": 2176368}, {"file": "fullW5TabA-air9189.bin", "count": 9189, "bytes": 2184091}, {"file": "fullW5TabA-air18378.bin", "count": 18379, "bytes": 4354547}, {"file": "fullW5TabA-air36757.bin", "count": 18378, "bytes": 4336634}, {"file": "fullW5TabA-air55135.bin", "count": 18379, "bytes": 4326126}, {"file": "fullW5TabA-air73514.bin", "count": 18378, "bytes": 4357604}]}};
 const destinations={
   roof:['Over roof','#88d7ff'],side:['Around sides','#4bd5cb'],under:['Under car','#ffbf66'],
-  aboveWing:['Over wing','#d399ff'],belowWing:['Under wing','#ff90c4'],
+  canard:['Near canards','#ff9161'],aboveWing:['Over wing','#d399ff'],belowWing:['Under wing','#ff90c4'],
   radiator:['Radiator','#ff6664',true],oil:['Oil cooler','#ffc52f',true],
   hood:['Hood vent','#b6ed56',true],sideVent:['Side vent','#6ff99f',true],
   bumper:['Bumper duct','#39c4ff',true],arm:['Arm duct','#ffe5a1',true],rear:['Rear duct','#c4a8ff',true],
   slow:['Slow wake','#e78b5c'],unknown:['Unresolved','#afb9c8']
 };
 const port=k=>!!destinations[k][2];
+const wingRoute=k=>k==='aboveWing'||k==='belowWing';
+const portsAndAero=k=>port(k)||k==='canard'||wingRoute(k);
 function unpackAir(buffer,chunk,kinds){
   const header=new DataView(buffer),n=header.getUint32(4,true),m=header.getUint32(8,true);
   if(header.getUint32(0,true)!==0x31524941 || n!==chunk.count || buffer.byteLength!==12+3*n+9*m)
@@ -1662,8 +1667,8 @@ function unpackAir(buffer,chunk,kinds){
   return {n,m,xyz,age,speed,routes,offsets};
 }
 
-// Mark existing inlet paths, without adding any locally seeded lines or
-// changing their destination. Index the installed blade, including the
+// Mark existing inlet paths without adding locally seeded lines.
+// Index the installed blade, including the
 // smaller canards, in 40 mm cells. Both inputs are in AIR1 position units.
 class CanardFocus{
   constructor(blades){
@@ -1713,6 +1718,20 @@ const airRegions={
   wing:     [[0,1.18,-3.52],[.57,.24,.63],.037],
   glass:    [[0,1.19,-2.98],[.6,.30,1.08],.022]
 };
+// Use only the local stretch of a real inlet path for close-up arrows.
+const ductCenters={rear:[.09,-.05,-2.44],arm:[.065,-.045,0]};
+function ductWindow(xyz,age,a,b,key){
+  const [x,y,z]=ductCenters[key];
+  let first=-1,last=-1;
+  for(let i=a;i<b;i++){
+    const inside=Math.abs(xyz[3*i]/5000-x)<.18 && Math.abs(xyz[3*i+1]/5000-y)<.13
+      && Math.abs(xyz[3*i+2]/5000-z)<.19;
+    if(!inside){if(first>=0)break;continue}
+    if(first<0)first=i;
+    last=i;
+  }
+  return first>=0 && age[last]>age[first]?[age[first]/50,age[last]/50]:null;
+}
 const cameraRoutes={
   arm:['arm'],rear:['rear'],ducts:['arm','bumper'],brakes:['arm','bumper','rear'],
   wing:['aboveWing','belowWing'],glass:['aboveWing','belowWing'],ramp:['under']
@@ -1721,6 +1740,13 @@ const cameraRoutes={
 class InletAir{
   constructor(manifest,arrows,redraw,renderer,blades){
     this.canard=blades.length?new CanardFocus(blades):null;
+    // Keep measured openings and wing crossings as the primary route.
+    // Split nearby side/unresolved lines into a separate, selectable group.
+    if(this.canard){
+      const active=manifest.active.slice();
+      active.splice(active.indexOf('under')+1,0,'canard');
+      manifest={...manifest,active,kinds:[...manifest.kinds,'canard']};
+    }
     this.focusInk={value:0};
     this.brightness={value:1};
     this.center={value:new THREE.Vector3()};
@@ -1732,22 +1758,30 @@ class InletAir{
     this.materials=manifest.kinds.map(k=>new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,
       uniforms:{bySpeed:this.bySpeed,focusInk:this.focusInk,brightness:this.brightness,
-        center:this.center,regionScale:this.scale,ink:{value:0},contrast:{value:0},localInk:{value:0},
+        center:this.center,regionScale:this.scale,ink:{value:0},localInk:{value:0},exterior:{value:!port(k)},
+        lowPrecision:{value:this.frame.target.texture.type===THREE.UnsignedByteType},
         hue:{value:new THREE.Color(destinations[k][1])}},
       vertexShader:`
         attribute float speed,age,accent;
-        uniform vec3 center,regionScale;
-        varying float mph,t,highlight,localWeight;
+        uniform vec3 center,regionScale;uniform bool exterior;
+        varying float mph,t,highlight,localWeight,contrast;
         void main(){
-          mph=speed;t=age*.0001;highlight=accent;
+          mph=speed;t=age*.0001;highlight=step(128.,accent);
+          // Give overlapping exterior paths a range of contrast at every
+          // density. The same factor follows the entire line in both halves.
+          float rank=mod(accent,128.)/127.;
+          contrast=exterior?.24+21.*pow(rank,28.):1.;
           vec3 point=position/5000.;
           vec3 offset=abs(point-center)*regionScale;
           localWeight=1.-smoothstep(.55,1.,max(offset.x,max(offset.y,offset.z)));
           gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
+          // Moving closer spreads the paths over more pixels. Restore local
+          // contrast by distance from the eye in every view, including orbit.
+          if(exterior)contrast*=clamp(4./max(.25,gl_Position.w),1.,12.);
         }`,
       fragmentShader:`
-        uniform bool bySpeed;uniform float ink,focusInk,brightness,contrast,localInk;uniform vec3 hue;
-        varying float mph,t,highlight,localWeight;
+        uniform bool bySpeed,lowPrecision;uniform float ink,focusInk,brightness,localInk;uniform vec3 hue;
+        varying float mph,t,highlight,localWeight,contrast;
         void main(){
           vec3 col=hue;
           if(bySpeed){
@@ -1757,11 +1791,16 @@ class InletAir{
             col=mix(col,vec3(250.,87.,126.),clamp(mph/55.-3.,0.,1.))/255.;
           }
           float pulse=smoothstep(.81,1.,cos(314.159*t));
-          float rank=mod(floor(highlight+.5),128.);
-          float alpha=max(ink,rank<contrast?.53:0.);
-          alpha=max(alpha,localInk*localWeight);
-          if(focusInk>0.)alpha=highlight>127.5?focusInk:ink*.08;
-          gl_FragColor=vec4(col,min(1.,brightness*alpha*(.84+.56*pulse)));
+          float alpha=max(ink*contrast,localInk*localWeight);
+          if(focusInk>0.)alpha=highlight>.5?focusInk:ink*.08;
+          alpha=min(1.,brightness*alpha*(.84+.56*pulse));
+          // Distribute sub-byte coverage across pixels on RGBA8 devices.
+          // No path gets privileged because of its index or download batch.
+          if(lowPrecision && alpha<.012){
+            float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))+t));
+            alpha=grain*.012<alpha?.012:0.;
+          }
+          gl_FragColor=vec4(col,alpha);
         }`}));
     $('destinations').replaceChildren();
     for(const k of manifest.active){
@@ -1775,15 +1814,15 @@ class InletAir{
     // part rake such as "blade" has no equal-mass equivalent.
     const follow=new URLSearchParams(location.search).get('follow');
     if(follow){
-      const aliases={wing:['aboveWing','belowWing'],glass:['aboveWing','belowWing'],underfloor:['under']};
+      const aliases={blade:['canard'],wing:['aboveWing','belowWing'],glass:['aboveWing','belowWing'],underfloor:['under']};
       const wanted=new Set(follow.split(',').flatMap(k=>aliases[k]??[k]));
       if(follow==='none' || this.boxes.some(b=>wanted.has(b.value))){
         for(const b of this.boxes)b.checked=wanted.has(b.value);
       }
     }
-    for(const preset of ['allAir','portsOnly']){
+    for(const preset of ['allAir','portsOnly','portsAero']){
       $(preset).onclick=()=>{
-        for(const box of this.boxes)box.checked=preset==='allAir'||port(box.value);
+        for(const box of this.boxes)box.checked=preset==='allAir'||(preset==='portsAero'?portsAndAero:port)(box.value);
         redraw();
       };
     }
@@ -1836,6 +1875,15 @@ class InletAir{
     geo.setAttribute('age',new THREE.BufferAttribute(age,1));
     geo.setAttribute('speed',new THREE.BufferAttribute(speed,1));
     geo.setAttribute('accent',new THREE.BufferAttribute(accent,1));
+    const samples=new Int32Array(n).fill(-1);
+    if(this.canard){
+      const canard=this.manifest.kinds.indexOf('canard');
+      for(let i=0;i<n;i++){
+        samples[i]=this.canard.near(xyz,offsets[i],offsets[i+1]);
+        const key=this.manifest.kinds[routes[i]];
+        if(samples[i]>=0 && (key==='side'||key==='unknown'))routes[i]=canard;
+      }
+    }
     const groups=[];
     let cursor=0;
     // One draw range per destination. Each remains in inlet order.
@@ -1844,19 +1892,17 @@ class InletAir{
       for(let i=0;i<n;i++){
         if(routes[i]!==material)continue;
         const a=offsets[i],b=offsets[i+1],id=this.loaded+i;
-        // A fixed stride resonates with the R2 sequence and creates bands.
-        const hash=Math.imul(id^(id>>>7),0x45d9f3b)>>>0;
-        const sample=this.canard?this.canard.near(xyz,a,b):-1;
-        // Keep a legible subset across densities, including on 8-bit
-        // render targets where the faintest lines can round down to zero.
-        const priority=id<Math.round(this.manifest.count/20)?(hash^(hash>>>16))&127:127;
+        const sample=samples[i];
         if(sample>=0)near.push(rank.length);
-        accent.fill(priority+(sample>=0?128:0),a,b);
+        const hash=Math.imul(id^(id>>>7),0x45d9f3b);
+        const shade=(hash^(hash>>>16))&127;
+        accent.fill(shade+(sample>=0?128:0),a,b);
         for(let j=a+1;j<b;j++){indices[cursor++]=j-1;indices[cursor++]=j}
         rank.push(id);end.push(cursor-start);
-        const overview=id%(port(key)?3:89)===0;
-        if(id<Math.round(this.manifest.count/10) && (overview || sample>=0) && age[b-1]>0){
-          this.arrows.rows.push({family:key,id,overview,canardTime:sample<0?null:age[sample]/50,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
+        const overview=id%(port(key)?3:key==='canard'?7:89)===0;
+        const window=ductCenters[key]?ductWindow(xyz,age,a,b,key):null;
+        if((window || (id<Math.round(this.manifest.count/10) && (overview || sample>=0))) && age[b-1]>0){
+          this.arrows.rows.push({family:key,id,overview,window,canardTime:sample<0?null:age[sample]/50,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
             ts:Float32Array.from(age.subarray(a,b),v=>v/50),mph:speed.slice(a,b),phase:(id*.61803399)%1});
         }
       }
@@ -1874,6 +1920,8 @@ class InletAir{
     this.selected=new Set(this.boxes.filter(b=>b.checked).map(b=>b.value));
     const all=this.selected.size===this.boxes.length,grams=Number($('grams').value);
     const ports=this.selected.size>0 && [...this.selected].every(port);
+    this.aero=this.boxes.every(b=>b.checked===portsAndAero(b.value));
+    $('portsAero').setAttribute('aria-pressed',String(this.aero));
     $('allAir').setAttribute('aria-pressed',String(all));
     $('portsOnly').setAttribute('aria-pressed',String(ports && this.boxes.every(b=>b.checked===port(b.value))));
     this.bySpeed.value=$('colour').value==='speed';
@@ -1881,6 +1929,7 @@ class InletAir{
     document.querySelector('.legend').hidden=!this.bySpeed.value;
     const wanted=moving?Math.min(this.wanted,1200):this.wanted;
     const view=$('view').value,focus=this.canard && view==='blade';
+    this.duct=ductCenters[view]?view:null;
     const region=airRegions[view],density=grams/10,sparse=this.selected.size<=2;
     const target=cameraRoutes[view];
     const focusRoutes=target?.some(key=>this.selected.has(key));
@@ -1902,12 +1951,21 @@ class InletAir{
         shown+=n;geo.addGroup(start,end[n-1],material);
         const u=this.materials[material].uniforms;
         const relevant=!focusRoutes || target.includes(key);
-        u.contrast.value=port(key)?0:!relevant?1:sparse?18:region?5:2;
+        // Each inlet path contributes. Reduce opacity in proportion to
+        // the number drawn, with extra contrast where the camera is aimed.
+        const width=Math.min(1.5,Math.max(.55,stage.clientWidth/1050));
+        const overview=!region && !focusRoutes;
         if(port(key)){
-          const accent=focusRoutes || ports || (region && view!=='front');
-          u.ink.value=(relevant?(accent?.96:.45):.075)*density**.62;
+          const accent=focusRoutes || ports || this.aero || (region && view!=='front');
+          u.ink.value=(relevant?(accent?.96:.45):this.duct?.012:.075)*density**.62;
+          if(this.duct===key)u.ink.value=Math.min(1,.92*density**.32);
         }else{
-          u.ink.value=(moving?.035:sparse?.028:region?.0018:.003)*density;
+          const weight=sparse?.064:this.aero?.015:overview?.007:.005;
+          u.ink.value=(moving?.09:weight*width*density)*(relevant?1:.21);
+          if(relevant && !sparse){
+            if(key==='canard')u.ink.value=Math.max(u.ink.value,.065*density**.82);
+            if(wingRoute(key))u.ink.value=Math.max(u.ink.value,.014*density**.91);
+          }
         }
         u.localInk.value=region && !port(key) && relevant?region[2]*density**.75:0;
       }
@@ -1920,14 +1978,18 @@ class InletAir{
     const spacing=pending?(this.failed?'Incomplete':'Loading '+grams+' g/s'):grams+' g/s per line';
     $('count').textContent=summary+(reflected?' + reflection':'')+' · '+spacing;
     const what=pending?(this.failed?'Tap Retry airflow':'Loading air'):!shown && this.selected.size?'No selected paths at this spacing. Try 1 g/s':
-      all?'All the air':ports?'Port paths only':this.selected.size?'Selected paths':'All paths hidden';
+      all?'All the air':this.aero?'Ports + canards + wing':ports?'Port paths only':this.selected.size?'Selected paths':'All paths hidden';
     const detail=focus && nearby?nearby+' highlighted near the canard'+(reflected?' per half':'')+' · ':'';
     if(!pending && !shown)$('notice').textContent=this.selected.size?'No paths at this spacing. Try 1 g/s.':'Air hidden. Choose All the air.';
-    if(focus && !nearby && !pending)$('notice').textContent='No selected air near the canard. Choose All the air.';
+    if(!pending && this.duct && !this.selected.has(view) && shown)
+      $('notice').textContent='Select '+destinations[view][0]+' to see this duct.';
+    else if(!pending && ports && (focus || view==='wing' || view==='glass'))
+      $('notice').textContent='For these surfaces, choose Ports + canards + wing.';
+    else if(focus && !nearby && !pending)$('notice').textContent='No selected air near the canard. Choose All the air.';
     $('airNote').textContent=detail+what+' · '+summary+' · I trace air up to 1.17 m from the centerline in a 1.58 m high window. Hidden air stays in the simulation.';
     $('airNote').dataset.ready=String(!pending);
     if(moving)$('notice').textContent='Fewer paths while moving';
-    $('cfmNote').hidden=!ports;
+    $('cfmNote').hidden=!(ports || this.aero || this.duct || view==='brakes');
   }
   dispose(){
     cancelAnimationFrame(this.brightnessFrame);
@@ -1937,7 +1999,7 @@ class InletAir{
     for(const {geo} of this.layers)geo.dispose();
     for(const material of this.materials)material.dispose();
     $('destinations').replaceChildren();
-    for(const id of ['allAir','portsOnly','colour','grams'])$(id).onclick=$(id).onchange=null;
+    for(const id of ['allAir','portsOnly','portsAero','colour','grams'])$(id).onclick=$(id).onchange=null;
   }
 }
 
@@ -2025,7 +2087,7 @@ const views={
   wing:[[-.441,1.04,-3.57],[.72,.49,-.72],1.25,2.50],
   glass:[[-.441,1.00,-3.15],[1,.17,-.28],1.45,3.3],
   arm:[[.067,-.030,-.026],[-1,.30,.76],.255,.39],
-  rear:[[.02,.022,-2.44],[-.80,.42,.93],.74,1.06],
+  rear:[[.047,-.030,-2.455],[-.37,-1,.38],.48,.59],
   brakes:[[-.43,.23,-1.41],[.8,-.62,.12],1.55,4.62],
   ducts:[[.095,.049,.20],[-1,-.25,.35],.64,1.1]
 };
@@ -2102,7 +2164,7 @@ class DirectionArrows{
     for(let k=0;k<this.rows.length;k++){
       const {xyz,ts,mph,family,phase,window,reachesWake,id,overview,canardTime}=this.rows[k];
       if(air){
-        if(air.focusInk.value?canardTime===null:!overview)continue;
+        if(air.duct?(!window || family!==air.duct):air.focusInk.value?canardTime===null:!overview)continue;
         if(!air.selected.has(family) || id>=air.wanted)continue;
         const hue=air.materials[air.manifest.kinds.indexOf(family)].uniforms.hue.value;
         tint.setXYZ(count,hue.r,hue.g,hue.b);
@@ -2110,9 +2172,9 @@ class DirectionArrows{
       }else if(!enabled(family) || ((k*.61803399)%1)>Math.sqrt(fraction))continue;
       if(!air && ((throughDuct && !window) || (wake(family) && !reachesWake)))continue;
       // Keep arrows on the actual path, close to the blade in its view.
-      const focus=air?.focusInk.value;
-      const t0=focus?Math.max(0,canardTime-1):!air && throughDuct?window[0]:ts[0];
-      const t1=focus?Math.min(ts[ts.length-1],canardTime+2):!air && throughDuct?window[1]:ts[ts.length-1];
+      const focus=air?.focusInk.value,local=air?air.duct:throughDuct;
+      const t0=focus?Math.max(0,canardTime-1):local?window[0]:ts[0];
+      const t1=focus?Math.min(ts[ts.length-1],canardTime+2):local?window[1]:ts[ts.length-1];
       const duration=t1-t0;
       const age=t0+(time/.005+phase*duration)%duration;
       let a=0,b=ts.length-1;
@@ -2379,16 +2441,22 @@ async function start(){
       const readings=families.map(f=>ductNames[f]+' '+meta.sections[f].join(' → ')+' CFM');
       $('ductReadout').textContent=readings.join('  ·  ')+'  ·  internal sections in flow order, iteration '+meta.step;
     }
+    if(air && meta){
+      const keys=view==='brakes'?Object.keys(ductNames):[view];
+      $('cfmNote').textContent=(view==='brakes' || ductCenters[view])?
+        'Calculated CFM per half · '+keys.map(k=>ductNames[k]+' '+meta.sections[k].join(' → ')).join(' · ')+
+        ' · In flow order at iteration '+meta.step:air.coolingNote;
+    }
     air?.update(mirror());
     strands?.setView(enabled,mirror(),pathFraction(),intakeView(),wakeOnly);
     $('pressureLegend').hidden=$('pressureControl').hidden || !$('hoodPressure').checked;
     if(!shell)return;
-    const cutaway=air && air.selected.size && [...air.selected].every(port);
+    const cutaway=air && air.selected.size && (air.aero || [...air.selected].every(port));
     const bodyOpacity=Number($('bodyOpacity').value)*(cutaway?.28:1);
     for(const obj of shell.children){
       if(obj.isMesh){
         const opacity=styles[obj.name][1];
-        const faintContext=view==='brakes' && !ductParts.has(obj.name) && !rearParts.has(obj.name) && obj.name!=='blade';
+        const faintContext=(view==='rear' && !rearParts.has(obj.name)) || view==='brakes' && !ductParts.has(obj.name) && !rearParts.has(obj.name) && obj.name!=='blade';
         const clearWall=(view==='arm' && obj.name==='duct')||(view==='rear' && obj.name==='ductR');
         const boardCutaway=view==='ramp' && obj.name==='splitter';
         // The closure (floor, wheel-well seals, engine-bay partition) seals the shell in the solve. It follows
@@ -2396,7 +2464,7 @@ async function start(){
         obj.material.opacity=obj.name.startsWith('tail')?opacity*(faintContext?Math.min(.08,bodyOpacity):bodyOpacity):
           faintContext?Math.min(opacity,.10):
           ['body','hoodRestored'].includes(obj.name)?bodyOpacity:obj.name==='closure'?bodyOpacity*bodyOpacity:
-          clearWall?.12:boardCutaway?.28:opacity;
+          clearWall?(view==='rear'?.24:.12):boardCutaway?.28:opacity;
         obj.material.transparent=obj.material.opacity<1;
         obj.material.depthWrite=obj.material.opacity>=.8;
       }else if(obj.isLineSegments && obj.name==='body'){
@@ -2410,8 +2478,8 @@ async function start(){
   }
   const labels=[['bladeTag',new THREE.Vector3(.40,.31,.41),'blade'],['plateTag',new THREE.Vector3(.41,.006,.47),'endplate'],['rearTag',new THREE.Vector3(.09,-.045,-2.415),'rear'],['armTag',new THREE.Vector3(.065,-.045,.012),'arm'],['bumperTag',new THREE.Vector3(.10,.10,.46),'ducts']];
   const intakeLabels=[
-    ['intakeTag',new THREE.Vector3(.065,-.045,.012),new THREE.Vector3(.099,-.046,-2.435)],
-    ['dischargeTag',new THREE.Vector3(.095,.001,-.060),new THREE.Vector3(.119,-.022,-2.521)]
+    ['intakeTag',new THREE.Vector3(.065,-.045,.012),new THREE.Vector3(.065,-.051,-2.372)],
+    ['dischargeTag',new THREE.Vector3(.095,.001,-.060),new THREE.Vector3(.119,-.022,-2.548)]
   ];
   const projected=new THREE.Vector3();
   function locateParts(){
@@ -2487,7 +2555,8 @@ async function start(){
       button.disabled=view.querySelector('[value="'+button.dataset.camera+'"]').disabled;
       if(active && button.offsetWidth)inRail=true;
     }
-    const shortName=view.value==='tail' && innerWidth<595?'Rear ¾':view.selectedOptions[0].textContent;
+    const compact={tail:'Rear ¾',rear:'Rear duct',arm:'Arm duct'};
+    const shortName=(innerWidth<595 && compact[view.value]) || view.selectedOptions[0].textContent;
     $('otherView').textContent=inRail?'All views':shortName;
     $('otherView').parentElement.classList.toggle('active',!inRail);
   }
@@ -2631,6 +2700,16 @@ async function start(){
     const equal=airRuns[id];
     $('inlet').hidden=$('airHelp').hidden=!equal;
     $('airNote').dataset.ready='false';
+    $('wheelNote').hidden=!equal;
+    $('wheelInfo').textContent=id==='auditWheels'?'I modeled the spoke openings in this wheel check.':
+      'I modeled these wheels with rotating, closed outer faces. Air cannot pass through the spokes.';
+    $('openWheels').hidden=id==='auditWheels' || !runs.auditWheels;
+    $('openWheels').onclick=()=>{
+      $('readings').close();
+      setParts(runs.auditWheels.parts);
+      $('view').value='front';manualCamera=false;saveCamera();
+      selectParts(true,'auditWheels').catch(fail);
+    };
     $('airNote').textContent='';$('cfmNote').hidden=true;
     document.querySelector('.legend').hidden=!!equal;
     $('density').parentElement.hidden=$('follow').hidden=$('follow').nextElementSibling.hidden=!!equal;
@@ -2767,7 +2846,7 @@ async function start(){
       const flow=runs[id].cooling;
       const labels={radiator:'Radiator',oil:'Oil cooler',fan:'Fan',center:'Hood vent',side:'Side vent',tunnel:'Tunnel'};
       const cfm=Object.entries(labels).filter(([k])=>flow?.[k]!=null).map(([k,label])=>label+' '+flow[k]);
-      $('cfmNote').textContent=cfm.length?'Calculated CFM per half · '+cfm.join(' · ')+' · Brake duct sections in Run data':
+      air.coolingNote=cfm.length?'Calculated CFM per half · '+cfm.join(' · ')+' · Brake duct sections in Run data':
         'Calculated CFM per half · '+Object.entries(ductNames).map(([k,label])=>label+' '+ducts.sections[k].join(' → ')).join(' · ');
       if(!manualCamera)cameraToView();else{updateParts();draw()}
       air.load();
