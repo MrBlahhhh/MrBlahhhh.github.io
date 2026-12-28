@@ -99,7 +99,7 @@
 
 <h2 id="dashboard">Live dashboard and drive logging</h2>
 <p>If my 2.7 hesitates halfway up a hill, I want to know how much boost the engine asked for and what it actually got. I can record the climb and go back to those few seconds once I’m parked. You can try this without an adapter using the simulated readings in <strong>Practice mode</strong>, just like I did here.</p>
-<p class="note">The dashboard, drive logs and <a href="#ble">Vgate BLE connections</a> are new in <strong>1.6.0</strong>. If you’re on 1.5.0, look for the update in the Google Play closed test.</p>
+<p class="note">The dashboard, drive logs and <a href="#ble">Vgate BLE connections</a> arrived in <strong>1.6.0</strong>. The current Google Play closed test release is <strong>1.6.1</strong>, which adds trail tire pressure alerts, axle-specific road tire targets, factory LED rear lamp diagnostics, a guided rear brake service mode walkthrough, a searchable 2021 Bronco service reference index, and As-Built / backup / adapter recovery fixes.</p>
 <p>Open <strong>Dashboard → Gauges</strong> from Home or Tools. Try one of five presets (<strong>EcoBoost</strong>, <strong>Fuel</strong>, <strong>Heat</strong>, <strong>Trail</strong> and <strong>Charging</strong>) or pick up to eight of the 40 readings yourself. Which ones work depends on the truck and adapter. Fewer gauges can update faster.</p>
 <p>Tap a gauge to graph the last minute. Tap <strong>Record drive</strong> before setting off. A passenger can tap <strong>Mark event</strong> when they feel the hesitation. Once parked, tap <strong>Stop &amp; save</strong> to keep the whole drive on your phone.</p>
 <p class="note swipe">Swipe through each row of screenshots to see the next screen.</p>
@@ -194,6 +194,8 @@
 <p>If you’ve changed tires, <strong>Tools → Speedometer calibration</strong> compares the speed reported by the Bronco with GPS speed from the phone. In the simulation, the truck reads 59.8 mph when GPS says 63.5. You can see the difference and the suggested rolling circumference before deciding whether to change anything. Set up the test while parked and stop before checking the results.</p>
 <p>To see individual CAN messages, open <strong>Tools → Live data</strong>. Pick an available CAN network and tap <strong>Start listening</strong>. The app highlights bytes as they change. I can filter down to the wiper, ignition and battery messages and save a CSV. What’s visible depends on the adapter and what the gateway passes through.</p>
 
+<p>In <strong>1.6.1</strong>, the <strong>Trail</strong> dashboard also adds manually armed wheel pressure baselines with per-wheel drop alerts and missing-sensor flags (recorded as event marks for replay), while <strong>Features</strong> adds axle-specific front and rear road tire pressure targets with VIN, backup and readback checks. Under <strong>Diagnose</strong>, you’ll also find factory LED rear lamp diagnostics (linking BCM feedback codes to the lamp in 3D), a guided <strong>Rear brake service mode</strong> checklist with fresh ABS fault reads and an exit reminder (you operate the truck’s pedals and switch; the app reads ABS faults and does not move the calipers), and a searchable 2021 Bronco service reference index with wiper connector location notes.</p>
+<p class="note"><strong>1.6.1 reliability fixes:</strong> corrects Ford As-Built block numbering, verifies saved backups and reports partial changes (make a fresh backup before editing settings), leaves diagnostic codes intact after speedometer calibration so you can inspect them after an ignition cycle, and improves adapter recovery, VIN privacy in debug reports, battery/misfire readings, drive recording and 3D viewer navigation.</p>
 <h2 id="themes">Four themes, one Bronco</h2>
 <p>Open <strong>Tools → Theme</strong> to change the look and pick your truck’s paint color. In the app, light and dark follow your phone. Switch between them here to compare the same home screen in all four themes.</p>
 <div class="picker" role="group" aria-label="Compare light and dark themes">
@@ -217,7 +219,7 @@
 <h2 id="adapter">Which adapter do I need to scan all the modules?</h2>
 <p>For the widest coverage, look for an adapter that can switch between both pairs of CAN wires. My USB choices are the <strong>vLinker FS</strong> and <strong>OBDLink EX</strong>. Wireless options include the <strong>OBDLink MX+</strong> and, in version 1.6.0, the <strong>Vgate vLinker MS</strong> and <strong>MC+</strong> over Bluetooth Low Energy (BLE).</p>
 <p>The dashboard and drive recorder also support the <strong>iCar Pro BLE</strong> and <strong>iCar Pro 2S</strong>. They use the main CAN pair, so they can miss modules that need the second pair. I’ve tested the new BLE connections with simulated adapters so far.</p>
-<table class="gear" aria-label="Adapter coverage in Bronco Diagnostics 1.6.0">
+<table class="gear" aria-label="Adapter coverage in Bronco Diagnostics 1.6.1">
 <thead><tr><th scope="col">Adapter</th><th scope="col">Phone link</th><th scope="col">Can it scan both CAN pairs?</th></tr></thead>
 <tbody>
 <tr class="full"><th scope="row"><a href="https://www.vgatemall.com/products-detail/i-79/">Vgate vLinker MS</a></th><td>BLE</td><td><b>Yes</b><span>If bus switching passes the connection check</span></td></tr>
