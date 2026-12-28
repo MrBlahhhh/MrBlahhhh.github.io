@@ -25,13 +25,14 @@ The airbox takes about 12 hours on my heated-chamber Bambu Lab H2S. The three-pi
 
 ## Pricing
 
-Prices as of **November 16, 2026**. [Email me for the current airbox price](mailto:ryan3ddesigns@gmail.com?subject=R53%20airbox%20price).
+Prices as of **December 28, 2026**. [Email me for the current airbox price](mailto:ryan3ddesigns@gmail.com?subject=R53%20airbox%20price).
 
 | Part | Material | Price |
 |------|----------|-------|
 | **Cold-air snorkel** (front section, 3-piece + shroud) | ASA, any color | **$125** |
 | **Cold-air snorkel** (front section, 3-piece + shroud) | PETG | **$80** |
 | **Airbox** (v4) | ABS-GF / ASA-GF / ASA-CF / PAHT-CF | Email for price |
+| **Cowl scoop** (forward- or windscreen-facing, LHD R53) | ASA, any color | Email for price |
 
 Color choice is free on the ASA snorkel and glass-filled airboxes. I charge actual shipping, typically **$20 or less** for a single part. I quote full kits, Alaska, Hawaii and international orders separately.
 
@@ -82,3 +83,4 @@ Prefer to print your own? These are the digital files.
 |------|---------|-----------|
 | **R53 airbox** (v3 + v4 + prototype) | [R53 airbox](https://cults3d.com/en/3d-model/various/r53-airbox) | $50 |
 | **Cold-air intake tube / snorkel** | [R53 cold air intake tube](https://cults3d.com/en/3d-model/various/r53-cold-air-intake-tube) | $40 |
+| **Cowl scoops** (forward & rear-facing set, LHD R53) | [R53 cowl scoop set](https://cults3d.com/en/3d-model/tool/r53-mini-cooper-s-cowl-scoop-both-versions-forward-and-rear-facing) | $5 |
