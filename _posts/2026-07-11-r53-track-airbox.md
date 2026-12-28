@@ -1,7 +1,7 @@
 ---
 title: "Ten years of airbox revisions on my R53 MINIs"
 date: 2026-07-11 00:00:00 -0400
-last_modified_at: 2026-12-26 00:00:00 -0500
+last_modified_at: 2026-12-28 18:30:00 -0500
 categories: car tech
 tags: [3d-printing, fusion-360, mini, r53, r52, airbox, intake, cowl, cfd, cults3d]
 cover: /assets/images/r53-airbox/installed-engine-bay.jpg
@@ -109,6 +109,8 @@ Listen through the helmet mic on this lap at **VIR North**.
 <div>{%- include extensions/youtube.html id='XqJysvKZr80' -%}</div>
 
 ## Cowl scoop
+
+> **These simulations are being redone.** I found a mistake in how I modeled the R53's engine bay, so I'm fixing it and running them again. Don't rely on the airflow and pressure numbers in this section until then.
 
 The open rear on v4 can pull air from the cowl, through the vent at the base of the windscreen. I designed a printed scoop to replace the factory grille there, in two versions, and simulated the whole intake at 70 mph with enough airflow for 240 whp: front grilles, radiator, my snorkel, the airbox and the cone filter.
 

@@ -1,7 +1,7 @@
 ---
 title: "What a front splitter and a GP1 wing do for my R53 at 70 mph"
 date: 2026-12-26 15:50:00 -0500
-last_modified_at: 2026-12-28 10:45:00 -0500
+last_modified_at: 2026-12-28 18:30:00 -0500
 categories: car tech
 tags: [mini, r53, cooper-s, aero, splitter, wing, gp1, downforce, cfd, openfoam]
 cover: /assets/images/r53-splitter/splitter.jpg
@@ -10,6 +10,8 @@ excerpt: "I simulated my R53 with and without a plywood splitter. It added 63 lb
 ---
 
 <!--more-->
+
+> **These simulations are being redone.** I found a mistake in how I modeled the R53's engine bay, so I'm fixing it and running the car again. The splitter and wing numbers below may change.
 
 I simulated my R53 at 70 mph with and without a plywood splitter. **It adds about 63 lb of downforce at the front for no extra drag.** The rear gets about 23 lb lighter, so the whole car gains about 40 lb. Then I tried [a GP1 wing](#gp1-wing) to get some of the rear back.
 
