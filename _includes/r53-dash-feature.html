@@ -49,33 +49,30 @@
 <div class="rd">
 
 <div class="hero">
-  <span class="k">Bridge 393 · Screen 0.1.9</span>
-  <h1>A wired touchscreen for my R53 bridge</h1>
-  <p class="sub">One USB-C cable carries power and live data from the K-line and CAN bridge to a round touchscreen. I can follow a pull on the graph, mark it in the SD log and choose which engine data to read next.</p>
+  <span class="k">Bridge 395 · Screen 0.1.16</span>
+  <h1>A wired or Bluetooth touchscreen for my R53 bridge</h1>
+  <p class="sub">One USB-C cable — or Bluetooth LE — carries live data from the K-line and CAN bridge to a round or square touchscreen. Follow a pull on the graph, pick which readings sit in each slot, mark a log on SD, and switch DME presets from the dash.</p>
   <div class="stats">
-    <div class="stat"><b>4</b><span>gauge layouts</span></div>
-    <div class="stat"><b>20 Hz</b><span>live values</span></div>
+    <div class="stat"><b>5</b><span>gauge layouts</span></div>
+    <div class="stat"><b>20 Hz</b><span>wired live values</span></div>
     <div class="stat"><b>20 s</b><span>graph history</span></div>
-    <div class="stat"><b>5</b><span>main pages</span></div>
+    <div class="stat"><b>6</b><span>pages with pressure node</span></div>
   </div>
 </div>
 
-<p class="note">These are firmware previews using simulated data. The Club dial below shows version 0.1.7. The six original page previews show an earlier build with a simulated third-gear pull at 5,940 rpm and 10.8 psi.</p>
+<p class="note">These are firmware previews rendered from the screen code using simulated third-gear pull data (5,940 rpm, 10.8 psi, 12.3 AFR). The Classic page previews below show the earlier layout; the newer styles, reading picker and pressure-node page reflect screen 0.1.11–0.1.16.</p>
 
 <h2 id="styles">Pick a layout</h2>
-<div class="three">
-  <figure><img src="/assets/images/r53-dash-screen/club-480.png" alt="Club dial firmware preview showing a needle at 5,940 rpm, four readings and a status footer" width="480" height="480" loading="lazy"><figcaption><b>Club dial.</b> Preview on a 480-pixel round display. The scale follows the edge of the glass.</figcaption></figure>
-  <div>
-    <p>Swipe to <b>Display</b>, tap <b>Style</b> and choose a layout. The screen returns to Gauges and remembers your choice.</p>
-    <ul class="tight">
-      <li><b>Classic</b> overlays three traces on one graph.</li>
-      <li><b>Club dial</b> pairs a needle tach with a single-channel graph.</li>
-      <li><b>Pit wall</b> wraps shift lights around the rim and stacks three graph rows.</li>
-      <li><b>Touch deck</b> puts trends and a Mark button on large tiles.</li>
-    </ul>
-    <p>On the three newer layouts, tap a reading to graph it or use <b>Menu</b> to jump to a page.</p>
-  </div>
+<p class="lead">Swipe to <b>Display</b>, tap <b>Style</b> and choose one of five layouts. Tap any reading slot on the newer layouts to pick what it shows, or drop a custom splash image onto the TF card.</p>
+<div class="shots">
+  <figure><img src="/assets/images/r53-dash-screen/club-480.png" alt="Club dial firmware preview showing a needle at 5,940 rpm, four readings and a status footer" width="480" height="480" loading="lazy"><figcaption><b>Club dial.</b> Needle tach following the edge of the glass with four readings and a single-channel graph.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/boost-466.png" alt="Boost dial firmware preview with vacuum and boost sweep from 20 inHg to 30 psi, needle at 10.8 psi, peak 13.6 psi, AFR 12.3 and coolant 198 F" width="466" height="466" loading="lazy"><figcaption><b>Boost dial.</b> Full vacuum/boost sweep with peak hold, AFR, coolant, ignition timing and Menu shortcut.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/pit-480.png" alt="Pit wall firmware preview with shift light bar across the top, large 5940 RPM, AFR 12.3, boost 10.8 psi, coolant and timing" width="480" height="480" loading="lazy"><figcaption><b>Pit wall.</b> Shift-light bar across the top, large RPM and stacked three-row graph view.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/deck-480.png" alt="Touch deck firmware preview showing trend tiles for RPM, boost, AFR, coolant, timing, Mark and Menu" width="480" height="480" loading="lazy"><figcaption><b>Touch deck.</b> Big trend tiles with inline sparklines and a direct <b>Mark</b> button.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/reading-picker.png" alt="Show here reading picker allowing selection of RPM, Boost, AFR, Lambda, Coolant, IAT, Timing, Retard or Default" width="480" height="480" loading="lazy"><figcaption><b>Reading picker.</b> Hold or tap a slot to choose which channel sits there (added in 0.1.12).</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/node-page.png" alt="Pressure node sixth page showing oil psi, coolant inlet and outlet temps, battery voltage, fuel psi, airbox temp and crankcase kPa" width="480" height="480" loading="lazy"><figcaption><b>Pressure node page.</b> Sixth page automatically shows labelled, scaled channels from a <a href="/car/tech/2026/11/16/pressure-can-node.html">pressure node</a> on CAN.</figcaption></figure>
 </div>
+<p><b>Classic</b> (shown in the original five-page walkthrough below) remains available and overlays three traces on one graph. Newer builds also add <b>psi/°C</b> and <b>bar/°C</b> mixed units, a decimal-comma option, selectable RPM step sizes and redder night gauges.</p>
 
 <h2 id="pages">Using the five main pages</h2>
 <p class="lead">Swipe left or right to change pages. In 0.1.7, the footer shows connection and recording status above the page dots. A connected <a href="/car/tech/2026/11/16/pressure-can-node.html">pressure node</a> on CAN adds a sixth page for its sensors.</p>
@@ -88,20 +85,24 @@
   <figure><img src="/assets/images/r53-dash-screen/lcd28c-no-bridge.png" alt="Original gauge screen showing grey dashes when the bridge is disconnected" width="480" height="480" loading="lazy"><figcaption><b>No bridge.</b> If data stops arriving, stale readings turn into grey dashes.</figcaption></figure>
 </div>
 
-<h2 id="screens">Which round LCD fits?</h2>
-<p class="lead">I’m covering two Waveshare boards here. Each has an ESP32-S3 and a 480 × 480 IPS panel. The larger screen shows the same readings on a bigger face.</p>
+<h2 id="screens">Supported screens</h2>
+<p class="lead">The <a href="https://mrblahhhh.github.io/flasher/#r53">R53 web flasher</a> carries builds for round LCDs, round and rectangular AMOLEDs, and a 4-inch square IPS display.</p>
 <div class="three">
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Gauges page on the 2.1 inch round LCD" width="480" height="480" loading="lazy" style="max-width:225px"><figcaption><b>2.1&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.1. Its panel and touch code are already proven on the methanol controller.</figcaption></figure>
-  <figure><img src="/assets/images/r53-dash-screen/lcd28c-gauges.png" alt="Gauges page on the 2.8 inch round LCD" width="480" height="480" loading="lazy"><figcaption><b>2.8&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.8C. The bigger face: the 2.1&Prime;'s wiring with a different panel and touch chip.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/club-480.png" alt="Club dial on the 2.1 inch round LCD" width="480" height="480" loading="lazy" style="max-width:225px"><figcaption><b>2.1&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.1, wired or Bluetooth.</figcaption></figure>
+  <figure><img src="/assets/images/r53-dash-screen/boost-466.png" alt="Boost dial on the 2.8 inch round LCD" width="466" height="466" loading="lazy"><figcaption><b>2.8&Prime; round LCD.</b> Waveshare ESP32-S3-Touch-LCD-2.8C, wired or Bluetooth.</figcaption></figure>
 </div>
 <div class="tbl"><table>
-  <thead><tr><th>Screen</th><th>Waveshare part</th><th>Panel</th><th>Fits</th><th>Buy</th></tr></thead>
+  <thead><tr><th>Screen</th><th>Part</th><th>Panel</th><th>Link</th><th>Fits</th></tr></thead>
   <tbody>
-    <tr><td><b>2.1&Prime; round LCD</b></td><td><code>ESP32-S3-Touch-LCD-2.1</code></td><td class="num">480 &times; 480 IPS</td><td>52&nbsp;mm pod</td><td><a href="https://www.amazon.com/dp/B0DDPQSKJD">Amazon</a></td></tr>
-    <tr><td><b>2.8&Prime; round LCD</b></td><td><code>ESP32-S3-Touch-LCD-2.8C</code></td><td class="num">480 &times; 480 IPS</td><td>60&nbsp;mm pod or a printed bezel</td><td><a href="https://www.amazon.com/dp/B0DMJZPH2R">Amazon</a></td></tr>
+    <tr><td><b>2.1&Prime; round LCD</b></td><td><code>ESP32-S3-Touch-LCD-2.1</code></td><td class="num">480 &times; 480 IPS</td><td>Wired / BLE</td><td>52&nbsp;mm pod (<a href="https://www.amazon.com/dp/B0DDPQSKJD">Amazon</a>)</td></tr>
+    <tr><td><b>2.8&Prime; round LCD</b></td><td><code>ESP32-S3-Touch-LCD-2.8C</code></td><td class="num">480 &times; 480 IPS</td><td>Wired / BLE</td><td>60&nbsp;mm pod or printed bezel (<a href="https://www.amazon.com/dp/B0DMJZPH2R">Amazon</a>)</td></tr>
+    <tr><td><b>1.75&Prime; round AMOLED</b></td><td><code>ESP32-S3-Touch-AMOLED-1.75</code></td><td class="num">466 &times; 466 AMOLED</td><td>Wired</td><td>Compact round pod</td></tr>
+    <tr><td><b>2.16&Prime; AMOLED</b></td><td><code>ESP32-S3 / C6-Touch-AMOLED-2.16</code></td><td class="num">AMOLED</td><td>Wired / BLE</td><td>Compact pod</td></tr>
+    <tr><td><b>2.41&Prime; AMOLED</b></td><td><code>ESP32-S3-Touch-AMOLED-2.41</code></td><td class="num">450 &times; 600 AMOLED</td><td>Wired</td><td>V1 &amp; V2 rectangular pods</td></tr>
+    <tr><td><b>4.0&Prime; square LCD</b></td><td><code>Guition ESP32-S3-4848S040</code></td><td class="num">480 &times; 480 IPS</td><td>Bluetooth</td><td>Dash mount (100 Hz backlight)</td></tr>
   </tbody>
 </table></div>
-<p>Match the full part number to the firmware. Two boards can use the same ESP32-S3 and still need different panel and touch drivers.</p>
+<p>Match the exact board and revision on the flasher. Two boards can share an ESP32-S3 and still need different panel and touch drivers.</p>
 
 <h2 id="logging">What the bridge records</h2>
 <p class="lead">With a microSD card in the rev C bridge, recording starts automatically. The bridge keeps raw traffic alongside the decoded log.</p>
@@ -148,8 +149,8 @@
 <p>The board takes two Bluetooth screens and keeps its third connection for the phone, so R53 Logger still connects. A Bluetooth screen gets 10 readings a second where the cable carries 20. While the phone is logging hard, the board serves the phone first and a screen can drop to two readings a second.</p>
 <p>A screen that isn’t paired still shows everything. Presets, New log and Mark answer <b>Pair this screen first</b> until it is.</p>
 
-<h2 id="status">What I’ve tested</h2>
-<p>R53 build <b>27</b> on the flasher pairs bridge firmware <b>393</b> with screen firmware <b>0.1.9</b> for the 2.1 and 2.8C, which fixes a doubled picture on the gauges. Both round LCD builds compile and I’ve checked the layouts in the firmware preview. Touch response, graph refresh and bezel clearance still need checking on the hardware. I’d keep a known working build on any bridge I rely on until then.</p>
-<p>Bluetooth to the K-line and CAN board is the newest part. It has had one short bench run, which showed dropouts I’m still working on, and the 2.1 and 2.8C Bluetooth builds haven’t run against the board yet. Use the cable where the screen has to be dependable.</p>
+<h2 id="status">Current firmware &amp; what I’ve tested</h2>
+<p>The <a href="https://mrblahhhh.github.io/flasher/#r53">R53 web flasher</a> is up to <b>build 34</b>, pairing bridge firmware <b>395</b> (opt-in idle scanner and K-line release/resume for external diagnostic tools while keeping CAN active) with screen firmware up to <b>0.1.16</b>: Boost dial style, custom reading picker, TF-card splash image, psi/°C and bar/°C mixed units, decimal comma, Guition 4.0&Prime; square LCD support, wired 1.75&Prime; AMOLED USB startup recovery, selectable RPM step and redder night gauges.</p>
+<p>Use the wired USB-C link where the screen has to be dependable, and keep a known working build on any bridge you rely on when testing new display hardware.</p>
 
 </div>
