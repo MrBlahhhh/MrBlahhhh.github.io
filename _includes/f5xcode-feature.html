@@ -201,8 +201,8 @@
 </div>
 
 <div class="shots two">
-  <figure><img src="/assets/images/f5xcode/v3/tools.jpg" alt="The Tools tab: the selected module, then Diagnostics with Check all fault codes, Read faults, Clear faults, Live data, Module info and Oil level, and the tabs Coding, Tools, Logger, Backups and Reports" loading="lazy"><figcaption>Tools: the selected module and Diagnostics first</figcaption></figure>
-  <figure><img src="/assets/images/f5xcode/v3/coding-modules.jpg" alt="The Coding tab: Quick codings and the module list with Body control, Engine, Transmission, Stability control, Power steering and Active sound" loading="lazy"><figcaption>Coding: quick codings, then every module</figcaption></figure>
+  <figure><img src="/assets/images/f5xcode/v3/tools.jpg" alt="Refreshed Tools tab with Selected module Body control (BDC) and Diagnostics tiles: Check all fault codes, Read faults, Clear faults, Live data, Module info and Oil level, above the Logger, Tools, Coding, Backups and Reports tabs" loading="lazy"><figcaption>Tools: the selected module and Diagnostics first</figcaption></figure>
+  <figure><img src="/assets/images/f5xcode/v3/coding-modules.jpg" alt="Refreshed Coding tab with Quick codings, a Find a module search bar, and the module list: Body control, Engine, Transmission, Stability control and Power steering" loading="lazy"><figcaption>Coding: quick codings, module search, then every module</figcaption></figure>
 </div>
 
 <h2 id="can-and-cant">What it can and can't do</h2>
@@ -268,7 +268,13 @@
   <div class="tile"><span class="tag">Every mode</span><b>Less throttle hang after lift-off</b><p>Lets the throttle stop holding open sooner after boost when you lift, in every drive mode. It doesn't change the pops timer. Engine braking also depends on fuel cut and the gearbox.</p></div>
   <div class="tile"><span class="tag">Automatic, Sport</span><b>Sport torque cap</b><p>Optional. Keeps gears 2 to 6 in Sport at or below both the number you enter and the factory limit, so the gearbox takes less. Leave it blank and the boost setting raises those limits. First gear is outside the cap.</p></div>
 </div>
-<p class="note">Two extras act in every drive mode, and the screen says so: a richer full-throttle mixture you type in yourself, and a switch for slightly later spark at four heavy-load points. Both can only make the tune richer or the spark later than the boost setting already does.</p>
+<div class="row">
+  <figure><img src="/assets/images/f5xcode/v3/pedal-response.jpg" alt="Pedal response dialog showing Green, Mid and Sport tabs, curve choices Stock, Eco, Linear, Track, Sport and Sport+, and a graph comparing factory and selected torque request across pedal travel and road speed" loading="lazy"><figcaption>Per-mode pedal curves: compare stock and selected response across road speeds</figcaption></figure>
+  <div>
+    <p><b>Per-mode pedal preview.</b> Switch between Green, Mid and Sport, pick Stock, Eco, Linear, Track, Sport or Sport+, and scrub the speed slider to compare the factory and revised request before saving your tune copy.</p>
+    <p class="note">Two extras act in every drive mode, and the screen says so: a richer full-throttle mixture you type in yourself, and a switch for slightly later spark at four heavy-load points. Both can only make the tune richer or the spark later than the boost setting already does.</p>
+  </div>
+</div>
 
 <h2 id="gp3">JCW GP3 steering on a standard F56</h2>
 <p class="lead">On 19 November the app flashed BMW's John Cooper Works GP3 power steering profile into the steering rack on my 2015 F56, from the phone, over the ENET cable.</p>
@@ -342,7 +348,7 @@ Only EPS was programmed.</pre>
   <div class="tile"><span class="tag">Transmission</span><b>The six-speed automatic</b>
     <ul class="tight">
       <li><b>Transmission, fast:</b> slip and lockup several times a second.</li>
-      <li><b>Shifts, Downshifts</b> and <b>Converter:</b> torque cut, the downshift blip and lockup around each shift.</li>
+      <li><b>Shifts, Downshifts</b> and <b>Converter:</b> torque cut, the downshift blip and lockup around each shift. <b>Shifts</b> and <b>Shifts + TCU RAM</b> can also record the phone's accelerometer in step with each shift.</li>
       <li><b>Track: downshifts:</b> times every downshift from request to arrival.</li>
       <li><b>Transmission tune check</b> and <b>Transmission broadcasts</b>, the gearbox's own PT-CAN messages without asking any module.</li>
       <li><b>Stutter and shudder:</b> engine data next to the gearbox's speeds, slip and lockup.</li>
@@ -377,7 +383,7 @@ Only EPS was programmed.</pre>
   <li><b>Share log link</b> uploads a log to <a href="https://logs.geekopolis.com/">Geekopolis Logs</a> and gives you a link to graph it in any browser. Included with the unlock, checked against your Play purchase, and nothing goes up until you tap Upload.</li>
 </ul>
 </div>
-<figure><img src="/assets/images/f5xcode/v3/logger-presets.jpg" alt="What do you want to log: EPS return to center, Tuning, Boost model, Shifts, Shifts + TCU RAM, Downshifts, Converter, Tip-in, Lift-off, Rough running, Stutter, Transmission, Track downshifts, Transmission tune check, Transmission CAN, Cold start, Fuel trims and Temps" loading="lazy"><figcaption>Picking a preset</figcaption></figure>
+<figure><img src="/assets/images/f5xcode/v3/logger-presets.jpg" alt="Refreshed Drive logger tab with live RPM, Gear, Slip and ATF header, Recording preset selector on Rough running, 200 Hz phone accelerometer toggle, Autolog pulls-only toggle, Start logging, and Saved logs Graphs and Share buttons" loading="lazy"><figcaption>Drive logger: preset picker, phone accelerometer toggle, Autolog and one-tap Start logging</figcaption></figure>
 </div>
 
 <h2 id="coding">Coding and more</h2>
@@ -506,7 +512,7 @@ Only EPS was programmed.</pre>
   </div>
 </div>
 
-<p class="note">Screenshots are builds 248 and 249 on this F56's own data, played back from the car's recorded replies with the VIN hidden: its fault scan and steering log from 19 November 2026, a boost pull and an oil level read from November, and its module backups. The flashing screens are shown as they are on my car.</p>
+<p class="note">Main tab, pedal response and brake hardware screenshots are from the refreshed UI (builds 283–312). Remaining single-car log, oil level, fault scan and coding detail shots are from builds 248 and 249 on this F56's recorded replies with the VIN hidden.</p>
 
 <p class="note">No account, no ads, no analytics. Everything stays on your phone unless you send a report. <a href="/f5xcode/privacy/">Privacy policy</a>.</p>
 

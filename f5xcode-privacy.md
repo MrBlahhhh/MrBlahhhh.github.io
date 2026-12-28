@@ -9,11 +9,11 @@ aside:
 
 # F5X Code Privacy Policy
 
-**Last updated: 28 October 2026**
+**Last updated: 28 December 2026**
 
-F5X Code is a diagnostics, logging and coding app for the MINI F54, F55, F56
-and F57, published by Geekopolis. This policy says exactly what the app does
-with your data.
+F5X Code is a diagnostics, logging, coding and flashing app for the MINI F54,
+F55, F56, F57 and F60, published by Geekopolis. This policy says exactly what
+the app does with your data.
 
 There is no account, no sign-in, no advertising, no analytics and no crash
 reporting. The app only goes online when you choose to upload a log to
@@ -35,8 +35,8 @@ Never transmitted anywhere by this app:
 
 - **Your car's VIN**, module identities and software versions.
 - **Fault codes** and fault reports.
-- **Logs** recorded by the logger, and their graphs, unless you upload one.
-- **Coding backups** of your modules, and the history of every change.
+- **Logs** recorded by the logger (including optional phone accelerometer samples when you enable that toggle), and their graphs, unless you upload one.
+- **Coding and calibration backups** of your modules, and the history of every change.
 - **Your settings**, including saved adapters and oil level calibration.
 
 Deleting the app, or clearing its storage, removes all of it. There is no copy
@@ -100,9 +100,10 @@ adapter's own network, and the app talks only to the adapter.
 
 ## Purchases
 
-The one-time unlock is bought through Google Play. Google handles the payment;
-the app learns whether the unlock is owned, and keeps Google's receipt for it
-so a log upload can show the purchase to Geekopolis Logs. See
+The one-time app unlock and optional flashing add-ons (engine, transmission and
+steering) are bought through Google Play. Google handles the payment; the app
+learns which unlocks are owned, and keeps Google's receipt so a log upload or
+optional Jarvis account link can verify the purchase with Geekopolis Logs. See
 [Google's privacy policy](https://policies.google.com/privacy).
 
 ---
