@@ -79,9 +79,9 @@ touge-offline-routing-and-recording:
   image: touge/v3/drive-cover.jpg
   alt: "Offline route displayed in Touge"
 pumpwitness:
-  image: pumpwitness/bronco.webp
-  alt: "A vehicle and its fuel log in PumpWitness"
-  pair: pumpwitness/dashboard.webp
+  image: pumpwitness/dashboard.webp
+  alt: "PumpWitness light and dark dashboards"
+  pair: pumpwitness/vehicle-night.webp
 f5x-code:
   image: f5xcode/cover.jpg
   alt: "Coding and engine data in F5x Code"

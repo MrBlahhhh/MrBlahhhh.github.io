@@ -67,9 +67,9 @@
       <h1>PumpWitness</h1>
     </div>
   </div>
-  <p class="sub">Photograph the pump and your odometer. Add the price sign to help identify the fuel grade. PumpWitness fills in the details, calculates MPG for each car and flags stations where your mileage keeps falling short.</p>
+  <p class="sub">Photograph the pump and your odometer — or enter a fill-up by hand. PumpWitness reads the numbers, calculates MPG and price per gallon, tracks oil changes with receipt photos and reminders, and flags stations where your mileage keeps falling short.</p>
   <div class="stats">
-    <div class="stat"><b>3</b><span>photos per fill-up</span></div>
+    <div class="stat"><b>2</b><span>photos per fill-up</span></div>
     <div class="stat"><b>10%</b><span>below usual flags a station</span></div>
     <div class="stat"><b>0</b><span>accounts</span></div>
     <div class="stat"><b>0</b><span>ads</span></div>
@@ -100,17 +100,17 @@
 
 <p>Every screenshot here is from my phone, with our family's real cars and fill-ups.</p>
 
-<h2>Three photos at the pump</h2>
-<p class="lead">Check the details PumpWitness reads from your photos before you save the fill-up.</p>
+<h2>Two photos at the pump</h2>
+<p class="lead">Check the details PumpWitness reads from your photos before you save the fill-up, or enter them by hand.</p>
 
 <div class="row">
-  <figure><img src="/assets/images/pumpwitness/fillup.webp" alt="Edit fill-up for the X5, a 2011 BMW X5 xDrive35d, on 7 October 2026: the pump and dashboard photos, with 269426 miles, 14.801 gallons, 6.099 a gallon and 90.27 paid filled in from them" loading="lazy"><figcaption>The X5's fill-up on 7 October, read off its pump and dashboard photos.</figcaption></figure>
+  <figure><img src="/assets/images/pumpwitness/fillup.webp" alt="Log a fill-up review screen showing Save fill-up at the top, pump and odometer photo checks, 54513 miles, 10.123 gallons, $46.15 paid, auto-calculated $4.559 per gallon and octane grade chips 87, 89, 91, 93 and Diesel" loading="lazy"><figcaption>Review screen: two photos, price per gallon calculated from total and gallons, and octane grade chips.</figcaption></figure>
   <div>
     <ul class="tight">
-      <li><b>The pump</b> gives the sale, the gallons and the price per gallon. <b>The odometer</b> gives the mileage.</li>
-      <li><b>The price sign is optional.</b> When the pump's price matches exactly one of the posted prices, it names the grade.</li>
-      <li><b>Every number is checked</b> before it reaches the form: decimals where a pump puts them, sensible ranges, and gallons times price matching the total. Then it's yours to fix. Nothing is saved until you tap Save.</li>
-      <li><b>It picks the car</b> from the odometer: the one whose last mileage is a sensible amount lower. "Not this car" changes it.</li>
+      <li><b>Two photos are enough.</b> Photograph the pump (total and gallons together), then the odometer. PumpWitness calculates the price per gallon from total ÷ gallons automatically, or keeps a directly read unit price.</li>
+      <li><b>Optional price sign &amp; one-tap fuel save.</b> Add a price-sign photo when you want the app to match the octane grade, or tap the fuel button (<b>87</b>, <b>89</b>, <b>91</b>, <b>93</b>, <b>Diesel</b>) to save a new fill-up directly. You can also log fill-ups manually without photos.</li>
+      <li><b>Every number is checked</b> before it reaches the form: pump-shaped decimals, plausible ranges, and gallons times price matching the total. Nothing is saved until you confirm it.</li>
+      <li><b>It picks the car</b> from odometer continuity (and past fill-up photos once confirmed). "Not this car" switches it.</li>
       <li><b>It names the station</b> from your location: a station you've used before by the name you gave it, otherwise the nearest one on OpenStreetMap, checked against the brand on the price sign.</li>
     </ul>
   </div>
@@ -133,22 +133,38 @@
 </div>
 
 <h2>Every car in the garage</h2>
-<p class="lead">One garage for the whole household, with every car's MPG beside it.</p>
+<p class="lead">One garage for the whole household, in light and dark themes, with fuel spend, MPG and oil change tracking beside every car.</p>
 
 <div class="row flip">
-  <figure><img src="/assets/images/pumpwitness/dashboard.webp" alt="PumpWitness dashboard: Log a fill-up, then 7 cars, 18.4 average MPG and 1,064 dollars spent, and the garage: X5 at 24.6 MPG, the Bronco at 18.6, Jackie's MINI, the Winnebago at 7.7, the JCW and the Toyota 86 at 28.6" loading="lazy"><figcaption>Our garage. A dash means a car with no measured tanks yet.</figcaption></figure>
+  <figure><img src="/assets/images/pumpwitness/dashboard.webp" alt="Refreshed PumpWitness light-theme dashboard with Past 12 months fuel spend card, Log a fill-up button, Past 12 months and All time toggle, Garage and Stations cards, and Your cars list" loading="lazy"><figcaption>Light theme dashboard: 12-month or all-time spend, quick access to Garage and Stations, and Log a fill-up front and center.</figcaption></figure>
   <div>
-    <p>The dashboard is the garage at a glance: how many cars, the average MPG across all of them, and what the fuel has cost. Below it, every car with its own MPG.</p>
-    <p>"Log a fill-up" is the big button at the top, because that's the thing you open the app for, standing at the pump.</p>
+    <p>The dashboard puts spending, average MPG, Garage, Stations and recent fill-ups in one place, with a toggle between the past 12 months and all time.</p>
+    <p>"Log a fill-up" sits right at the top of the card, because that's what you open the app for standing at the pump.</p>
   </div>
 </div>
 
 <div class="row">
-  <figure><img src="/assets/images/pumpwitness/bronco.webp" alt="The Bronco's page: its photo on a log in the woods, Log a fill-up, takes midgrade, your MPG 18.6, EPA 17.0, 199 dollars spent, and its history" loading="lazy"><figcaption>Each car has its own page.</figcaption></figure>
+  <figure><img src="/assets/images/pumpwitness/dashboard-night.webp" alt="PumpWitness dark-theme dashboard showing fuel spend, Log a fill-up button, Garage and Stations links, and the 2011 BMW 135i" loading="lazy"><figcaption>Dark theme extends across the dashboard, vehicle, station and settings screens.</figcaption></figure>
   <div>
-    <p>Each car gets a page with its photo, the grade it takes, your MPG next to the EPA's figure, what you've spent and every fill-up. There's an MPG trend chart too, with the EPA rating drawn across it.</p>
+    <p>Light and dark palettes follow your phone or your theme choice in Settings, making late-night fill-ups easier on the eyes.</p>
     <p>Moving from another fuel app? <b>Import history from another app (CSV)</b> takes any log with a date, odometer, gallons and a price or total. Column names are matched loosely, rows it can't use are listed with the reason, and importing the same file twice adds nothing.</p>
   </div>
+</div>
+
+<div class="row flip">
+  <figure><img src="/assets/images/pumpwitness/vehicle-night.webp" alt="Vehicle details screen in dark mode for a 2011 BMW 135i showing fuel grade 93, Past 12 months and All time toggle, Your MPG, Rated MPG, Spent, and photo recognition status" loading="lazy"><figcaption>Each car gets its own page with MPG, rated MPG, spend, oil changes and fill-up history.</figcaption></figure>
+  <div>
+    <p>Each vehicle page keeps its grade, your MPG beside the EPA rating, spending, MPG trend chart, oil change log and full fill-up history. Once you've confirmed fill-ups for a car, PumpWitness learns to recognize it automatically.</p>
+  </div>
+</div>
+
+<h2>Oil changes and service reminders</h2>
+<p class="lead">Track oil changes, receipts and intervals across every vehicle in the garage.</p>
+
+<div class="grid3">
+  <div class="tile"><b>Complete service record</b><p>Log the date, mileage, oil weight, quarts, filter, shop or DIY parts source, cost and notes. A new entry pre-fills the oil, filter and quarts you used last time.</p></div>
+  <div class="tile"><b>Up to four proof photos</b><p>Attach photos of the receipt, odometer (auto-fills mileage), oil and filter, and any extra detail. Copies go to <code>Pictures/PumpWitness</code> with EXIF summaries, and <b>Send</b> shares a single service or the car's full oil history via email or messages.</p></div>
+  <div class="tile"><b>Miles &amp; months reminders</b><p>Set an interval per car (default 5,000 miles or 6 months, whichever comes first). PumpWitness uses your fill-up odometers to show upcoming and due status on the dashboard and send reminder notifications.</p></div>
 </div>
 
 <div class="row flip">
