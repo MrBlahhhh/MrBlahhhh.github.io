@@ -1,0 +1,406 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+.pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--muted:#9fb0ab;--line:rgba(230,236,234,.11);--line2:rgba(230,236,234,.24);--drv:#3fc7b4;--ins:#f2603f;--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.pcn *{box-sizing:border-box}
+.pcn a{color:var(--wire)}
+.pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:52px 0 8px;color:var(--ink);border:0;text-wrap:balance;scroll-margin-top:5rem}
+.pcn h3{font:600 20px/1.25 var(--display);margin:26px 0 8px;color:var(--ink);text-wrap:balance}
+.pcn p,.pcn li{max-width:70ch}
+.pcn p{margin:0 0 12px}
+.pcn ul,.pcn ol{margin:0 0 14px;padding-left:1.3em}
+.pcn li{margin:0 0 6px}
+.pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
+.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
+.pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
+.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin:22px 0 0}
+.pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pcn .stat b{display:block;font:600 clamp(21px,2.3vw,25px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn .stat span{color:var(--mute);font-size:13px}
+.pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
+.pcn figure{margin:0;min-width:0}
+.pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
+.pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
+.pcn .board-film figcaption{max-width:none;font-style:normal}
+.pcn .chapters{margin:12px 0 20px}
+.pcn .chapters a{padding:9px 12px}
+.pcn .chapters time{color:var(--wire)}
+.pcn .shot{margin:20px 0 8px}
+.pcn .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
+.pcn .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
+.pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.pcn .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
+.pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
+.pcn th,.pcn td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.pcn th{font:600 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:transparent}
+.pcn td:first-child{font-family:var(--mono);font-size:13.5px}
+.pcn td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcn tr:last-child td{border-bottom:none}
+.pcn table{overflow-wrap:break-word}
+@media (max-width:640px){.pcn .tablewrap table,.pcn .tablewrap tbody,.pcn .tablewrap tr,.pcn .tablewrap td{display:block;width:auto}.pcn .tablewrap thead{display:none}.pcn .tablewrap tr{padding:10px 14px;border-bottom:1px solid var(--line)}.pcn .tablewrap tr:last-child{border-bottom:none}.pcn .tablewrap td{border:0;padding:2px 0;white-space:normal}.pcn .tablewrap td:first-child{font:600 15px var(--display);margin-bottom:2px}.pcn .tablewrap td[data-label]:not(:first-child)::before{content:attr(data-label) " · ";font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}}
+.pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
+.pcn .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:10px;padding:12px 16px;margin:14px 0 18px}
+.pcn .note p:last-child{margin-bottom:0}
+.pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--wire);padding:3px 0 3px 14px}
+.pcn .layers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px}
+.pcn .layers figure{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.pcn .layers img{border-radius:6px}
+.pcn .layers figcaption{margin-top:8px;font-style:normal;font-size:13px;line-height:1.35;color:var(--ink)}
+.pcn .layers figcaption span{display:block;color:var(--mute)}
+.pcn .cap{font-size:14px;color:var(--mute);font-style:italic}
+@media (max-width:760px){.pcn .layers{grid-template-columns:repeat(2,1fr)}}
+.pcn .pwr{background:#182022;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.pcn .pwr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 18px;margin-bottom:14px}
+.pcn .pwr-head b{font:600 19px/1.2 var(--display)}
+.pcn .pwr-days{font:700 28px/1 var(--display);color:var(--wire);font-variant-numeric:tabular-nums}
+.pcn .pwr-days.warn{color:var(--rail)}
+.pcn .pwr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:12px 0 16px}
+.pcn .pwr label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute)}
+.pcn .pwr label span{display:flex;justify-content:space-between;color:var(--ink);font:500 13px var(--mono)}
+.pcn .pwr input[type=range]{width:100%;accent-color:var(--wire)}
+.pcn .pwr label.pwr-toggle{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;margin-top:2px}
+.pcn .pwr label.pwr-toggle span{display:inline;font:400 13.5px/1.4 var(--text);color:var(--ink)}
+.pcn .pwr label.pwr-toggle input{flex:0 0 auto;width:18px;height:18px;margin-top:2px;accent-color:var(--wire)}
+.pcn .pwr-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#0d1214;border:1px solid var(--line);margin:10px 0}
+.pcn .pwr-bar div{height:100%;transition:width .15s ease}
+.pcn .pwr-leg{display:flex;flex-wrap:wrap;gap:8px 16px;font:12.5px var(--mono);color:var(--mute);margin-top:8px}
+.pcn .pwr-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pcn .pwr-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font:13.5px var(--mono);color:var(--mute);margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.pcn .pwr-meta strong{color:var(--ink)}
+.pcn .sheet{margin:24px 0 0;display:flex;flex-direction:column;gap:10px}
+.pcn .tb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+.pcn .tb h3{margin:0}
+.pcn .no{font:600 13px var(--mono);color:var(--bg);background:var(--ink);padding:2px 8px;border-radius:4px}
+.pcn .en,.pcn dialog.big>button{font:600 12px var(--mono);color:var(--wire);background:transparent;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;cursor:pointer}
+.pcn .en:hover,.pcn dialog.big>button:hover{border-color:var(--wire)}
+.pcn dialog.big{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:54px 16px 16px;border:0;background:var(--panel);color:var(--ink);overflow:auto}
+.pcn dialog.big img{display:block;margin:0 auto;max-width:none;width:1800px;height:auto;border-radius:8px;background:#fff}
+.pcn dialog.big>button{position:fixed;top:12px;right:16px;background:var(--panel)}
+.pcn figure.sch{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pcn figure.sch .scroll{overflow-x:auto;padding:12px}
+.pcn figure.sch svg{display:block;width:100%;height:auto}
+.pcn figure.sch img{border-radius:8px;background:#fff}
+.pcn figure.sch figcaption{margin:0;padding:12px 16px 14px;border-top:1px solid var(--line);max-width:none}
+.pcn .sch svg text{font-family:var(--mono)}
+.pcn .sch .w{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcn .sch .w.r{stroke:var(--rail);stroke-width:2.3}
+.pcn .sch .box{fill:var(--body);stroke:var(--ink);stroke-width:1.6}
+.pcn .sch .t1{font:600 14px var(--display);fill:var(--ink)}
+.pcn .sch .t2{font-size:11.5px;fill:var(--mute)}
+.pcn .sch .net{font-size:11px;font-weight:600;fill:var(--wire)}
+.pcn .sch .rail{font-size:11px;font-weight:700;fill:var(--rail)}
+.pcn .more{margin:14px 0 0}
+.pcn .more summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:15px}
+</style>
+
+<div class="pcn">
+<section class="hero">
+<span class="k">Collar hardware · Pawpath C6 · Rev B · 28 December 2026</span>
+<h1>Two AA NiMH cells, a $49 custom board, and no LiPo on the dog.</h1>
+{% include board-film.html id="paw"
+   src="/assets/images/pawpath/assembly.mp4"
+   poster="/assets/images/pawpath/film-poster.jpg"
+   seconds=34
+   label="Silent 34-second CAD animation of the Pawpath C6 Rev B dog tracker: closed collar housing, four-screw battery door opening, AA NiMH bay with internal USB-C and FULL switch, electronics lid with passive GPS patch and GORE acoustic vent, 50 by 46 mm four-layer board, and exploded stackup"
+   caption="A 34-second tour rendered directly from the KiCad Rev B PCB and the STEP enclosure models. Nothing in it is a photo — no Rev B board has been ordered yet." %}
+<nav class="jump chapters" id="paw-chapters" aria-label="Play a video chapter">
+  <a href="/assets/images/pawpath/assembly.mp4#t=0"><time datetime="PT0S">0:00</time> Overview</a>
+  <a href="/assets/images/pawpath/assembly.mp4#t=5.5"><time datetime="PT5.5S">0:05.5</time> Battery door</a>
+  <a href="/assets/images/pawpath/assembly.mp4#t=11.5"><time datetime="PT11.5S">0:11.5</time> USB-C &amp; FULL</a>
+  <a href="/assets/images/pawpath/assembly.mp4#t=17.5"><time datetime="PT17.5S">0:17.5</time> Sky antennas</a>
+  <a href="/assets/images/pawpath/assembly.mp4#t=23"><time datetime="PT23S">0:23</time> Rev B board</a>
+  <a href="/assets/images/pawpath/assembly.mp4#t=28.5"><time datetime="PT28.5S">0:28.5</time> Exploded</a>
+</nav>
+<script>
+  (() => {
+    const film = document.getElementById('paw-film');
+    const chapters = document.getElementById('paw-chapters');
+    if (!film || !film.canPlayType('video/mp4')) return;
+    let requestedTime;
+    film.addEventListener('loadedmetadata', () => {
+      if (requestedTime !== undefined) { film.currentTime = requestedTime; requestedTime = undefined; }
+    });
+    chapters.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const time = Number(link.hash.slice(3));
+      if (film.readyState) film.currentTime = time; else requestedTime = time;
+      film.scrollIntoView({block: 'nearest'});
+      film.play().catch(() => film.focus());
+    });
+  })();
+</script>
+<p class="sub">Pawpath started on Heltec ESP32-S3 LoRa boards I already owned, then turned into a dedicated tracker for two dogs: store-and-forward GPS over Wi-Fi, local sleep and bark sensing, an optional OpenHaystack Find My beacon, and a private map with satellite view. When it came time for custom hardware, I refused to strap a lithium pouch or loose 18650 to a dog. Rev B runs on two externally charged AA NiMH cells, fits inside JLCPCB's 50 × 50 mm Economic tier, and fixes every fault I caught in Rev A before ordering a single board.</p>
+<div class="stats">
+  <div class="stat"><b>20.3 days</b><span>modeled on 2 × Eneloop Pro AA with Find My on (25.3 off)</span></div>
+  <div class="stat"><b>93 × 70 × 21.6 mm</b><span>side-by-side body height; 27.8 mm over webbing bridges</span></div>
+  <div class="stat"><b>50 × 46 mm</b><span>four-layer board, 88 machine-placed parts, 100% Economic</span></div>
+  <div class="stat"><b>$48.76 / ea</b><span>PCBA + $2 bare 4L PCBs at qty 2 ($29.66 / ea at qty 5)</span></div>
+  <div class="stat"><b>0 / 0 / 0</b><span>KiCad ERC · DRC · schematic parity</span></div>
+</div>
+<nav class="jump" aria-label="Sections">
+  <a href="#nimh">Why NiMH</a><a href="#new">Rev A → Rev B</a><a href="#power">Power budget</a><a href="#how">How it works</a><a href="#inside">Case</a><a href="#app">Dashboard &amp; flasher</a><a href="#schematic">Schematic</a><a href="#pcb">Board</a><a href="#parts">Parts</a><a href="#verified">What's verified</a>
+</nav>
+</section>
+
+<h2 id="nimh">Why two AA NiMH cells instead of lithium</h2>
+<p class="lead">A dog rolls on concrete, crashes through brush, jumps in water and chews anything that comes loose. A soft LiPo pouch or a single loose 18650 can go into thermal runaway if punctured or crushed. Rechargeable AA NiMH cells use an aqueous electrolyte and cannot catch fire the same way.</p>
+<p>Going to two Eneloop Pro AAs (2.4 V nominal, 2,450 mAh minimum, 5.88 Wh) changes three engineering rules right away:</p>
+<div class="three">
+  <div class="tile"><b>No onboard charger</b><p>Cells come out to charge on an external NiMH charger. That removes a heat-producing charging circuit and eliminates any external weatherproof charge port.</p></div>
+  <div class="tile"><b>Flat voltage needs a coulomb counter</b><p>NiMH sits near 1.20–1.25 V across most of its discharge, so a voltage curve cannot tell the dashboard how much charge is left. An <code>STC3100</code> counts actual coulombs across a 50 mΩ Kelvin shunt.</p></div>
+  <div class="tile"><b>Two cells in series need per-cell cutoff</b><p>If one cell ages faster, total pack voltage can still look healthy while the weak cell drops below 1.0 V and risks cell reversal under a 500 mA Wi-Fi burst. Rev B samples the midpoint and pack independently before every radio or GPS burst.</p></div>
+</div>
+<div class="note"><p><strong>Target ceiling:</strong> Two 2,450 mAh AA NiMH cells at 80% usable capacity and 90% boost efficiency deliver 4.23 Wh at the 3.3 V rail — a <strong>12.60 mW</strong> average ceiling to hit 14 days between swaps.</p></div>
+
+<h2 id="new">What changed in Rev B (and why Rev A was never ordered)</h2>
+<p class="lead">Before sending Rev A to fabrication, I audited the board against my actual goals and checked every single LCSC stock count directly. Rev A had real electrical bugs, a 42.6 mm brick enclosure, no USB-C port, no C6 firmware yet, and a landed price over $235 for two boards because key chips were Standard-only, X-ray, or out of stock. Rev B fixes all of it.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Area</th><th>Rev A (rejected)</th><th>Rev B (current)</th></tr></thead>
+<tbody>
+<tr><td>MCU</td><td data-label="Rev A">ESP32-C6-MINI-1-H8 · 0 JLCPCB stock, Standard-only + X-ray</td><td data-label="Rev B">ESP32-C6-WROOM-1-N8 (8 MB) · 822 presale, Economic, no X-ray</td></tr>
+<tr><td>GNSS</td><td data-label="Rev A">Quectel LC76GPAMD · 0 stock, Standard-only, custom 28-pad land</td><td data-label="Rev B">Quectel L76KB-A58 · 2,014 presale, built-in LNA + SAW, 8 µA backup, drop-in LCC-18</td></tr>
+<tr><td>6-axis IMU</td><td data-label="Rev A">ST LSM6DSOXTR · Standard-only + X-ray ($3.19 + inspection)</td><td data-label="Rev B">TDK ICM-42607-M · Economic, no X-ray, ~20 µA 25 Hz Wake-on-Motion</td></tr>
+<tr><td>Board size</td><td data-label="Rev A">64 × 34 mm · missed JLCPCB's 50 × 50 mm $2 4-layer tier</td><td data-label="Rev B">50.0 × 46.0 mm · qualifies for the $2 bare 4-layer PCB tier</td></tr>
+<tr><td>UVLO &amp; Wi-Fi droop</td><td data-label="Rev A">2.25 V supervisor (0 stock) tripped early during 500 mA bursts; no bulk caps</td><td data-label="Rev B">1.80 V SSP61CN1802MR + 300 µF Basic 1206 bulk caps + 1.00 V/cell firmware lockout</td></tr>
+<tr><td>Flashing &amp; buttons</td><td data-label="Rev A">Pogo pads only, no USB-C, no FULL or BOOT switches</td><td data-label="Rev B">Internal USB-C inside battery bay (auto-disconnects NiMH boost) + FULL &amp; BOOT switches</td></tr>
+<tr><td>LP-core pins</td><td data-label="Rev A">I²C and GPS enable wired to HP-only GPIO18/19/20</td><td data-label="Rev B">All 8 LP GPIOs (0–7) carry LP_I2C, LP_UART, GPS switch, wake OR, and ADCs</td></tr>
+<tr><td>Microphone</td><td data-label="Rev A">Loose $1 wired electret (500 µA / 1.65 mW continuous)</td><td data-label="Rev B">On-board SMT top-port ZTS6216 MEMS mic (120 µA / 0.40 mW) + dual MCP6002</td></tr>
+<tr><td>Enclosure</td><td data-label="Rev A">99.6 × 58.4 × 42.6 mm stacked brick; 4 bare-plastic screws; webbing on removable door</td><td data-label="Rev B">93.0 × 69.6 × 27.8 mm (21.6 mm body); 8 M2 brass inserts; unbroken lower body for strap</td></tr>
+<tr><td>Firmware &amp; flasher</td><td data-label="Rev A">Heltec ESP32-S3 only; browser flasher rejected C6</td><td data-label="Rev B">Compiling standalone <code>dog-c6</code> target + Web Serial flasher for both S3 and C6</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Live-verified JLCPCB Economic PCBA cost (USD, 28 December 2026)</h3>
+<p>Every one of the 38 unique SMT lines (88 placements) is verified Economic-eligible (<code>allowOnlyStandardFlag = false</code>, <code>xrayFlag = false</code>) and in presale stock. Includes bare 4-layer PCBs, attrition quantities, Economic setup ($8.18), stencil ($1.53), packing ($0.50), 15 Extended feeders ($3.07 each; 23 Basic lines are $0), and 287 SMT joints ($0.0016/joint).</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Assembled boards</th><th>Bare 4L PCB</th><th>SMT parts</th><th>Economic fees</th><th>PCBA + PCB (batch / each)</th><th>Loose parts*</th><th>Combined (batch / each)</th></tr></thead>
+<tbody>
+<tr><td>2 boards</td><td data-label="Bare 4L PCB" class="n">$2.00</td><td data-label="SMT parts" class="n">$38.33</td><td data-label="Economic fees" class="n">$57.18</td><td data-label="PCBA + PCB" class="n"><strong>$97.52 / $48.76</strong></td><td data-label="Loose parts" class="n">$26.88</td><td data-label="Combined" class="n"><strong>$124.40 / $62.20</strong></td></tr>
+<tr><td>3 boards</td><td data-label="Bare 4L PCB" class="n">$2.00</td><td data-label="SMT parts" class="n">$54.67</td><td data-label="Economic fees" class="n">$57.64</td><td data-label="PCBA + PCB" class="n"><strong>$114.30 / $38.10</strong></td><td data-label="Loose parts" class="n">$35.84</td><td data-label="Combined" class="n"><strong>$150.14 / $50.05</strong></td></tr>
+<tr><td>5 boards</td><td data-label="Bare 4L PCB" class="n">$2.00</td><td data-label="SMT parts" class="n">$87.74</td><td data-label="Economic fees" class="n">$58.56</td><td data-label="PCBA + PCB" class="n"><strong>$148.29 / $29.66</strong></td><td data-label="Loose parts" class="n">$49.80</td><td data-label="Combined" class="n"><strong>$198.09 / $39.62</strong></td></tr>
+<tr><td>10 boards</td><td data-label="Bare 4L PCB" class="n">$7.00</td><td data-label="SMT parts" class="n">$151.36</td><td data-label="Economic fees" class="n">$60.85</td><td data-label="PCBA + PCB" class="n"><strong>$219.21 / $21.92</strong></td><td data-label="Loose parts" class="n">$91.30</td><td data-label="Combined" class="n"><strong>$310.51 / $31.05</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap">*Loose parts allow one extra set per batch: (n + 1) passive 20 × 20 mm U.FL GNSS patches ($6 proxy) and (2n + 2) Keystone 2461 AA holders ($1.48 each under 10, $1.15 at 10+). Excludes shipping, duties, 3D-print filament, GORE vent, screws/inserts, and AA NiMH cells. Rev A was $181.37 at qty 2 before bare 4-layer PCBs and external consignment (~$236+ landed).</p>
+
+<h2 id="power">Interactive 2 × AA NiMH power budget</h2>
+<p class="lead">Switching from the 500 µA electret and an awake 160 MHz S3 to the 120 µA ZTS6216, 20 µA ICM-42607-M, 8 µA L76K backup, and 40 MHz C6 polling during NMEA waits brings the modeled average well below the 12.60 mW 14-day ceiling. Drag the sliders to see where the energy goes — especially how sensitive runtime is to GPS acquisition time under tree canopy.</p>
+<div class="pwr" id="paw-pwr">
+  <div class="pwr-head">
+    <div><b>Modeled 2 × 2450 mAh AA NiMH runtime</b><div style="font-size:13px;color:var(--mute)">80% usable capacity · 90% TPS61023 boost efficiency · 1,282.9 mAh usable at 3.3 V</div></div>
+    <div class="pwr-days" id="pwr-days">20.3 days</div>
+  </div>
+  <div class="pwr-bar" id="pwr-bar" role="img" aria-label="Daily 3.3 V charge breakdown"></div>
+  <div class="pwr-leg" id="pwr-leg"></div>
+  <div class="pwr-grid">
+    <label><span>GPS searches / day <strong id="v-fixes">200</strong></span><input type="range" id="s-fixes" min="40" max="480" step="10" value="200"></label>
+    <label><span>Mean GPS search time <strong id="v-acq">10 s</strong></span><input type="range" id="s-acq" min="4" max="30" step="1" value="10"></label>
+    <label><span>Wi-Fi syncs / day <strong id="v-sync">72</strong></span><input type="range" id="s-sync" min="12" max="144" step="12" value="72"></label>
+    <label class="pwr-toggle"><input type="checkbox" id="s-ble" checked><span>Enable OpenHaystack BLE Find My bursts (1.5 s / wake)</span></label>
+  </div>
+  <div class="pwr-meta">
+    <span>3.3 V load: <strong id="o-rail">8.68 mW</strong> (<strong id="o-mah">63.1 mAh/d</strong>)</span>
+    <span>Battery load: <strong id="o-bat">9.64 mW</strong></span>
+    <span>14-day margin: <strong id="o-margin">+400 mAh</strong></span>
+  </div>
+</div>
+<script>
+(() => {
+  const CAP = 2 * 1.2 * 2.45 * 0.80 * 0.90 / 3.3 * 1000; // 1282.91 mAh at 3.3 V
+  const el = id => document.getElementById(id);
+  const cols = ['#4fd0b4', '#ff952f', '#7aa2f7', '#c084fc', '#f7768e'];
+  const update = () => {
+    const fixes = +el('s-fixes').value, acq = +el('s-acq').value, syncs = +el('s-sync').value, ble = el('s-ble').checked;
+    el('v-fixes').textContent = fixes; el('v-acq').textContent = acq + ' s'; el('v-sync').textContent = syncs;
+    const wakes = 480 + 60;
+    const parts = [
+      ['Sleep (0.55 mA)', 0.55 * 24],
+      ['GNSS + 40 MHz C6', fixes * acq * 37 / 3600],
+      ['Wi-Fi + TLS', (syncs * 1.5 * 95 + syncs * 3.5 * 135 + 12 * 5 * 135) / 3600],
+      ['BLE Find My', ble ? wakes * 1.5 * 55 / 3600 : 0],
+      ['Boot, IMU, audio', (wakes * 0.35 * 35 + 60 * 1.152 * 30) / 3600],
+    ];
+    const total = parts.reduce((a, b) => a + b[1], 0);
+    const days = CAP / total, railMw = total / 24 * 3.3, batMw = railMw / 0.90, margin = CAP - 14 * total;
+    const dEl = el('pwr-days');
+    dEl.textContent = days.toFixed(1) + ' days';
+    dEl.classList.toggle('warn', days < 14);
+    el('o-rail').textContent = railMw.toFixed(2) + ' mW';
+    el('o-mah').textContent = total.toFixed(1) + ' mAh/d';
+    el('o-bat').textContent = batMw.toFixed(2) + ' mW';
+    el('o-margin').textContent = (margin >= 0 ? '+' : '') + Math.round(margin) + ' mAh';
+    el('pwr-bar').innerHTML = parts.filter(p => p[1] > 0).map((p, i) =>
+      `<div style="width:${(p[1]/total*100).toFixed(2)}%;background:${cols[i]}" title="${p[0]}: ${p[1].toFixed(1)} mAh/day"></div>`).join('');
+    el('pwr-leg').innerHTML = parts.filter(p => p[1] > 0).map((p, i) =>
+      `<span><i style="background:${cols[i]}"></i>${p[0]}: ${p[1].toFixed(1)} mAh/d</span>`).join('');
+  };
+  ['s-fixes', 's-acq', 's-sync', 's-ble'].forEach(id => el(id).addEventListener('input', update));
+  update();
+})();
+</script>
+<p class="cap">Matches the Rev B C6 power budget model. Real battery life depends on cold starts, weak Wi-Fi retries, and actual sleep leakage on assembled boards.</p>
+
+<h2 id="how">How it works</h2>
+<p class="lead">No monthly SIM card and no LoRa overhead. The collar sleeps between wakes, logs GPS and local activity into onboard flash, uploads the backlog whenever it sees a saved Wi-Fi network or usable open hotspot, and optionally emits short Apple Find My advertisements as a lost-dog fallback.</p>
+<div class="three">
+  <div class="tile"><b>Store-and-forward over Wi-Fi</b><p>A 1.5 MB LittleFS ring holds over a week of GPS fixes, sleep periods, and bark timestamps. Every batch deduplicates by record ID and advances only after a complete JSON receipt over TLS with certificate date checks.</p></div>
+  <div class="tile"><b>Optional Find My fallback</b><p>Opt-in per dog. Each wake sends a 1.2 s non-connectable BLE broadcast using that dog's P-224 public key. Apple retrieval stays completely external; imported sightings show up as purple approximate rings, never mixed into GPS tracks.</p></div>
+  <div class="tile"><b>Local sleep &amp; bark wake</b><p>The ICM-42607-M watches for motion at ~20 µA while the ZTS6216 + MCP6002 comparator watches for loud sound above 2.00 V. Both OR through two diodes into <code>LP_GPIO3</code>. Audio is checked locally for 170–810 Hz burst texture and never recorded or uploaded.</p></div>
+</div>
+
+<h3>Power path, battery gauge, and safe USB-C flashing</h3>
+<p>Pack positive enters through a 1.5 A resettable PTC fuse (<code>F1</code>) and a low-Vgs reverse-polarity MOSFET (<code>Q1</code>, <code>SI2301CDS</code> rated down to 1.8 V gate drive). An <code>SSP61CN1802MR</code> supervisor holds the <code>TPS61023</code> boost converter off below 1.80 V, while three Basic 1206 100 µF capacitors (two on <code>VIN</code>, one on <code>3V3</code>) plus 66 µF of 0805 ceramics absorb 500 mA Wi-Fi TX bursts. All pack return current passes through the 50 mΩ Kelvin shunt <code>R19</code> into the <code>STC3100IST</code> coulomb counter (134 µAh per count).</p>
+<p>Plugging a USB-C cable into <code>J_USB</code> inside the battery bay powers an <code>AMS1117-3.3</code> regulator, raises <code>USB_DET</code> (<code>GPIO20</code>), and pulls the boost converter's <code>START</code> pin to ground through <code>Q4</code> — completely isolating the NiMH cells so flashing never charges them and never bypasses the coulomb shunt. After fitting a freshly charged pair of AAs, holding the <code>FULL</code> button (<code>SW1</code>, <code>GPIO11</code>) for 150 ms zeroes the <code>STC3100</code>. Ordinary boots and wakes never re-zero the gauge.</p>
+
+<h3>Per-cell weak-cell lockout and hardware-sealed Wi-Fi secrets</h3>
+<p>Before enabling GNSS or Wi-Fi on battery, firmware turns on two zero-sleep-draw FET-gated 1/3 dividers (<code>EN_CELL</code> on <code>GPIO18</code>, <code>EN_PACK</code> on <code>GPIO19</code>) and reads <code>V_mid</code> and <code>V_pack</code> inside the ESP32-C6's linear 0–1.0 V ADC band (<code>GPIO0</code>). If either individual cell rests below <strong>1.00 V</strong> or the pack rests below <strong>2.05 V</strong>, firmware clamps reported battery to 0%, skips radio/GPS bursts, and goes straight back to sleep.</p>
+<p>Wi-Fi credentials and the upload bearer token are sealed at build time with AES-256-GCM using a key derived from the ESP32-C6's hardware <code>HMAC_UP</code> eFuse block. A flash dump of a lost collar does not expose the Wi-Fi passwords or API token, and the two dog slots never share credentials.</p>
+
+<h2 id="inside">The case</h2>
+<p class="lead">Rev A stacked the PCB on top of the batteries and ended up 42.6 mm tall — a brick on a dog's neck. Rev B puts the two AAs beside the 50 × 46 mm board, drops body height to 21.6 mm, and puts both 25 mm webbing tunnels on the unbroken lower shell.</p>
+<figure class="shot"><img src="/assets/images/pawpath/closed.jpg" alt="Closed Pawpath C6 Rev B housing on a 25 mm collar strap with teal body, charcoal battery door, orange electronics lid, debossed paw mark, and stainless M2 screws" width="2000" height="1160" loading="lazy"><figcaption><b>Closed, sky side up.</b> 93.0 × 69.6 × 21.6 mm body (27.8 mm over the underside strap bridges). Every M2×6 stainless screw sits at least 17.4 mm away from the ESP32-C6 antenna keepout.</figcaption></figure>
+<div class="two">
+  <figure><img src="/assets/images/pawpath/battery-bay.jpg" alt="Pawpath housing with the four-screw battery door removed showing two AA NiMH cells, red TPU gasket, internal USB-C port, and FULL switch while the orange electronics lid stays bolted shut" width="2000" height="1160" loading="lazy"><figcaption><b>Battery service without opening the electronics.</b> Four M2×6 screws expose the AA cells, the <code>FULL</code> gauge-reset switch, and the internal USB-C port. The orange electronics bay stays sealed.</figcaption></figure>
+  <figure><img src="/assets/images/pawpath/underside.jpg" alt="Underside of the Pawpath housing showing two integral closed 25 mm webbing bridges molded into the unbroken lower body" width="2000" height="1160" loading="lazy"><figcaption><b>Unbroken underside.</b> Both closed strap bridges are part of the main body rather than a removable door, taking flat 25 mm collar or dorsal harness webbing up to 3.2 mm thick.</figcaption></figure>
+</div>
+<figure class="shot"><img src="/assets/images/pawpath/exploded.jpg" alt="Exploded CAD view of Pawpath C6 Rev B showing dual lids, eight stainless screws, passive 20 mm GPS patch, GORE vent, dual red TPU gaskets, 50 by 46 mm PCB, two AA NiMH cells in Keystone holders, and the lower body with brass inserts" width="2000" height="1320" loading="lazy"><figcaption><b>Five printed parts, zero bare-plastic threads.</b> Body, battery door, and electronics lid in light-colored PETG; two independent gaskets in 85A TPU; eight M2 brass heat-set inserts pressed into blind pilots.</figcaption></figure>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Mechanical spec</th><th>From the build123d Rev B model</th></tr></thead>
+<tbody>
+<tr><td>Outer envelope</td><td data-label="Value">93.0 × 69.6 × 27.8 mm overall (21.6 mm body + 6.2 mm bridges; Rev A was 42.6 mm tall)</td></tr>
+<tr><td>Fasteners</td><td data-label="Value">8 × M2 × 6 mm stainless socket-head screws into 8 × M2 brass heat-set inserts (4.6 mm engagement)</td></tr>
+<tr><td>Antenna setback</td><td data-label="Value">≥ 15.0 mm from AA holders and GPS patch; 17.4 mm from nearest M2 screw to C6 keepout edge</td></tr>
+<tr><td>Acoustic port</td><td data-label="Value">Ø1.4 mm sky-facing bore over GORE GAW3342.03.6 IP67 vent, aligned directly over ZTS6216 top port</td></tr>
+<tr><td>Estimated mass</td><td data-label="Value">~48–52 g printed PETG/TPU (65.7 g solid) + 60 g AA NiMH pair + ~20 g PCB/holders ≈ 130–135 g complete</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="app">The tracking dashboard and browser flasher</h2>
+<p class="lead">The self-hosted web app runs on Python and SQLite with zero external JavaScript frameworks beyond Leaflet. It tracks both dogs on a single screen, switches between OpenStreetMap and Esri satellite imagery, logs sleep and bark events, warns at 20% battery even without a fresh GPS fix, and flashes either ESP32-S3 or ESP32-C6 trackers directly in Chrome or Edge.</p>
+<div class="two">
+  <figure><img src="/assets/images/pawpath/app-map.jpg" alt="Pawpath web dashboard showing two synthetic demo dog tracks in Golden Gate Park with OpenStreetMap tiles, 78% and Low 17% battery badges, sleep and bark summaries, and an approximate purple Find My sighting" width="1600" height="1012" loading="lazy"><figcaption><b>Map view (synthetic demo walk in a public park).</b> Both dogs, battery status with age, sleep/bark counts, a bark pin on Biscuit's loop, and a purple crowd-sourced Find My estimate ring on Maple.</figcaption></figure>
+  <figure><img src="/assets/images/pawpath/app-satellite.jpg" alt="Pawpath web dashboard switched to Esri World Imagery satellite view with road labels over the same synthetic park tracks" width="1600" height="1012" loading="lazy"><figcaption><b>Satellite view.</b> Esri World Imagery with road overlay shares the same preference across the main map, home-area picker, and yard-zone polygon editor. Turning tiles off stops requests to both tile hosts.</figcaption></figure>
+</div>
+<figure class="shot"><img src="/assets/images/pawpath/app-flash.jpg" alt="Pawpath browser Web Serial flasher page with an ESP32-C6 firmware image selected and verified by chip ID and SHA-256" width="1600" height="1067" loading="lazy"><figcaption><b>Browser flasher for both S3 and C6.</b> Reads the Espressif image header locally in the browser (chip ID 9 for Heltec ESP32-S3, chip ID 13 for Pawpath ESP32-C6), computes SHA-256 without uploading the file, and refuses to write if the connected USB chip does not match the chosen binary.</figcaption></figure>
+
+<h2 id="schematic">Schematic</h2>
+<p class="lead">One clean architecture from the two AA cells to the ESP32-C6 LP-core peripherals. Click <strong>Enlarge</strong> below to inspect every pin number, value, and net label at full resolution.</p>
+<figure class="sch">
+  <div class="scroll" tabindex="0" aria-label="Pawpath C6 Rev B system block diagram">
+    <svg viewBox="0 0 1040 320" style="min-width:780px" role="img" aria-label="Block diagram showing 2x AA NiMH through PTC fuse, reverse FET, 1.80 V UVLO, and TPS61023 boost to 3.3 V; USB-C auto-disconnect; ESP32-C6-WROOM-1-N8 LP-core connected to L76KB-A58 GNSS, ICM-42607-M IMU, ZTS6216 MEMS mic plus MCP6002, and STC3100 coulomb counter">
+      <rect class="box" x="16" y="24" width="180" height="86" rx="8"/><text class="t1" x="30" y="52">2 × AA NiMH</text><text class="t2" x="30" y="73">J2–J4 · 50 mΩ shunt R19</text><text class="t2" x="30" y="92">1 kΩ midpoint splice</text>
+      <rect class="box" x="242" y="24" width="210" height="86" rx="8"/><text class="t1" x="256" y="52">Protection &amp; 3.3 V Boost</text><text class="t2" x="256" y="73">F1 1.5A · Q1 rev · U9 1.80V</text><text class="t2" x="256" y="92">U10 TPS61023 · 300 µF bulk</text>
+      <rect class="box" x="242" y="156" width="210" height="104" rx="8"/><text class="t1" x="256" y="184">USB-C Auto-Disconnect</text><text class="t2" x="256" y="205">J_USB · U11 AMS1117-3.3</text><text class="t2" x="256" y="224">Q4 kills boost EN (no charge)</text><text class="t2" x="256" y="243">Q5/Q6 supply 3V3 · GPIO12/13</text>
+      <rect class="box" x="502" y="34" width="230" height="226" rx="8"/><text class="t1" x="518" y="64">ESP32-C6-WROOM-1-N8</text><text class="t2" x="518" y="86">8 MB flash · 2.4 GHz Wi-Fi/BLE</text><text class="net" x="518" y="114">GPIO0 · FET-gated CELL/PACK ADC</text><text class="net" x="518" y="136">GPIO1 · LP_GPIO1 GPS_EN_N</text><text class="net" x="518" y="158">GPIO2/10 · ADC_SOUND / BARK</text><text class="net" x="518" y="180">GPIO3 · LP_GPIO3 WAKE OR</text><text class="net" x="518" y="202">GPIO4/5 · LP_UART GNSS</text><text class="net" x="518" y="224">GPIO6/7 · LP_I2C IMU + Gauge</text><text class="net" x="518" y="246">GPIO11 · SW1 FULL · GPIO9 BOOT</text>
+      <rect class="box" x="786" y="20" width="236" height="62" rx="8"/><text class="t1" x="800" y="45">L76KB-A58 GNSS (U2)</text><text class="t2" x="800" y="66">LNA+SAW · 8 µA bckp · Q2 sw · J1 U.FL</text>
+      <rect class="box" x="786" y="98" width="236" height="62" rx="8"/><text class="t1" x="800" y="123">ICM-42607-M IMU (U7)</text><text class="t2" x="800" y="144">I²C 0x68 · ~20 µA 25 Hz WOM → D2</text>
+      <rect class="box" x="786" y="176" width="236" height="62" rx="8"/><text class="t1" x="800" y="201">ZTS6216 + MCP6002</text><text class="t2" x="800" y="222">120 µA MEMS · 31× gain · 2.00 V → D3</text>
+      <rect class="box" x="786" y="254" width="236" height="52" rx="8"/><text class="t1" x="800" y="278">STC3100IST Gauge (U8)</text><text class="t2" x="800" y="297">I²C 0x70 · 134 µAh/cnt · Kelvin R19</text>
+      <path class="w r" d="M196 67 H242"/><text class="rail" x="202" y="59">BAT</text>
+      <path class="w r" d="M452 67 H502"/><text class="rail" x="462" y="59">3V3</text>
+      <path class="w r" d="M347 156 V110"/><text class="rail" x="353" y="138">START↓</text>
+      <path class="w" d="M452 212 H502"/><text class="net" x="460" y="204">USB</text>
+      <path class="w" d="M732 52 H786"/><path class="w" d="M732 129 H786"/><path class="w" d="M732 207 H786"/><path class="w" d="M732 278 H786"/>
+      <path class="w" d="M106 110 V284 H786"/><text class="net" x="116" y="276">KELVIN SHUNT + MID / VIN SENSE</text>
+    </svg>
+  </div>
+  <figcaption>Functional block map of Pawpath C6 Rev B. Every low-power sensor sits on the ESP32-C6's LP GPIO domain (GPIO0–7).</figcaption>
+</figure>
+
+<section class="sheet" id="sch-full">
+  <div class="tb"><span class="no">01</span><h3>Complete KiCad Rev B schematic</h3><button class="en" type="button" id="paw-sch-open">Enlarge</button></div>
+  <figure class="sch">
+    <div class="scroll"><img src="/assets/images/pawpath/schematic.png" alt="Full KiCad 10 electrical schematic for Pawpath C6 Rev B covering all 95 references" width="4210" height="2977" loading="lazy"></div>
+    <figcaption>Exported directly from KiCad 10 (0 ERC violations). Covers all 88 populated SMT parts, 4 debug probes, 3 battery wire pads, and 2 DNP RF tuning footprints (C4/C5).</figcaption>
+  </figure>
+</section>
+<script>
+(() => {
+  const btn = document.getElementById('paw-sch-open');
+  if (!btn || !HTMLDialogElement.prototype.showModal) return;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'big';
+  const shut = document.createElement('button');
+  shut.textContent = 'Close';
+  shut.onclick = () => dlg.close();
+  document.querySelector('.pcn').append(dlg);
+  btn.onclick = () => {
+    const img = document.createElement('img');
+    img.src = '/assets/images/pawpath/schematic.png';
+    img.alt = 'Full-resolution Pawpath C6 Rev B schematic';
+    dlg.replaceChildren(shut, img);
+    dlg.showModal();
+    dlg.scrollTo(0, 0);
+  };
+})();
+</script>
+
+<h2 id="pcb">The board</h2>
+<div class="two">
+  <figure><img src="/assets/images/pawpath/board-top.jpg" alt="Top view of the 50 by 46 mm green four-layer Pawpath C6 Rev B board with all 88 surface-mount parts placed" width="1600" height="1472" loading="lazy"><figcaption><b>Top.</b> All 88 machine-placed parts on one side: L76K GNSS and U.FL top-left, ZTS6216 MEMS mic and MCP6002 top-right, ESP32-C6-WROOM-1-N8 overhanging the right keepout, USB-C and FULL switch on the left battery-bay edge, and TPS61023 boost + STC3100 gauge along the bottom.</figcaption></figure>
+  <figure><img src="/assets/images/pawpath/board-bottom.jpg" alt="Bottom view of the 50 by 46 mm Pawpath C6 Rev B board with silkscreen safety warning and three through-hole battery pads" width="1600" height="1472" loading="lazy"><figcaption><b>Bottom.</b> Zero components — only rear routing, the <code>2x AA NiMH | NO CHARGE | USB FLASH ONLY</code> warning, and the three battery lead holes (<code>BAT−</code>, <code>MID</code>, <code>+</code>).</figcaption></figure>
+</div>
+<h3>Four copper layers</h3>
+<div class="layers">
+  <figure><img src="/assets/images/pawpath/layer-1.jpg" alt="Copper layer 1 of 4: Top parts and signals" width="600" height="648" loading="lazy"><figcaption>1 Top<span>parts, RF feed &amp; signals</span></figcaption></figure>
+  <figure><img src="/assets/images/pawpath/layer-2.jpg" alt="Copper layer 2 of 4: Solid ground plane stopping at X=42.5 mm for the C6 antenna keepout" width="600" height="648" loading="lazy"><figcaption>2 Ground<span>solid, ends at X = 42.5 mm</span></figcaption></figure>
+  <figure><img src="/assets/images/pawpath/layer-3.jpg" alt="Copper layer 3 of 4: Solid 3.3 V plane stopping at X=42.5 mm" width="600" height="648" loading="lazy"><figcaption>3 3.3 V<span>solid, ends at X = 42.5 mm</span></figcaption></figure>
+  <figure><img src="/assets/images/pawpath/layer-4.jpg" alt="Copper layer 4 of 4: Bottom signal return and cross-unders" width="600" height="648" loading="lazy"><figcaption>4 Bottom<span>secondary signal routing</span></figcaption></figure>
+</div>
+<p class="cap">All four layers seen from above, plotted from the KiCad 10 board. Notice the clean 7.5 mm copper-free strip down the right edge under the ESP32-C6's PCB antenna.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Board spec</th><th>Rev B</th></tr></thead>
+<tbody>
+<tr><td>Outline</td><td data-label="Rev B">50.0 × 46.0 × 1.6 mm, four layers, 2 mm corner radii, green mask, white silkscreen</td></tr>
+<tr><td>Rules</td><td data-label="Rev B">0.16 mm nominal trace, 0.15 mm clearance, 0.50 / 0.25 mm vias, 0.30 mm top-layer RF line</td></tr>
+<tr><td>Machine assembly</td><td data-label="Rev B">88 placements, 38 unique LCSC codes (23 Basic, 15 Extended), one-sided Economic PCBA</td></tr>
+<tr><td>By hand</td><td data-label="Rev B">3 battery wire leads (<code>J2</code>–<code>J4</code>), passive U.FL GPS patch plug on <code>J1</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="parts">Parts list</h2>
+<p class="lead">All 88 machine-placed parts carry live-verified JLCPCB Economic codes: <strong>38 unique lines, 38 in-stock LCSC codes</strong> (23 Basic at $0 feeder, 15 Extended). Check component rotations in JLCPCB's 3D preview before paying.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Tier</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
+<tbody>
+{% include pawpath-bom.html %}
+</tbody>
+</table>
+</div>
+<h3>Fitted by hand</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Specification</th><th>Where it goes</th></tr></thead>
+<tbody>
+<tr><td>AA NiMH cells</td><td data-label="Qty" class="n">2</td><td data-label="Specification">Matched Panasonic Eneloop Pro AA (2,450 mAh min, 1.2 V)</td><td data-label="Where">Side-by-side inside the sealed battery bay; charge externally</td></tr>
+<tr><td>AA holders</td><td data-label="Qty" class="n">2</td><td data-label="Specification">Keystone 2461 single-AA wire-lead holders</td><td data-label="Where">Bonded in left bay; A− → J2, splice → 1 kΩ → J3, B+ → J4</td></tr>
+<tr><td>Midpoint resistor</td><td data-label="Qty" class="n">1</td><td data-label="Specification">1 kΩ axial resistor + heat shrink</td><td data-label="Where">Inline right at the battery midpoint splice (protects unfused sense wire)</td></tr>
+<tr><td>GNSS patch</td><td data-label="Qty" class="n">1</td><td data-label="Specification">Passive 20 × 20 × 4 mm ceramic L1 patch with 100 mm U.FL coax</td><td data-label="Where">Sky-facing inside electronics lid fence; plugs onto J1</td></tr>
+<tr><td>Acoustic vent</td><td data-label="Qty" class="n">1</td><td data-label="Specification">GORE GAW3342.03.6 IP67 membrane (Ø3.6 × 0.31 mm)</td><td data-label="Where">Bonded inside lid recess over Ø1.4 mm bore above ZTS6216</td></tr>
+<tr><td>Hardware</td><td data-label="Qty" class="n">8 sets</td><td data-label="Specification">M2 × 6 mm stainless socket screws + M2 brass heat-set inserts</td><td data-label="Where">Top perimeter rim (4 battery door + 4 electronics lid)</td></tr>
+<tr><td>Printed parts</td><td data-label="Qty" class="n">5</td><td data-label="Specification">Body, door, lid (PETG) + battery &amp; electronics seals (85A TPU)</td><td data-label="Where">Threads onto flat 25 mm collar or dorsal harness strap</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="verified">What's verified, and what isn't</h2>
+<div class="two">
+  <div class="tile"><b>Checked on the computer</b><p>KiCad 10 ERC, DRC with schematic parity and zone refill are all zero across 95 references, with 88/88 BOM-to-placement parity. Every component envelope clears the Rev B STEP enclosure with 0.000 mm³ overlap; all 5 STLs pass single-body watertight checks. Standalone <code>dog-c6</code> firmware compiles with PlatformIO in both BLE-on (1.57 MB, <code>chip_id=13</code>) and BLE-off (1.22 MB, beacon key stripped) builds. All 7 C++ firmware test suites, 8 Python profile/power tests, 15 web tests, 10 end-to-end SQLite replay tests, 754 inherited native radio tests, and headless Chrome Web Serial C6 flasher tests pass.</p></div>
+  <div class="tile"><b>Tests on the first real board</b><p>JLCPCB 3D rotation inspection before ordering. Bench split-supply sweep through startup, 500 mA Wi-Fi bursts, reversed cells, weak-cell lockout (&lt; 1.00 V), and 1.80 V UVLO. Measured 3.3 V sleep current (~0.55 mA modeled), real L76KB-A58 time-to-fix inside the closed case under trees, USB-C zero-battery-draw check, full 14-day NiMH discharge calibration against the STC3100, acoustic bark precision/recall through the GORE vent, and splash/retention checks off the dog.</p></div>
+</div>
+<p class="it-status"><strong>No Rev B board or case has been fabricated or physically tested yet.</strong> Battery life, GPS acquisition time inside the case, radio range, bark classification, and water resistance are modeled or checked in CAD, not measured on physical prototypes.</p>
+</div>
