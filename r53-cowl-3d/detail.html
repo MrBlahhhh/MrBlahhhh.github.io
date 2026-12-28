@@ -81,7 +81,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
 <div id="labels"></div>
 <header>
   <a id="wholeLink" style="pointer-events:auto;color:#b9efff;background:#101d2d;padding:5px 8px;display:inline-block" href="./">← Whole car &amp; reverse flow</a><h1 id="title">R53 cowl airflow</h1>
-  <p>Flow and pressure are shown on the driver’s side only. Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</p>
+  <p>The passenger side shows reflected exterior paths. Intake flow and pressure stay on the driver’s side. Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</p>
   <p id="note" role="status"></p>
 </header>
 <div id="status" role="status">Loading the car&hellip;</div>
@@ -109,7 +109,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     <div class="row"><input type="checkbox" id="passenger" checked><label for="passenger">Passenger side · sealed cowl</label></div>
     <div class="row" style="margin-top:5px"><input type="checkbox" id="showLabels" checked><label for="showLabels">Labels</label></div>
   </section>
-  <p class="note">I use extra detail lines here to see inside the intake. An unresolved path can end early. I assume 269 g/s at the engine and 954 CFM through the radiator. The lines are a sample of it, and the gaps between them are full of air too. Averaged steady CFD, 3.2 to 3.5 million cells. I solved the driver’s half with symmetry at the centerline. The passenger side is a visual reference with a factory grille over a chamber sealed from the engine bay. On the driver’s side, air enters the airbox through the snorkel and, when the rear port is open, through the cowl. The chamber under the vent, the filter&rsquo;s resistance and the radiator airflow are estimates. The scoops, airbox and snorkel are simplified here. Lines into the airbox are packed much closer than the rest so you can follow them. They&rsquo;re spread by flow, so each of those stands for about the same amount of air whichever way it came in. The other lines start on an even 20 mm grid ahead of the car, or 8 mm across the bonnet in Scoop and Cutaway, so don&rsquo;t compare amounts by counting lines. Use the g/s figures above. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there.</p>
+  <p class="note">I use extra detail lines here to see inside the intake. An unresolved path can end early. I assume 269 g/s at the engine and 954 CFM through the radiator. The lines are a sample of it, and the gaps between them are full of air too. Averaged steady CFD, 3.2 to 3.5 million cells. I solved the driver’s half with symmetry at the centerline. The passenger side is a visual reference with a factory grille over a chamber sealed from the engine bay. I reflect only exterior paths clear of that grille and chamber. I leave unresolved paths and pressure on the solved side. On the driver’s side, air enters the airbox through the snorkel and, when the rear port is open, through the cowl. The chamber under the vent, the filter&rsquo;s resistance and the radiator airflow are estimates. The scoops, airbox and snorkel are simplified here. Lines into the airbox are packed much closer than the rest so you can follow them. They&rsquo;re spread by flow, so each of those stands for about the same amount of air whichever way it came in. The other lines start on an even 20 mm grid ahead of the car, or 8 mm across the bonnet in Scoop and Cutaway, so don&rsquo;t compare amounts by counting lines. Use the g/s figures above. Tan lines stop where the air stalls or starts to roll at the foot of the windscreen, because lines can't be followed reliably past there.</p>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -156,7 +156,29 @@ const r53Parts = (() => {
     mesh.setIndex(new THREE.BufferAttribute(part.faces, 1));
     return mesh;
   }
-  return {load, car, geometry};
+  // Unresolved trajectories can enter the driver's intake. Only reflect
+  // paths known to pass outside, never a second stream into a port.
+  const reflectRoute = key => key === 'roof' || key === 'side' || key === 'under';
+  // The factory grille and unported chamber in CFD metres, plus 5 mm.
+  // The detail viewer uses this frame directly. AIR1 uses rotated axes
+  // and stores coordinates as integers in 0.2 mm units.
+  const margin = .005;
+  const bounds = [[-1.2228, -1.0212], [.690, .9912], [.135, .555]]
+    .map(([lo, hi]) => [lo - margin, hi + margin]);
+  const [fore, up, across] = bounds;
+  const packed = [across.map(z => z-.441), up.map(y => y-.233), fore.map(x => -1.15-x).reverse()]
+    .map(axis => axis.map(v => Math.round(v*5000)));
+  function outside(xyz, a, b, [[x0,x1],[y0,y1],[z0,z1]]) {
+    for (let j = 3*a; j < 3*b; j += 3) {
+      if (xyz[j+2] >= z0 && xyz[j+2] <= z1 &&
+          xyz[j+1] >= y0 && xyz[j+1] <= y1 &&
+          xyz[j] >= x0 && xyz[j] <= x1) return false;
+    }
+    return true;
+  }
+  const clearPath = (xyz, a, b) => outside(xyz, a, b, packed);
+  const clearDetail = p => outside(p.place, 0, p.n, bounds);
+  return {load, car, geometry, reflectRoute, clearPath, clearDetail};
 })();
 </script>
 <script>
@@ -268,10 +290,21 @@ const r53Parts = (() => {
       }
       families[row.get(code)].push({ place, time, speed, pressure, n });
     }
-    return families.map((paths, f) => drawFamily(paths, FAMILIES[f]));
+    // The intake detail data uses numeric destinations. Only the wide sheet
+    // has a whole-car view. A local cutaway stays on the solved side.
+    return families.flatMap((paths, f) => {
+      const style = FAMILIES[f];
+      const route = [null, 'roof', 'side', 'under'][style.place];
+      if (style.sheet !== 'wide' || !r53Parts.reflectRoute(route)) return [drawFamily(paths, style)];
+      const clear = [], blocked = [];
+      for (const p of paths) (r53Parts.clearDetail(p) ? clear : blocked).push(p);
+      const result = [drawFamily(clear, style, true)];
+      if (blocked.length) result.push(drawFamily(blocked, style));
+      return result;
+    });
   }
 
-  function drawFamily(paths, style) {
+  function drawFamily(paths, style, reflect = false) {
     const group = new THREE.Group(), points = [], shades = { fate: [], speed: [], pressure: [] }, colour = new THREE.Color(), lightPaths = Math.ceil(paths.length * style.light), plain = new THREE.Color(PLACES[style.place].colour);
     for (const p of paths) for (let i = 0; i + 1 < p.n; i++) for (const j of [i, i + 1]) {
       points.push(p.place[3 * j], p.place[3 * j + 1], p.place[3 * j + 2]); shades.fate.push(plain.r, plain.g, plain.b);
@@ -288,8 +321,23 @@ const r53Parts = (() => {
     const material = new THREE.MeshStandardMaterial({ roughness: 0.5 });
     const arrows = [shaft, tip].map(g => { const m = new THREE.InstancedMesh(g, material, most); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, colour); m.frustumCulled = false; m.count = 0; return m; });
     group.add(lines, ...arrows);
+    // Reuse line and arrow buffers. No new seeds or pressure samples.
+    let other;
+    if (reflect) {
+      other = new THREE.Group();
+      other.scale.z = -1;
+      other.add(lines.clone());
+      for (const arrow of arrows) {
+        const copy = new THREE.InstancedMesh(arrow.geometry, arrow.material, 0);
+        copy.instanceMatrix = arrow.instanceMatrix;
+        copy.instanceColor = arrow.instanceColor;
+        copy.frustumCulled = false;
+        other.add(copy);
+      }
+      group.add(other);
+    }
     let seed = 3; const phase = paths.map(() => { seed = seed * 16807 % 2147483647; return seed / 2147483647 * style.gap; });
-    return { group, lines, arrows, paths, phase, style, lightPaths, plain, shades };
+    return { group, other, lines, arrows, paths, phase, style, lightPaths, plain, shades };
   }
 
   const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), heading = new THREE.Vector3(),
@@ -313,6 +361,7 @@ const r53Parts = (() => {
         count++;
       }
     });
+    if (family.other) for (const m of family.other.children) if (m.isInstancedMesh) m.count = count;
     for (const m of [shaft, tip]) { m.count = count; m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }
   }
 
@@ -328,7 +377,7 @@ const r53Parts = (() => {
   function tellShown() {
     const there = PLACES.map((p, i) => i).filter(i => !document.querySelector(`#families [data-place="${i}"]`).hidden), on = there.filter(i => placeOn[i]);
     document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', String(there.every(i => placeOn[i] === PRESETS[b.dataset.id].has(i)))));
-    $('note').textContent = on.length === there.length ? (VIEWS[view].cut ? 'The car is cut open here, with a slice of the air around it.' : 'Showing all the traced air on the driver’s side' + (colouring === 'fate' ? ', coloured by where it ends up.' : '.')) + ' Untick a kind of air to hide it.'
+    $('note').textContent = on.length === there.length ? (VIEWS[view].cut ? 'The car is cut open here, with a slice of the air around it.' : 'Showing all the traced air' + (colouring === 'fate' ? ', coloured by where it ends up.' : '.')) + ' Untick a kind of air to hide it.'
       : !on.length ? 'All the air is hidden. Tick a kind of air to show it.'
       : (on.every(enters) ? 'Showing only the air that goes into the ports.' : 'Showing only some of the air.') + ' The rest is hidden here, but it\u2019s all in the simulation.';
   }
@@ -374,6 +423,12 @@ const r53Parts = (() => {
       const wanted = into && view !== 'scoop' ? 'inside' : v.sheet;
       family.group.visible = sheet === wanted && placeOn[place]; family.lines.visible = $('showPaths').checked;
       family.arrows.forEach(m => { m.visible = $('showArrows').checked; m.material.clippingPlanes = clip; });
+      if (family.other) {
+        family.other.visible = $('passenger').checked && !v.cut && colouring !== 'pressure';
+        for (const copy of family.other.children) {
+          copy.visible = copy.isInstancedMesh ? $('showArrows').checked : family.lines.visible;
+        }
+      }
       family.lines.material.clippingPlanes = clip;
       family.lines.geometry.setAttribute('color', family.shades[colouring]);
       family.lines.material.opacity = into ? (view === 'scoop' ? 0.28 : 0.6) : v.cut ? 0.3 : close ? 0.22 : (view === 'car' ? 0.4 : 1) * (small.matches ? 0.45 : 1) * (colouring === 'fate' ? 0.1 : 0.16); family.lines.renderOrder = into ? 3 : 1;

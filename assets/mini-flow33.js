@@ -1177,13 +1177,14 @@ class DirectionArrows{
     let count=0;
     for(let k=0;k<this.rows.length;k++){
       const {xyz,ts,mph,family,phase,window,reachesWake,id,overview,times}=this.rows[k];
+      const reflect=mirror && this.rows[k].reflectPath!==false;
       const nearTime=air && times?.[air.focusView];
       if(air){
         if(air.duct?(!window || family!==air.duct):air.focusInk.value?nearTime==null:!overview)continue;
         if(!air.matches(family,this.rows[k].via) || id>=air.wanted)continue;
         const hue=air.materials[air.manifest.kinds.indexOf(family)].uniforms.hue.value;
         tint.setXYZ(count,hue.r,hue.g,hue.b);
-        if(mirror)tint.setXYZ(count+1,hue.r,hue.g,hue.b);
+        if(reflect)tint.setXYZ(count+1,hue.r,hue.g,hue.b);
       }else if(!enabled(family) || ((k*.61803399)%1)>Math.sqrt(fraction))continue;
       if(!air && ((throughDuct && !window) || (wake(family) && !reachesWake)))continue;
       // Keep arrows on the actual path, close to the selected part.
@@ -1198,7 +1199,7 @@ class DirectionArrows{
       const dx=xyz[j]-xyz[i],dy=xyz[j+1]-xyz[i+1],dz=xyz[j+2]-xyz[i+2];
       const x=xyz[i]+w*dx,y=xyz[i+1]+w*dy,z=xyz[i+2]+w*dz;
       pos.setXYZ(count,x,y,z);dirs.setXYZ(count,dx,dy,dz);speed.setX(count++,mph[a]);
-      if(mirror){pos.setXYZ(count,-.882-x,y,z);dirs.setXYZ(count,-dx,dy,dz);speed.setX(count++,mph[a])}
+      if(reflect){pos.setXYZ(count,-.882-x,y,z);dirs.setXYZ(count,-dx,dy,dz);speed.setX(count++,mph[a])}
     }
     this.geo.setDrawRange(0,count);tint.needsUpdate=pos.needsUpdate=dirs.needsUpdate=speed.needsUpdate=true;
   }
@@ -1585,10 +1586,13 @@ class InletAir{
     this.manifest.kinds.forEach((key,material)=>{
       const masks=this.manifest.coreFrame!=null && (key==='hood'||key==='sideVent')?[0,1,2,3]:[0];
       for(const via of masks){
-        const start=cursor,rank=[],end=[],near=[];
+        const start=cursor,rank=[],end=[],near=[],blocked=[];
+        const reflectable=!this.manifest.reflectRoute || this.manifest.reflectRoute(key);
         for(let i=0;i<n;i++){
           if(routes[i]!==material || cores[i]!==via)continue;
           const a=offsets[i],b=offsets[i+1],id=this.loaded+i;
+          const reflectPath=reflectable && (!this.manifest.clearPath || this.manifest.clearPath(xyz,a,b));
+          if(reflectable && !reflectPath)blocked.push(rank.length);
           near.push(mask[i]);
           partsNear.fill(mask[i],a,b);
           const hash=Math.imul(id^(id>>>7),0x45d9f3b);
@@ -1604,17 +1608,23 @@ class InletAir{
               const j=Math.floor(samples[i]),t=samples[i]-j;
               times[view]=((1-t)*age[j]+t*age[Math.min(j+1,b-1)])/50;
             }
-            this.arrows.rows.push({family:key,via,id,overview,window,times,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
+            this.arrows.rows.push({family:key,via,id,reflectPath,overview,window,times,xyz:Float32Array.from(xyz.subarray(3*a,3*b),v=>v/5000),
               ts:Float32Array.from(age.subarray(a,b),v=>v/50),mph:speed.slice(a,b),phase:(id*.61803399)%1});
           }
         }
-        if(rank.length)groups.push({key,via,material,start,rank,end,near});
+        if(rank.length)groups.push({key,via,material,start,rank,end,near,reflectable,blocked});
       }
     });
     for(const part of this.parts)part.samples=null;
     this.arrows.allocate();
     geo.setIndex(new THREE.BufferAttribute(indices,1));
     const line=new THREE.LineSegments(geo,this.materials),mirror=line.clone();
+    // Share vertex and index buffers. Only the reflected draw ranges differ.
+    if(this.manifest.reflectRoute){
+      mirror.geometry=new THREE.BufferGeometry().setIndex(geo.index);
+      for(const [name,attr] of Object.entries(geo.attributes))mirror.geometry.setAttribute(name,attr);
+    }
+    mirror.visible=false;
     line.frustumCulled=mirror.frustumCulled=false;line.renderOrder=mirror.renderOrder=3;
     mirror.scale.x=-1;mirror.position.x=-.882;this.group.add(line,mirror);
     this.layers.push({geo,groups,line,mirror});
@@ -1649,16 +1659,32 @@ class InletAir{
     this.brightness.value=Number($('airBrightness').value)/100;
     const intensity=view==='ramp'?.48:.66;
     this.focusInk.value=focus?Math.min(.85,intensity*Math.pow(grams/10,.55)):0;
-    let shown=0,nearby=0,through=0;
+    const selective=reflected && !!this.manifest.reflectRoute;
+    let shown=0,nearby=0,through=0,reflections=0;
     for(const {geo,groups,line,mirror} of this.layers){
       geo.clearGroups();
-      for(const {key,via,material,start,rank,end,near} of groups){
+      if(mirror.geometry!==geo)mirror.geometry.clearGroups();
+      for(const {key,via,material,start,rank,end,near,reflectable,blocked} of groups){
         if(!this.matches(key,via))continue;
         let n=rank.length;
         while(n && rank[n-1]>=(moving && port(key)?Math.min(this.manifest.chunks[0].count,this.wanted):wanted))n--;
         if(!n)continue;
         if(focus)for(let j=0;j<n;j++)if(near[j]&focus.bit)nearby++;
         if(!this.selected.has(key))through+=n;
+        if(selective && reflectable){
+          // Skip complete paths that would cross the passenger grille.
+          let first=0,offset=0;
+          const addThrough=limit=>{
+            if(limit>first)mirror.geometry.addGroup(start+offset,end[limit-1]-offset,material);
+            reflections+=limit-first;
+          };
+          for(const i of blocked){
+            if(i>=n)break;
+            addThrough(i);
+            first=i+1;offset=end[i];
+          }
+          addThrough(n);
+        }
         shown+=n;geo.addGroup(start,end[n-1],material);
         const u=this.materials[material].uniforms;
         const relevant=!focusRoutes || target.includes(key);
@@ -1683,14 +1709,16 @@ class InletAir{
         }
         u.localInk.value=region && !port(key) && relevant?region[2]*density**.75:0;
       }
-      line.visible=geo.groups.length>0;mirror.visible=line.visible && reflected;
+      line.visible=geo.groups.length>0;mirror.visible=reflected && mirror.geometry.groups.length>0;
     }
     const pending=this.loaded<wanted;
     $('retryAir').hidden=!(pending && this.failed);
     $('notice').textContent=pending?(this.failed?'Airflow download interrupted':'Loading '+grams+' g/s…'):'';
-    const summary=shown.toLocaleString('en-US')+' lines'+(reflected?' per half':'');
+    const summary=selective
+      ? shown.toLocaleString('en-US')+' traced paths'+(reflections?' + '+reflections.toLocaleString('en-US')+' exterior reflections':'')
+      : shown.toLocaleString('en-US')+' lines'+(reflected?' per half':'');
     const spacing=pending?(this.failed?'Incomplete':'Loading '+grams+' g/s'):grams+' g/s per line';
-    $('count').textContent=summary+(reflected?' + reflection':'')+' · '+spacing;
+    $('count').textContent=summary+(reflected && !selective?' + reflection':'')+' · '+spacing;
     const what=pending?(this.failed?'Tap Retry airflow':'Loading air'):!shown && this.selected.size?'No selected paths at this spacing. Try 1 g/s':
       all?'All the air':this.aero?'Ports + aero parts':ports?'Port paths only':this.selected.size?'Selected paths':'All paths hidden';
     const partName=focus && (focus.key==='canard'?'canard':destinations[focus.key][0]);
@@ -1711,7 +1739,10 @@ class InletAir{
     $('airBrightness').oninput=$('retryAir').onclick=null;
     $('retryAir').hidden=true;
     this.frame.dispose();this.disposed=true;this.controller?.abort();
-    for(const {geo} of this.layers)geo.dispose();
+    for(const {geo,mirror} of this.layers){
+      if(mirror.geometry!==geo)mirror.geometry.dispose();
+      geo.dispose();
+    }
     for(const material of this.materials)material.dispose();
     $('destinations').replaceChildren();
     for(const id of ['allAir','portsOnly','portsAero','colour','grams'])$(id).onclick=$(id).onchange=null;
@@ -1952,15 +1983,38 @@ const r53Parts = (() => {
     mesh.setIndex(new THREE.BufferAttribute(part.faces, 1));
     return mesh;
   }
-  return {load, car, geometry};
+  // Unresolved trajectories can enter the driver's intake. Only reflect
+  // paths known to pass outside, never a second stream into a port.
+  const reflectRoute = key => key === 'roof' || key === 'side' || key === 'under';
+  // The factory grille and unported chamber in CFD metres, plus 5 mm.
+  // The detail viewer uses this frame directly. AIR1 uses rotated axes
+  // and stores coordinates as integers in 0.2 mm units.
+  const margin = .005;
+  const bounds = [[-1.2228, -1.0212], [.690, .9912], [.135, .555]]
+    .map(([lo, hi]) => [lo - margin, hi + margin]);
+  const [fore, up, across] = bounds;
+  const packed = [across.map(z => z-.441), up.map(y => y-.233), fore.map(x => -1.15-x).reverse()]
+    .map(axis => axis.map(v => Math.round(v*5000)));
+  function outside(xyz, a, b, [[x0,x1],[y0,y1],[z0,z1]]) {
+    for (let j = 3*a; j < 3*b; j += 3) {
+      if (xyz[j+2] >= z0 && xyz[j+2] <= z1 &&
+          xyz[j+1] >= y0 && xyz[j+1] <= y1 &&
+          xyz[j] >= x0 && xyz[j] <= x1) return false;
+    }
+    return true;
+  }
+  const clearPath = (xyz, a, b) => outside(xyz, a, b, packed);
+  const clearDetail = p => outside(p.place, 0, p.n, bounds);
+  return {load, car, geometry, reflectRoute, clearPath, clearDetail};
 })();
 
 const $=id=>document.getElementById(id),stage=$('stage'),localArchive=null;
 const r53=document.body.dataset.car==='R53';
 const base=location.hostname==='mrblahhhh.github.io'?'https://logs.geekopolis.com/blog/135i-canards/track100/flow33/':'../';
 const directory=base+'mini/';
-// Only the driver half was solved. Keep all R53 flow layers on that side.
-const reflectFlow=()=>!r53 && $('mirror').checked;
+// Only exterior trajectories can be reflected. Reverse-flow samples
+// have no destination and include the inside of the driver's intake.
+const reflectFlow=()=>$('mirror').checked;
 const setups=r53?{
   'whole-windscreen':['Scoop toward windshield',181,88],
   'whole-bonnet':['Scoop toward hood',188,82],
@@ -2111,7 +2165,7 @@ async function startMini(){
     if(!air)return;
     const mirror=reflectFlow();
     air.update(mirror,moving);
-    reverse.update(air,mirror,renderer.getPixelRatio());
+    reverse.update(air,mirror && !r53,renderer.getPixelRatio());
     passenger.visible=r53 && $('mirror').checked;
     const cut=!reverse.active && ($('view').value==='intake'||(air.selected.size && [...air.selected].every(port)));
     for(const group of [shell,passenger])for(const mesh of group.children){
@@ -2173,7 +2227,7 @@ async function startMini(){
     shell=group;passenger=other;
     scene.add(shell,passenger);
     arrows=new DirectionArrows();arrows.material.uniforms.pixels.value=renderer.getPixelRatio()*2.35;
-    air=new InletAir({...airRuns[id],mini:true},arrows,refresh,renderer,[]);
+    air=new InletAir({...airRuns[id],mini:true,...(r53?{reflectRoute:r53Parts.reflectRoute,clearPath:r53Parts.clearPath}:{})},arrows,refresh,renderer,[]);
     scene.add(air.group);resize();air.load();
   }
   $('view').onchange=position;$('mirror').onchange=refresh;

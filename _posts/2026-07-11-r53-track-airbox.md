@@ -116,9 +116,9 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 
 **The simulation covers all the air hitting the car:** over it, under it, round the sides and through the grilles. The 3D view opens with all of it showing, coloured by where it ends up. Untick a colour to hide it, or pick **Only air into the ports** to follow just the air that reaches the airbox. Hidden air is still in the simulation.
 
-<div class="cowl-view" style="position:relative;height:min(85svh,850px);min-height:720px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/?v=flow33-r53-1" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div class="cowl-view" style="position:relative;height:min(85svh,850px);min-height:720px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/?v=flow33-r53-2" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
-My airbox and snorkel are on the driver’s side. The passenger cowl is sealed off from the engine bay. I solved the driver’s half with a symmetry boundary down the middle, so I show airflow and pressure on that side only. The passenger grille and closed chamber are there for reference.
+My airbox and snorkel are on the driver’s side. The passenger cowl is sealed off from the engine bay. I solved the driver’s half with a symmetry boundary down the middle. Whole car reflects the paths over the roof, around the sides and under the car so you can see the exterior flow on both sides. Those copies don’t add to the airflow figures. The intake paths, pressure and reverse flow stay on the driver’s side.
 
 *I drag to orbit and pinch or scroll to zoom. **Reverse flow** shows air moving toward the nose. I use **Pressure & intake** for a cutaway and the pressure map. I assume 269 g/s at the engine and 954 CFM through the radiator. I use the flow readings below to compare the openings because some paths end early. [Open the viewer full screen](/r53-cowl-3d/)*
 
