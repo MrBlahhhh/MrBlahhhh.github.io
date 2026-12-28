@@ -322,15 +322,22 @@
 </div>
 
 <div class="row flip">
-  <figure><img loading="lazy" src="/assets/images/r53-logger/v2/settings-link.jpg" alt="Settings, K-line link choice"><figcaption>Pick the wire in Settings.</figcaption></figure>
+  <figure><img loading="lazy" src="/assets/images/r53-logger/v2/settings-link.jpg" alt="Settings in build 695: K-line link choice between USB K+DCAN cable, ESP32 bridge over Bluetooth, and OBDLink CX or MX+, plus 62500 baud and wideband bridge toggle"><figcaption>Pick the wire in Settings.</figcaption></figure>
   <div>
     <p><b>Set the cable's switch to link pins 7 and 8.</b> The engine talks on pin 7. The cluster and the other body modules are on pin 8, and the app reads the VIN from the cluster to file everything under the right car. With pin 8 off, logging still works, but the VIN read and the body module diagnostics don't.</p>
     <p><b>Flash with the cable</b>, the car on a battery charger, key on and engine off.</p>
     <p>Two other ways onto the K-line:</p>
     <ul class="tight">
       <li><b>OBDLink CX or MX+</b> over Bluetooth. Logging, diagnostics and flashing, no cable. It only reaches pin 7, so name the car by hand. An LX won't work: it has no Bluetooth LE and can't set the parity this ECU needs.</li>
-      <li><b>ESP32 bridge</b> (optional). Sits on the car's CAN bus and logs it 100 times a second, brings in an AEM wideband over AEMnet, and can carry the K-line. Its firmware, and the dash screen's, update from Settings over Bluetooth. <a href="/car/tech/2026/08/27/r53-kline-canbus-bridge-hardware.html">The hardware</a>.</li>
+      <li><b>ESP32 bridge</b> (optional). Sits on the car's CAN bus and logs it 100 times a second, brings in an AEM wideband over AEMnet, and can carry the K-line. Its firmware, and the dash screen's, update from Settings over Bluetooth, alongside user add-ons and analog wideband curves. <a href="/car/tech/2026/08/27/r53-kline-canbus-bridge-hardware.html">The hardware</a>.</li>
     </ul>
+  </div>
+</div>
+
+<div class="row">
+  <figure><img loading="lazy" src="/assets/images/r53-logger/v2/settings-addons.jpg" alt="Settings in build 695 showing Update dash screen firmware, Wideband calibration, CSV and raw block logging, Channels and logging, User add-ons, and System/Light/Dark theme options"><figcaption>Dash screen updates, wideband curves, User add-ons and theme settings (build 695).</figcaption></figure>
+  <div>
+    <p>Further down Settings, you can update a wired dash screen through the bridge, calibrate an analog wideband, enable raw ECU block capture, and manage custom <b>User add-ons</b> for extra sensors or CAN frames.</p>
   </div>
 </div>
 
@@ -394,7 +401,7 @@
 <p class="lead">I want to know the rpm and load at the instant knock appears. That's why the app reads the key channels together.</p>
 
 <div class="row">
-  <figure><img loading="lazy" src="/assets/images/r53-logger/v2/channels-fast-mode.jpg" alt="Channels and poll rate, Fast aligned mode"><figcaption>Fast aligned mode: eight channels in one snapshot, and everything else still logs.</figcaption></figure>
+  <figure><img loading="lazy" src="/assets/images/r53-logger/v2/channels-fast-mode.jpg" alt="Channels and logging in build 695 showing CAN board status, 10/25/50/100 Hz log rate picker, and CAN board, K-line only, or Custom setup choices"><figcaption>Channels &amp; logging (build 695): pick 10–100 Hz log rate and CAN board, K-line only, or Custom setup.</figcaption></figure>
   <div>
     <p><b>Fast aligned mode</b> reads RPM, air mass, boost, blower inlet pressure, intake temperature, throttle, coolant and knock retard as a single snapshot. On the K-line that gives me up to about eight rows per second.</p>
     <p>Set the other channel groups to Fast, Slow or Off. They include spark by cylinder, knock level and energy, fuel trims, injector time and duty.</p>
