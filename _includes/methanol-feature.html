@@ -98,7 +98,7 @@
 <div class="mc">
 
 <div class="hero">
-  <span class="k">MINI F56 · water/methanol · updated 17 November 2026</span>
+  <span class="k">MINI F56 · water/methanol · updated December 2026</span>
   <h1>Water/methanol injection for the F56</h1>
   <p class="sub">The controller reads boost, RPM, pedal position and torque from the MINI’s PT-CAN bus. It follows your spray curve, checks pump current 100 times a second and drives a shift light. F56 Code uses the same board for Bluetooth logging and diagnostics.</p>
   <p class="update"><b>The kit includes</b> the controller, a 2.1-inch round touchscreen in a threaded housing and the Methanol app for Android. The board reads boost without an extra hose and leaves the OBD port free.</p>
@@ -110,6 +110,7 @@
   </div>
   <div class="ctas">
     <a class="btn" href="#order">Order one</a>
+    <a class="btn ghost" href="https://mrblahhhh.github.io/flasher/#methanol">Web flasher</a>
     <a class="btn ghost" href="#can">How the CAN control works</a>
     <a class="btn ghost" href="#app">The app</a>
   </div>
@@ -200,7 +201,7 @@
   <div class="tile"><span class="tag">Output</span><b>1 kHz PWM, 25 % floor</b><p>Low-side switching through a gate driver and a 90 A MOSFET with a flyback diode. Under 25 % a pump only buzzes, so the board never runs it there.</p></div>
   <div class="tile"><span class="tag">Soft start</span><b>No slamming the pump</b><p>Duty jumps to the floor, then climbs at most 25 % every 100 ms, so 25 to 100 % takes 300 ms. It drops as fast as asked.</p></div>
   <div class="tile"><span class="tag">Arming</span><b>Arms itself each drive</b><p>Self-arming is on by default: start the car and it's ready once the engine runs. Disarm from the app or the screen's Menu holds it off until you arm again or the next key cycle.</p></div>
-  <div class="tile"><span class="tag">Trims</span><b>Charge-air and RPM trims</b><p>Optional multipliers on the curve's duty by charge-air temperature, by RPM or both, with a cap you set. Hotter air gets more methanol.</p></div>
+  <div class="tile"><span class="tag">Trims</span><b>Charge-air, RPM trims and airflow ceiling</b><p>Optional multipliers on the curve's duty by charge-air temperature, by RPM or both, with a cap you set. Firmware 0.5.44-ptcan (host-tested, off by default) also adds an airflow ceiling from RPM × crank torque on 0x0A5 so high-boost part-throttle corners don't over-spray per unit of air.</p></div>
   <div class="tile"><span class="tag">Strip</span><b>Shift light</b><p>A WS2812B strip off the RPM it already reads, with presets per car, four colours and fill from both ends. Latched faults take over the strip, so it's the warning you see without looking.</p></div>
 </div>
 
@@ -252,7 +253,7 @@
 <p>In the app, a fault shows in plain words on Dash with a Clear fault button, and the fault history keeps the RPM, boost, duty and current at the moment it tripped.</p>
 
 <h2 id="screen">The screen</h2>
-<p class="lead">Its own ESP32-S3 and a 480 × 480 round touch panel on one USB-C cable to the board. The board powers it, checks it with a handshake and streams telemetry to it ten times a second.</p>
+<p class="lead">Its own ESP32-S3 and a 480 × 480 round touch panel on one USB-C cable to the board. The board powers it, checks it with a handshake and streams telemetry to it ten times a second. Screen firmware 0.1.18–0.1.19 also adds a build for the Guition 4.0-inch 480 × 480 square IPS (<code>ESP32-S3-4848S040</code>, 100 Hz backlight PWM over UART0; build-checked, not yet run on a car).</p>
 
 <div class="lcd-gallery">
   <figure><a href="/assets/images/methanol-controller/lcd-0117-live-spraying.png"><img src="/assets/images/methanol-controller/lcd-0117-live-spraying.png" alt="Live page spraying: 11.9 psi, meth 100 %, lambda 0.83, pump 3.0 A, blue spray fill" width="480" height="480" loading="lazy" decoding="async"></a><figcaption><b>Live, spraying.</b> Boost, meth duty, lambda and pump amps. The blue fill is the spray: its area is the duty.</figcaption></figure>
@@ -286,7 +287,7 @@
 </div>
 
 <h3>The housing</h3>
-<p>Printed for the 2.1-inch panel, with a ¼-20 thread in the back for a RAM ball and a bezel that screws on and clamps the cover glass. No screws to lose.</p>
+<p>Printed for the 2.1-inch panel, with a ¼-20 thread in the back for a RAM ball and a bezel that screws on and clamps the cover glass. No screws to lose. The December 2026 housing revisions for both the 2.1B and 2.8C round panels move to a looser M76 × 2 thread, widen the TF card window toward the slot, and add a finger notch through the back plate.</p>
 <div class="media-grid">
   <figure><a href="/assets/images/methanol-controller/housing-front.png"><img src="/assets/images/methanol-controller/housing-front.png" alt="CAD view into the round screen housing, showing the panel seat and connector openings" width="1440" height="1080" loading="lazy" decoding="async"></a><figcaption><b>Housing, front.</b> The panel seat and cable openings.</figcaption></figure>
   <figure><a href="/assets/images/methanol-controller/housing-rear.png"><img src="/assets/images/methanol-controller/housing-rear.png" alt="CAD view of the screen housing back with its central threaded mounting hole" width="1440" height="1080" loading="lazy" decoding="async"></a><figcaption><b>Housing, rear.</b> The ¼-20 mounting thread.</figcaption></figure>
@@ -311,7 +312,7 @@
   <div>
     <h3>And the rest</h3>
     <ul class="tight">
-      <li><b>Firmware updates</b> for the board over Bluetooth, signed and verified before it boots them, and for the screen through the controller, with the screen left plugged in. Direct phone-to-screen USB updating is also available.</li>
+      <li><b>Firmware updates</b> for the board over Bluetooth, signed and verified before it boots them, and for the screen through the controller, with the screen left plugged in. Direct USB flashing is also available from the phone or via the <a href="https://mrblahhhh.github.io/flasher/#methanol">browser web flasher</a> (currently serving the car-tested controller 0.5.43-ptcan and 2.1-inch screen 0.1.17 builds).</li>
       <li><b>Backups</b> of the settings, all three pump curves, the shift light and the options, taken on every connect and after every learn, with restore and share.</li>
       <li><b>Drive logs</b>: one CSV per engine run with RPM, boost, the DME's manifold pressure, charge air, duty and pump current. Line it up with an F56 Code log by the clock.</li>
       <li><b>Screen boot lettering</b>: the car's name, the line under it and the accent colour.</li>
@@ -320,7 +321,7 @@
   </div>
   <figure><a href="/assets/images/methanol-controller/app-boot-lettering-0640.jpg"><img src="/assets/images/methanol-controller/app-boot-lettering-0640.jpg" alt="Current boot lettering settings with car name, subtitle, accent colours, Show lettering and backup controls" loading="lazy" width="720" height="1443"></a><figcaption>Boot lettering and backups, further down Settings.</figcaption></figure>
 </div>
-<p class="note">App screenshots are app 0.6.40 on an emulator, connected to a demo board that plays back a third-gear pull.</p>
+<p class="note">App screenshots above are app 0.6.40 on an emulator, connected to a demo board that plays back a third-gear pull. Newer builds through app 0.6.45 add the Airflow ceiling card under Optional features and display F56 temperatures and spray cooling in °F.</p>
 
 <h2 id="setup">Setting it up</h2>
 <p class="lead">The wizard walks through it in this order, with a tick on every step the board already has.</p>
