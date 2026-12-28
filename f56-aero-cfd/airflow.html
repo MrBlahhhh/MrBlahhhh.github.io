@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>F56 · 70 mph airflow</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:14px/1.4 system-ui,sans-serif;color:#e5eef8;background:#0a1420}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+header,footer,nav,.airTools,#destinations,label{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap}
+header,nav,#inlet,footer{background:#101e2c;padding:8px 12px;border-bottom:1px solid #294055}
+header{justify-content:space-between}
+a{color:#94dcff}
+button,select{font:inherit;color:inherit;background:#122332;border:1px solid #36506a;border-radius:8px;padding:7px 11px;cursor:pointer;min-height:36px}
+button[aria-pressed=true]{color:#142617;background:#dcff49;border-color:#deff49}
+button:hover,select:hover{border-color:#8adedc}
+:focus-visible{outline:2px solid #a6ffed;outline-offset:2px}
+#stage{flex:1 1 auto;min-height:190px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 51% 65%,#253850,#07121f 87%)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#notice,.legend{position:absolute;top:9px;left:10px;padding:6px 11px;background:#08121fd9;border-radius:6px;pointer-events:none;font-size:12px}
+#notice:empty{display:none}
+.legend{top:auto;bottom:10px;border-bottom:4px solid;border-image:linear-gradient(90deg,#4861b7,#3bc5e5,#54cd81,#f6db54,#fa577e) 1}
+#inlet{max-height:41dvh;overflow:auto;flex-shrink:0}
+nav{background:#0a1420}
+label{cursor:pointer;gap:5px}
+input{accent-color:#defc45}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+input[type=range]{width:90px}
+#destinations{margin-top:7px}
+#destinations label{min-height:30px}
+p,footer{font-size:12px;color:#b9cddf;text-align:center;margin:3px 0}
+#measures{color:#ffda98}
+footer{margin:0;padding:5px 9px}
+#case{max-width:100%}
+@media(max-width:680px){
+ :root{font-size:12px}
+ header,nav,#inlet,footer{padding:6px;gap:4px 8px}
+ button,select{padding:5px;min-height:32px}
+ .airTools,#destinations{gap:4px 10px}
+ #case{max-width:55vw}
+ #destinations label{min-height:25px}
+ p,footer{font-size:11px}
+}
+</style></head>
+<body data-car="F56">
+<header><strong>F56 · 70 mph</strong><select id="case" aria-label="Setup"></select><label><input type="checkbox" id="mirror" checked>Mirror</label><button id="play">Pause</button><a id="detail">Pressure &amp; intake</a></header>
+<div id="stage"><div id="notice" role="status">Loading air…</div><div class="legend" hidden>0　 55　 110　 165　 220 mph</div></div>
+<nav aria-label="Camera"><select id="view" aria-label="All views"></select></nav>
+<section id="inlet" aria-label="Inlet airflow">
+  <div class="airTools">
+    <button id="allAir">All the air</button><button id="portsOnly">Only air into the ports</button>
+    <button id="portsAero">Ports + aero parts</button>
+    <label>Air per line <select id="grams"><option value="1">1 g/s</option><option value="5">5 g/s</option><option value="10" selected>10 g/s</option><option value="15">15 g/s</option><option value="20">20 g/s</option></select></label>
+    <label>Color by <select id="colour"><option value="route">Destination</option><option value="speed">Speed</option></select></label>
+    <label class="brightness">Air brightness <input id="airBrightness" type="range" min="25" max="300" step="5" value="100"><output id="airLevel" for="airBrightness">100%</output></label>
+    <button id="retryAir" hidden>Retry airflow</button>
+  </div>
+  <div id="destinations" role="group" aria-label="Where the air goes"></div>
+  <p id="airNote" role="status"></p><p id="cfmNote" hidden></p>
+<p id="measures"></p><span id="count" hidden></span></section>
+<footer>I use a simplified outline of the standard body. <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design · modified F56</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></footer>
+<script src="../assets/mini-flow33.js"></script>
+</body></html>

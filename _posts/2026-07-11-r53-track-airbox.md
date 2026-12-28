@@ -116,9 +116,9 @@ The open rear on v4 can pull air from the cowl, through the vent at the base of 
 
 **The simulation covers all the air hitting the car:** over it, under it, round the sides and through the grilles. The 3D view opens with all of it showing, coloured by where it ends up. Untick a colour to hide it, or pick **Only air into the ports** to follow just the air that reaches the airbox. Hidden air is still in the simulation.
 
-<div class="cowl-view" style="position:relative;height:min(78vh,700px);min-height:540px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div class="cowl-view" style="position:relative;height:min(85svh,850px);min-height:720px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-cowl-3d/?v=flow33" title="Airflow around the R53 and into the intake in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
-*Drag to orbit, scroll or pinch to zoom. Pick the grille or a scoop, then a view. Yellow air ends up in the airbox through the cowl and orange through the snorkel. Blue goes over the windscreen and roof, green goes round the side, white goes under, pink goes through the radiator, and tan stalls or swirls against the car. Pick **Pressure** to colour the air and the car by pressure: red is pushing, blue and violet are suction. [Open it full screen](/r53-cowl-3d/).*
+*I drag to orbit and pinch or scroll to zoom. **Reverse flow** shows air moving toward the nose. I use **Pressure & intake** for a cutaway and the pressure map. I assume 269 g/s at the engine and 954 CFM through the radiator. I use the flow readings below to compare the openings because some paths end early. [Open the viewer full screen](/r53-cowl-3d/)*
 
 | In the cowl | Pressure lost by the engine side of the airbox | Air through the cowl | Air through the snorkel |
 |---|---:|---:|---:|
