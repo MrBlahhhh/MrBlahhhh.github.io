@@ -27,7 +27,7 @@ TrackEncoder is in Google Play closed testing, so it won't show up in a Play sea
 
 <a class="button button--rounded" href="https://play.google.com/store/apps/details?id=com.trackencoder" target="_blank" rel="noopener">Open in Play</a>
 
-**Current release: 0.1.50 (build 51).** Free. Android 9 or later, ~13 MB via Google Play.
+**Current release: 0.1.52 (build 53).** Free. Android 9 or later, ~13 MB via Google Play.
 
 <img src="/assets/images/trackencoder-metrics/download-qr.png" alt="QR code for this page" width="170" height="170">
 
@@ -58,7 +58,12 @@ Anywhere else you still get video, speed, inputs and g-forces, without laps. Wan
 
 TrackEncoder updates come through Google Play; the app does not run a separate in-app update check or download APKs on its own. Your settings stay intact across updates. Uninstalling erases them, along with any recordings kept in the app's own storage, so copy those off first.
 
-## What's new in 0.1.50 (build 51)
+## What's new in 0.1.51–0.1.52 (builds 52–53)
+
+- **0.1.52 (build 53):** Meters brightness in camera auto mode on the `2bc5:0529` Redeagle webcam, and locks one-shot **BOX AE** faster without hunting by using the Redeagle's actual shutter steps.
+- **0.1.51 (build 52):** Adds a draggable/resizable meter box (**Windshield** and **Roll bar** shapes) inside the **CAM** panel, preview-only highlight zebras (never written to the recording), one-shot **BOX AE** exposure lock, manual **Gamma** control, and named **Day / Overcast / Night / Any** camera presets with mismatch warnings.
+
+## Earlier in 0.1.50 (build 51)
 
 - Redesigned **MENU** screen with grouped cards, section icons, and clearer pickers.
 - Includes all 242 US road-course layouts (8 hand-built + 234 imported from [yourdatadriven.com](https://www.yourdatadriven.com/), © OpenStreetMap contributors).

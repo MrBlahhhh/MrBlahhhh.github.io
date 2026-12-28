@@ -31,7 +31,7 @@ On a traffic lap at NCCAR, I wanted to know how much time I’d lost waiting for
 
 *NCCAR, September 12, 2026. The traffic lap took 1:47.5, the next 1:40.95 and my best of the day 1:40.46. Watch the exit of turn 7. The rear steps out under power, the rear tires light up red on the overlay and POWER OVERSTEER appears.*
 
-**Want to try it?** [TrackEncoder for Android](/trackencoder/) — version 0.1.50 is on Google Play (currently in Closed testing). Free.
+**Want to try it?** [TrackEncoder for Android](/trackencoder/) — version 0.1.52 is on Google Play (currently in Closed testing). Free.
 
 ## What this thing is
 
@@ -74,20 +74,22 @@ Complete **steps 1–4 on the Android phone**, then **steps 5–10 in a browser*
   phone, for the web page.
 - The car's ignition on whenever you want to see CAN traffic.
 
-### Step 1. Open the settings
+### Step 1. Open the settings and enable the control page
 
 On the app's main screen, tap **MENU** at the bottom left.
 
 ![The main screen](/assets/images/trackencoder-setup/01-main-screen.png){:.img-lg}
 *The main screen with no camera plugged in. MENU is bottom left.*
 
-The settings screen opens. Note the address at the right of the status
-block, such as `192.168.1.245:8080`. That is the web page you will use from
-step 5.
+Since version 0.1.48–0.1.50, **MENU** opens a sectioned settings screen and
+the local web control page starts **off** until you turn it on. Open
+**MENU → Remote & AI → Control page** on a Wi-Fi network you trust, and note
+the address shown there, such as `192.168.1.245:8080`. That is the web page
+you will use from step 5.
 
 ![The settings screen](/assets/images/trackencoder-setup/02-settings-top.png){:.img-lg}
-*The top of SETTINGS. The web page's address is on the right of the status
-block.*
+*The earlier single-page SETTINGS layout; the same Vehicle, Telemetry
+connections, and Remote & AI controls now live in grouped cards under MENU.*
 
 ### Step 2. Describe the car
 
@@ -1052,12 +1054,19 @@ Action cameras set their own exposure and are left alone.
 
 **CAM** on the left of the screen opens a strip along the bottom of the
 picture, over the dash, with the windscreen still in view. EXPOSURE moves
-the target in thirds of a stop. CONTRAST, COLOUR and SHARPNESS step the
-camera's own controls. **AUTO** settles the exposure, then sweeps the
+the target in thirds of a stop. CONTRAST, COLOUR, SHARPNESS and GAMMA step
+the camera's own controls. **AUTO** settles the exposure, then sweeps the
 contrast and keeps the value that spreads the view outside widest with no
 more than 6% of it white and 10% black. RESET puts the camera's defaults
 back. The values are kept per camera and written back every time it opens,
 so two cameras can be swapped without setting either up again.
+
+In 0.1.51–0.1.52, the **CAM** panel also adds a draggable/resizable meter
+box (**Windshield** and **Roll bar** shapes), preview-only highlight zebras
+that never appear in the recording, one-shot **BOX AE** that meters inside
+the box and locks once settled (tuned to the real shutter steps on the
+`2bc5:0529` Redeagle camera, with auto-mode brightness metering), and named
+**Day / Overcast / Night / Any** camera presets with mismatch warnings.
 
 ## It records sound
 
