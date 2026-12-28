@@ -28,6 +28,9 @@
 .pcn .board-film figcaption{max-width:none}
 .pcn .shot{margin:22px 0 0}
 .pcn .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin:16px 0 8px}
+.pcn .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 8px}
+.pcn .phones figure img{border:1px solid var(--line2)}
+@media (max-width:720px){.pcn .phones{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}}
 .pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
 .pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
@@ -203,6 +206,11 @@
   <div class="tile"><b>Graph</b><p>Pick channels and watch the last 10, 30 or 60 seconds, with pressures and inputs on separate plots.</p></div>
   <div class="tile"><b>Zero and record</b><p>Zero the pressures from the phone, after a confirm. Record every sample, 100 a second, to a CSV file in Downloads. Invalid readings are empty cells, never zero.</p></div>
   <div class="tile"><b>Setup</b><p>The CAN layout, the conversions and the presets, edited as a draft and written to the node in one go. A bit grid shows where each signal sits in its frame. Export the layout as a DBC for the logger, or as a file to load into another node.</p></div>
+</div>
+<div class="phones">
+  <figure><a href="/assets/images/pressure-node/app-live.jpg"><img src="/assets/images/pressure-node/app-live.jpg" alt="Pressure Node Android app Live tab in Demo mode showing barometer 101.33 kPa, DP1 to DP6 differential pressures, AIN1 to AIN4 analog voltages, and Zero, Record and Disconnect buttons" width="900" height="2000" loading="lazy" decoding="async"></a><figcaption><b>Live.</b> Barometer, all six differential pressures and the analog inputs, with Zero and Record at the bottom (Demo mode).</figcaption></figure>
+  <figure><a href="/assets/images/pressure-node/app-graph.jpg"><img src="/assets/images/pressure-node/app-graph.jpg" alt="Pressure Node Android app Graph tab in Demo mode plotting DP1, DP5 and DP6 pressures in kPa above an analog voltage trace over a 30-second window" width="900" height="2000" loading="lazy" decoding="async"></a><figcaption><b>Graph.</b> Separate pressure (kPa) and analog (V) plots over 10, 30 or 60 seconds (Demo mode).</figcaption></figure>
+  <figure><a href="/assets/images/pressure-node/app-can.jpg"><img src="/assets/images/pressure-node/app-can.jpg" alt="Pressure Node Android app CAN setup tab showing base ID 0x520, bus speed choices 125k, 250k, 500k and 1M, and sample rate choices 10 to 100 samples per second" width="900" height="2000" loading="lazy" decoding="async"></a><figcaption><b>CAN setup.</b> Base ID, bus speed (125k–1 Mbit/s) and frame rate (10–100 Hz) from the phone.</figcaption></figure>
 </div>
 
 <h2 id="bench-test">Testing a board</h2>
