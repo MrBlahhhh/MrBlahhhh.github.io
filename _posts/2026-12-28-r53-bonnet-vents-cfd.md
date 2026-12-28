@@ -1,6 +1,7 @@
 ---
 title: "Bonnet vents on my R53: 11% more air through the intercooler at 70 mph"
 date: 2026-12-28 16:20:00 -0500
+last_modified_at: 2026-12-28 16:50:00 -0500
 categories: car tech
 tags: [mini, r53, cooper-s, bonnet-vents, intercooler, cooling, aero, cfd, openfoam]
 cover: /assets/images/r53-bonnet-vents/vents.jpg
@@ -10,7 +11,7 @@ excerpt: "I simulated my R53 with and without a pair of louvered bonnet vents. A
 
 <!--more-->
 
-I simulated my R53 at 70 mph with and without a pair of louvered vents beside the bonnet scoop. **They let about 11% more air through the intercooler and 3% more through the radiator.** Drag and downforce didn't clearly change.
+I simulated my R53 at 70 mph with and without a pair of louvered vents beside the bonnet scoop. **They let about 11% more air through the intercooler and 3% more through the radiator.** Drag and downforce didn't clearly change. [Turn the car round in 3D](#vents-3d) to see where the air goes.
 
 [![The two louvered vents beside the R53 bonnet scoop, and one of them from behind](/assets/images/r53-bonnet-vents/vents.jpg)](/assets/images/r53-bonnet-vents/vents.jpg)
 
@@ -28,6 +29,13 @@ I simulated my R53 at 70 mph with and without a pair of louvered vents beside th
 
 *Negative downforce is lift. The ± is how uncertain each average is, because the air never fully settles. The drag and downforce changes are too small to count.*
 
+## See it in 3D
+{: #vents-3d }
+
+<div style="position:relative;height:min(90svh,860px);min-height:680px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-vents-3d/?v=1" title="Airflow through the R53 bonnet vents, intercooler and radiator in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+
+*Switch between **No vents** and **With vents**, then try **Engine bay** to see through the bonnet. The light blue lines are the air that leaves through the vents. [Open it full screen](/r53-vents-3d/)*
+
 ## Why they help the intercooler
 
 The R53's intercooler sits on top of the engine. Air comes in through the bonnet scoop, goes down through the core and ends up in the engine bay. The radiator empties into the same space, so pressure builds up under the intercooler and pushes back.
@@ -38,7 +46,7 @@ The bonnet beside the scoop is a good place to let that air out. Air speeds up a
 
 *A slice 15 in from the middle of the car, with the front of the car on the left. Without vents, the air under the bonnet goes around in circles. With them, it leaves through all four slots.*
 
-About 121 g/s comes out of the two vents together. All four rows blow outward, and each one carries about the same amount.
+About 121 g/s comes out of the two vents together. All four rows blow outward, and each one carries about the same amount. **About 85% of that air has just been through the intercooler.** Around half of the intercooler's air now leaves through the bonnet instead of going down and out under the car.
 
 ## What about the engine's intake?
 
