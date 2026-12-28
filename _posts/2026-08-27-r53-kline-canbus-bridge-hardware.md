@@ -22,6 +22,10 @@ article_header:
   .article__header--overlay .hero__content > .main{display:block;padding-block:20px}
   .article__header--overlay .hero__content > .main::after,.article__header--overlay .hero .overlay__excerpt{display:none}
   .article__header--overlay .hero .article__header{margin-top:10px}
+  .revf-sheet{background:#fff;padding:8px;border-radius:8px;display:block;width:100%;height:auto}
+  .revf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin:14px 0 20px}
+  .revf-grid figure{margin:0}
+  .revf-grid figcaption{font-size:.88rem;opacity:.85;margin-top:6px}
 </style>
 
 {% include board-film.html id="rev-f"
@@ -32,20 +36,57 @@ article_header:
 
 My [R53 shift light](/car/tech/2026/07/11/r53-esp32-shift-light.html) started as eight LEDs and an RPM reading. The board in the footwell now collects engine, chassis and wideband data and sends it to my phone over one Bluetooth link.
 
-> **Hardware build log.** The animation shows Rev F. The wiring diagrams and build notes below cover the earlier XIAO board. For current pricing, supported ECUs and beta features, see the [R53 Logger – Flasher guide](/car/tech/2026/08/18/r53-logger-august-update.html).
+> **Current hardware & firmware.** The animation and section below cover **Rev F** (onboard `ESP32-S3-WROOM-1U-N16R8`) and **Bridge 395**, flashed from the [R53 web flasher](https://mrblahhhh.github.io/flasher/#r53). The XIAO carrier diagrams further down stay as the original build log. For app pricing, supported ECUs and beta features, see the [R53 Logger – Flasher guide](/car/tech/2026/08/18/r53-logger-august-update.html).
 
 Here’s what runs on the board.
 
-- **Reads the ECU over K-line.** The R53's Siemens EMS2000 speaks DS2, and the board negotiates the fast 62500-baud session itself at key-on. It ships raw block payloads over BLE, so the phone does the decoding.
+- **Reads the ECU over K-line.** The R53's Siemens EMS2000 speaks DS2, and the board negotiates the fast 62500-baud session itself at key-on. It ships raw block payloads over BLE, so the phone does the decoding. Bridge **395** also supports releasing and resuming K-line on demand so an external diagnostic tool can use pin 7 while CAN stays active, plus an opt-in idle scanner.
 - **Listens to the CAN bus.** RPM, throttle, coolant and road speed off the car's own bus, plus AEMnet lambda from the wideband gauge spliced onto the same pair.
 - **Reads the chassis modules.** Instrument cluster and the other body modules, on the second K-line, at the 9600 they insist on.
-- **Drives the shift light.** Same eight WS2812Bs as before, still working with no phone connected and no app running.
+- **Drives the shift light and dash screens.** Same eight WS2812Bs as before, plus wired USB-C and up to two Bluetooth [dash screens](/car/tech/2026/11/17/r53-bridge-dash-screen.html) alongside the phone connection.
 
 The bridge timestamps the ECU blocks, CAN channels and lambda together so the phone can log a single row for each sample.
 
-[R53 Logger – Flasher](/car/tech/2026/08/18/r53-logger-august-update.html) handles logging, analysis and flashing on the phone.
+[R53 Logger – Flasher](/car/tech/2026/08/18/r53-logger-august-update.html) handles logging, analysis and flashing on the phone, and firmware updates live on the [R53 web flasher](https://mrblahhhh.github.io/flasher/#r53).
 
-## The whole board in one picture
+## Rev F: onboard ESP32-S3, layout and schematics
+
+Rev C and D carried a plug-in XIAO, an MP1584 buck module and a microSD breakout soldered by hand. **Rev F** replaces those daughterboards with a single **64 × 60 mm, four-layer, 74-part board** with everything placed on top except the two screw terminals. USB-C, the shift-light header (`J2`) and the six-way car harness (`J1`) sit along one edge so the case only needs openings on one wall. Logs stream straight to the phone (no microSD on Rev F).
+
+| Block | Parts | Notes |
+|---|---|---|
+| Input | `F1` 1 A fuse, `D2` `SMCJ33CA`, `D1` `SS210` | Load-dump clamp ahead of reverse-battery blocking |
+| 5 V buck | `U1` `TPS54360`, `L1` 33 µH, `D9` `SS210` | 60 V / 3.5 A buck (500 kHz); feeds the board and USB-C screen power (`D3` `SS210`) |
+| USB / car power OR | `U7`/`U8` `LM66100` | Ideal-diode OR: car buck has priority; USB powers the board on the bench |
+| 3.3 V rail | `U2` `TLV75533` | 500 mA LDO for MCU and CAN |
+| MCU | `U3` `ESP32-S3-WROOM-1U-N16R8` | 16 MB flash, 8 MB octal PSRAM, U.FL external antenna, `SW1` reset, `SW2` boot |
+| CAN | `U5` `TCAN3414`, `D6` `PESD1CAN` | Listen-only on `J1` pins 5–6; open termination jumper `SJ1` |
+| K-line | `Q1`–`Q3` (`2N7002`/`MMBT3904`), `U6` `LM393`, `D7`, `D8` `SMAJ33A` | Discrete 62,500-baud front end with ~20 mA sink limit and battery-tracking receive threshold |
+
+<div class="revf-grid">
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/assembly-front.png"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/assembly-front.png" alt="Rev F top assembly drawing showing ESP32-S3-WROOM-1U, TPS54360 buck, discrete K-line, TCAN3414 CAN and bottom-edge USB-C and screw terminals" loading="lazy"></a><figcaption>Rev F top assembly (64 × 60 mm, 74 parts).</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/copper-front.png"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/copper-front.png" alt="Rev F front copper routing" loading="lazy"></a><figcaption>Front copper.</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/copper-back.png"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/copper-back.png" alt="Rev F back copper routing" loading="lazy"></a><figcaption>Back copper.</figcaption></figure>
+</div>
+
+### Rev F schematics
+
+Click any sheet to open the full vector SVG.
+
+<div class="revf-grid">
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge.svg" alt="Rev F top-level schematic sheet hierarchy" loading="lazy"></a><figcaption>Top-level sheet hierarchy</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-Power.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-Power.svg" alt="Rev F power schematic: fuse, TVS, TPS54360 5V buck, LM66100 OR and TLV75533 3.3V LDO" loading="lazy"></a><figcaption>Power (input protection, TPS54360, LM66100 OR, 3.3 V)</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-MCU.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-MCU.svg" alt="Rev F MCU schematic: ESP32-S3-WROOM-1U, reset, boot, battery sense and status LED" loading="lazy"></a><figcaption>MCU (ESP32-S3-WROOM-1U-N16R8)</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-USB.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-USB.svg" alt="Rev F USB-C schematic with USBLC6 ESD protection and VBUS screen feed" loading="lazy"></a><figcaption>USB-C and ESD protection</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-CAN.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-CAN.svg" alt="Rev F CAN schematic: TCAN3414 transceiver, PESD1CAN clamp and open termination jumper" loading="lazy"></a><figcaption>CAN (TCAN3414 + PESD1CAN)</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-K-line.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-K-line.svg" alt="Rev F discrete K-line schematic: 2N7002 TX, MMBT3904 current limit, LM393 comparator and SMAJ33A clamp" loading="lazy"></a><figcaption>K-line (discrete 62.5 kbaud transceiver)</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-shift-light.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-shift-light.svg" alt="Rev F shift light output header schematic" loading="lazy"></a><figcaption>Shift light output</figcaption></figure>
+  <figure><a href="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-test-points.svg"><img class="revf-sheet" src="/assets/images/r53-kline-bridge/rev-f/r53-kline-can-bridge-test-points.svg" alt="Rev F test points schematic" loading="lazy"></a><figcaption>Test points</figcaption></figure>
+</div>
+
+---
+
+## Earlier build: the XIAO carrier (original wiring and Rev C notes)
 
 ![Pictorial wiring diagram: CAN transceiver, XIAO ESP32-S3, L9637D front end and the OBD2 plug, every wire in its own colour](/assets/images/r53-kline-bridge/board-pictorial.png){: loading="lazy" decoding="async" width="5352" height="2552" style="height:auto" }
 
