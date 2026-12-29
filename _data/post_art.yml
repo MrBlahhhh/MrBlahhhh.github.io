@@ -151,3 +151,8 @@ pawpath-dog-tracker:
   image: pawpath/rev-e-collar.webp
   alt: "Curved Pawpath C6 two-AA tracker on a 38.1 mm collar strap"
   position: "50% 50%"
+gmg-grill-monitor:
+  kind: Android & electronics
+  image: gmg-grill-monitor/sunset.webp
+  alt: "A pellet grill silhouetted against the sunset in the GMG Grill Monitor app artwork"
+  position: "85% 50%"
