@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <style>
-.pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--muted:#9fb0ab;--line:rgba(230,236,234,.11);--line2:rgba(230,236,234,.24);--drv:#3fc7b4;--ins:#f2603f;--wire:#4fd0b4;--rail:#ff7b6c;--body:#1a2321;--display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
+.pcn{--bg:#0f1416;--panel:#141b1d;--card:rgba(24,32,34,.86);--ink:#e6ecea;--mute:#9fb0ab;--muted:#9fb0ab;--line:rgba(230,236,234,.11);--line2:rgba(230,236,234,.24);--drv:#3fc7b4;--ins:#f2603f;--wire:#4fd0b4;--rail:#ff7b6c;--amber:#ff952f;--body:#1a2321;--display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-family:var(--text);color:var(--ink);line-height:1.6;font-size:16px;background:radial-gradient(ellipse 70% 38% at 80% 0%,rgba(63,199,180,.12),transparent 62%),linear-gradient(180deg,#151c1e,#0f1416 30%,#0b0f10);border-radius:20px;padding:28px clamp(16px,3vw,32px) 36px;margin:0 0 24px;overflow-wrap:anywhere}
 .pcn *{box-sizing:border-box}
 .pcn a{color:var(--wire)}
 .pcn h2{font:600 clamp(24px,3.4vw,34px)/1.15 var(--display);margin:52px 0 8px;color:var(--ink);border:0;text-wrap:balance;scroll-margin-top:5rem}
@@ -12,9 +12,9 @@
 .pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
 .pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
 .pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
-.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin:22px 0 0}
+.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin:22px 0 0}
 .pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.pcn .stat b{display:block;font:600 clamp(21px,2.3vw,25px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pcn .stat b{display:block;font:600 clamp(19px,2.2vw,24px)/1.12 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 .pcn .stat span{color:var(--mute);font-size:13px}
 .pcn figure{margin:0;min-width:0}
 .pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
@@ -38,12 +38,26 @@
 .pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
 .pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
 .pcn .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:10px;padding:12px 16px;margin:14px 0 18px}
+.pcn .note.warn{border-left-color:var(--amber)}
 .pcn .note p:last-child{margin-bottom:0}
+.pcn .tag-nimh,.pcn .tag-lipo{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;vertical-align:1px}
+.pcn .tag-nimh{background:rgba(79,208,180,.14);color:var(--wire);border:1px solid rgba(79,208,180,.4)}
+.pcn .tag-lipo{background:rgba(255,149,47,.14);color:var(--amber);border:1px solid rgba(255,149,47,.42)}
 .pcn .pwr{background:#182022;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
 .pcn .pwr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 18px;margin-bottom:14px}
 .pcn .pwr-head b{font:600 19px/1.2 var(--display)}
 .pcn .pwr-days{font:700 28px/1 var(--display);color:var(--wire);font-variant-numeric:tabular-nums}
 .pcn .pwr-days.warn{color:var(--rail)}
+.pcn .pwr-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:0 0 16px}
+.pcn .pwr-cmp-card{appearance:none;text-align:left;width:100%;background:rgba(13,18,20,.85);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.pcn .pwr-cmp-card:hover,.pcn .pwr-cmp-card:focus-visible{border-color:var(--wire);outline:none}
+.pcn .pwr-cmp-card.active{background:rgba(79,208,180,.10);border-color:var(--wire)}
+.pcn .pwr-cmp-card[data-pack^="lipo"]:hover,.pcn .pwr-cmp-card[data-pack^="lipo"]:focus-visible{border-color:var(--amber)}
+.pcn .pwr-cmp-card[data-pack^="lipo"].active{background:rgba(255,149,47,.10);border-color:var(--amber)}
+.pcn .pwr-cmp-card span{display:block;font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.pcn .pwr-cmp-card strong{display:block;font:700 22px/1.15 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.pcn .pwr-cmp-card strong.warn{color:var(--rail)}
+.pcn .pwr-cmp-card small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .pcn .pwr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:12px 0 16px}
 .pcn .pwr label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute)}
 .pcn .pwr label span{display:flex;justify-content:space-between;color:var(--ink);font:500 13px var(--mono)}
@@ -71,16 +85,16 @@
 <p class="sub">I have two dogs. If I hear barking from the yard, a dot showing me where a dog is ten minutes later doesn’t tell me much. I want to rewind the walk and see which dog stopped where, and for how long.</p>
 <figure class="shot">
   <a href="/assets/images/pawpath/rev-e-collar.webp"><img src="/assets/images/pawpath/rev-e-collar.webp" width="2100" height="1312" alt="CAD rendering of a teal two-lid tracker following the curve of an orange collar"></a>
-  <figcaption>One case, two lids. The paw marks the battery compartment. The electronics stay covered when I change the AAs. All the hardware views here are CAD renders or board drawings.</figcaption>
+  <figcaption>One case, two lids. The paw marks the battery compartment, which accepts either a two-AA spring tray or a drop-in cradle for a protected 1S LiPo pouch. The electronics stay covered when I open the battery side. All the hardware views here are CAD renders or board drawings.</figcaption>
 </figure>
 <div class="stats">
-  <div class="stat"><b>2 × AA</b><span>Rechargeable NiMH</span></div>
-  <div class="stat"><b>1½ in</b><span>Collar width</span></div>
-  <div class="stat"><b>68 × 32 mm</b><span>Four-layer PCB</span></div>
-  <div class="stat"><b>$31.00</b><span>Per assembled PCB at five</span></div>
+  <div class="stat"><b>2×AA or 1S LiPo</b><span>Two BOM options, one PCB</span></div>
+  <div class="stat"><b>144–204 g</b><span>LiPo (~42 g lighter) vs. NiMH</span></div>
+  <div class="stat"><b>68 × 32 mm</b><span>4-layer PCB · 0 via violations</span></div>
+  <div class="stat"><b>~$31 / board</b><span>Prior 5-board quote $155.02</span></div>
 </div>
 <nav class="jump" aria-label="In this post">
-  <a href="#app">The map</a><a href="#inside">Inside the collar</a><a href="#power">Battery calculator</a><a href="#pcb">Board</a><a href="#schematic">Schematic</a><a href="#parts">Parts &amp; price</a>
+  <a href="#app">The map</a><a href="#options">NiMH vs. LiPo</a><a href="#inside">Inside the collar</a><a href="#power">Battery calculator</a><a href="#pcb">Board</a><a href="#schematic">Schematic</a><a href="#parts">Parts &amp; price</a>
 </nav>
 </section>
 
@@ -102,23 +116,85 @@
 <p>The purple circle is an optional, approximate Find My sighting imported through OpenHaystack. The collar can broadcast a short Bluetooth beacon while awake. A nearby Apple device has to pick it up, and a report can arrive much later. I keep it separate from the GPS trail. The experimental beacon uses a fixed identifier, so I leave it off by default.</p>
 <p>I tested a simulated week away from Wi-Fi with 13,440 GPS fixes and 12,096 event records. That checks the storage and replay logic. It takes a real walk to find out how often the collar can get a useful fix under trees.</p>
 
-<h2 id="inside">Two AAs and a curved back</h2>
-<p>I wanted cells I could take out and charge in the same charger I already use. Each AA presses against an ordinary spring. The holders sit next to the board along the strap, so the case can bend around the neck without stacking the batteries on top of the electronics.</p>
-<div class="two">
-  <figure><a href="/assets/images/pawpath/rev-e-inside.webp"><img src="/assets/images/pawpath/rev-e-inside.webp" width="2100" height="1533" alt="Open case with two spring holders, one cell removed, a board in the right bay and a square GPS antenna under its lid" loading="lazy"></a><figcaption>The lift-out battery tray sits on the left. The GPS patch sits under the right lid. One cell is shown out of its holder.</figcaption></figure>
-  <figure><a href="/assets/images/pawpath/rev-e-fit.webp"><img src="/assets/images/pawpath/rev-e-fit.webp" width="2100" height="1680" alt="Side and underside views showing a 97 mm radius and a strap running through both end bridges" loading="lazy"></a><figcaption>The case spans 164 mm and measures 48.8 mm across. A 38.1 mm strap threads through both ends. I sized the curve around a 22–26 inch neck.</figcaption></figure>
+<h2 id="options">Compare both battery builds</h2>
+<p>Rev E1 puts two mutually exclusive power paths on the exact same 68 × 32 mm bare PCB and curved shell. The <strong>2×AA NiMH</strong> build maximizes runtime, swaps flat cells for fresh ones in seconds, and avoids pouch-cell puncture risk. The optional <strong>protected 1S LiPo</strong> build drops roughly <strong>42 g</strong> off the dog’s neck and adds built-in 303 mA USB-C charging, trading away hot-swap convenience and adding stricter pouch handling.</p>
+<figure class="shot">
+  <a href="/assets/images/pawpath/rev-e1-options.svg"><img src="/assets/images/pawpath/rev-e1-options.svg" width="1200" height="540" alt="Scale comparison of the shared Rev E battery bay fitted with either the two-AA spring tray or the smooth-walled protected 1S LiPo cradle" loading="lazy"></a>
+  <figcaption>Both trays drop into the same 65.2 × 38.6 mm cavity under the paw lid. Swap the tray STL, assembly BOM and firmware target together.</figcaption>
+</figure>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+  <th scope="col">Comparison</th>
+  <th scope="col"><span class="tag-nimh">Default</span> 2×AA NiMH</th>
+  <th scope="col"><span class="tag-lipo">Option</span> Protected 1S LiPo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td data-label="Comparison">Cells / pack</td>
+  <td data-label="2×AA NiMH">2× AA eneloop pro (2450 mAh · 2.4 V nom · 1960 mAh usable)</td>
+  <td data-label="1S LiPo">Protected <code>603450</code> (1000–1200 mAh) or <code>803450</code> (1500 mAh) 3.7 V pouch with integrated PCM</td>
+</tr>
+<tr>
+  <td data-label="Comparison">Loaded collar weight</td>
+  <td data-label="2×AA NiMH">~186–204 g (excl. strap)</td>
+  <td data-label="1S LiPo"><strong>~144–162 g</strong> with <code>603450</code> (<strong>~42 g lighter</strong>); ~150–168 g with <code>803450</code></td>
+</tr>
+<tr>
+  <td data-label="Comparison">Modeled mixed runtime</td>
+  <td data-label="2×AA NiMH"><strong>20.1 d</strong> BLE off · <strong>16.9 d</strong> BLE on</td>
+  <td data-label="1S LiPo"><code>603450</code> (1200 mAh): <strong>14.3 d</strong> off · <strong>12.1 d</strong> on<br><code>803450</code> (1500 mAh): <strong>17.9 d</strong> off · <strong>15.1 d</strong> on</td>
+</tr>
+<tr>
+  <td data-label="Comparison">Connector &amp; regulator</td>
+  <td data-label="2×AA NiMH"><code>J2</code> 3-pin PH (with 1 kΩ <code>MID</code> tap) → <code>U10</code> TPS61023 boost (3.19 V) · <code>U9</code> 1.80 V UVLO</td>
+  <td data-label="1S LiPo"><code>J3</code> 2-pin horizontal PH → <code>U13</code> AP2112K-3.3 LDO (3.30 V) + <code>Q11</code> reverse blocker · <code>U9</code> 3.00 V UVLO</td>
+</tr>
+<tr>
+  <td data-label="Comparison">Charging &amp; USB-C</td>
+  <td data-label="2×AA NiMH"><strong>External NiMH charger only</strong> (never charge on USB). Remove cells, unplug <code>J2</code>, lift <code>tray.stl</code> to flash.</td>
+  <td data-label="1S LiPo"><strong>Built-in 303 mA CC/CV USB-C</strong> via <code>U12</code> MCP73831 (4.20 V ±0.75%, ~4–5 h). Lift tethered <code>tray_lipo.stl</code>; <code>Q4</code>/<code>Q11</code> isolate <code>3V3</code> onto <code>U11</code> so charge termination stays clean.</td>
+</tr>
+<tr>
+  <td data-label="Comparison">Protection &amp; safety</td>
+  <td data-label="2×AA NiMH">Benign chemistry, no puncture/thermal-runaway risk. <code>F1</code> PTC fuse, <code>Q1</code> reverse PFET, <code>U9</code> 1.80 V UVLO, <code>D5</code> USB anti-backfeed.</td>
+  <td data-label="1S LiPo"><strong>Protected pouch required</strong> (DW01/PCM OVP/UVP/OCP/SCP) + <code>F1</code> PTC + <code>Q1</code> reverse PFET + <code>U9</code> 3.00 V UVLO + firmware 3.35 V lockout + smooth foam-lined cradle. Never charge &lt;0 °C or &gt;45 °C; keep out of chewing risk.</td>
+</tr>
+<tr>
+  <td data-label="Comparison">Factory SMT &amp; firmware</td>
+  <td data-label="2×AA NiMH">100 placements / 40 LCSC codes (22 Basic, 18 Extended) · <code>dog-c6</code></td>
+  <td data-label="1S LiPo">99 placements / 39 LCSC codes (21 Basic, 18 Extended, ~+$0.40–$0.90/board delta) · <code>dog-c6-lipo</code></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>A matched, freshly charged pair gets a new starting point by holding <strong>FULL</strong> as the second cell goes in. A charge counter tracks use, and a third wire lets the board read the midpoint between the cells. The dashboard shows an estimate and when it was measured. There’s no independent cutoff for each cell.</p>
-<aside class="note"><p><strong>Fit comes first.</strong> I estimate 186–204 g with the cells installed. That’s a substantial piece of hardware. I still need to check pressure at the ends, twisting, retention and sealing on a fixture. A padded harness may be a better home for it.</p></aside>
+<aside class="note warn"><p><strong>Never mix the two power BOMs on one board.</strong> Populating both boost <code>U10</code> and LiPo parts <code>U12</code>/<code>U13</code> is unsafe: feeding a 4.2 V LiPo into <code>U10</code> overdrives the 3.3 V rail, and charging NiMH cells from <code>U12</code> risks overheating. Choose one factory BOM/CPL/paste set per board; the firmware enforces matching battery type and target at compile time.</p></aside>
 
-<h2 id="power">Can I get two weeks between swaps?</h2>
-<p>Try doubling the average GPS search from 10 seconds to 20. That one change takes the estimate from 20.1 days to 13.7. The receiver and the main processor are both awake during a search, so where the dogs spend the day matters.</p>
+<h2 id="inside">Curved back, two drop-in trays</h2>
+<p>The outer curved shell and lids don’t change between options. The battery bay sits beside the board along the 38.1 mm strap so the case follows a 22–26 inch neck without stacking cells over the electronics.</p>
+<div class="two">
+  <figure><a href="/assets/images/pawpath/rev-e-inside.webp"><img src="/assets/images/pawpath/rev-e-inside.webp" width="2100" height="1533" alt="Open case with two spring holders, one cell removed, a board in the right bay and a square GPS antenna under its lid" loading="lazy"></a><figcaption>Default AA configuration: lift-out spring tray on the left, GPS patch under the right lid. One AA cell is shown out of its holder.</figcaption></figure>
+  <figure><a href="/assets/images/pawpath/rev-e-fit.webp"><img src="/assets/images/pawpath/rev-e-fit.webp" width="2100" height="1680" alt="Side and underside views showing a 97 mm radius and a strap running through both end bridges" loading="lazy"></a><figcaption>The shared shell spans 164 mm and measures 48.8 mm across. A 38.1 mm strap threads through both end bridges on a 97 mm inner radius.</figcaption></figure>
+</div>
+<p><strong>With the NiMH tray (<code>tray.stl</code>):</strong> each AA presses into an ordinary Keystone 2461 spring holder. A third wire through a 1 kΩ splice reads the cell midpoint, and holding <strong>FULL</strong> while seating the second freshly charged cell resets the STC3100 charge counter. There’s no independent cutoff for each cell.</p>
+<p><strong>With the LiPo cradle (<code>tray_lipo.stl</code>):</strong> swap the AA tray for a smooth-walled PETG pocket (55.6 × 35.4 mm inner clearance) lined top and bottom with 1.5–2 mm soft closed-cell foam so a protected pouch (≤53 × 34.5 × 9.5 mm) has zero sharp ribs and room for minor aging swell. To charge or flash, remove the four paw-lid screws, lift the cradle out while still plugged into horizontal header <code>J3</code>, and slide a straight USB-C cable into <code>J5</code>. The STC3100 stays active on USB and counts charge coulombs back into the pack.</p>
+<aside class="note"><p><strong>Fit comes first.</strong> Loaded weight estimates run <strong>186–204 g</strong> with two AAs and <strong>144–162 g</strong> with a 1200 mAh <code>603450</code> LiPo pouch (both excluding the strap). Even the lighter build is a rigid 164 mm saddle, so I still need to check end pressure, twisting, retention and sealing on a fixture—and decide whether a padded harness is a better home for it.</p></aside>
+
+<h2 id="power">Compare runtime across both options</h2>
+<p>Pick a pack below or drag the sliders to compare all three batteries at once. Doubling the mean GPS search from 10 seconds to 20 drops NiMH from <strong>20.1 days</strong> to <strong>13.7</strong>, a 1200 mAh <code>603450</code> LiPo from <strong>14.3</strong> to <strong>9.8</strong>, and a 1500 mAh <code>803450</code> LiPo from <strong>17.9</strong> to <strong>12.3</strong>. The LiPo build draws slightly more standby current (0.70 mA vs. 0.65 mA for the AP2112K LDO) and runs 1:1 linear current from the cell rather than boosting from 2.4 V.</p>
 <div class="pwr" id="paw-pwr">
+  <div class="pwr-cmp" role="group" aria-label="Select a battery option to inspect its breakdown">
+    <button type="button" class="pwr-cmp-card active" data-pack="nimh" aria-pressed="true"><span>2×AA NiMH · 2450 mAh</span><strong id="cmp-nimh">20.1 days</strong><small>~186–204 g · external charge</small></button>
+    <button type="button" class="pwr-cmp-card" data-pack="lipo1200" aria-pressed="false"><span>1S LiPo 603450 · 1200 mAh</span><strong id="cmp-lipo1200">14.3 days</strong><small>~144–162 g · USB-C 303 mA</small></button>
+    <button type="button" class="pwr-cmp-card" data-pack="lipo1500" aria-pressed="false"><span>1S LiPo 803450 · 1500 mAh</span><strong id="cmp-lipo1500">17.9 days</strong><small>~150–168 g · USB-C 303 mA</small></button>
+  </div>
   <div class="pwr-head">
-    <div><b>Modeled 2 × 2450 mAh AA NiMH runtime</b><div style="font-size:13px;color:var(--mute)">80% usable capacity · 90% TPS61023 boost efficiency · 1,327.1 mAh usable at 3.19 V</div></div>
+    <div><b id="pwr-title">Modeled 2 × 2450 mAh AA NiMH runtime</b><div id="pwr-sub" style="font-size:13px;color:var(--mute)">80% usable capacity · 90% TPS61023 boost efficiency · 1,327.1 mAh usable at 3.19 V</div></div>
     <div class="pwr-days" id="pwr-days" aria-live="polite">20.1 days</div>
   </div>
-  <div class="pwr-bar" id="pwr-bar" role="img" aria-label="Daily 3.19 V charge breakdown"></div>
+  <div class="pwr-bar" id="pwr-bar" role="img" aria-label="Daily regulated-rail charge breakdown"></div>
   <div class="pwr-leg" id="pwr-leg"></div>
   <div class="pwr-grid">
     <label><span>GPS searches / day <strong id="v-fixes">200</strong></span><input type="range" id="s-fixes" min="40" max="480" step="10" value="200"></label>
@@ -127,61 +203,133 @@
     <label class="pwr-toggle"><input type="checkbox" id="s-ble"><span>Model OpenHaystack BLE bursts (1.5 s / wake)</span></label>
   </div>
   <div class="pwr-meta">
-    <span>3.19 V rail · <strong id="o-rail">8.77 mW</strong> (<strong id="o-mah">66.0 mAh/d</strong>)</span>
+    <span><span id="o-rail-v">3.19 V rail</span> · <strong id="o-rail">8.77 mW</strong> (<strong id="o-mah">66.0 mAh/d</strong>)</span>
     <span>Battery · <strong id="o-bat">9.75 mW</strong></span>
     <span>14-day margin · <strong id="o-margin">+403 mAh</strong></span>
   </div>
 </div>
 <script>
 (() => {
-  const CAP = 2 * 1.2 * 2.45 * 0.80 * 0.90 / 3.19 * 1000; // 1327.15 mAh at 3.19 V
+  const PACKS = {
+    nimh: {
+      title: 'Modeled 2 × 2450 mAh AA NiMH runtime',
+      sub: '80% usable capacity · 90% TPS61023 boost efficiency · 1,327.1 mAh usable at 3.19 V',
+      cap: 2 * 1.2 * 1960 * 0.90 / 3.19,
+      base: 0.65,
+      railV: 3.19,
+      railLbl: '3.19 V rail',
+      batMw: (total, railMw) => railMw / 0.90,
+    },
+    lipo1200: {
+      title: 'Modeled 1S 603450 LiPo (1200 mAh) runtime',
+      sub: '80% usable (960 mAh) · 1:1 AP2112K-3.3 linear LDO (+55 µA IQ) · 3.30 V rail',
+      cap: 960,
+      base: 0.70,
+      railV: 3.30,
+      railLbl: '3.30 V LDO',
+      batMw: (total) => total / 24 * 3.70,
+    },
+    lipo1500: {
+      title: 'Modeled 1S 803450 LiPo (1500 mAh) runtime',
+      sub: '80% usable (1,200 mAh) · 1:1 AP2112K-3.3 linear LDO (+55 µA IQ) · 3.30 V rail',
+      cap: 1200,
+      base: 0.70,
+      railV: 3.30,
+      railLbl: '3.30 V LDO',
+      batMw: (total) => total / 24 * 3.70,
+    },
+  };
+  let selected = 'nimh';
   const el = id => document.getElementById(id);
-  const cols = ['#4fd0b4', '#ff952f', '#7aa2f7', '#c084fc', '#f7768e'];
+  const calc = (pack, fixes, acq, syncs, ble) => {
+    const wakes = 480 + 60;
+    const parts = [
+      [`Standby (${pack.base.toFixed(2)} mA)`, pack.base * 24, '#4fd0b4'],
+      ['GNSS + C6', fixes * acq * 55 / 3600, '#ff952f'],
+      ['Wi-Fi + TLS', (syncs * 1.5 * 95 + syncs * 3.5 * 135 + 12 * 5 * 135) / 3600, '#7aa2f7'],
+      ['BLE Find My', ble ? wakes * 1.5 * 55 / 3600 : 0, '#c084fc'],
+      ['Boot, IMU, audio', (wakes * 0.90 * 35 + 60 * 1.152 * 30) / 3600, '#f7768e'],
+    ];
+    const total = parts.reduce((a, b) => a + b[1], 0);
+    const days = pack.cap / total;
+    const railMw = total / 24 * pack.railV;
+    const batMw = pack.batMw(total, railMw);
+    const margin = pack.cap - 14 * total;
+    return { parts, total, days, railMw, batMw, margin };
+  };
   const update = () => {
     const fixes = +el('s-fixes').value, acq = +el('s-acq').value, syncs = +el('s-sync').value, ble = el('s-ble').checked;
     el('v-fixes').textContent = fixes; el('v-acq').textContent = acq + ' s'; el('v-sync').textContent = syncs;
-    const wakes = 480 + 60;
-    const parts = [
-      ['Standby (0.65 mA)', 0.65 * 24],
-      ['GNSS + C6', fixes * acq * 55 / 3600],
-      ['Wi-Fi + TLS', (syncs * 1.5 * 95 + syncs * 3.5 * 135 + 12 * 5 * 135) / 3600],
-      ['BLE Find My', ble ? wakes * 1.5 * 55 / 3600 : 0],
-      ['Boot, IMU, audio', (wakes * 0.90 * 35 + 60 * 1.152 * 30) / 3600],
-    ];
-    const total = parts.reduce((a, b) => a + b[1], 0);
-    const days = CAP / total, railMw = total / 24 * 3.19, batMw = railMw / 0.90, margin = CAP - 14 * total;
+    for (const [key, pack] of Object.entries(PACKS)) {
+      const r = calc(pack, fixes, acq, syncs, ble);
+      const cEl = el('cmp-' + key);
+      cEl.textContent = r.days.toFixed(1) + ' days';
+      cEl.classList.toggle('warn', r.days < 14);
+      const card = document.querySelector(`.pwr-cmp-card[data-pack="${key}"]`);
+      const on = key === selected;
+      card.classList.toggle('active', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const pack = PACKS[selected];
+    const r = calc(pack, fixes, acq, syncs, ble);
+    el('pwr-title').textContent = pack.title;
+    el('pwr-sub').textContent = pack.sub;
     const dEl = el('pwr-days');
-    dEl.textContent = days.toFixed(1) + ' days';
-    dEl.classList.toggle('warn', days < 14);
-    el('o-rail').textContent = railMw.toFixed(2) + ' mW';
-    el('o-mah').textContent = total.toFixed(1) + ' mAh/d';
-    el('o-bat').textContent = batMw.toFixed(2) + ' mW';
-    el('o-margin').textContent = (margin >= 0 ? '+' : '') + Math.round(margin) + ' mAh';
-    el('pwr-bar').innerHTML = parts.filter(p => p[1] > 0).map((p, i) =>
-      `<div style="width:${(p[1]/total*100).toFixed(2)}%;background:${cols[i]}" title="${p[0]}: ${p[1].toFixed(1)} mAh/day"></div>`).join('');
-    el('pwr-leg').innerHTML = parts.filter(p => p[1] > 0).map((p, i) =>
-      `<span><i style="background:${cols[i]}"></i>${p[0]}: ${p[1].toFixed(1)} mAh/d</span>`).join('');
+    dEl.textContent = r.days.toFixed(1) + ' days';
+    dEl.classList.toggle('warn', r.days < 14);
+    el('o-rail-v').textContent = pack.railLbl;
+    el('o-rail').textContent = r.railMw.toFixed(2) + ' mW';
+    el('o-mah').textContent = r.total.toFixed(1) + ' mAh/d';
+    el('o-bat').textContent = r.batMw.toFixed(2) + ' mW';
+    el('o-margin').textContent = (r.margin >= 0 ? '+' : '') + Math.round(r.margin) + ' mAh';
+    const shown = r.parts.filter(p => p[1] > 0);
+    el('pwr-bar').innerHTML = shown.map(p =>
+      `<div style="width:${(p[1]/r.total*100).toFixed(2)}%;background:${p[2]}" title="${p[0]}: ${p[1].toFixed(1)} mAh/day"></div>`).join('');
+    el('pwr-leg').innerHTML = shown.map(p =>
+      `<span><i style="background:${p[2]}"></i>${p[0]}: ${p[1].toFixed(1)} mAh/d</span>`).join('');
   };
+  document.querySelectorAll('.pwr-cmp-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selected = btn.dataset.pack;
+      update();
+    });
+  });
   ['s-fixes', 's-acq', 's-sync', 's-ble'].forEach(id => el(id).addEventListener('input', update));
   update();
 })();
 </script>
-<p>The calculator assumes 480 timer wakes, 60 sound or motion wakes and 12 failed connections each day. It includes standby, boot, sensor sampling and radio time. The 14-day margin is charge left at the regulated rail. These are design estimates pending current measurements on a populated board.</p>
+<p>The calculator assumes 480 timer wakes, 60 sound or motion wakes and 12 failed connections each day, matching <code>firmware/power.py</code>. The 14-day margin is charge left at the regulated rail. These are design estimates pending current measurements on a populated board.</p>
 
-<h2 id="pcb">The narrow board</h2>
-<p>The ESP32-C6 sits at the far right with its antenna clear of the batteries. The ATGM336H-5N31 GPS receiver sits beside the antenna socket at the other end. A Silan SC7U22THTR combines the accelerometer and gyro. Motion and sound can wake the processor while GPS and Wi-Fi are off.</p>
+<h2 id="pcb">One narrow board for both builds</h2>
+<p>The ESP32-C6 sits at the far right with its antenna clear of the batteries. The ATGM336H-5N31 GPS receiver sits beside the antenna socket at the other end, and a Silan SC7U22THTR handles six-axis motion wake. Both power footprints share the left half of the board: <code>J2</code> + <code>U10</code>/<code>L1</code> for NiMH, or horizontal <code>J3</code> + <code>U12</code>/<code>U13</code>/<code>Q11</code> for 1S LiPo. A Basic Schottky diode (<code>D5</code>) sits in front of service regulator <code>U11</code> so battery power cannot backfeed <code>VBUS</code> when USB is unplugged.</p>
 <figure class="shot">
-  <a href="/assets/images/pawpath/rev-e1-board.svg"><img src="/assets/images/pawpath/rev-e1-board.svg" width="1600" height="1103" alt="Pawpath C6 Rev E1 top placement drawing with USB-C and the battery plug on the left and the ESP32-C6 antenna on the right" loading="lazy"></a>
-  <figcaption>All 99 fitted parts go on one face. Open the drawing to zoom in on the footprints and pin-one marks.</figcaption>
+  <a href="/assets/images/pawpath/rev-e1-board.svg"><img src="/assets/images/pawpath/rev-e1-board.svg" width="1600" height="1103" alt="Pawpath C6 Rev E1 top placement drawing with USB-C, J2/J3 battery headers and LiPo charger on the left and the ESP32-C6 antenna on the right" loading="lazy"></a>
+  <figcaption>All fitted parts go on one face (100 SMT parts on the NiMH default, 99 on the 1S LiPo option), with unchosen battery pads left clean in the build’s paste stencil. Open the drawing to zoom in on the footprints and pin-one marks.</figcaption>
 </figure>
-<p>USB-C lives inside the case. For firmware service I take out both AAs, unplug the battery harness and lift the tray out. That leaves room for a straight data cable. The browser flasher reads a local firmware file and writes it over USB. I charge the batteries outside the collar.</p>
+<p>The reworked Rev E1 layout cleared all 149 earlier plugged-via proximity findings: every one of the <strong>222</strong> <code>Ø0.30 / Ø0.50 mm</code> vias clears all solder-mask openings by at least <strong>0.405 mm</strong> (above JLCPCB’s 0.35 mm 4-layer plugged-via minimum), with <strong>0 vias</strong> under the LGA-14 motion sensor (<code>U7</code>) or MEMS microphone (<code>MK1</code>), and 0 KiCad ERC/DRC errors.</p>
+<p>USB-C (<code>J5</code>) stays protected inside the case. On a <strong>NiMH build</strong>, remove both AAs, unplug <code>J2</code> and lift the empty tray to connect a straight data cable for flashing only. On a <strong>LiPo build</strong>, undo the four paw-lid screws, lift <code>tray_lipo</code> out while still plugged into <code>J3</code>, and plug in USB-C to charge at 303 mA CC/CV and/or flash firmware.</p>
 
 {% include pawpath-schematics.html %}
 
-<h2 id="parts">What five boards cost</h2>
-<p>JLCPCB quoted <strong>$155.02 for five</strong> on December 28, 2026. That’s $13.10 for the bare boards and $141.92 for Economic assembly including the components. The housings, spring holders, wiring, GPS patches, acoustic vents, cells, shipping and tax are extra.</p>
+<h2 id="parts">Parts, BOM delta &amp; cost</h2>
+<p>JLCPCB quoted the earlier 99-placement Rev E1 layout at <strong>$155.02 for five</strong> on December 28, 2026 ($13.10 for bare four-layer boards and $141.92 for Economic assembly including components). The reworked zero-violation board needs a fresh browser quote before release, but both options keep the same 68 × 32 mm bare PCB and the exact same <strong>18 Extended</strong> feeder count:</p>
+<ul>
+  <li><strong>NiMH default (100 SMT / 40 codes):</strong> adds only Basic Schottky <code>D5</code> (<code>1N5819WS</code>, <code>C191023</code>, ~$0.01 each, $0 extra Extended fee).</li>
+  <li><strong>1S LiPo option (99 SMT / 39 codes):</strong> swaps four Extended NiMH parts (<code>J2</code>, <code>U10</code>, <code>L1</code>, <code>U9</code> 1.80 V) for four Extended LiPo parts (<code>J3</code>, <code>U12</code>, <code>U13</code>, <code>U9</code> 3.00 V) plus shared/Basic parts—roughly <strong>+$0.40–$0.90 per board</strong> in parts (~$157–$160 estimated for five before loose hardware, cells, shipping and tax).</li>
+</ul>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Build delta</th><th scope="col">NiMH default (fit)</th><th scope="col">1S LiPo option (fit)</th></tr></thead>
+<tbody>
+<tr><td data-label="Build delta">Battery header</td><td data-label="NiMH default"><code>J2</code> B3B-PH-SM4-TB (<a href="https://www.lcsc.com/product-detail/C160353.html">C160353</a>)</td><td data-label="1S LiPo option"><code>J3</code> S2B-PH-SM4-TB (<a href="https://www.lcsc.com/product-detail/C295747.html">C295747</a>)</td></tr>
+<tr><td data-label="Build delta">3.3 V regulator</td><td data-label="NiMH default"><code>U10</code> TPS61023 (<a href="https://www.lcsc.com/product-detail/C919459.html">C919459</a>), <code>L1</code> 1 µH (<a href="https://www.lcsc.com/product-detail/C91254.html">C91254</a>), <code>R26</code>, <code>R27</code>, <code>R39</code>, <code>R40</code>, <code>C33</code></td><td data-label="1S LiPo option"><code>U13</code> AP2112K-3.3 (<a href="https://www.lcsc.com/product-detail/C51118.html">C51118</a>), <code>Q11</code> DMP2035U-7 (<a href="https://www.lcsc.com/product-detail/C110499.html">C110499</a>), <code>C37</code> 10 µF</td></tr>
+<tr><td data-label="Build delta">USB-C charger</td><td data-label="NiMH default">None (DNP — charge cells externally)</td><td data-label="1S LiPo option"><code>U12</code> MCP73831T-2ACI/OT (<a href="https://www.lcsc.com/product-detail/C424093.html">C424093</a>), <code>R44</code> 3.3 kΩ, <code>C36</code> 10 µF</td></tr>
+<tr><td data-label="Build delta">Hardware UVLO</td><td data-label="NiMH default"><code>U9</code> SSP61CN1802MR 1.80 V (<a href="https://www.lcsc.com/product-detail/C277898.html">C277898</a>)</td><td data-label="1S LiPo option"><code>U9</code> SSP61CN3002MR 3.00 V (<a href="https://www.lcsc.com/product-detail/C277905.html">C277905</a>)</td></tr>
+</tbody>
+</table>
+</div>
 <details class="more">
-<summary>See all 39 part numbers and 99 placements</summary>
+<summary>See full NiMH default BOM (40 codes · 100 placements)</summary>
 <div class="tablewrap">
 <table>
 <thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Tier</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
@@ -191,5 +339,16 @@
 </table>
 </div>
 </details>
-<p class="note"><strong>Prototype status.</strong> The board and case have passed digital layout and clearance checks. I haven’t ordered a batch yet. Battery life, reception, bark detection and fit still need a physical prototype.</p>
+<details class="more">
+<summary>See full 1S LiPo option BOM (39 codes · 99 placements)</summary>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Tier</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
+<tbody>
+{% include pawpath-bom-lipo.html %}
+</tbody>
+</table>
+</div>
+</details>
+<p class="note"><strong>Prototype status.</strong> Both builds passed KiCad ERC/DRC (0 errors), plugged-via DFM (0/222 violations, 0 under <code>U7</code>/<code>MK1</code>), CAD clearance checks for both trays, and ESP32-C6 firmware builds (<code>dog-c6</code> and <code>dog-c6-lipo</code>). I haven’t ordered a batch yet: JLCPCB still needs to confirm the refreshed quote, reflow limits for <code>U1</code>/<code>U2</code>, <code>U7</code> orientation, <code>MK1</code> handling and <code>J5</code> shell soldering, and physical testing of runtime, reception, bark detection and fit remains ahead.</p>
 </div>

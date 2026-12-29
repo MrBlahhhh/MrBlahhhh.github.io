@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="opt-title opt-desc">
+<title id="opt-title">Pawpath Rev E1 battery bay: 2xAA NiMH tray vs 1S protected LiPo cradle</title>
+<desc id="opt-desc">Side-by-side scale top view of the shared 65.2 by 38.6 mm Rev E battery bay fitted either with tray.stl and two AA NiMH spring holders (default) or with tray_lipo.stl and a foam-cushioned protected 603450 1S LiPo pouch (option).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#141c1e"/>
+    <stop offset="100%" stop-color="#0d1214"/>
+  </linearGradient>
+  <linearGradient id="aa" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0eee2"/>
+    <stop offset="55%" stop-color="#dedbd0"/>
+    <stop offset="100%" stop-color="#b9b6aa"/>
+  </linearGradient>
+  <linearGradient id="pouch" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#d5dee3"/>
+    <stop offset="50%" stop-color="#b7c4cc"/>
+    <stop offset="100%" stop-color="#94a5af"/>
+  </linearGradient>
+</defs>
+<style>
+  text { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; fill: #e6ecea; }
+  .title { font-family: "Chakra Petch", "DejaVu Sans", system-ui, sans-serif; font-weight: 700; font-size: 19.5px; fill: #e6ecea; }
+  .sub { font-family: "Inter", "DejaVu Sans", system-ui, sans-serif; font-size: 13px; fill: #9fb0ab; }
+  .pill-t { fill: #12332f; stroke: #4fd0b4; stroke-width: 1.2; }
+  .pill-o { fill: #332011; stroke: #ff952f; stroke-width: 1.2; }
+  .pt-t { font-size: 11px; font-weight: 700; fill: #4fd0b4; }
+  .pt-o { font-size: 11px; font-weight: 700; fill: #ff952f; }
+  .lbl { font-size: 11px; fill: #e6ecea; }
+  .dim { font-size: 10.5px; fill: #9fb0ab; }
+  .dark { font-size: 12px; font-weight: 700; fill: #102024; }
+  .pouch-hi { font-size: 14px; font-weight: 700; fill: #102024; }
+  .pouch-mid { font-size: 11.5px; font-weight: 700; fill: #152e34; }
+  .pouch-lo { font-size: 10.5px; fill: #234047; }
+  .pcm-txt { font-size: 9.5px; font-weight: 700; fill: #1c1305; }
+  .aa-lbl { font-size: 11.5px; font-weight: 700; fill: #f5faf8; }
+  .wire-r { fill: none; stroke: #ff7b6c; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-b { fill: none; stroke: #8aa0a8; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-y { fill: none; stroke: #f0c05a; stroke-width: 2.0; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+
+<rect width="1200" height="540" rx="16" fill="url(#bg)"/>
+
+<!-- Left card: 2xAA NiMH -->
+<rect x="20" y="20" width="570" height="464" rx="14" fill="#151e20" stroke="rgba(230,236,234,0.14)" stroke-width="1.2"/>
+<rect x="40" y="38" width="122" height="24" rx="12" class="pill-t"/>
+<text x="101" y="54" text-anchor="middle" class="pt-t">DEFAULT · NiMH</text>
+<text x="174" y="56" class="title">2 × AA spring tray (tray.stl)</text>
+<text x="40" y="80" class="sub">External charger only · swap cells in seconds · ~186–204 g loaded</text>
+
+<!-- Shared shell cavity (65.2 x 38.6 mm) -->
+<rect x="98.4" y="110.2" width="391.2" height="231.6" rx="14.4" fill="#0c1214" stroke="#33454a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M489.6,175.0 H525.0 M489.6,301.0 H525.0" stroke="#4fd0b4" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="498.0" y="157.6" class="dim">to J2</text>
+<text x="498.0" y="171.4" class="dim">&amp; J5</text>
+
+<!-- tray.stl outer body (64.4 x 37.8 mm) -->
+<rect x="100.8" y="112.6" width="386.4" height="226.8" rx="12.6" fill="#223036" stroke="#4d656d" stroke-width="1.3"/>
+<rect x="147.0" y="112.6" width="288.0" height="6.2" rx="2.0" fill="#354850"/>
+<rect x="147.0" y="333.2" width="288.0" height="6.2" rx="2.0" fill="#354850"/>
+<rect x="132.0" y="222.7" width="306.0" height="6.6" rx="2.0" fill="#4f6973"/>
+
+<!-- Two Keystone 2461 holders (57.6 x 17.0 mm) -->
+<rect x="109.2" y="120.1" width="345.6" height="102.0" rx="4.0" fill="#11181b" stroke="#52656c" stroke-width="1.1"/>
+<rect x="109.2" y="229.9" width="345.6" height="102.0" rx="4.0" fill="#11181b" stroke="#52656c" stroke-width="1.1"/>
+
+<!-- Top AA cell A -->
+<rect x="130.8" y="127.6" width="303.0" height="87.0" rx="5.0" fill="url(#aa)" stroke="#8d9692" stroke-width="1"/>
+<rect x="433.8" y="154.6" width="10.2" height="33.0" rx="1.5" fill="#c9d3d6" stroke="#6f7b7f" stroke-width="0.9"/>
+<path d="M112.8,171.1 L117.6,151.0 L123.0,191.2 L127.8,151.0 L130.8,171.1" fill="none" stroke="#aebfc6" stroke-width="1.6"/>
+<rect x="204.0" y="127.6" width="174.0" height="87.0" fill="#287a6a" opacity="0.9"/>
+<text x="291.0" y="175.6" text-anchor="middle" class="aa-lbl">AA CELL A · 1.2 V</text>
+<text x="153.0" y="176.8" text-anchor="middle" class="dark">−</text>
+<text x="411.0" y="176.8" text-anchor="middle" class="dark">+</text>
+
+<!-- Bottom AA cell B -->
+<rect x="130.8" y="237.4" width="303.0" height="87.0" rx="5.0" fill="url(#aa)" stroke="#8d9692" stroke-width="1"/>
+<rect x="120.6" y="264.4" width="10.2" height="33.0" rx="1.5" fill="#c9d3d6" stroke="#6f7b7f" stroke-width="0.9"/>
+<path d="M451.2,280.9 L446.4,301.0 L441.0,260.8 L436.2,301.0 L433.8,280.9" fill="none" stroke="#aebfc6" stroke-width="1.6"/>
+<rect x="204.0" y="237.4" width="174.0" height="87.0" fill="#287a6a" opacity="0.9"/>
+<text x="291.0" y="284.8" text-anchor="middle" class="aa-lbl">AA CELL B · 1.2 V</text>
+<text x="153.0" y="286.0" text-anchor="middle" class="dark">+</text>
+<text x="411.0" y="286.0" text-anchor="middle" class="dark">−</text>
+
+<!-- 3-wire harness -->
+<path d="M454.8,171.1 H471.0 V280.9 H454.8" class="wire-y"/>
+<rect x="460.2" y="205.0" width="11" height="22" rx="2" fill="#3a2f15" stroke="#f0c05a" stroke-width="1.2"/>
+<path d="M471.0,226.0 H522.0" class="wire-y"/>
+<path d="M109.2,142.0 V117.4 H522.0" class="wire-b"/>
+<path d="M109.2,310.0 V334.6 H522.0" class="wire-r"/>
+
+<!-- Dimension line left -->
+<line x1="98.4" y1="358" x2="489.6" y2="358" stroke="#4d656d" stroke-width="1"/>
+<line x1="98.4" y1="353" x2="98.4" y2="363" stroke="#4d656d" stroke-width="1"/>
+<line x1="489.6" y1="353" x2="489.6" y2="363" stroke="#4d656d" stroke-width="1"/>
+<text x="294.0" y="374" text-anchor="middle" class="dim">65.2 mm shared bay · tray.stl 64.4 × 37.8 mm · 3-wire PHR-3 (1 kΩ MID)</text>
+
+<!-- Power flow strip left -->
+<rect x="40" y="392" width="530" height="74" rx="10" fill="#101719" stroke="rgba(79,208,180,0.28)" stroke-width="1.1"/>
+<text x="56" y="414" class="pt-t">POWER PATH · dog-c6 (100 SMT / 40 codes)</text>
+<text x="56" y="435" class="lbl">J2 (3-pin) → F1 + Q1 → U10 boost (3.19 V) · U9 1.80 V UVLO</text>
+<text x="56" y="454" class="dim">USB-C flashes only (cells out, J2 off) · 20.1 d BLE off / 16.9 d on</text>
+
+
+<!-- Right card: 1S Protected LiPo -->
+<rect x="610" y="20" width="570" height="464" rx="14" fill="#151e20" stroke="rgba(255,149,47,0.34)" stroke-width="1.2"/>
+<rect x="630" y="38" width="136" height="24" rx="12" class="pill-o"/>
+<text x="698" y="54" text-anchor="middle" class="pt-o">OPTION · 1S LiPo</text>
+<text x="778" y="56" class="title">LiPo cradle (tray_lipo.stl)</text>
+<text x="630" y="80" class="sub">USB-C 303 mA charging · ~42 g lighter (~144–162 g loaded) · same case</text>
+
+<!-- Shared shell cavity (65.2 x 38.6 mm) -->
+<rect x="690.4" y="110.2" width="391.2" height="231.6" rx="14.4" fill="#0c1214" stroke="#33454a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M1081.6,175.0 H1117.0 M1081.6,301.0 H1117.0" stroke="#ff952f" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="1090.0" y="157.6" class="dim">to J3</text>
+<text x="1090.0" y="171.4" class="dim">&amp; J5</text>
+
+<!-- tray_lipo.stl outer base + walls + smooth pocket -->
+<rect x="692.8" y="112.6" width="386.4" height="226.8" rx="12.6" fill="#223036" stroke="#5f747d" stroke-width="1.3"/>
+<rect x="692.8" y="112.6" width="354.0" height="226.8" rx="12.6" fill="#354850" stroke="#68808a" stroke-width="1.1"/>
+<rect x="703.6" y="119.8" width="333.6" height="212.4" rx="12.0" fill="#131c1f" stroke="#4d636c" stroke-width="1"/>
+<rect x="1030.0" y="244.0" width="21.6" height="60.0" rx="2.5" fill="#131c1f"/>
+<rect x="1070.8" y="166.0" width="8.4" height="120.0" rx="2.0" fill="#4e6670"/>
+
+<!-- Foam pad ring -->
+<rect x="709.0" y="124.6" width="322.8" height="202.8" rx="8.0" fill="#1a262a" stroke="#4fd0b4" stroke-width="1" stroke-dasharray="4 3" opacity="0.9"/>
+<!-- Protected 603450 / 803450 pouch -->
+<rect x="715.6" y="131.2" width="300.0" height="189.6" rx="6.0" fill="url(#pouch)" stroke="#e8eff3" stroke-width="1.1"/>
+<!-- Kapton + integrated PCM board -->
+<rect x="990.4" y="137.2" width="34.8" height="177.6" rx="3.0" fill="#d99329" stroke="#f5c062" stroke-width="1.1"/>
+<text x="1007.8" y="229.6" text-anchor="middle" class="pcm-txt" transform="rotate(-90 1007.8 229.6)">PCM · DW01</text>
+
+<text x="853.0" y="191.2" text-anchor="middle" class="pouch-hi">603450 · 1S LiPo</text>
+<text x="853.0" y="215.2" text-anchor="middle" class="pouch-mid">1000–1200 mAh · 3.7 V</text>
+<text x="853.0" y="240.4" text-anchor="middle" class="pouch-lo">(or 803450 · 1500 mAh)</text>
+<text x="853.0" y="283.0" text-anchor="middle" class="pouch-lo">1.5–2 mm foam top &amp; bottom</text>
+
+<!-- 2-wire PHR-2 pigtail -->
+<path d="M1025.2,263.2 C1054.0,263.2 1066.0,259.0 1114.0,259.0" class="wire-b"/>
+<path d="M1025.2,287.2 C1054.0,287.2 1066.0,283.0 1114.0,283.0" class="wire-r"/>
+
+<!-- Dimension line right -->
+<line x1="690.4" y1="358" x2="1081.6" y2="358" stroke="#4d656d" stroke-width="1"/>
+<line x1="690.4" y1="353" x2="690.4" y2="363" stroke="#4d656d" stroke-width="1"/>
+<line x1="1081.6" y1="353" x2="1081.6" y2="363" stroke="#4d656d" stroke-width="1"/>
+<text x="886.0" y="374" text-anchor="middle" class="dim">55.6 × 35.4 mm smooth pocket · ≤ 53 × 34.5 × 9.5 mm pouch · PHR-2</text>
+
+<!-- Power flow strip right -->
+<rect x="630" y="392" width="530" height="74" rx="10" fill="#101719" stroke="rgba(255,149,47,0.34)" stroke-width="1.1"/>
+<text x="646" y="414" class="pt-o">POWER PATH · dog-c6-lipo (99 SMT / 39 codes)</text>
+<text x="646" y="435" class="lbl">J3 (2-pin) → F1 + Q1 → U13 LDO (3.30 V) + Q11 · U9 3.00 V</text>
+<text x="646" y="454" class="dim">Lift tethered tray to USB-C charge (U12 303 mA) · 14.3–17.9 d off</text>
+
+<!-- Footer safety banner -->
+<rect x="20" y="496" width="1160" height="30" rx="8" fill="#141c1e" stroke="rgba(230,236,234,0.12)" stroke-width="1"/>
+<text x="600" y="515" text-anchor="middle" font-size="11.5" fill="#b4c4bf">Same 164 × 48.8 mm outer case and 68 × 32 mm 4-layer PCB · Mutually exclusive BOMs (never mix U10 boost with U12/U13 LiPo parts)</text>
+</svg>

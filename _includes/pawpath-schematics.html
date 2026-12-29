@@ -101,6 +101,7 @@
 <a href="#paw-motion">10 · Motion and the shared I²C bus</a>
 <a href="#paw-audio">11 · Microphone and sound samples</a>
 <a href="#paw-wake">12 · Sound threshold and motion wake</a>
+<a href="#paw-lipo">13 · Optional 1S protected LiPo charger and 3.3 V path</a>
 </nav></details>
 <div class="legend sch">
 <span><svg width="31" height="14" aria-hidden="true"><path class="w r" d="M1 7H30"/></svg>Power</span>
@@ -113,7 +114,7 @@
 <section class="sheet" id="paw-overview">
 <div class="tb"><span class="no">00</span><h3>How the collar works</h3><span class="refs">Select a block</span></div>
 <figure class="sch"><div class="scroll" tabindex="0" role="region" aria-label="How the collar works">
-<svg viewBox="0 0 1200 798" role="group" aria-label="How the collar works">
+<svg viewBox="0 0 1200 818" role="group" aria-label="How the collar works">
 <polyline class="w r" points="280,75 440,75" marker-end="url(#paw-supply)"/>
 <polyline class="w r" points="600,124 600,173" marker-end="url(#paw-supply)"/>
 <polyline class="w" points="150,124 150,190" marker-end="url(#paw-signal)"/>
@@ -212,6 +213,12 @@
 <text class="ovt" x="938" y="569" text-anchor="start">Microphone</text>
 <text class="note" x="938" y="594" text-anchor="start">MK1 · U5A · ADC filter</text>
 </a>
+<a class="ovlink" href="#paw-lipo" aria-label="Optional 1S protected LiPo charger and 3.3 V path">
+<rect class="b ovbox" x="920" y="679" width="260" height="98" rx="9"/>
+<text class="net" x="938" y="704" text-anchor="start">13</text>
+<text class="ovt" x="938" y="732" text-anchor="start">1S LiPo (option)</text>
+<text class="note" x="938" y="757" text-anchor="start">J3 · MCP73831 · AP2112K</text>
+</a>
 <text class="rail" x="360" y="63" text-anchor="middle">VIN</text>
 <text class="rail" x="617" y="153" text-anchor="start">3V3</text>
 <text class="net" x="165" y="161" text-anchor="start">BAT_N</text>
@@ -232,11 +239,9 @@
 <text class="net" x="840" y="393" text-anchor="middle">WAKE</text>
 <text class="net" x="1068" y="489" text-anchor="start">AUDIO</text>
 <text class="net" x="840" y="553" text-anchor="middle">ADC_SOUND</text>
-<text class="sub" x="920" y="698" text-anchor="start">Pawpath C6   /   E1</text>
-<text class="note" x="920" y="729" text-anchor="start">12 circuits · 111 references</text>
-<text class="note" x="920" y="755" text-anchor="start">99 fitted · 10 pads · 2 DNP</text>
+<text class="note" x="1180" y="804" text-anchor="end">Pawpath C6 · Rev E1 · 13 circuits · 120 refs (NiMH default 100 SMT / LiPo option 99 SMT)</text>
 </svg>
-</div><figcaption>Select a block to see the circuit. The two AAs supply the boost converter on a walk. With the battery tray disconnected, USB supplies the board for flashing. Motion and sound share a wake input, so the main processor can sleep between fixes.</figcaption></figure>
+</div><figcaption>Select a block to see the circuit. The two AAs supply the boost converter on a walk, or the optional 1S protected LiPo supplies the 3.3 V LDO and charges via USB-C. Motion and sound share a wake input, so the main processor can sleep between fixes.</figcaption></figure>
 
 </section>
 <section class="sheet" id="paw-input">
@@ -244,7 +249,9 @@
 <figure class="sch"><div class="scroll" tabindex="0" role="region" aria-label="Two AA cells and the start signal">
 <svg viewBox="0 0 1200 398" role="img" aria-label="Two AA cells and the start signal">
 <polyline class="w r" data-net="BAT_P" points="288,164 318,164"/>
+<polyline class="w r" data-net="BAT_P" points="303,164 303,98"/>
 <polyline class="w r" data-net="FUSED" points="378,164 502,164"/>
+<polyline class="w r" data-net="FUSED" points="410,164 410,98"/>
 <polyline class="w" data-net="GND" points="457,124 422,124 422,130"/>
 <polyline class="w" data-net="MID" points="288,212 340,212"/>
 <polyline class="w" data-net="BAT_N" points="288,260 340,260"/>
@@ -293,6 +300,8 @@
 <circle data-pin="1" data-net="BAT_P" cx="318" cy="164" r="0"/>
 <circle data-pin="2" data-net="FUSED" cx="378" cy="164" r="0"/>
 </g>
+<circle class="dot r" data-net="BAT_P" cx="303" cy="164" r="3.5"/>
+<g data-port="BAT_P" data-x="303" data-y="98"><path class="w r" d="M303 98v-11m-8 0h16"/><text class="rail" x="303" y="80" text-anchor="middle">BAT_P</text></g>
 <g data-ref="Q1" data-value="DMP2035U-7">
 <g transform="translate(502 124) scale(1 1)">
 <path class="s" d="M0 -40V-14H-10V14H0V40M-15 -15V15"/>
@@ -308,7 +317,8 @@
 <circle data-pin="2" data-net="VIN" cx="502" cy="84" r="0"/>
 <circle data-pin="3" data-net="FUSED" cx="502" cy="164" r="0"/>
 </g>
-<text class="rail" x="440" y="186" text-anchor="middle">FUSED</text>
+<circle class="dot r" data-net="FUSED" cx="410" cy="164" r="3.5"/>
+<g data-port="FUSED" data-x="410" data-y="98"><path class="w r" d="M410 98v-11m-8 0h16"/><text class="rail" x="410" y="80" text-anchor="middle">FUSED</text></g>
 <g data-port="GND" data-x="422" data-y="130"><path class="s" d="M422 130v9m-10 0h20m-16 5h12m-9 5h6"/></g>
 <g data-port="MID" data-x="340" data-y="212"><path class="tag" d="M340 212l10 -12h37v24h-37Z"/><text class="tagt" x="368" y="216" text-anchor="middle">MID</text></g>
 <g data-port="BAT_N" data-x="340" data-y="260"><path class="tag" d="M340 260l10 -12h53v24h-53Z"/><text class="tagt" x="376" y="264" text-anchor="middle">BAT_N</text></g>
@@ -1356,7 +1366,7 @@
 <nav aria-label="Sheet 7 links"><a href="#paw-overview">↑ Overview</a><button type="button" data-enlarge="paw-usb" hidden>Enlarge</button></nav>
 </section>
 <section class="sheet" id="paw-service">
-<div class="tb"><span class="no">08</span><h3>Service power and boost inhibit</h3><span class="refs long">C34 · C35 · Q4–Q6 · R31 · R32 · U11</span></div>
+<div class="tb"><span class="no">08</span><h3>Service power and boost inhibit</h3><span class="refs long">C34 · C35 · D5 · Q4–Q6 · R31 · R32 · U11</span></div>
 <figure class="sch"><div class="scroll" tabindex="0" role="region" aria-label="Service power and boost inhibit">
 <svg viewBox="0 0 1200 536" role="img" aria-label="Service power and boost inhibit">
 <polyline class="w r" data-net="VBUS" points="128,137 167,137"/>
@@ -1369,16 +1379,17 @@
 <polyline class="w r" data-net="3V3" points="990,48 990,126"/>
 <polyline class="w r" data-net="3V3" points="990,62 788,62 788,78"/>
 <polyline class="w" data-net="USB_N" points="788,138 788,166"/>
-<polyline class="w" data-net="GND" points="470,488 470,502"/>
-<polyline class="w r" data-net="VBUS" points="91,333 91,389 335,389"/>
-<polyline class="w r" data-net="VBUS" points="295,389 295,437 335,437"/>
-<polyline class="w r" data-net="USB_3V3" points="606,389 990,389 990,206"/>
+<polyline class="w" data-net="GND" points="510,488 510,502"/>
+<polyline class="w r" data-net="VBUS" points="91,333 91,389 132,389"/>
+<polyline class="w r" data-net="USB_IN" points="192,389 375,389"/>
+<polyline class="w r" data-net="USB_IN" points="335,389 335,437 375,437"/>
+<polyline class="w r" data-net="USB_3V3" points="646,389 990,389 990,206"/>
 <polyline class="w r" data-net="VBUS" points="91,389 91,416"/>
 <polyline class="w" data-net="GND" points="91,476 91,502"/>
-<polyline class="w r" data-net="VBUS" points="199,389 199,416"/>
-<polyline class="w" data-net="GND" points="199,476 199,502"/>
-<polyline class="w r" data-net="USB_3V3" points="730,389 730,416"/>
-<polyline class="w" data-net="GND" points="730,476 730,502"/>
+<polyline class="w r" data-net="USB_IN" points="245,389 245,416"/>
+<polyline class="w" data-net="GND" points="245,476 245,502"/>
+<polyline class="w r" data-net="USB_3V3" points="745,389 745,416"/>
+<polyline class="w" data-net="GND" points="745,476 745,502"/>
 <g data-port="VBUS" data-x="128" data-y="137"><path class="tag r" d="M128 137l-10 -12h-45v24h45Z"/><text class="tagt r" x="96" y="141" text-anchor="middle">VBUS</text></g>
 <g data-ref="Q4" data-value="AO3400A">
 <g transform="translate(212 137) scale(1 1)">
@@ -1396,7 +1407,7 @@
 </g>
 <g data-port="START" data-x="330" data-y="65"><path class="tag" d="M330 65l10 -12h53v24h-53Z"/><text class="tagt" x="366" y="69" text-anchor="middle">START</text></g>
 <g data-port="GND" data-x="212" data-y="205"><path class="s" d="M212 205v9m-10 0h20m-16 5h12m-9 5h6"/></g>
-<text class="note" x="212" y="256" text-anchor="middle">Q4 disables the boost converter</text>
+<text class="note" x="212" y="256" text-anchor="middle">Q4 disables U10 / U13</text>
 <g data-port="VBUS" data-x="443" data-y="231"><path class="tag r" d="M443 231l-10 -12h-45v24h45Z"/><text class="tagt r" x="411" y="235" text-anchor="middle">VBUS</text></g>
 <g data-ref="Q6" data-value="AO3400A">
 <g transform="translate(560 231) scale(1 1)">
@@ -1444,34 +1455,45 @@
 </g>
 <circle class="dot" data-net="USB_N" cx="788" cy="166" r="3.5"/>
 <g data-ref="U11" data-value="ME6211C33M5G-N">
-<rect class="b ic" x="355" y="323" width="231" height="145" rx="5"/>
-<text class="ref" x="470" y="346" text-anchor="middle">U11</text>
-<text class="icname" x="470" y="364" text-anchor="middle">ME6211C33M5G-N</text>
-<path class="s" d="M355 389L335 389"/>
-<text class="pnm" x="364" y="393" text-anchor="start">VIN</text>
-<text class="pn" x="351" y="383" text-anchor="end">1</text>
-<path class="s" d="M355 437L335 437"/>
-<text class="pnm" x="364" y="441" text-anchor="start">CE</text>
-<text class="pn" x="351" y="431" text-anchor="end">3</text>
-<path class="s" d="M586 389L606 389"/>
-<text class="pnm" x="577" y="393" text-anchor="end">VOUT</text>
-<text class="pn" x="590" y="383" text-anchor="start">5</text>
-<path class="s" d="M586 437L606 437"/>
-<text class="pnm" x="577" y="441" text-anchor="end">NC</text>
-<text class="pn" x="590" y="428" text-anchor="start">4</text>
-<path class="nc" d="M602 433l8 8m0 -8l-8 8"/>
-<path class="s" d="M470 468L470 488"/>
-<text class="pnm" x="470" y="457" text-anchor="middle">VSS</text>
-<text class="pn" x="475" y="482" text-anchor="start">2</text>
-<circle data-pin="1" data-net="VBUS" cx="335" cy="389" r="0"/>
-<circle data-pin="3" data-net="VBUS" cx="335" cy="437" r="0"/>
-<circle data-pin="5" data-net="USB_3V3" cx="606" cy="389" r="0"/>
-<circle data-pin="4" data-net="" cx="606" cy="437" r="0"/>
-<circle data-pin="2" data-net="GND" cx="470" cy="488" r="0"/>
+<rect class="b ic" x="395" y="323" width="231" height="145" rx="5"/>
+<text class="ref" x="510" y="346" text-anchor="middle">U11</text>
+<text class="icname" x="510" y="364" text-anchor="middle">ME6211C33M5G-N</text>
+<path class="s" d="M395 389L375 389"/>
+<text class="pnm" x="404" y="393" text-anchor="start">VIN</text>
+<text class="pn" x="391" y="383" text-anchor="end">1</text>
+<path class="s" d="M395 437L375 437"/>
+<text class="pnm" x="404" y="441" text-anchor="start">CE</text>
+<text class="pn" x="391" y="431" text-anchor="end">3</text>
+<path class="s" d="M626 389L646 389"/>
+<text class="pnm" x="617" y="393" text-anchor="end">VOUT</text>
+<text class="pn" x="630" y="383" text-anchor="start">5</text>
+<path class="s" d="M626 437L646 437"/>
+<text class="pnm" x="617" y="441" text-anchor="end">NC</text>
+<text class="pn" x="630" y="428" text-anchor="start">4</text>
+<path class="nc" d="M642 433l8 8m0 -8l-8 8"/>
+<path class="s" d="M510 468L510 488"/>
+<text class="pnm" x="510" y="457" text-anchor="middle">VSS</text>
+<text class="pn" x="515" y="482" text-anchor="start">2</text>
+<circle data-pin="1" data-net="USB_IN" cx="375" cy="389" r="0"/>
+<circle data-pin="3" data-net="USB_IN" cx="375" cy="437" r="0"/>
+<circle data-pin="5" data-net="USB_3V3" cx="646" cy="389" r="0"/>
+<circle data-pin="4" data-net="" cx="646" cy="437" r="0"/>
+<circle data-pin="2" data-net="GND" cx="510" cy="488" r="0"/>
 </g>
-<g data-port="GND" data-x="470" data-y="502"><path class="s" d="M470 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-port="GND" data-x="510" data-y="502"><path class="s" d="M510 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
 <g data-port="VBUS" data-x="91" data-y="333"><path class="w r" d="M91 333v-11m-8 0h16"/><text class="rail" x="91" y="315" text-anchor="middle">VBUS</text></g>
-<circle class="dot r" data-net="VBUS" cx="295" cy="389" r="3.5"/>
+<g data-ref="D5" data-value="1N5819WS">
+<g transform="translate(162 389) rotate(180)">
+<path class="s" d="M-30 0H-7M7 0H30M-7 -10V10"/>
+<path class="f" d="M7 -9V9L-7 0Z"/>
+</g>
+<text class="ref" x="162" y="357" text-anchor="middle">D5</text>
+<text class="val" x="162" y="373" text-anchor="middle">1N5819WS</text>
+<circle data-pin="1" data-net="USB_IN" cx="192" cy="389" r="0"/>
+<circle data-pin="2" data-net="VBUS" cx="132" cy="389" r="0"/>
+</g>
+<text class="rail" x="260" y="375" text-anchor="middle">USB_IN</text>
+<circle class="dot r" data-net="USB_IN" cx="335" cy="389" r="3.5"/>
 <text class="rail" x="870" y="375" text-anchor="middle">USB_3V3</text>
 <circle class="dot r" data-net="VBUS" cx="91" cy="389" r="3.5"/>
 <g data-ref="R31" data-value="10k">
@@ -1484,30 +1506,30 @@
 <circle data-pin="2" data-net="GND" cx="91" cy="476" r="0"/>
 </g>
 <g data-port="GND" data-x="91" data-y="502"><path class="s" d="M91 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
-<circle class="dot r" data-net="VBUS" cx="199" cy="389" r="3.5"/>
+<circle class="dot r" data-net="USB_IN" cx="245" cy="389" r="3.5"/>
 <g data-ref="C34" data-value="1u">
-<g transform="translate(199 446) rotate(90)">
+<g transform="translate(245 446) rotate(90)">
 <path class="s" d="M-30 0H-4m0 -11v22M4 -11v22M4 0H30"/>
 </g>
-<text class="ref" x="215" y="443" text-anchor="start">C34</text>
-<text class="val" x="215" y="459" text-anchor="start">1 µF</text>
-<circle data-pin="1" data-net="VBUS" cx="199" cy="416" r="0"/>
-<circle data-pin="2" data-net="GND" cx="199" cy="476" r="0"/>
+<text class="ref" x="261" y="443" text-anchor="start">C34</text>
+<text class="val" x="261" y="459" text-anchor="start">1 µF</text>
+<circle data-pin="1" data-net="USB_IN" cx="245" cy="416" r="0"/>
+<circle data-pin="2" data-net="GND" cx="245" cy="476" r="0"/>
 </g>
-<g data-port="GND" data-x="199" data-y="502"><path class="s" d="M199 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
-<circle class="dot r" data-net="USB_3V3" cx="730" cy="389" r="3.5"/>
+<g data-port="GND" data-x="245" data-y="502"><path class="s" d="M245 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<circle class="dot r" data-net="USB_3V3" cx="745" cy="389" r="3.5"/>
 <g data-ref="C35" data-value="10u">
-<g transform="translate(730 446) rotate(90)">
+<g transform="translate(745 446) rotate(90)">
 <path class="s" d="M-30 0H-4m0 -11v22M4 -11v22M4 0H30"/>
 </g>
-<text class="ref" x="746" y="443" text-anchor="start">C35</text>
-<text class="val" x="746" y="459" text-anchor="start">10 µF</text>
-<circle data-pin="1" data-net="USB_3V3" cx="730" cy="416" r="0"/>
-<circle data-pin="2" data-net="GND" cx="730" cy="476" r="0"/>
+<text class="ref" x="761" y="443" text-anchor="start">C35</text>
+<text class="val" x="761" y="459" text-anchor="start">10 µF</text>
+<circle data-pin="1" data-net="USB_3V3" cx="745" cy="416" r="0"/>
+<circle data-pin="2" data-net="GND" cx="745" cy="476" r="0"/>
 </g>
-<g data-port="GND" data-x="730" data-y="502"><path class="s" d="M730 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-port="GND" data-x="745" data-y="502"><path class="s" d="M745 502v9m-10 0h20m-16 5h12m-9 5h6"/></g>
 </svg>
-</div><figcaption>For flashing, remove both AAs and unplug the battery tray. USB power enables U11. Q4 holds START low to inhibit the boost converter. Q6 pulls USB_N low, telling GPIO20 the cable is present and turning on Q5 to feed the system rail. The collar has no charging circuit.</figcaption></figure>
+</div><figcaption>USB power enables U11 through anti-backfeed Schottky D5 so battery power on 3V3 cannot back-feed VBUS. Q4 holds START low to inhibit the NiMH boost (U10) or LiPo LDO (U13). Q6 pulls USB_N low, telling GPIO20 the cable is present and turning on Q5 to feed 3V3. On the NiMH build remove both cells and unplug J2; on the LiPo option U12 charges the cell on USB.</figcaption></figure>
 <nav aria-label="Sheet 8 links"><a href="#paw-overview">↑ Overview</a><button type="button" data-enlarge="paw-service" hidden>Enlarge</button></nav>
 </section>
 <section class="sheet" id="paw-gps">
@@ -2328,6 +2350,172 @@
 </svg>
 </div><figcaption>At a 3.19 V supply, R15 and R16 set the trip point near 1.94 V. A positive sound peak above it drives Q8. Motion drives Q7 independently. Either transistor can pull GPIO3 low and wake the ESP32. The firmware then checks the sound to decide whether to log a bark.</figcaption></figure>
 <nav aria-label="Sheet 12 links"><a href="#paw-overview">↑ Overview</a><button type="button" data-enlarge="paw-wake" hidden>Enlarge</button></nav>
+</section>
+<section class="sheet" id="paw-lipo">
+<div class="tb"><span class="no">13</span><h3>Optional 1S protected LiPo charger and 3.3 V path</h3><span class="refs long">C36 · C37 · J3 · Q11 · R44 · TP11 · U12 · U13</span></div>
+<figure class="sch"><div class="scroll" tabindex="0" role="region" aria-label="Optional 1S protected LiPo charger and 3.3 V path">
+<svg viewBox="0 0 1200 690" role="img" aria-label="Optional 1S protected LiPo charger and 3.3 V path">
+<polyline class="w r" data-net="BAT_P" points="288,156 336,156"/>
+<polyline class="w" data-net="BAT_N" points="288,214 336,214"/>
+<polyline class="w r" data-net="VBUS" points="510,86 510,156 605,156"/>
+<polyline class="w r" data-net="VBUS" points="510,156 510,250"/>
+<polyline class="w" data-net="GND" points="510,310 510,326"/>
+<polyline class="w" data-net="CHG_PROG" points="605,214 585,214 585,250"/>
+<polyline class="w" data-net="GND" points="585,310 585,326"/>
+<polyline class="w" data-net="GND" points="745,290 745,326"/>
+<polyline class="w" data-net="CHG_STAT" points="885,156 995,156"/>
+<polyline class="w r" data-net="FUSED" points="885,214 1040,214"/>
+<polyline class="w r" data-net="FUSED" points="940,214 940,250"/>
+<polyline class="w" data-net="GND" points="940,310 940,326"/>
+<polyline class="w r" data-net="VIN" points="132,434 132,500 210,500"/>
+<polyline class="w" data-net="START" points="150,560 210,560"/>
+<polyline class="w" data-net="GND" points="350,630 350,650"/>
+<polyline class="w r" data-net="3V3" points="845,424 845,460"/>
+<polyline class="w r" data-net="VBUS" points="745,500 800,500"/>
+<polyline class="w r" data-net="LIPO_3V3" points="490,500 540,500 540,594 845,594 845,540"/>
+<g data-ref="J3" data-value="S2B-PH-SM4-TB(LF)(SN)">
+<rect class="b ic" x="36" y="92" width="232" height="178" rx="5"/>
+<text class="ref" x="152" y="115" text-anchor="middle">J3</text>
+<text class="icname" x="152" y="133" text-anchor="middle">S2B-PH-SM4-TB(LF)(SN)</text>
+<path class="s" d="M268 156L288 156"/>
+<text class="pnm" x="259" y="160" text-anchor="end">BAT_P</text>
+<text class="pn" x="272" y="150" text-anchor="start">2</text>
+<path class="s" d="M268 214L288 214"/>
+<text class="pnm" x="259" y="218" text-anchor="end">BAT_N</text>
+<text class="pn" x="272" y="208" text-anchor="start">1</text>
+<path class="s" d="M96 270L96 290"/>
+<text class="pnm" x="96" y="259" text-anchor="middle">TAB_L</text>
+<text class="pn" x="101" y="284" text-anchor="start">MP1</text>
+<path class="nc" d="M92 286l8 8m0 -8l-8 8"/>
+<path class="s" d="M208 270L208 290"/>
+<text class="pnm" x="208" y="259" text-anchor="middle">TAB_R</text>
+<text class="pn" x="213" y="284" text-anchor="start">MP2</text>
+<path class="nc" d="M204 286l8 8m0 -8l-8 8"/>
+<circle data-pin="2" data-net="BAT_P" cx="288" cy="156" r="0"/>
+<circle data-pin="1" data-net="BAT_N" cx="288" cy="214" r="0"/>
+<circle data-pin="MP1" data-net="" cx="96" cy="290" r="0"/>
+<circle data-pin="MP2" data-net="" cx="208" cy="290" r="0"/>
+</g>
+<text class="note" x="152" y="66" text-anchor="middle">Protected 1S LiPo pouch</text>
+<g data-port="BAT_P" data-x="336" data-y="156"><path class="tag r" d="M336 156l10 -12h53v24h-53Z"/><text class="tagt r" x="372" y="160" text-anchor="middle">BAT_P</text></g>
+<g data-port="BAT_N" data-x="336" data-y="214"><path class="tag" d="M336 214l10 -12h53v24h-53Z"/><text class="tagt" x="372" y="218" text-anchor="middle">BAT_N</text></g>
+<g data-ref="U12" data-value="MCP73831T-2ACI/OT">
+<rect class="b ic" x="625" y="92" width="240" height="178" rx="5"/>
+<text class="ref" x="745" y="115" text-anchor="middle">U12</text>
+<text class="icname" x="745" y="133" text-anchor="middle">MCP73831T-2ACI/OT</text>
+<path class="s" d="M625 156L605 156"/>
+<text class="pnm" x="634" y="160" text-anchor="start">VDD</text>
+<text class="pn" x="621" y="150" text-anchor="end">4</text>
+<path class="s" d="M625 214L605 214"/>
+<text class="pnm" x="634" y="218" text-anchor="start">PROG</text>
+<text class="pn" x="621" y="208" text-anchor="end">5</text>
+<path class="s" d="M865 156L885 156"/>
+<text class="pnm" x="856" y="160" text-anchor="end">STAT</text>
+<text class="pn" x="869" y="150" text-anchor="start">1</text>
+<path class="s" d="M865 214L885 214"/>
+<text class="pnm" x="856" y="218" text-anchor="end">VBAT</text>
+<text class="pn" x="869" y="208" text-anchor="start">3</text>
+<path class="s" d="M745 270L745 290"/>
+<text class="pnm" x="745" y="259" text-anchor="middle">VSS</text>
+<text class="pn" x="750" y="284" text-anchor="start">2</text>
+<circle data-pin="4" data-net="VBUS" cx="605" cy="156" r="0"/>
+<circle data-pin="5" data-net="CHG_PROG" cx="605" cy="214" r="0"/>
+<circle data-pin="1" data-net="CHG_STAT" cx="885" cy="156" r="0"/>
+<circle data-pin="3" data-net="FUSED" cx="885" cy="214" r="0"/>
+<circle data-pin="2" data-net="GND" cx="745" cy="290" r="0"/>
+</g>
+<g data-port="VBUS" data-x="510" data-y="86"><path class="w r" d="M510 86v-11m-8 0h16"/><text class="rail" x="510" y="68" text-anchor="middle">VBUS</text></g>
+<circle class="dot r" data-net="VBUS" cx="510" cy="156" r="3.5"/>
+<g data-ref="C37" data-value="10u">
+<g transform="translate(510 280) rotate(90)">
+<path class="s" d="M-30 0H-4m0 -11v22M4 -11v22M4 0H30"/>
+</g>
+<text class="ref" x="526" y="277" text-anchor="start">C37</text>
+<text class="val" x="526" y="293" text-anchor="start">10 µF</text>
+<circle data-pin="1" data-net="VBUS" cx="510" cy="250" r="0"/>
+<circle data-pin="2" data-net="GND" cx="510" cy="310" r="0"/>
+</g>
+<g data-port="GND" data-x="510" data-y="326"><path class="s" d="M510 326v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-ref="R44" data-value="3k3">
+<g transform="translate(585 280) rotate(90)">
+<path class="s" d="M-30 0H-16l3 -6 5 12 5 -12 6 12 5 -12 5 12 3 -6H30"/>
+</g>
+<text class="ref" x="601" y="277" text-anchor="start">R44</text>
+<text class="val" x="601" y="293" text-anchor="start">3.3 kΩ</text>
+<circle data-pin="1" data-net="CHG_PROG" cx="585" cy="250" r="0"/>
+<circle data-pin="2" data-net="GND" cx="585" cy="310" r="0"/>
+</g>
+<g data-port="GND" data-x="585" data-y="326"><path class="s" d="M585 326v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-port="GND" data-x="745" data-y="326"><path class="s" d="M745 326v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-ref="TP11" data-value="CHG_STAT">
+<circle class="b" cx="995" cy="156" r="5"/>
+<text class="ref" x="995" y="143" text-anchor="middle">TP11</text>
+<circle data-pin="1" data-net="CHG_STAT" cx="995" cy="156" r="0"/>
+</g>
+<g data-port="FUSED" data-x="1040" data-y="214"><path class="tag r" d="M1040 214l10 -12h53v24h-53Z"/><text class="tagt r" x="1076" y="218" text-anchor="middle">FUSED</text></g>
+<circle class="dot r" data-net="FUSED" cx="940" cy="214" r="3.5"/>
+<g data-ref="C36" data-value="10u">
+<g transform="translate(940 280) rotate(90)">
+<path class="s" d="M-30 0H-4m0 -11v22M4 -11v22M4 0H30"/>
+</g>
+<text class="ref" x="956" y="277" text-anchor="start">C36</text>
+<text class="val" x="956" y="293" text-anchor="start">10 µF</text>
+<circle data-pin="1" data-net="FUSED" cx="940" cy="250" r="0"/>
+<circle data-pin="2" data-net="GND" cx="940" cy="310" r="0"/>
+</g>
+<g data-port="GND" data-x="940" data-y="326"><path class="s" d="M940 326v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<text class="note" x="585" y="358" text-anchor="middle">I_chg ≈ 1000 V / 3.3 kΩ = 303 mA</text>
+<g data-ref="U13" data-value="AP2112K-3.3TRG1">
+<rect class="b ic" x="230" y="444" width="240" height="166" rx="5"/>
+<text class="ref" x="350" y="467" text-anchor="middle">U13</text>
+<text class="icname" x="350" y="485" text-anchor="middle">AP2112K-3.3TRG1</text>
+<path class="s" d="M230 500L210 500"/>
+<text class="pnm" x="239" y="504" text-anchor="start">VIN</text>
+<text class="pn" x="226" y="494" text-anchor="end">1</text>
+<path class="s" d="M230 560L210 560"/>
+<text class="pnm" x="239" y="564" text-anchor="start">EN</text>
+<text class="pn" x="226" y="554" text-anchor="end">3</text>
+<path class="s" d="M470 500L490 500"/>
+<text class="pnm" x="461" y="504" text-anchor="end">VOUT</text>
+<text class="pn" x="474" y="494" text-anchor="start">5</text>
+<path class="s" d="M470 560L490 560"/>
+<text class="pnm" x="461" y="564" text-anchor="end">NC</text>
+<text class="pn" x="474" y="551" text-anchor="start">4</text>
+<path class="nc" d="M486 556l8 8m0 -8l-8 8"/>
+<path class="s" d="M350 610L350 630"/>
+<text class="pnm" x="350" y="599" text-anchor="middle">GND</text>
+<text class="pn" x="355" y="624" text-anchor="start">2</text>
+<circle data-pin="1" data-net="VIN" cx="210" cy="500" r="0"/>
+<circle data-pin="3" data-net="START" cx="210" cy="560" r="0"/>
+<circle data-pin="5" data-net="LIPO_3V3" cx="490" cy="500" r="0"/>
+<circle data-pin="4" data-net="" cx="490" cy="560" r="0"/>
+<circle data-pin="2" data-net="GND" cx="350" cy="630" r="0"/>
+</g>
+<g data-port="VIN" data-x="132" data-y="434"><path class="w r" d="M132 434v-11m-8 0h16"/><text class="rail" x="132" y="416" text-anchor="middle">VIN</text></g>
+<g data-port="START" data-x="150" data-y="560"><path class="tag" d="M150 560l-10 -12h-53v24h53Z"/><text class="tagt" x="114" y="564" text-anchor="middle">START</text></g>
+<g data-port="GND" data-x="350" data-y="650"><path class="s" d="M350 650v9m-10 0h20m-16 5h12m-9 5h6"/></g>
+<g data-ref="Q11" data-value="DMP2035U-7">
+<g transform="translate(845 500) scale(1 1)">
+<path class="s" d="M0 -40V-14H-10V14H0V40M-15 -15V15"/>
+<path class="s" d="M-45 0H-23"/>
+<circle class="s" cx="-19" cy="0" r="4"/>
+</g>
+<text class="ref" x="870" y="497" text-anchor="start">Q11</text>
+<text class="val" x="870" y="513" text-anchor="start">DMP2035U-7</text>
+<text class="pn" x="814" y="494" text-anchor="middle">1 G</text>
+<text class="pn" x="851" y="477" text-anchor="start">2 S</text>
+<text class="pn" x="851" y="530" text-anchor="start">3 D</text>
+<circle data-pin="1" data-net="VBUS" cx="800" cy="500" r="0"/>
+<circle data-pin="2" data-net="3V3" cx="845" cy="460" r="0"/>
+<circle data-pin="3" data-net="LIPO_3V3" cx="845" cy="540" r="0"/>
+</g>
+<g data-port="3V3" data-x="845" data-y="424"><path class="w r" d="M845 424v-11m-8 0h16"/><text class="rail" x="845" y="406" text-anchor="middle">3V3</text></g>
+<g data-port="VBUS" data-x="745" data-y="500"><path class="tag r" d="M745 500l-10 -12h-45v24h45Z"/><text class="tagt r" x="713" y="504" text-anchor="middle">VBUS</text></g>
+<text class="rail" x="690" y="582" text-anchor="middle">LIPO_3V3</text>
+<text class="note" x="935" y="548" text-anchor="start">Q11 blocks 3V3 → U13/VIN on USB</text>
+</svg>
+</div><figcaption>Build option (DNP on default 2×AA NiMH boards; omit J2, U10, L1, R26/27/39/40 and C33 when fitted, and fit U9 = SSP61CN3002MR for 3.00 V UVLO). J3 accepts a protected 1S LiPo pouch (e.g. 603450). U12 charges at 303 mA CC/CV to 4.20 V through F1 and R19 while Q4 disables U13 and Q11 blocks 3V3 backfeed.</figcaption></figure>
+<nav aria-label="Sheet 13 links"><a href="#paw-overview">↑ Overview</a><button type="button" data-enlarge="paw-lipo" hidden>Enlarge</button></nav>
 </section>
 <dialog aria-label="Enlarged circuit" class="paw-zoom">
 <form method="dialog"><strong></strong><button type="submit" autofocus>Close</button></form>

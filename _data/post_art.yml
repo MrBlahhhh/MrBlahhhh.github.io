@@ -149,7 +149,7 @@ bronco-diagnostics:
 pawpath-dog-tracker:
   kind: Electronics
   image: pawpath/rev-e-collar.webp
-  alt: "Curved Pawpath C6 two-AA tracker on a 38.1 mm collar strap"
+  alt: "Curved Pawpath C6 tracker for 2×AA NiMH or 1S LiPo on a 38.1 mm collar strap"
   position: "50% 50%"
 gmg-grill-monitor:
   kind: Android & electronics
