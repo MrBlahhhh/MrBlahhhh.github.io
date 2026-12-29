@@ -62,8 +62,6 @@
 .pcn .tablewrap code{white-space:normal;overflow-wrap:anywhere}
 .pcn .shot a,.pcn .two a{display:block}
 .pcn .shot a:focus-visible,.pcn .two a:focus-visible{outline:3px solid var(--wire)}
-.pcn .drawings{display:grid;gap:1.25rem;margin-top:1.25rem}
-.pcn .drawings img{background:#fff}
 </style>
 
 <div class="pcn">
@@ -178,11 +176,7 @@
 </figure>
 <p>USB-C lives inside the case. For firmware service I take out both AAs, unplug the battery harness and lift the tray out. That leaves room for a straight data cable. The browser flasher reads a local firmware file and writes it over USB. I charge the batteries outside the collar.</p>
 
-<h2 id="schematic">Follow the circuit</h2>
-<div class="drawings">
-  <figure><a href="/assets/images/pawpath/rev-e1-schematic.png"><img src="/assets/images/pawpath/rev-e1-schematic.png" width="5052" height="3572" alt="Rev E1 KiCad schematic showing battery sensing, boost supply, USB, GPS, motion and microphone circuits" loading="lazy"></a>
-  <figcaption><a href="/assets/images/pawpath/rev-e1-schematic.png">Open the full-resolution schematic</a> to trace the two cells from the three-pin plug through the shunt and boost supply.</figcaption></figure>
-</div>
+{% include pawpath-schematics.html %}
 
 <h2 id="parts">What five boards cost</h2>
 <p>JLCPCB quoted <strong>$155.02 for five</strong> on December 28, 2026. That’s $13.10 for the bare boards and $141.92 for Economic assembly including the components. The housings, spring holders, wiring, GPS patches, acoustic vents, cells, shipping and tax are extra.</p>
