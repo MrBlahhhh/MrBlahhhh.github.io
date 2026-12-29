@@ -5,7 +5,7 @@ date: 2026-12-29 00:00:00 -0500
 categories: tech
 tags: [android, esp32, bluetooth, ble, tailscale, python, grilling]
 cover: /assets/images/gmg-grill-monitor/sunset.webp
-excerpt: "I built a family thermometer app for my pellet grill. Two wireless probes, one ESP32 and a little Python let us follow a cook and adjust the pit without a vendor cloud."
+excerpt: "One brisket, one wireless probe and a 203°F finish. I built an Android app that watches the cook, controls my pellet grill and tells me when it’s time to wrap."
 aside: false
 article_header:
   type: overlay

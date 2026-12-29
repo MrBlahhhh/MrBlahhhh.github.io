@@ -1,139 +1,111 @@
-<link rel="stylesheet" href="/assets/css/gmg-grill-monitor.css">
+<link rel="stylesheet" href="/assets/css/gmg-grill-monitor.css?v=2">
 <div class="gmg">
   <section class="gm-intro">
     <div>
-      <span class="gm-tag">The Android app</span>
-      <h2 id="dashboard">Which cut needs me first?</h2>
-      <p>The pit says 225°F. The brisket and pork are 13 degrees apart. When somebody asks how dinner’s coming along, I want them to see both temperatures and which alarm is likely to go off first. I also want my phone in my pocket instead of parked next to the grill.</p>
-      <p>I gave the grill its own Bluetooth receiver and built a Jetpack Compose dashboard so the whole family can follow the same cook.</p>
-      <div class="gm-notes">
-        <p><span>1</span><strong>Check the fire.</strong> The Green Mountain Grills controller reports the pit temperature, setpoint and fire state. The bell turns on background monitoring.</p>
-        <p><span>2</span><strong>Read across the cut.</strong> The brisket’s four internal zones span 176–186°F. The large number is the probe’s own core reading. Ambient is the air at that probe.</p>
-        <p><span>3</span><strong>Mind the gap.</strong> The simulator leaves the pork probe’s fourth zone exposed. A dash means there’s no reading. The other three zones still show up on the graph.</p>
-      </div>
+      <span class="gm-tag">01 / Hardware</span>
+      <h2 id="hardware">One probe in the flat</h2>
+      <p>I put a CHEF iQ Sense Gen 3 probe in the thickest part of the brisket flat. It measures the temperature inside the meat and the air around it. My Green Mountain Grills pellet grill has its own sensor, so I can compare the air at the brisket with what the controller sees.</p>
+      <p>A USB-powered Seeed Studio XIAO ESP32-S3 listens for the probe’s Bluetooth broadcasts. I designed the bridge to sit on the cool side of the hopper, with a U.FL pigtail that puts the 2.4 GHz antenna clear of the metal.</p>
+      <p>My home server runs <code>grillhub</code>, a Python service that collects the readings, talks to the grill over Wi-Fi and logs the cook in SQLite. I can check the brisket and adjust the pit from my Android phone.</p>
     </div>
     <figure>
-      <div class="gm-phone">
-        <div class="gm-top"><b>GMG Grill</b><small>Demo</small>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14l-2-3V9a5 5 0 0 0-10 0v4zM10 19q2 3 4 0"/></svg>
-        </div>
-        <div class="gm-pit"><span class="gm-pin">1</span><small>Pit temperature</small><b>225°F</b>Set 225°F · Running<span>Grill controls  ›</span></div>
-        <div class="gm-top"><b>Probes</b><small>Booster online</small></div>
-        <div class="gm-probe">
-          <span class="gm-pin">2</span>
-          <div class="gm-name">Brisket Flat <small>92%</small></div>
-          <div class="gm-values"><b><small>Internal</small>175.6°F</b><b><small>Ambient</small>225°F</b><b><small>Alarm</small>203°F</b></div>
-          <div class="gm-progress"></div>
-          <div class="gm-zones"><span>Z1 <b>176°</b></span><span>Z2 <b>178°</b></span><span>Z3 <b>181°</b></span><span>Z4 <b>186°</b></span></div>
-        </div>
-        <div class="gm-probe">
-          <span class="gm-pin">3</span>
-          <div class="gm-name">Pork Butt <small>87%</small></div>
-          <div class="gm-values"><b><small>Internal</small>162.3°F</b><b><small>Ambient</small>223°F</b><b><small>Alarm</small>200°F</b></div>
-          <div class="gm-progress"></div>
-          <div class="gm-zones"><span>Z1 <b>162°</b></span><span>Z2 <b>166°</b></span><span>Z3 <b>170°</b></span><span>Z4 <b>—</b></span></div>
-        </div>
-        <div class="gm-tabs"><b>Grill</b><span>Profiles</span><span>Trends</span><span>Settings</span></div>
+      <div class="gm-board">
+        <span>USB-C power</span>
+        <img src="/assets/images/gmg-grill-monitor/xiao-esp32s3.svg" width="180" height="233" alt="Seeed Studio XIAO ESP32-S3 with USB-C at the top and the round antenna connector at lower left">
+        <span>U.FL jack</span>
       </div>
-      <figcaption>Annotated dashboard mockup using the app’s artwork and the first live tick of a demo cook.</figcaption>
+      <figcaption>GOKUX / <a href="https://github.com/Seeed-Studio/fritzing_parts">Seeed Studio</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
     </figure>
   </section>
 
   <section>
-    <span class="gm-tag">Cook trends</span>
-    <h2 id="trends">A steady pit and two different slopes</h2>
-    <p>At the one-hour mark, the brisket is already 14°F ahead of the pork. Both curves flatten as the cook goes on. The hub uses the recent heating rate to estimate time to the alarm, so I expect that estimate to move as the meat slows down.</p>
+    <span class="gm-tag">02 / Recipe control</span>
+    <h2 id="profiles">225°F at the pit, 203°F in the brisket</h2>
+    <p>Once the GMG reports a running fire, I start the profile as an admin. Each stage pairs a pit setting with a timer or an internal temperature. When the trigger is met, the hub advances unless the recipe calls for a pause.</p>
+    <div class="gm-intro">
+      <div class="gm-notes">
+        <p><span>1</span><strong>Smoke uncovered.</strong> On entering a stage, the hub sends a UDP command only if the setpoint needs to change. It checks the next status report for the requested setting. Here that’s 225°F. Then it watches the brisket temperature.</p>
+        <p><span>2</span><strong>Wrap at 165°F internal.</strong> The hub pauses the recipe and the pit stays on. I wrap the brisket, check the probe position, tap <b>Step done</b> and confirm <b>Resume</b>.</p>
+        <p><span>3</span><strong>Finish wrapped.</strong> The hub advances to the next stage. Both stages call for 225°F, so there’s no second setpoint command. At 203°F internal the profile ends and the grill keeps running at 225°F.</p>
+      </div>
+      <figure>
+        <div class="gm-phone">
+          <div class="gm-top"><b>GMG Grill</b><small>Demo</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14l-2-3V9a5 5 0 0 0-10 0v4zM10 19q2 3 4 0"/></svg>
+          </div>
+          <div class="gm-action">
+            <small>Action needed</small>
+            <div class="gm-top"><b>Brisket</b><span>All stages</span></div>
+            <div class="gm-progress"></div>
+            Wrap the brisket tightly in butcher paper or foil. Return it to the grill and check that the probe still reads the center of the flat.
+            <p>The grill stays on. After confirmation it will run Finish wrapped at 225°F.</p>
+            <div class="gm-actions"><span>Step done</span><span>Stop profile</span></div>
+          </div>
+          <div class="gm-pit"><small>Pit temperature</small><b>225°F</b>Set 225°F · Running<span>Grill controls  ›</span></div>
+          <div class="gm-tabs"><b>Grill</b><span>Profiles</span><span>Trends</span><span>Settings</span></div>
+        </div>
+        <figcaption>Android mockup at the wrap pause. “Step done” opens the admin confirmation.</figcaption>
+      </figure>
+    </div>
     {% include gmg-graph.html %}
-    <p>The graph uses the 120 one-minute samples that the simulator loads into SQLite before the live demo starts. On Android I can look back 15 minutes, an hour, four hours or twelve. Starting a new graph gives the next cook its own session.</p>
+  </section>
+
+  <section class="gm-recipe">
+    <div>
+      <span class="gm-tag">03 / Recipe library</span>
+      <h2 id="recipes">52 cook profiles</h2>
+      <p>Each recipe includes ingredients, prep and finishing steps, plus the pit settings, temperature or timer triggers and any hands-on pauses. The brisket profile even reminds me to have butcher paper or foil ready before I start.</p>
+    </div>
+    <img src="/assets/images/gmg-grill-monitor/brisket.webp" alt="Sliced brisket illustration from the app’s recipe library" width="760" height="504" loading="lazy">
   </section>
 
   <section>
-    <span class="gm-tag">System design</span>
-    <h2 id="architecture">Two ways into the same cook</h2>
-    <p>The probes speak Bluetooth Low Energy. The pellet grill already speaks Wi-Fi. I only need the booster on the Bluetooth side.</p>
+    <span class="gm-tag">04 / Grill controls</span>
+    <h2 id="controls">What goes over Wi-Fi</h2>
+    <p>The phone sends my request to the hub. The hub talks directly to the GMG controller on the local network using UDP port 8080. Here’s how the profile changes the setpoint.</p>
+    <div class="gm-code"><span>Hub → GMG · example exchange</span><pre><code><b>UR001!</b>   Read grill status
+<b>UT225!</b>   Request a 225°F pit
+<b>UR001!</b>   Check the reported setpoint</code></pre></div>
+    <p>On a timed stage, the timer starts when the GMG confirms the setting, even if the pit is still heating.</p>
+    <p>Only an admin can change the setpoint (150–500°F) or run a profile. The app asks for confirmation before ignition, cold smoke or cool-down and shutoff. A manual command pauses the profile. Profiles never switch the grill on or off, even when I cancel one.</p>
+    <p>With read-only access I can still see the grill status. If the GMG goes offline, a required probe goes stale or the controller fails to confirm a change, the profile pauses. The thermometer can still report while the grill link is down. I check the grill in person before resuming.</p>
+  </section>
+
+  <section>
+    <span class="gm-tag">05 / Cook alerts</span>
+    <h2 id="alerts">How the phone knows it’s nearly done</h2>
+    <p>I set the probe alarm separately to match the 203°F finish. The hub compares fresh core readings with that target. The default pre-alert gives me about 5°F of warning.</p>
+    <div class="gm-alerts">
+      <div><b>198°F</b><strong>Almost Done</strong>Within the warning margin</div>
+      <div><b>203°F</b><strong>Target Reached!</strong>At or above the alarm setting</div>
+    </div>
+    <p>The hub also checks the probe’s ambient reading against my high and low limits. It reads fire failure and the low-pellet warning directly from GMG status.</p>
+    <p>With <strong>Cook alerts</strong> enabled, my Android foreground service polls the hub about every five seconds. It updates an ongoing lock-screen notification and posts a high-priority alert for each new, unacknowledged alarm. The wrap prompt and profile completion are separate events. If the phone loses its connection, the hub keeps working, but new alerts can’t reach me.</p>
+  </section>
+
+  <section>
+    <span class="gm-tag">06 / The phone connection</span>
+    <h2 id="architecture">Bluetooth only has to reach the hopper</h2>
+    <p>The probe sends Bluetooth Low Energy (BLE) advertisements. The ESP32 decodes the broadcast and posts the temperatures to the hub over my home LAN. My phone never connects to the probe over Bluetooth.</p>
     <figure>
       <div class="gm-flow">
-        <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 42 4-8 19-19 4 4-19 19zM27 13l8 8 5-5-8-8zM13 21q0-8 8-8M6 21Q6 6 21 6"/></svg><b>CHEF iQ Sense</b>Gen 3 probes</div>
+        <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 42 4-8 19-19 4 4-19 19zM27 13l8 8 5-5-8-8zM13 21q0-8 8-8M6 21Q6 6 21 6"/></svg><b>CHEF iQ Sense</b>Gen 3 probe</div>
         <span class="gm-link">BLE</span>
         <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="27" height="33" rx="3"/><path d="M16 9V5h11v9H16zM14 21h15v14H14zM35 35q9 0 9-8V4M4 15h4m-4 7h4m-4 7h4m-4 7h4"/></svg><b>XIAO ESP32-S3</b>Booster</div>
         <span class="gm-link">Wi-Fi</span>
         <div class="gm-node gm-hub"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="16" ry="6"/><path d="M8 11v25a16 6 0 0 0 32 0V11M8 23a16 6 0 0 0 32 0"/></svg><b>grillhub</b>Python + SQLite</div>
         <span class="gm-link gm-both">Tailscale</span>
-        <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="3" width="24" height="42" rx="5"/><path d="M20 8h8m-6 32h4M16 30l5-7 5 3 6-11"/></svg><b>Android</b>Family phones</div>
+        <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="3" width="24" height="42" rx="5"/><path d="M20 8h8m-6 32h4M16 30l5-7 5 3 6-11"/></svg><b>Android</b>My phone</div>
         <div class="gm-branch"><span>↕ UDP</span><b>GMG pit</b>Grill controller</div>
       </div>
-      <figcaption>The pit reports status directly to the Python hub. An admin’s setpoint change travels back over that same local UDP link.</figcaption>
+      <figcaption>The bridge stays close to the probe. The grill has its own two-way link to the hub.</figcaption>
     </figure>
-    <div class="gm-pair">
-      <div><h3 id="parts">What I used</h3>
-        <ul>
-          <li>Two CHEF iQ Sense Gen 3 probes and their dual charging dock.</li>
-          <li>A Seeed Studio XIAO ESP32-S3, USB power, a U.FL to RP-SMA pigtail and an external 2.4 GHz antenna.</li>
-          <li>A Wi-Fi GMG pellet grill, an always-on home computer and Android phones.</li>
-        </ul>
-      </div>
-      <div><h3 id="booster">At the hopper</h3>
-        <p>I designed the booster to mount on the cool side of the hopper, with the antenna clear of the metal enclosure. The dock can stay inside for charging.</p>
-        <p>I build the firmware with PlatformIO. NimBLE listens passively for advertisements, filters out unrelated packets and sends the decoded readings as JSON over the home Wi-Fi. I can leave the probes unpaired because the temperatures are in the broadcasts.</p>
-      </div>
-    </div>
-    <h3 id="privacy">How the family connects</h3>
-    <p>I run <code>grillhub</code> on my own home server. It stores the history and shared targets in SQLite and evaluates alarms there. The booster uses a separate, authenticated HTTP input on my trusted LAN. The grill uses local UDP. I keep both off the public internet.</p>
-    <p>I share the phone API over my private Tailscale network. Each phone also pairs once with the hub, and I can revoke it individually. Tailscale protects the phone connection. The booster and grill still rely on the home network. Neither a thermometer account nor a grill vendor’s cloud is in the path.</p>
+    <p>I pair the app with the hub once. Anywhere my phone can reach my private Tailscale network, it can read the cook and send authorized commands. The cook history stays on my server, with no vendor cloud in the loop.</p>
+    <p class="gm-safety"><strong>What I’ve verified.</strong> I tested the wrap, resume and finish against a simulated GMG. I still need to confirm reception with the lid closed and test control on a supervised cook. I stay with the grill, check the meat with a thermometer against the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA’s food safety guidance</a> and start cool-down myself.</p>
   </section>
 
   <section>
-    <span class="gm-tag">Alarms &amp; pit control</span>
-    <h2 id="profiles">The brisket still needs wrapping</h2>
-    <p>A meat preset fills in a probe alarm. A cook profile goes further. It tells the hub what pit temperature to request and when to move to the next stage. Here’s the wrap checkpoint in my brisket profile.</p>
-    <figure class="gm-recipe">
-      <img src="/assets/images/gmg-grill-monitor/brisket.webp" alt="Sliced brisket with a peppery bark and a pink smoke ring" width="760" height="504" loading="lazy">
-      <div>
-        <span class="gm-tag">Brisket · 225°F pit</span>
-        <ol>
-          <li><b>Smoke to 165°F core</b>The probe triggers the pause.</li>
-          <li><b>Wrap by hand</b>I wrap the brisket, then tap Step done. The pit stays at 225°F.</li>
-          <li><b>Continue to 203°F core</b>The profile finishes. I check the meat and handle cool-down.</li>
-        </ol>
-      </div>
-      <figcaption>One of 52 recipe profiles. The brisket illustration comes from the app. I’ve tested these stages in simulation.</figcaption>
-    </figure>
-    <p>I can string together up to 12 stages, each ending on a timer or a core target. The hub runs one profile at a time and checks the setpoint the grill reports back. A timer starts when the controller confirms the setting, even if the pit is still heating.</p>
-    <div class="gm-pair">
-      <div><h3 id="alerts">On every paired phone</h3><p>We share probe names, targets and alarm acknowledgments. With Cook alerts enabled, an Android foreground service keeps the cook on the lock screen and checks for early warnings, target temperatures, ambient limits, low pellets and fire failure.</p></div>
-      <div><h3 id="admin">On an admin phone</h3><p>I can adjust the pit from 150°F to 500°F, run a profile or enable a 150°F keep-warm setting for a probe. Ignition, cold smoke and cool-down are separate, confirmed actions. Profiles never issue power commands.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <span class="gm-tag">Firmware &amp; testing</span>
-    <h2 id="freshness">The last packet isn’t always a temperature</h2>
-    <p>The hard part was deciding when a reading was still good enough to control the pit. A probe can keep broadcasting its name or battery status after the last temperature packet. Watching only the time since the last packet would make an old core reading look fresh.</p>
-    <div class="gm-code"><span>Example · one probe</span><pre><code>{
-  "age_ms": <b>250</b>,
-  "temp_age_ms": <b>42000</b>
-}</code></pre></div>
-    <p>That radio was heard a quarter of a second ago. The temperature is 42 seconds old. The hub pauses a profile if a required core reading is over 30 seconds old. The booster also converts missing values such as <code>0x7FFF</code> to <code>null</code> before they reach the graph.</p>
-    <h3 id="demo">A cook without lighting the grill</h3>
-    <p>For testing I start the Python hub with a temporary data directory, a separate local port and the LAN listener disabled. This is the command I use from the project root on Linux.</p>
-    <div class="gm-code"><span>Shell · isolated demo</span><pre><code>export GRILLHUB_DIR="$(mktemp -d)"
-python3 hub/grillhub.py serve \
-  <b>--demo --no-lan</b> \
-  --listen localhost:18378</code></pre></div>
-    <p>The simulator supplies the brisket, pork and a virtual GMG pit. I can exercise the graph, alarms and profile transitions without sending commands to the grill. I use a separate shell so the temporary directory only applies to that session.</p>
-  </section>
-
-  <section class="gm-safety">
-    <h2 id="limits">What I still check at the grill</h2>
-    <p>I’ve tested the profiles in simulation. I still need to verify probe reception with the lid closed, compare the readings with an independent thermometer and check commands on the actual grill during a supervised cook. Controller compatibility can vary. Temperature stages and automatic keep-warm require booster firmware 1.1 or newer.</p>
-    <p><strong>Pausing a profile leaves the heat on.</strong> Lost grill telemetry, a missing required probe or a manual setpoint change pauses automatic adjustments. A hub restart also leaves the profile paused. Finishing or cancelling a profile leaves the last setting in place. Losing the phone connection alone can silence alerts while the hub keeps running.</p>
-    <p>I stay with the grill, follow its operating instructions and check doneness with a food thermometer against the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA’s temperature and rest-time chart</a>. A pit setting can’t tell me whether the food is safe to serve or hold.</p>
-  </section>
-
-  <section>
-    <span class="gm-tag">Preparing for release</span>
     <h2 id="open-source">Open source</h2>
-    <p>I’m preparing the code for an open source release. The repository is still private. I plan to include the Android app, ESP32 firmware and BLE parser, Python hub, demo simulator, tests, protocol notes and setup instructions with blank configuration templates.</p>
-    <p>My recommendation for the original code is the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. It lets other builders adapt and distribute the software and includes an explicit patent grant. I’ll review dependencies, recipe material and artwork separately before release.</p>
+    <p>I’m preparing the Android app, ESP32 firmware, Python hub, <code>--demo</code> simulator, tests and setup guide for release. The repository is still private. I recommend the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> for the original code, with a separate review of recipe material and artwork.</p>
   </section>
 </div>

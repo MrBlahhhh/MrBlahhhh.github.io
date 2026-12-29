@@ -34,10 +34,21 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
 .gm-intro {display:grid; grid-template-columns:1fr min(42%,338px); gap:6%; align-items:center}
 .gm-intro figure {margin:0; justify-self:center; width:min(100%,338px)}
 .gm-intro figcaption {text-align:center}
-.gm-notes {margin-top:24px; font-size:.92em; color:var(--dust)}
-.gm-notes p {position:relative; padding:14px 0 0 36px; border-top:1px solid var(--edge)}
-.gm-notes span,.gm-phone .gm-pin {
-  position:absolute; left:0; top:16px; width:23px; height:23px; display:grid; place-items:center;
+.gm-board {
+  display:grid; justify-items:center; padding:24px; border-radius:18px; border:1px solid var(--edge);
+  background:radial-gradient(ellipse,#353f4d70,transparent 70%),
+    repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 24px),#151d28;
+  font:600 12px/1.4 var(--mono); color:var(--mint); text-transform:uppercase; letter-spacing:.08em;
+}
+.gmg .gm-board img {width:50%; height:auto; border-radius:0; box-shadow:none; filter:drop-shadow(0 8px 10px #0006)}
+.gm-board span:first-child::after,.gm-board span:last-child::before {display:block; content:""; margin:6px auto; height:24px; width:1px; background:var(--mint)}
+.gm-board span:last-child {width:50%; text-align:center; white-space:nowrap}
+.gm-board span:last-child::before {margin-left:30%}
+.gm-notes {color:var(--dust)}
+.gm-notes p {position:relative; padding-left:36px}
+.gm-notes span {
+  position:absolute; left:0; top:4px; width:23px; height:23px; display:grid; place-items:center;
   font:750 13px/1 var(--mono); color:#131518; background:var(--mint); border-radius:50%;
 }
 .gm-phone {
@@ -45,58 +56,50 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
   padding:15px 12px 0; border:5px solid #070807; border-radius:33px; box-shadow:0 0 0 1px #68615d,0 16px 50px #0004;
   font-variant-numeric:tabular-nums;
 }
-.gm-phone .gm-pin {left:-21px; top:12px; box-shadow:0 0 0 3px #101113}
-.gm-top,.gm-name,.gm-zones,.gm-tabs {display:flex; align-items:center; justify-content:space-between}
+.gm-top,.gm-tabs {display:flex; align-items:center; justify-content:space-between}
 .gm-top {font-size:6cqw; padding:12px 2px 8px; letter-spacing:-.02em}
 .gm-top:first-child {font-size:7.6cqw; padding-top:1px; padding-bottom:13px}
 .gm-phone small {font-size:clamp(10px,4cqw,12px); font-weight:450; letter-spacing:0; color:#babec5}
 .gm-top small {margin-left:auto}
 .gm-top small::before {content:""; display:inline-block; width:6px; height:6px; border-radius:100%; background:var(--mint); margin-right:5px}
 .gm-top svg {width:31px; padding:5px; border-radius:50%; background:#212124; stroke:var(--ember); fill:none; stroke-width:1.8; margin-left:8px}
-.gm-pit,.gm-probe {position:relative; border-radius:15px; padding:4.3cqw; background:#1c1e21}
+.gm-pit,.gm-action {position:relative; border-radius:15px; padding:4.3cqw; background:#1c1e21}
 .gm-pit {
   background:linear-gradient(90deg,#101113dc,transparent 78%),url(../images/gmg-grill-monitor/sunset.webp) right center/cover;
   font-size:4cqw; color:#f5e3d7;
 }
-.gm-pit small,.gm-values small {display:block; font-weight:650; text-transform:uppercase; letter-spacing:.055em; font-size:3.55cqw}
+.gm-pit small,.gm-action small {display:block; font-weight:650; text-transform:uppercase; letter-spacing:.055em; font-size:3.55cqw}
 .gm-pit small {color:#ffb289}
 .gm-pit b {display:block; font-size:12cqw; line-height:1.2; letter-spacing:-.04em}
 .gm-pit span:last-child {display:table; background:#ff8049; color:#101113; font-weight:700; border-radius:25px; margin-top:11px; padding:6px 12px}
-.gm-probe + .gm-probe {margin-top:9px}
-.gm-name {font-weight:650; font-size:5.3cqw}
-.gm-name small::before {content:""; display:inline-block; width:12px; height:7px; border:1px solid var(--mint); background:var(--mint); box-shadow:inset 0 0 0 1px #1c1e21; border-radius:2px; margin-right:6px}
-.gm-values {display:grid; grid-template-columns:1.4fr 1fr auto; margin:11px 0 8px; font-size:6.2cqw; letter-spacing:-.03em}
-.gm-values b:first-child {font-size:8.3cqw}
-.gm-values b:last-child {color:#ff8049; text-align:right}
-.gm-values small {margin-bottom:4px}
-.gm-progress {height:3px; border-radius:8px; background:linear-gradient(90deg,#ff8049 87%,#393b40 87%)}
-.gm-probe + .gm-probe .gm-progress {background:linear-gradient(90deg,#ff8049 81%,#393b40 81%)}
-.gm-zones {font-size:3.6cqw; color:#b2b5bb; margin-top:10px}
-.gm-zones b {font-size:4.7cqw; font-weight:550}
+.gm-action {margin-bottom:12px; font-size:clamp(12px,4.45cqw,14px); line-height:1.45}
+.gm-action small {color:#ff9190}
+.gm-action .gm-top {padding:4px 0 8px}
+.gm-action .gm-top span {font-size:4cqw; color:var(--ember)}
+.gm-action .gm-progress {height:4px; margin-bottom:10px; background:linear-gradient(90deg,var(--mint) 49%,transparent 49% 51%,var(--ember) 51%); border-radius:4px}
+.gm-action p {color:#babec5; margin:9px 0 12px}
+.gm-actions {display:flex; gap:8px}
+.gm-actions span {flex:1; border:1px solid #86888c; border-radius:12px; padding:8px 0; text-align:center; font-weight:600; font-size:4.2cqw}
+.gm-actions span:first-child {background:var(--ember); color:#101113; border-color:var(--ember)}
 .gm-tabs {padding:14px 5px 17px; font-size:4.1cqw; color:#b2b5bb}
 .gm-tabs b {color:var(--ember)}
 
-/* Probe comparison */
-.gm-chart,.gm-flow,.gm-pair > div,.gm-code,.gm-safety {background:var(--surface); border-radius:18px; border:1px solid var(--edge); padding:clamp(15px,3.8cqw,30px)}
-.gm-chart {--gold:#ffcf61; --blue:#86cbff; font-variant-numeric:tabular-nums}
+/* Single-probe simulator trace */
+.gm-chart,.gm-flow,.gm-alerts > div,.gm-code,.gm-safety {background:var(--surface); border-radius:18px; border:1px solid var(--edge); padding:clamp(15px,3.8cqw,30px)}
+.gm-chart {font-variant-numeric:tabular-nums}
 .gm-chart-head,.gm-legend,.gm-axis,.gm-chart label:not([hidden]) {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px}
 .gm-chart-head {font-size:21px; letter-spacing:-.035em}
 .gm-chart-head span,.gm-code > span {color:var(--dust)}
 .gm-legend {margin:20px 0 24px; font-size:14px; color:var(--dust); justify-content:start; column-gap:8%}
 .gm-legend b {display:block; font:700 clamp(19px,3.6cqw,30px)/1.3 system-ui,sans-serif; color:var(--ember)}
-.gm-legend span:nth-child(2) b {color:var(--blue)}
-.gm-legend span:last-child b {color:var(--gold)}
+.gm-plot > span:first-child {color:var(--mint)}
 .gm-plot {height:clamp(155px,28cqw,244px); position:relative; margin:0 5px 0 37px}
 .gm-plot > span,.gm-axis {font:12px/1 var(--mono); color:var(--dust)}
 .gm-plot > span {position:absolute; white-space:nowrap; right:calc(100% + 8px); transform:translateY(-50%)}
 .gm-plot svg {display:block; width:100%; height:100%}
 .gm-plot polyline {stroke:var(--ember)}
-.gm-plot polyline:nth-child(2) {stroke:var(--blue)}
-.gm-plot polyline:nth-child(3) {stroke:var(--gold); stroke-width:2; stroke-dasharray:5 4}
 .gm-cursor {position:absolute; top:0; height:100%; border-left:1px dashed #ffffff87}
 .gm-cursor i {width:11px; height:11px; border-radius:50%; background:var(--ember); border:2px solid var(--surface); position:absolute; transform:translate(-55%,-50%)}
-.gm-cursor i:nth-child(2) {background:var(--blue)}
-.gm-cursor i:last-child {background:var(--gold)}
 .gm-axis {margin:0 0 18px 30px}
 .gm-chart label {font-size:15px; font-weight:600; border-top:1px solid var(--edge); padding-top:14px}
 .gm-chart output {font:600 16px var(--mono); color:var(--ember)}
@@ -114,38 +117,23 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
 .gm-both::after {content:"⟷"}
 .gm-branch {grid-column:5; position:relative}
 .gm-branch span {display:block; padding:14px 0 10px}
-.gm-pair {display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 0; font-size:.94em}
-.gm-pair h3 {margin:0 0 12px}
-.gm-recipe {display:grid; grid-template-columns:42% 1fr; gap:0 4%; align-items:center}
-.gmg .gm-recipe img {display:block; height:100%; width:100%; object-fit:cover; border-radius:14px; box-shadow:none}
-.gm-recipe > div {padding:10px 0}
-.gm-recipe figcaption {grid-column:1/-1}
-.gm-recipe ol {padding:0 0 0 19px; list-style:none; margin:13px 0 0; font-size:.9em}
-.gm-recipe li {position:relative; margin:0; padding:0 0 16px 10px; color:var(--dust)}
-.gm-recipe li:last-child {padding-bottom:0}
-.gm-recipe li::before {content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:var(--ember); left:-16px; top:9px}
-.gm-recipe li:not(:last-child)::after {content:""; position:absolute; width:1px; height:calc(100% - 10px); left:-12px; top:19px; background:#ff884e80}
-.gm-recipe li:nth-child(2)::before {background:var(--mint)}
-.gm-recipe b {display:block; font-size:1.08em}
+.gm-recipe {display:grid; grid-template-columns:1.15fr 1fr; gap:5%; align-items:center}
+.gmg .gm-recipe img {display:block; height:auto; width:100%; border-radius:14px; box-shadow:none}
+.gm-alerts {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; color:var(--dust); font-size:.9em}
+.gm-alerts b,.gm-alerts strong {display:block}
+.gm-alerts b {font:750 34px/1.2 system-ui,sans-serif; color:var(--ember); margin-bottom:6px}
+.gm-alerts > div:last-child b {color:var(--mint)}
 .gmg p code {color:#ffcaaa; background:#ffffff0e; font-size:.91em}
 .gm-code {margin:20px 0; padding:0; overflow:hidden; background:#0a0f15}
 .gm-code > span {display:block; padding:12px 20px; background:var(--surface)}
 .gmg .gm-code pre,.gmg .gm-code code {background:none; margin:0; color:#f8e7d6; font:clamp(12px,2.1cqw,16px)/1.65 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; padding:0; border:0}
 .gmg .gm-code pre {padding:18px 20px}
 .gm-code b {color:var(--mint)}
-.gmg .gm-safety {background:linear-gradient(110deg,#271e1a,#161b24); border:1px solid #ff884e66; margin-top:38px}
-.gm-safety h2 {margin-top:0; color:#ffb88e; font-size:clamp(25px,3.65cqw,34px)}
-
+.gmg .gm-safety {background:#241e1b; border:1px solid #ff884e66; max-width:none; margin-top:26px; font-size:.93em}
 @container (max-width:740px) {
-  .gm-intro,.gm-pair,.gm-recipe {grid-template-columns:1fr; gap:20px}
-  .gm-intro > div {display:contents}
-  .gm-intro h2,.gm-intro p {margin:0}
-  .gm-intro .gm-notes {order:1; margin:0}
-  .gm-intro .gm-notes p + p {margin-top:14px}
-  .gm-intro figure {width:min(94%,338px)}
-  .gmg .gm-recipe img {aspect-ratio:2.2; height:auto}
-  .gm-recipe > div {padding:0}
-  .gm-recipe figcaption {margin:0}
+  .gm-intro,.gm-recipe {grid-template-columns:1fr; gap:24px}
+  .gm-intro figure {width:min(100%,338px)}
+  .gmg .gm-recipe img {aspect-ratio:2.2; object-fit:cover}
   .gm-flow {grid-template-columns:1fr 39%; text-align:left; gap:2px 4%}
   .gm-node,.gm-link {grid-column:1; padding:0}
   .gm-node svg {float:left; margin:0 12px 0 0; width:38px}
@@ -158,8 +146,7 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
   .gm-branch span::before {content:"↔ UDP"; font-size:12px}
 }
 @container (max-width:480px) {
-  .gm-legend {display:grid; grid-template-columns:1fr 1fr 1fr; align-items:end; gap:4px; font-size:12px; line-height:1.3}
-  .gm-legend b {font-size:clamp(16px,5cqw,20px); margin-top:4px}
+  .gm-alerts {grid-template-columns:1fr}
   .gm-node svg {float:none; width:30px; height:30px; margin:0 0 3px}
   .gm-flow {font-size:13px}
   .gm-link {margin-left:0}
