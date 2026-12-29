@@ -148,6 +148,6 @@ bronco-diagnostics:
   alt: "An orange four-door Bronco against the layered cliffs of the Badlands theme"
 pawpath-dog-tracker:
   kind: Electronics
-  image: pawpath/cover.jpg
-  alt: "Pawpath C6 Rev B two-AA NiMH dog tracker housing on a 25 mm collar strap"
+  image: pawpath/rev-e-collar.webp
+  alt: "Curved Pawpath C6 two-AA tracker on a 38.1 mm collar strap"
   position: "50% 50%"
