@@ -140,8 +140,8 @@ f56-brake-duct-cap:
   position: "24% 56%"
 helmet-headset:
   kind: Electronics
-  image: helmet-headset/cover.jpg
-  alt: "Compact D helmet pod with red buttons tilted above the magnetic IMSA frame"
+  image: helmet-headset/snap.webp
+  alt: "White Bluetooth pod tilted above the IMSA mount, showing the spring contacts and red release clip"
   position: "50% 50%"
 bronco-diagnostics:
   image: bronco-diagnostics/cover.webp

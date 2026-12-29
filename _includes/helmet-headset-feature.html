@@ -16,26 +16,14 @@
 .pcn ul,.pcn ol{margin:0 0 14px;padding-left:1.3em}
 .pcn li{margin:0 0 6px}
 .pcn .k{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rail);margin:0 0 6px}
-.pcn .hero h1{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
+.pcn .hero h2{font:600 clamp(32px,6vw,56px)/1.03 var(--display);margin:0 0 18px;color:var(--ink);letter-spacing:.005em}
 .pcn .hero .sub{font-size:clamp(17px,2.1vw,19px);color:var(--mute);max-width:64ch;margin:14px 0 0}
-.pcn .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 0}
-.pcn .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.pcn .stat b{display:block;font:600 clamp(22px,2.4vw,26px)/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
-.pcn .stat span{color:var(--mute);font-size:13px}
-.pcn .lead{font-size:17.5px;color:var(--mute);max-width:68ch;margin:0 0 18px}
 .pcn figure{margin:0;min-width:0}
 .pcn figure img{display:block;width:100%;height:auto;border-radius:12px}
 .pcn figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5;max-width:80ch;font-style:italic}
-.pcn .board-film figcaption{max-width:none;font-style:normal}
-.pcn .chapters{margin:12px 0 20px}
-.pcn .chapters a{padding:9px 12px}
-.pcn .chapters time{color:var(--wire)}
 .pcn .shot{margin:20px 0 8px}
 .pcn .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:16px 0 8px}
-.pcn .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:16px 0 8px}
-.pcn .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.pcn .tile b{display:block;font:600 18px var(--display);margin-bottom:6px;color:var(--ink)}
-.pcn .tile p{margin:0;color:var(--mute);font-size:15.5px}
+.pcn .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;margin:16px 0 8px}
 .pcn .tablewrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}
 .pcn .tablewrap table{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:0}
 .pcn th,.pcn td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
@@ -46,6 +34,7 @@
 .pcn table{overflow-wrap:break-word}
 @media (max-width:640px){
  .pcn .tablewrap table,.pcn .tablewrap tbody,.pcn .tablewrap tr,.pcn .tablewrap td{display:block;width:auto}
+ .pcn .tablewrap caption{display:block}
  .pcn .tablewrap thead{display:none}
  .pcn .tablewrap tr{padding:10px 14px;border-bottom:1px solid var(--line)}
  .pcn .tablewrap tr:last-child{border-bottom:none}
@@ -53,13 +42,10 @@
  .pcn .tablewrap td:first-child{font:600 15px var(--display);margin-bottom:2px}
  .pcn .tablewrap td[data-label]:not(:first-child)::before{content:attr(data-label) " · ";font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 }
-.pcn .tcap{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 18px;max-width:80ch}
 .pcn .jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .pcn .jump a{font:500 13px var(--mono);color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
 .pcn .jump a:hover,.pcn .jump a:focus-visible{border-color:var(--wire);color:var(--wire)}
 .pcn .it-status{font-size:15px;margin:18px 0 0;border-left:3px solid var(--wire);padding:3px 0 3px 14px}
-.pcn .src li{font-size:15px;color:var(--mute)}
-.pcn .src a{word-break:break-word}
 .pcn .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(230,236,234,.22) transparent}
 .pcn .scroll::-webkit-scrollbar,.pcn .tablewrap::-webkit-scrollbar{height:6px;width:6px}
 .pcn .scroll::-webkit-scrollbar-track,.pcn .tablewrap::-webkit-scrollbar-track{background:transparent}
@@ -75,8 +61,8 @@
 .pcn figure.sch img,.pcn figure.sch svg{display:block;width:100%;height:auto;border-radius:8px}
 .pcn figure.sch figcaption{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);max-width:none}
 .pcn .sheet details{margin:0}
-.pcn .sheet summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:14px;padding:.25rem .5rem}
-.pcn .sheet:has(details[open]) figure.sch img,.pcn .sheet:has(details[open]) figure.sch svg{min-width:1500px!important}
+.pcn summary{cursor:pointer;color:var(--wire);font-weight:600;font-size:14px;padding:.25rem .5rem}
+.pcn .sheet:has(details[open]) figure.sch img,.pcn .sheet:has(details[open]) figure.sch svg{min-width:1500px!important;max-width:none}
 .pcn .sheet details[open] summary{color:var(--rail)}
 .pcn .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:var(--mute);align-items:center;margin:6px 0 14px}
 .pcn .legend svg{vertical-align:middle;margin-right:6px}
@@ -87,488 +73,153 @@
 .pcn .sch .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .pcn .sch .s.thin{stroke-width:1.2}
 .pcn .sch .tag{fill:var(--panel);stroke:var(--wire);stroke-width:1.4}
-.pcn .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:10px;padding:12px 16px;margin:14px 0 18px}
-.pcn .note p:last-child{margin-bottom:0}
 .pcn .btn{display:inline-block;margin:8px 8px 0 0;font:600 13px var(--mono);text-decoration:none;border:1px solid var(--line2);padding:7px 12px;border-radius:8px;color:var(--ink)}
 .pcn .btn:hover{border-color:var(--wire);color:var(--wire)}
+.pcn .three figcaption strong{font:600 18px var(--display);color:var(--ink);display:block;margin-bottom:4px}
+.pcn .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.pcn .two .shot{margin:0}
+.pcn .tablewrap td{overflow-wrap:anywhere}
+.pcn .tablewrap code{white-space:normal;font-size:12px}
+.pcn .tablewrap td a{white-space:nowrap}
+.pcn .tablewrap caption{text-align:left;padding:10px 12px;color:var(--mute)}
+.pcn .tablewrap th{position:sticky;top:0;background:var(--panel)}
+.pcn .tablewrap{max-height:min(70vh,740px);margin-bottom:15px}
+.pcn summary{width:fit-content}
+.pcn a:focus-visible,.pcn summary:focus-visible,.pcn .scroll:focus-visible{outline:2px solid var(--wire);outline-offset:2px}
+.pcn .sheet .scroll>a{display:block}
+.pcn .sheet .scroll svg.hh-map-svg{min-width:720px;max-width:none}
+.pcn .circuit-links{display:none}
+@media (max-width:850px){
+ .pcn .circuit-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+ .pcn .circuit-links a{padding:10px}
+}
+.pcn .sheet .scroll{overscroll-behavior-inline:contain}
 </style>
 
 <div class="pcn">
 <section class="hero">
-<span class="k">Helmet hardware · Compact D · Updated 23 December 2026</span>
-<h1>Slide the nose in. Press the tail until it clicks.</h1>
-{% include board-film.html id="rev-c"
-   src="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48"
-   poster="/assets/images/helmet-headset/film-poster.jpg?v=compact-d-48"
-   seconds=48
-   label="Silent 48-second CAD animation showing how to dock and release the Compact D headset and how the case closes"
-   caption="Watch the gold pins retract as the hook catches. Orange marks the pod against the teal frame, then the lid against the teal base. Flex and sealant movement are illustrative." %}
-<nav class="jump chapters" id="pod-chapters" aria-label="Play a video chapter">
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=4"><time datetime="PT4S">0:04</time> Nose tab</a>
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=12"><time datetime="PT12S">0:12</time> Latch &amp; pins</a>
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=17.5"><time datetime="PT17.5S">0:17.5</time> Release</a>
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=21"><time datetime="PT21S">0:21</time> Three mounts</a>
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=25"><time datetime="PT25S">0:25</time> Inside the pod</a>
-  <a href="/assets/images/helmet-headset/assembly.mp4?v=compact-d-48#t=37.5"><time datetime="PT37.5S">0:37.5</time> Clips &amp; seal</a>
-</nav>
-<script>
-  (() => {
-    const film = document.getElementById('rev-c-film');
-    const chapters = document.getElementById('pod-chapters');
-    if (!film || !film.canPlayType('video/mp4')) return;
-    let requestedTime;
-    film.addEventListener('loadedmetadata', () => {
-      if (requestedTime !== undefined) {
-        film.currentTime = requestedTime;
-        requestedTime = undefined;
-      }
-    });
-    chapters.addEventListener('click', event => {
-      const link = event.target.closest('a');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const time = Number(link.hash.slice(3));
-      if (film.readyState) film.currentTime = time;
-      else requestedTime = time;
-      film.scrollIntoView({block: 'nearest'});
-      film.play().catch(() => film.focus());
-    });
-  })();
-</script>
-<p class="sub">I wanted to take the electronics off my helmet without unplugging the speakers and mic. Two pairs of magnets guide the pod into place, and a tab and a spring latch hold it at opposite ends. One push on the rear ledge releases it for charging at my desk.</p>
-<div class="stats">
-  <div class="stat"><b>49.5 × 100.2 mm</b><span>pod and frame seated, excluding antenna</span></div>
-  <div class="stat"><b>0 / 0 / 0</b><span>ERC · DRC · parity</span></div>
-  <div class="stat"><b>16 MB / 8 MB</b><span>WROVER Flash / PSRAM</span></div>
-  <div class="stat"><b>125 mW × 2</b><span>stereo @ 32 Ω (0.65 W IMSA)</span></div>
-  <div class="stat"><b>5.80M</b><span>host firmware checks passed</span></div>
-</div>
-<nav class="jump" aria-label="Jump to section">
-  <a href="#design">Design</a>
-  <a href="#fit">Helmet fit</a>
-  <a href="#pod">Case &amp; seal</a>
-  <a href="#mounts">Latch &amp; Dock C</a>
-  <a href="#radio">Radio &amp; power</a>
-  <a href="#audio">Audio &amp; headsets</a>
-  <a href="#schematic">Schematics</a>
-  <a href="#pcb">PCB &amp; EMI</a>
-  <a href="#parts">Parts list</a>
-  <a href="#verified">Verified &amp; bring-up</a>
-</nav>
-</section>
-
-<h2 id="design">One pod for the car, bike and desk</h2>
-<p>In the car the pod links to the Track Intercom. On a motorcycle I want each rider’s pod to talk to a base station on their own bike, with the two stations handling the longer radio link. A phone can pair directly. The desk dock uses the same latch for charging and firmware updates.</p>
-<p>The Rev C board and Dock C contacts stayed put. I trimmed the case around the board and opened four windows along each rail of the helmet mount. The base and lid went from 32.43 to 24.10 cm³ of plastic, down 26%. The IMSA frame went from 48.67 to 11.71 cm³, down 76%. These figures come from the solid models. I still need to weigh a complete assembly with the battery and harness.</p>
-<p class="it-status"><strong>Prototype status.</strong> The CAD checks cover all three mounts. I checked 49 positions along the IMSA insertion path and the nominal fit of the six lid clips. The PCB packages and firmware have passed their <a href="#verified">software checks</a>. I still need to test a physical build for fit, retention, water ingress, radio performance and audio.</p>
-
-<h2 id="fit">Will it clear the visor and HANS straps?</h2>
-<p>The frame is 40 mm wide with a 115 mm radius across the helmet and straight rails along its length. The pod measures 49.5 mm across the clips. With the example antenna fitted, the seated assembly is 138.9 mm long. The tail needs space to swing up before the front tab can slide out.</p>
-<div class="note">
-<p><strong>Allow for the whole motion.</strong> The model fits within a <strong>52 × 146 mm</strong> rectangle throughout insertion and extends up to <strong>46 mm</strong> out from the centre of the saddle. That includes the example antenna. Allow extra room for the adhesive, actual antenna, cables, plugs, fingers and moving tethers.</p>
-<p><a href="/assets/images/helmet-headset/compact-d-fit.pdf" class="btn">Download the fit template and sections · PDF</a></p>
-<p>Print page 1 on US Letter at 100% and check the 50 mm ruler. Pages 2 and 3 show the tab, hook, contacts and lid seam.</p>
-</div>
-<p>I’ll try an empty print with the leads and antenna fitted, checking both HANS releases, full tether travel, visor movement and gloved access in a stationary car. A rocking saddle or any snag rules out that position. Fit on my helmet and the breakaway load are still unknown. I’ll check the helmet maker’s instructions and event rules before attaching anything and leave the shell, anchors and straps unmodified.</p>
-
-<h2 id="pod">Six clips and a continuous RTV groove</h2>
-<p>The ASA body is <strong>46.0 × 89.6 × 19.0 mm</strong>. Three clips on each side of the base snap into recesses in the lid. That leaves the seal path uninterrupted and eliminates screws and threaded inserts. The clips stay closed when I release the pod from its mount.</p>
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/inside.jpg"><img src="/assets/images/helmet-headset/inside.jpg" width="1920" height="913" alt="Exploded pod with lid and antenna above the red PCB, silver pouch cell and base" loading="lazy"></a><figcaption>The 40 × 84 mm board sits over a 2,000 mAh cell. The antenna leaves through the lid, and the wiring for the headset stays with the mount.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/seam.jpg"><img src="/assets/images/helmet-headset/seam.jpg" width="1920" height="913" alt="Cross-section through an orange lid ridge, a white RTV bead and a teal side clip" loading="lazy"></a><figcaption>The clip on the right catches above the seam. The 0.60 × 0.60 mm ridge leaves 0.30 mm on both sides and underneath in the 1.20 × 0.90 mm groove.</figcaption></figure>
-</div>
-<p>I’ll dry-fit the lid, then try a small bead of electronics-compatible, noncorrosive room-temperature vulcanizing (RTV) silicone on an empty sample. I’ll check the centre of a test joint for full cure, keep sealant clear of the clips and contacts, and leak-test the empty case. The contact window, button boot, LED lens and antenna fitting each need a separate seal. The pod has no IP rating.</p>
-
-<h3>Case details</h3>
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-iso.png"><img src="/assets/images/helmet-headset/pod-iso.png" alt="Compact D pod with six exterior clips" loading="lazy"></a><figcaption>The buttons and indicator sit on the lid. The USB and headset leads exit the frame, so the pod needs no jack or USB cutout.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-cutaway.png"><img src="/assets/images/helmet-headset/pod-cutaway.png" alt="Compact D pod cutaway showing cell, RTV groove and pogo bay" loading="lazy"></a><figcaption>Cutaway: 2000 mAh pouch cell clear of the 8 × 2 mm magnet pockets (Z 3.2–10.2 mm), PCB at Z 11.2–12.8 mm, the RTV seal groove and the isolated pogo bay.</figcaption></figure>
-</div>
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-top.png"><img src="/assets/images/helmet-headset/pod-top.png" alt="Compact D pod top view" loading="lazy"></a><figcaption>Top view: UP bar, MFB dome and DOWN dot tactile shapes under the TPU boot, with the indicator lens between UP and MFB.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-bottom.png"><img src="/assets/images/helmet-headset/pod-bottom.png" alt="Compact D pod underside with 2x7 ENIG pogo target window" loading="lazy"></a><figcaption>The 18.6 × 7.4 mm window exposes two rows of seven flat gold contacts. A separate gasket seals against the underside of the board.</figcaption></figure>
-</div>
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-internals.png"><img src="/assets/images/helmet-headset/pod-internals.png" alt="Compact D pod internals through the translucent shell" loading="lazy"></a><figcaption>Through the shell: red/blue keyed N52 disc magnets, raised board supports, PCB outline and 14 gold pogo pads.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-rear.png"><img src="/assets/images/helmet-headset/pod-rear.png" alt="Compact D pod trailing edge with latch catch" loading="lazy"></a><figcaption>Trailing edge: the rear snap-over hook engages a 12 mm catch while the nose tab locks under the front lip first.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/pod-antenna-end.png"><img src="/assets/images/helmet-headset/pod-antenna-end.png" alt="Compact D pod antenna end view" loading="lazy"></a><figcaption>The RP-SMA boss reaches 21.8 mm above the base of the pod, or 28.2 mm from the saddle centre when seated.</figcaption></figure>
-</div>
-
-<p>The short, keyed battery lead solders to the <strong>J102</strong> pads. There’s 4.2 mm of headroom for the lead under the lid. In the model the protected 36 × 60 × 7 mm pouch sits 0.7 mm above the two magnets and 1.0 mm below the board. A separate Semitec 103AT-2 thermistor on <strong>TH101</strong> measures the pouch temperature for the charger.</p>
-
-<h2 id="mounts">How the pod locks onto the frame</h2>
-<p>With power disconnected, start 4 mm back with the tail raised about 10°. Slide the tab at the antenna end under the lip, then lower the tail. The magnets draw the pod toward the rails. As the pins compress, the rear hook flexes back, clears the catch and springs over it. Check that the pod sits flat and both ends resist a light lift.</p>
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/tab.jpg"><img src="/assets/images/helmet-headset/tab.jpg" width="1920" height="913" alt="Orange nose tab inside the pocket under the teal front lip" loading="lazy"></a><figcaption>The 18 mm wide tab enters first. Once the pod sits flat, the front lip overlaps it by 1.55 mm.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/latch.jpg"><img src="/assets/images/helmet-headset/latch.jpg" width="1920" height="913" alt="Teal rear hook over the orange catch beside gold probes touching the red PCB" loading="lazy"></a><figcaption>The hook overlaps the 12 mm catch by 1.05 mm. The two rows of spring probes compress 1.20 mm against the gold pads in the model.</figcaption></figure>
-</div>
-<p><strong>To remove it,</strong> push the centre ledge back until the hook clears. Lift the tail, then slide the nose out. The guarded hook belongs to the mount. Leave the antenna and the six case clips alone.</p>
-
-<h3>Two helmet frames and a desk dock</h3>
-<p>The IMSA and stereo frames each carry 14 probes. The flat desk dock only needs pins 1–5 for USB and identification. A resistor on the same Dock C board tells the pod which harness it’s on. The connector bodies sit at the ends of short leads, clear of the release arm.</p>
-<div class="three">
-<figure class="shot"><a href="/assets/images/helmet-headset/mount-moto-iso.png"><img src="/assets/images/helmet-headset/mount-moto-iso.png" alt="Motorcycle and stereo car Air Mount" loading="lazy"></a><figcaption><strong>Moto / Stereo Car Air Mount</strong><br>DOCK_ID 47 kΩ · 3.5 mm TRS stereo · 2.5 mm electret mic · USB-C · 14 pogo pins · 11.73 cm³</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/mount-imsa-iso.png"><img src="/assets/images/helmet-headset/mount-imsa-iso.png" alt="IMSA Car Air Mount" loading="lazy"></a><figcaption><strong>IMSA Car Air Mount</strong><br>DOCK_ID 10 kΩ · 4-pin IMSA lead · USB-C · 14 pogo pins · 11.71 cm³</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/dock-usb-iso.png"><img src="/assets/images/helmet-headset/dock-usb-iso.png" alt="Magnetic USB desk charging and flashing dock" loading="lazy"></a><figcaption><strong>USB Desk Charging &amp; Flashing Dock</strong><br>DOCK_ID 0 Ω · USB-C · 5 pogo pins (GND, VBUS, D+, D−, ID) · 10.78 cm³</figcaption></figure>
-</div>
-<div class="three">
-<figure class="shot"><a href="/assets/images/helmet-headset/mount-moto-rear.png"><img src="/assets/images/helmet-headset/mount-moto-rear.png" alt="Moto mount rear view showing snap latch, magnets and pogo pins" loading="lazy"></a><figcaption><strong>Moto mount, rear 3/4:</strong> 15.80 mm P75-J1-60g spring probes reach Z 12.35 mm for 1.20 mm nominal compression; 11.73 cm³ printed frame.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/mount-imsa-rear.png"><img src="/assets/images/helmet-headset/mount-imsa-rear.png" alt="IMSA mount rear view showing snap latch, magnets and pogo pins" loading="lazy"></a><figcaption><strong>IMSA mount, rear 3/4:</strong> opposing red/blue magnet polarity keys the pod in one orientation only; 11.71 cm³ printed frame in place of 48.67 cm³.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/dock-usb-rear.png"><img src="/assets/images/helmet-headset/dock-usb-rear.png" alt="USB desk dock rear view" loading="lazy"></a><figcaption><strong>Desk dock, rear 3/4:</strong> only pins 1–5 populated; audio outputs stay muted on the desk.</figcaption></figure>
-</div>
-
-<h3>Universal Dock C carrier PCB</h3>
-<p>Instead of hand-soldering wires directly onto 14 free-floating spring barrels, Rev C adds a tiny <strong>32.60 × 10.20 × 0.8 mm</strong> 2-layer bare carrier board (<strong>Dock C</strong>) that nests inside the wiring bay of all three mounts. Its 1.20 mm plated holes accept 1.02 mm P75-J1-60g barrels directly, keep speaker return (<code>SGND</code>) and electret return (<code>MGND</code>) routed independently to pod pins 10 and 6, and keep the bridged IMSA speaker leads (<code>S+</code> / <code>S−</code>) completely floating.</p>
-
-<div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/dock-c-top.png"><img src="/assets/images/helmet-headset/dock-c-top.png" alt="Dock C carrier PCB pod side" loading="lazy"></a><figcaption>Dock C pod side (antenna up): keyed corner chamfers, square pin 1, 14× 1.20 mm pogo holes and top GND pour.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/dock-c-bottom.png"><img src="/assets/images/helmet-headset/dock-c-bottom.png" alt="Dock C carrier PCB wiring side" loading="lazy"></a><figcaption>Dock C wiring side: mirrored silkscreen labels for USB (<code>D+/D−/G/5V</code>), <code>R1 ID</code>, stereo (<code>L/R/SG/MG/EM</code>) and IMSA (<code>S+/S−/M+/M−</code>).</figcaption></figure>
-</div>
-
-<div class="tablewrap">
-<table>
-<thead><tr><th>Mount</th><th>J1 pogo pins</th><th>R1 (ID to GND)</th><th>J3 harness pads</th></tr></thead>
-<tbody>
-<tr><td>USB Desk Dock</td><td data-label="Pogo pins">1–5 only</td><td data-label="R1">0 Ω wire link</td><td data-label="J3">Leave all open (amps muted)</td></tr>
-<tr><td>IMSA Helmet Mount</td><td data-label="Pogo pins">1–14</td><td data-label="R1">10 kΩ 1%</td><td data-label="J3">S+ / S− → IMSA 2 / 4 (floating); M+ / M− → IMSA 3 / 1</td></tr>
-<tr><td>Moto / Stereo Mount</td><td data-label="Pogo pins">1–14</td><td data-label="R1">47 kΩ 1%</td><td data-label="J3">L / R / SG → 3.5 mm TRS tip / ring / sleeve; EM / MG → 2.5 mm tip / sleeve</td></tr>
-</tbody>
-</table>
-</div>
-<p class="tcap">Every mount wires J2 (G, 5V, D+, D−) to a short female USB-C device pigtail that includes two 5.1 kΩ Rd pull-downs on CC1 and CC2. Viewed from the empty mount's contact side with antenna (+Y) up: top row left-to-right is <code>1 GND, 2 VBUS, 3 D+, 4 D−, 5 ID, 6 MGND, 7 Moto mic</code>; bottom row is <code>8 L, 9 R, 10 SGND, 11 SPK+, 12 SPK−, 13 MIC+, 14 MIC−</code>.</p>
-
-<h2 id="radio">Radio, bike base stations, power path and USB500 charging</h2>
-<p>For rider-to-rider communications, I’m keeping the long-range radio and its antenna on a <strong>base station mounted on each bike</strong>. The bike supplies the power for that link. The helmet only needs a short wireless connection to the station, so there’s no cable between rider and motorcycle.</p>
-<p>Inside the pod, U1 is the <strong>ESP32-WROVER-IE-N16R8</strong> (C701352): dual-core 240 MHz, 16 MB Flash, 8 MB PSRAM, Classic Bluetooth (HFP wideband + A2DP + AVRCP), BLE, and 2.4 GHz Wi-Fi / ESP-NOW LR — sized to clear the RAM ceiling hit in <a href="https://github.com/MrBlahhhh/Touge-mesh-firmware">Touge-mesh-firmware</a> so the pod also has headroom for direct 2.4 GHz mesh when riding without base stations. The built-in U.FL jack connects via short coax to the IP67 RP-SMA bulkhead on the +Y edge (stubby blade for a track car or bike base-station link, higher-gain whip for direct 2.4 GHz bike-to-bike). Because the <code>-IE</code> variant uses an external antenna, Espressif's datasheet confirms it has no PCB antenna keepout zone; long-range sub-GHz radio and GNSS live on the bike base station rather than the helmet.</p>
-<p>I cleaned up the power architecture in Rev C:</p>
-<ul>
-<li><strong>Hardware-default USB500 charging:</strong> BQ24074 (<code>U101</code>) straps <code>EN2 = GND</code> and pulls <code>EN1</code> up to regulated <code>VSYS</code> (≤4.4 V) via <code>R113</code> (10 kΩ), setting a <strong>500 mA USB input ceiling</strong> and <strong>445 mA nominal charge target</strong> immediately on plug-in. The boot strap on <code>GPIO12</code> (MTDI) is now unconnected. I still need to check startup and CH340K flashing on USB power alone with a suitable source.</li>
-<li><strong>Power-path boost separation:</strong> The <code>TPS61023</code> 4.92 V audio boost (<code>U6</code>) now draws from <code>VSYS</code> through a 2 A fuse (<code>F102</code>) rather than <code>VBAT</code>, so playing audio while plugged into USB does not fool the charger's termination detector.</li>
-<li><strong>Guaranteed button and reset margins:</strong> An MMBT3904 inverter (<code>Q102</code>) gives the middle button (<code>GPIO34</code>) a clean 3.3 V active-low signal down to an empty cell, while <code>Q101</code> (2N7002) still forces ESP32 <code>EN</code> low on a long hardware hang-reset hold. A 2 kΩ pulldown (<code>R360</code>) on <code>GPIO15</code> (MTDO) holds the stereo amp and boost off cleanly during cold start and flashing.</li>
-<li><strong>Two-day runtime budget:</strong> On a 2000 mAh pouch cell (1,600 mAh usable with 20% reserve), eight 20-minute instructing sessions per day across two days use ~830 mAh calculated when powered off between sessions, backed up by a 30-minute quiet-off timer beside the intercom.</li>
-</ul>
-
-<h2 id="audio">Audio: IMSA bridged mono, stereo motorcycle &amp; noise rejection</h2>
-<p>The pod carries two completely separate output stages fed from the <strong>TLV320AIC3104</strong> 48 kHz I²S codec (PLL clocked from 3.072 MHz BCLK, 3.0 V analog and 1.8 V core LDOs). Both share the 4.92 V boost via a two-diode <code>BST_EN</code> OR so the boost shuts down completely when undocked or on the desk dock:</p>
-<ul>
-<li><strong>IMSA car path (<code>10 kΩ</code> mount):</strong> Bridged <strong>MAX98306</strong> left channel (+9 dB) through the full Track Intercom Rev B+D speaker LC/bead filter into your 14 Ω helmet speakers (3.02 V RMS / 0.65 W ideal ceiling, ~+6.5 dB louder than the estimated Speedcom), paired with the floating 146 Ω dynamic mic on <code>LINE1L</code> through the 20-part Rev D+E phone-band filter (zero bias stubs). MAX98306's unused right channel parks on bare test pads <code>TP1</code>/<code>TP2</code> because bridged outputs cannot share a 3.5 mm TRS common ground sleeve.</li>
-<li><strong>Moto / Stereo path (<code>47 kΩ</code> mount):</strong> Ground-referenced DirectDrive <strong>HT97220LSQER</strong> (<code>C46955890</code>, +6 dB gain, 16 Hz bass corner, 100 nF bias cap <code>C362</code>) delivers <strong>125 mW × 2 @ 32 Ω</strong> into standard 3.5 mm TRS helmet speakers, paired with a 2.0 V / 2.2 kΩ electret mic feed on <code>LINE1R</code>.</li>
-</ul>
-
-<h3>IMSA vs motorcycle headset interface</h3>
-<p>Both paths start at the same <strong>TLV320AIC3104</strong> 48 kHz codec, but they are different analog circuits and cannot share one connector. The mount’s ID resistor selects the profile; Bluetooth and the base station do not change the electrical interface.</p>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Function</th><th>IMSA path · 10 kΩ mount</th><th>Motorcycle / stereo path · 47 kΩ mount</th></tr></thead>
-<tbody>
-<tr><td><strong>Speaker amplifier</strong></td><td data-label="IMSA">MAX98306 left channel only, +9 dB, mono bridged output</td><td data-label="Motorcycle">HT97220LSQER DirectDrive, +6 dB, ground-referenced stereo</td></tr>
-<tr><td><strong>Speakers</strong></td><td data-label="IMSA">14 Ω IMSA helmet circuit through the full Track Intercom LC/bead filter; 3.02 V RMS / 0.65 W ideal ceiling</td><td data-label="Motorcycle">Standard 3.5 mm TRS stereo speakers; 125 mW × 2 @ 32 Ω; 28–32 Ω is the sweet spot, 64 Ω Cardo JBL works about 3 dB quieter</td></tr>
-<tr><td><strong>Microphone</strong></td><td data-label="IMSA">Floating 146 Ω dynamic mic on <code>LINE1L</code> through the 20-part phone-band/RFI filter; <strong>zero bias</strong></td><td data-label="Motorcycle">Electret capsule with 2.0 V / 2.2 kΩ bias on <code>LINE1R</code>, wired to a 2.5 mm mic jack</td></tr>
-<tr><td><strong>Connector</strong></td><td data-label="IMSA">Potted 4-pin IMSA lead; one speaker circuit, so mono by design</td><td data-label="Motorcycle">3.5 mm TRS speaker plug with common ground sleeve + separate 2.5 mm mic plug</td></tr>
-<tr><td><strong>Active state</strong></td><td data-label="IMSA">Only when the 10 kΩ IMSA mount is fitted</td><td data-label="Motorcycle">Only when the 47 kΩ stereo mount is fitted</td></tr>
-</tbody>
-</table>
-</div>
-<p><strong>Why they cannot be merged:</strong> the bridged IMSA amplifier cannot tolerate a common-ground TRS speaker load, and the unbalanced dynamic mic must not receive electret bias. Only one path is powered at a time; both amplifiers share the 4.92 V audio boost through a diode OR and shut down when undocked or on the desk dock. Dock C keeps the speaker return (<code>SGND</code>) and microphone return (<code>MGND</code>) separate all the way to pod pins 10 and 6, so the stereo speakers’ common ground does not contaminate the microphone return.</p>
-
-<div class="tablewrap">
-<table>
-<thead><tr><th>Headset / load</th><th>Rev C profile</th><th>Compatibility &amp; bench note</th></tr></thead>
-<tbody>
-<tr><td>14 Ω IMSA helmet + 146 Ω dynamic mic</td><td data-label="Profile">10 kΩ mount · <code>kit imsa</code></td><td data-label="Note">Primary track target. Floating bridged mono, 0.65 W ideal ceiling, no mic bias. Compare speech and loudness against Speedcom on hardware.</td></tr>
-<tr><td>28–32 Ω open stereo + electret (Cardo/Sena)</td><td data-label="Profile">47 kΩ mount · <code>kit stereo</code></td><td data-label="Note">Sweet spot for HT97220 (125 mW/ch @ 32 Ω, −3.1 dBFS cap, 2.0 V electret bias).</td></tr>
-<tr><td>64 Ω Cardo JBL stereo</td><td data-label="Profile">47 kΩ mount · <code>kit stereo</code></td><td data-label="Note">Safe electrically (~62 mW/ch, ~3 dB quieter than 32 Ω); evaluate loudness and per-ear EQ on hardware.</td></tr>
-<tr><td>16 Ω stereo / 6.9 Ω student / 3.6 Ω 5-pin</td><td data-label="Profile"><code>stereo16</code> / <code>student</code> / <code>lowz</code></td><td data-label="Note">Capped at −12 / −7.5 / −13 dBFS for dummy-load bench qualification first. Keep 8 Ω stereo off the HT97220.</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="note">
-<p><strong>Measured DSP mic noise rejection (72 host test cases):</strong> The shared firmware's level-triggered noise gate attenuates quiet background noise by <strong>15 dB</strong> between phrases. At 16 kHz wideband voice, the default 150 Hz wind filter cuts 75 Hz rumble by <strong>13.1 dB</strong> while talking (<strong>28.1 dB</strong> quiet), and the 300 Hz wind mode cuts 75 Hz by <strong>24.9 dB</strong> talking (<strong>39.9 dB</strong> quiet) while leaving 600 Hz speech virtually untouched (−0.44 dB).</p>
-</div>
-
-<h2 id="schematic">The schematics</h2>
-<p>Five pod sheets (203 parts) plus the universal Dock C carrier sheet (sheet 06). KiCad 10 ERC reports <strong>0 errors and 0 warnings</strong> on both projects, and all independent pin/polarity/filter-chain assertions pass. Click any block in the overview to jump to its sheet, and use <em>Enlarge drawing</em> to inspect fine pin labels.</p>
-<div class="legend sch">
-  <span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w r"/></svg>power rail / symbol pin</span>
-  <span><svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" class="w"/></svg>signal</span>
-  <span><svg width="34" height="14" aria-hidden="true"><line x1="2" y1="7" x2="32" y2="7" class="w"/><line x1="17" y1="7" x2="17" y2="14" class="w"/><circle cx="17" cy="7" r="3" class="dot"/></svg>joined</span>
-  <span><svg width="40" height="18" aria-hidden="true"><polygon class="tag" points="2,9 8,2 38,2 38,16 8,16"/></svg>continues on another sheet</span>
-  <span><svg width="20" height="16" aria-hidden="true"><circle cx="10" cy="8" r="4.5" class="b"/></svg>test pad</span>
-  <span><svg width="20" height="16" aria-hidden="true"><path class="s thin" d="M6 4l8 8m0 -8l-8 8"/></svg>pin left open</span>
-</div>
-
-<section class="sheet" id="sch-overview">
-  <div class="tb"><span class="no">0</span><h3>Overview</h3><span class="refs">click a block</span></div>
-  <figure class="sch">
-    <div class="scroll" tabindex="0">
-      <svg viewBox="0 0 1200 660" width="1200" height="660" class="hh-map-svg" role="img" aria-label="Helmet Headset Rev C system map of the schematic sheets">
-<title>Helmet Headset Rev C · System map</title>
-<style>
-svg.hh-map-svg{background:#141b1d;color:#e6ecea}
-.hh-map-svg text{font:16px "DejaVu Sans",Arial,sans-serif;fill:#e6ecea}
-.hh-map-svg .small{font-size:15px;fill:#b8c7c3}
-.hh-map-svg .heading{font-size:21px;font-weight:bold}
-.hh-map-svg .chip,.hh-map-svg .wire,.hh-map-svg .label{font:15px "DejaVu Sans Mono",Consolas,"Liberation Mono",monospace}
-.hh-map-svg .wire,.hh-map-svg .chip{fill:#61dcbd}
-.hh-map-svg .chip{font-weight:bold}
-.hh-map-svg .supply{fill:#ff8d7d}
-.hh-map-svg .board{fill:#1a2321;stroke:#72918b;stroke-width:1.5;transition:stroke .15s}
-.hh-map-svg a:hover .board,.hh-map-svg a:focus-visible .board{stroke:#4fd0b4;stroke-width:2.6}
-.hh-map-svg path{fill:none;stroke:#4fd0b4;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
-.hh-map-svg .power{stroke:#ff7b6c}
-</style>
-<rect x="0" y="0" width="1200" height="660" fill="#141b1d"/>
-<a href="#sch-power" aria-label="Jump to sheet 01 Power">
-<g transform="translate(30 32)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip supply">01   POWER</text>
-<text x="20" y="76" text-anchor="start" class="heading">BQ24074 · TPS61023</text>
-<text x="20" y="110" text-anchor="start" class="small">USB500 default, cell NTC, gauge</text>
-<text x="20" y="134" text-anchor="start" class="small">3.3 V buck-boost + 4.92 V boost</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">U101–102 · U6 · U7 · J102</text>
-</g></a>
-<a href="#sch-radio" aria-label="Jump to sheet 02 Radio &amp; USB">
-<g transform="translate(456 32)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip">02   RADIO &amp; USB</text>
-<text x="20" y="76" text-anchor="start" class="heading">ESP32-WROVER-IE</text>
-<text x="20" y="110" text-anchor="start" class="small">16 MB Flash / 8 MB PSRAM, U.FL</text>
-<text x="20" y="134" text-anchor="start" class="small">CH340K, buttons and RGB LED</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">U1 · U401 · D1 · SW1–3</text>
-</g></a>
-<a href="#sch-codec" aria-label="Jump to sheet 03 Codec">
-<g transform="translate(882 32)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip">03   CODEC</text>
-<text x="20" y="76" text-anchor="start" class="heading">TLV320AIC3104</text>
-<text x="20" y="110" text-anchor="start" class="small">48 kHz I²S, PLL from BCLK</text>
-<text x="20" y="134" text-anchor="start" class="small">3.0 V analog + 1.8 V core</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">U201 · U202 · U203</text>
-</g></a>
-<a href="#sch-audio" aria-label="Jump to sheet 04 IMSA &amp; Dock">
-<g transform="translate(30 404)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip">04   IMSA &amp; DOCK</text>
-<text x="20" y="76" text-anchor="start" class="heading">MAX98306 · J301</text>
-<text x="20" y="110" text-anchor="start" class="small">2×7 B.Cu ENIG pogo contacts</text>
-<text x="20" y="134" text-anchor="start" class="small">Bridged 14 Ω + phone filter</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">U301 · J301 · L301–304</text>
-</g></a>
-<a href="#sch-stereo" aria-label="Jump to sheet 05 Stereo &amp; Moto">
-<g transform="translate(456 404)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip">05   STEREO &amp; MOTO</text>
-<text x="20" y="76" text-anchor="start" class="heading">HT97220LSQER</text>
-<text x="20" y="110" text-anchor="start" class="small">125 mW × 2 @ 32 Ω DirectDrive</text>
-<text x="20" y="134" text-anchor="start" class="small">LINE1R electret + DOCK_ID ADC</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">U302 · C360–373 · R374–390</text>
-</g></a>
-<a href="#sch-dock" aria-label="Jump to sheet 06 Universal Dock C Carrier">
-<g transform="translate(882 404)">
-<rect width="288" height="224" class="board" rx="11"/>
-<text x="20" y="34" text-anchor="start" class="chip">06   DOCK C CARRIER</text>
-<text x="20" y="76" text-anchor="start" class="heading">2-Layer Mount PCB</text>
-<text x="20" y="110" text-anchor="start" class="small">14× P75-J1 spring probes + R1 ID</text>
-<text x="20" y="134" text-anchor="start" class="small">Desk · IMSA · Moto universal</text>
-<rect x="20" y="161" width="248" height="1" fill="#40524f"/>
-<text x="20" y="195" text-anchor="start" class="label">J1 · J2 USB · J3 Audio · R1</text>
-</g></a>
-<path class="power" d="M318 130H456m-10 -6l10 6 -10 6"/>
-<text x="387" y="116" text-anchor="middle" class="wire supply">V3V3 · PWR_EN</text>
-<path class="signal" d="M318 180H456m-10 -6l10 6 -10 6M328 186l-10 -6 10 -6"/>
-<text x="387" y="166" text-anchor="middle" class="wire">I²C · BST_EN</text>
-<path class="signal" d="M744 144H882m-10 -6l10 6 -10 6M754 150l-10 -6 10 -6"/>
-<text x="813" y="130" text-anchor="middle" class="wire">I²C 0x18 · I²S</text>
-<path class="power" d="M174 256V404m-6 -10l6 10 6 -10"/>
-<text x="191" y="335" text-anchor="start" class="wire supply">4.92 V PVDD · VBUS</text>
-<path class="signal" d="M600 256V404m-6 -10l6 10 6 -10M594 266l6 -10 6 10"/>
-<text x="617" y="335" text-anchor="start" class="wire">DOCK_ID · MOTO_EN</text>
-<path class="signal" d="M318 495H456m-10 -6l10 6 -10 6M328 501l-10 -6 10 -6"/>
-<text x="387" y="481" text-anchor="middle" class="wire">Pogo pins 7–9</text>
-<path class="signal" d="M318 550H456m-10 -6l10 6 -10 6"/>
-<text x="387" y="536" text-anchor="middle" class="wire">MOTO_SPK · MIC</text>
-<path class="signal" d="M744 516H882m-10 -6l10 6 -10 6M754 522l-10 -6 10 -6"/>
-<text x="813" y="502" text-anchor="middle" class="wire">2×7 P75-J1</text>
-</svg>
-    </div>
-    <figcaption>System map across all five pod sheets and the companion Dock C carrier PCB. Click any block to jump to its vector drawing below.</figcaption>
+  <span class="k">Helmet headset · Rev C4 · Updated 28 December 2026</span>
+  <h2 id="design">The wiring stays on the helmet</h2>
+  <p class="sub">I teach from the right seat. When I climb out of one student’s car and into the next, I want to leave the speakers and mic plugged into my helmet and have no cord running to the intercom.</p>
+  <figure class="shot">
+    <a href="/assets/images/helmet-headset/snap.webp"><img src="/assets/images/helmet-headset/snap.webp" width="1680" height="991" alt="White headset pod tipped up at the rear, exposing gold spring contacts and a red release clip beside the IMSA lead"></a>
+    <figcaption>My track mount in CAD. The short lead takes the helmet’s existing IMSA plug. The radio, battery and controls come off together.</figcaption>
   </figure>
+  <p class="it-status">I printed the case and mount in ASA. The empty case clips in and releases. I’ve ordered five assembled Rev C4 boards and five bare Dock C boards. I still have to fit the electronics and hear it in the helmet.</p>
+  <nav class="jump" aria-label="Headset sections">
+    <a href="#mounts">Three mounts</a>
+    <a href="#fit">Clip &amp; fit</a>
+    <a href="#radio">Controls</a>
+    <a href="#pod">Inside the pod</a>
+    <a href="#audio">Audio</a>
+    <a href="#pcb">Boards</a>
+    <a href="#schematic">Schematics</a>
+    <a href="#parts">Parts list</a>
+    <a href="#verified">First tests</a>
+  </nav>
 </section>
 
-<section class="sheet" id="sch-power">
-  <div class="tb"><span class="no">01</span><h3>Power, charging and boost</h3><span class="refs">U101–102 · U6 · U7 · J102 · TH101 · Q101–102</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/power.svg"><img src="/assets/images/helmet-headset/sheets/power.svg" alt="Rev C power, charging and boost schematic" loading="lazy"></a></div><figcaption>Dock VBUS input protection (F101, D101 C2827694), BQ24074 hardware-default USB500 charger (EN2=GND, EN1→VSYS via R113, 445 mA target), remote pouch NTC TH101, MAX17048 gauge, TPS63001 3.3 V buck-boost, Q102 active-low MFB sense, Q101 hang-reset and TPS61023 4.92 V VSYS-fed amplifier boost.</figcaption></figure>
-</section>
+<h2 id="mounts">Two helmets and a place to charge</h2>
+<p>I wanted to move the pod between helmets without having to find a menu with gloves on. A resistor in each mount tells the pod which audio circuit to use. At my desk, a wire link in the same spot tells it to switch both amplifiers off.</p>
+<div class="three">
+  <figure>
+    <a href="/assets/images/helmet-headset/race.webp"><img src="/assets/images/helmet-headset/race.webp" width="1680" height="1243" loading="lazy" alt="Pod seated on the track mount with a single four-pin IMSA socket"></a>
+    <figcaption><strong>Track · 10 kΩ</strong>One IMSA socket for the mono speakers and dynamic mic already in my helmet.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/helmet-headset/moto.webp"><img src="/assets/images/helmet-headset/moto.webp" width="1680" height="1243" loading="lazy" alt="The same pod on a motorcycle mount with two short socket leads"></a>
+    <figcaption><strong>Motorcycle · 47 kΩ</strong>A 3.5 mm stereo socket for the speakers and a 2.5 mm socket for a compatible electret mic.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/helmet-headset/dock.webp"><img src="/assets/images/helmet-headset/dock.webp" width="1680" height="1243" loading="lazy" alt="Pod sitting on a desktop charging base with a USB cable and no rear clip"></a>
+    <figcaption><strong>Desk · wire link</strong>Five contacts for charging, firmware updates and dock detection. Magnets hold the pod down without a clip.</figcaption>
+  </figure>
+</div>
+<p><strong>USB stays on the desk.</strong> There’s no charging port on the pod or either helmet mount. I can leave both helmets in the garage and take just the pod inside.</p>
 
-<section class="sheet" id="sch-radio">
-  <div class="tb"><span class="no">02</span><h3>Radio, USB bridge and controls</h3><span class="refs">U1 · U401 · Q401–402 · D1 · SW1–3</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/radio.svg"><img src="/assets/images/helmet-headset/sheets/radio.svg" alt="Rev C radio, USB bridge and controls schematic" loading="lazy"></a></div><figcaption>ESP32-WROVER-IE-N16R8 (16 MB Flash / 8 MB PSRAM, U.FL external antenna, GPIO12 left open), CH340K 3.3 V USB-UART bridge with MMBT3904 auto-reset, SKRAAKE010 buttons and C601684 RGB LED.</figcaption></figure>
-</section>
-
-<section class="sheet" id="sch-codec">
-  <div class="tb"><span class="no">03</span><h3>Stereo codec</h3><span class="refs">U201 · U202 · U203 · FB201</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/codec.svg"><img src="/assets/images/helmet-headset/sheets/codec.svg" alt="Rev C stereo codec schematic" loading="lazy"></a></div><figcaption>TLV320AIC3104 at 48 kHz (PLL from BCLK), I²C 0x18, TPS7A2030 3.0 V analog and TLV75518 1.8 V digital rails with local 2.1–2.5 mm decoupling.</figcaption></figure>
-</section>
-
-<section class="sheet" id="sch-audio">
-  <div class="tb"><span class="no">04</span><h3>Pogo dock, IMSA amp and phone-band filter</h3><span class="refs">J301 · U301 · L301–304 · FB301–312</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/audio.svg"><img src="/assets/images/helmet-headset/sheets/audio.svg" alt="Rev C pogo dock, IMSA amplifier and phone-band filter schematic" loading="lazy"></a></div><figcaption>Gold 2×7 B.Cu pogo contacts, MAX98306 bridged amplifier at +9 dB and the complete 54-part Track Intercom Rev D+E / B+D phone-band RFI filter chain.</figcaption></figure>
-</section>
-
-<section class="sheet" id="sch-stereo">
-  <div class="tb"><span class="no">05</span><h3>Stereo headphone amp, Moto mic and dock sensing</h3><span class="refs">U302 · C360–379 · R370–390 · D306–311</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/stereo.svg"><img src="/assets/images/helmet-headset/sheets/stereo.svg" alt="Rev C stereo headphone amp, Moto mic and dock sensing schematic" loading="lazy"></a></div><figcaption>HT97220LSQER (+6 dB, 125 mW × 2 @ 32 Ω DirectDrive, 100 nF BIAS cap C362), LINE1R electret mic + 2.0 V MICBIAS, DOCK_ID ADC1 sense, R360 = 2 kΩ MTDO pulldown and BST_EN diode OR.</figcaption></figure>
-</section>
-
-<section class="sheet" id="sch-dock">
-  <div class="tb"><span class="no">06</span><h3>Universal Dock C carrier PCB</h3><span class="refs">J1 · J2 · J3 · R1</span></div>
-  <details><summary>Enlarge drawing</summary>Scroll sideways to inspect the pins. Close to restore the normal size.</details>
-  <figure class="sch"><div class="scroll" tabindex="0"><a href="/assets/images/helmet-headset/sheets/dock.svg"><img src="/assets/images/helmet-headset/sheets/dock.svg" alt="Universal Dock C carrier schematic" loading="lazy"></a></div><figcaption>Passive 2-layer carrier board shared by the USB desk dock, IMSA helmet mount and Moto stereo mount. Keeps SGND and MGND separate to pod pins 10 and 6 and keeps IMSA speakers floating.</figcaption></figure>
-</section>
-
-<p style="margin-top:14px">
-  <a class="btn" href="/assets/images/helmet-headset/schematic.pdf">Pod schematic PDF</a>
-  <a class="btn" href="/assets/images/helmet-headset/dock-c.pdf">Dock C schematic PDF</a>
-</p>
-
-<h2 id="pcb">PCB layout, cost optimization and EMI</h2>
-<p>The finished pod PCB is <strong>40.0 × 84.0 × 1.6 mm</strong> with R3 corners, red solder mask, white silkscreen, and ENIG finish. Every internal plane is unbroken ground (zero inner-layer signal tracks), all six pre-filter Class-D switching nets stay on <code>F.Cu</code> with zero vias, regulator decoupling caps sit 2.1–3.4 mm from their pins, and zero drills fall inside small numbered pads. All 345 vias were enlarged from 0.20/0.40 mm to JLCPCB's standard <strong>0.30 mm drill / 0.50 mm land</strong> — cutting ~$89 off the 5-board quote by eliminating small-hole, Kelvin-test and controlled-stackup surcharges while keeping <strong>Epoxy Filled &amp; Capped</strong> vias over the 21 exposed-pad thermal vias.</p>
-
+<h2 id="fit">What the click tells me</h2>
+<p>I slide both tabs at the antenna end under the two lips on the mount. As I lower the tail, the magnets pull it down and the red clip catches. To take it off, I press the ribbed pad, lift the tail and slide the front free.</p>
 <div class="two">
-<figure class="shot"><a href="/assets/images/helmet-headset/routed-top.png"><img src="/assets/images/helmet-headset/routed-top.png" alt="Rev C RF6 routed PCB top view" loading="lazy"></a><figcaption>Rev C RF6 top side: 0 DRC errors, 0 unconnected items, 0 schematic parity issues, 194 top-side placements and shortened R386 RF return.</figcaption></figure>
-<figure class="shot"><a href="/assets/images/helmet-headset/routed-bottom.png"><img src="/assets/images/helmet-headset/routed-bottom.png" alt="Rev C RF6 routed PCB bottom view" loading="lazy"></a><figcaption>Bottom side: clean B.Cu routing with zero bottom-side assembly and 14 exposed ENIG pogo target pads at the trailing edge.</figcaption></figure>
+  <figure class="shot">
+    <a href="/assets/images/helmet-headset/contacts.webp"><img src="/assets/images/helmet-headset/contacts.webp" width="1680" height="1327" loading="lazy" alt="Empty track mount with two retaining lips on the left and spring contacts just ahead of the clip on the right"></a>
+    <figcaption>The front lips are on the left. The model shows all 14 contact positions. I’m trying shorter strips that fill eight positions on the track mount.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/images/helmet-headset/clip-steps.jpg"><img src="/assets/images/helmet-headset/clip-steps.jpg" width="1800" height="1240" loading="lazy" alt="Four views of the removable clip sliding into the mount, engaging a row of five teeth and hooking over the tail"></a>
+    <figcaption>I print the clip separately. Five small teeth let it settle a little farther in or out depending on how the print fits.</figcaption>
+  </figure>
 </div>
+<p>The click tells me the <strong>tail</strong> caught. The front can still be sitting on top of the lips, high enough to come loose even with the contacts touching. I check that the antenna end sits flush and tug both ends.</p>
+<p>In CAD the mounted assembly is 112.2 mm long without the antenna and 45.9 mm wide, or 51 mm across the cable clamp. The tops of the buttons sit 21.5 mm above the middle of the mount’s underside, before the foam tape.</p>
+<p>I haven’t checked visor travel or clearance around the HANS posts and tethers on my helmet yet. The mount has no designed crash release. Retention, vibration and water resistance still need testing.</p>
 
-<h3>RF phone-interference comparison: 4-layer (RF4) vs 6-layer (RF6)</h3>
-<p>We ran reduced <code>mom25d</code> RF susceptibility sweeps (0.7–2.6 GHz, both faces, worst incidence angle and polarization) across both board stackups. Moving damper resistor <code>R386</code> next to <code>C396</code> (shortening its trace from 5.72 mm to 1.00 mm) slashed the simulated 1.8 GHz peak on MAX98306's spare right input by <strong>87%</strong> (913 → 119 µV/(V/m) on RF4; 1,053 → 192 on RF6).</p>
-<p>More importantly for real track use, dropping JLCPCB's $50 controlled-stackup fee on 4-layer leaves a thicker 0.21 mm outer prepreg, which increases modeled pickup on the active IMSA mic and left speaker paths. Moving to 6-layer (<strong>RF6</strong>, 4 unbroken ground planes) restores thin outer dielectric coupling <em>and</em> includes JLCPCB's Epoxy Filled &amp; Capped vias for free — for only ~$3.69 more total across five boards (~$0.74/board, trading 3–4 days vs 7–8 days fab time):</p>
-
-<div class="tablewrap">
-<table>
-<thead><tr><th>Audio path (active?)</th><th>RF4 (4-layer default spacing)</th><th>Eco6 / RF6 (6-layer, 4 GND planes)</th></tr></thead>
-<tbody>
-<tr><td>IMSA Mic at codec · active</td><td class="n" data-label="RF4">184.98 µV/(V/m) @ 2.45 GHz</td><td class="n" data-label="Eco6 / RF6"><strong>67.24 µV/(V/m)</strong> @ 2.4 GHz (~64% lower)</td></tr>
-<tr><td>IMSA Left Amp (U301) · active</td><td class="n" data-label="RF4">543.81 µV/(V/m) @ 1.8 GHz</td><td class="n" data-label="Eco6 / RF6"><strong>124.12 µV/(V/m)</strong> @ 0.9 GHz (~77% lower)</td></tr>
-<tr><td>Stereo Right (U302) · active (Moto)</td><td class="n" data-label="RF4">427.68 µV/(V/m) @ 2.6 GHz</td><td class="n" data-label="Eco6 / RF6">Not re-swept on 6-layer (99.4 @ 1.8 GHz on RF4)</td></tr>
-<tr><td>Spare U301 Right (TP1/TP2) · unused</td><td class="n" data-label="RF4"><strong>140.10 µV/(V/m)</strong> @ 1.8 GHz</td><td class="n" data-label="Eco6 / RF6">276.89 µV/(V/m) @ 0.9 GHz (191.8 @ 1.8 GHz)</td></tr>
-</tbody>
-</table>
-</div>
-<p class="tcap">Peak differential RF pickup in µV per V/m across 0.7, 0.9, 1.8, 2.4, 2.45 and 2.6 GHz (lower is better). Reduced model excludes outer pours, external leads, real antenna near-field and nonlinear IC demodulation — physical phone-against-pod testing on both faces remains mandatory during bring-up.</p>
-
-<h2 id="parts">Parts list (100 % mapped)</h2>
-<p class="lead">Every placed line on the board is mapped to a live LCSC part number: <strong>62 BOM rows, 59 unique LCSC codes (33 Basic / 26 Extended), 194 top-side machine placements</strong>. The 9 pad-only and test-pad refs are not placed by machine. All 194 rotations and origins were checked against EasyEDA numbered terminals (including U1's +3.17 mm castellation centroid shift and 10 rotation corrections) plus Coilcraft's L301 drawing.</p>
-<div class="tablewrap it-bom">
-<table>
-  <thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
-  <tbody>
-<tr><td data-label="Refs">C102, C110, C215, C216, C222, C360, C361, C363, C364, C365, C370, C371, C372, C373, C391, C392</td><td data-label="Qty" class="n">16</td><td data-label="Part">1u 50V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C15849.html">C15849</a></td><td data-label="Footprint"><code>C_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">C103, C104, C106, C107, C108, C111, C202, C206, C208, C209, C323, C342, C366, C501</td><td data-label="Qty" class="n">14</td><td data-label="Part">10u 25V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C15850.html">C15850</a></td><td data-label="Footprint"><code>C_0805_2012Metric</code></td></tr>
-<tr><td data-label="Refs">C109, C321, C324, C331, C334, C362</td><td data-label="Qty" class="n">6</td><td data-label="Part">100n 16V X7R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C14663.html">C14663</a></td><td data-label="Footprint"><code>C_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">C115, C140, C201, C203, C204, C205, C207, C322, C346, C401, C502</td><td data-label="Qty" class="n">11</td><td data-label="Part">100n 16V X7R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C1525.html">C1525</a></td><td data-label="Footprint"><code>C_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">C210, C211</td><td data-label="Qty" class="n">2</td><td data-label="Part">100n 50V C0G</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C46348.html">C46348</a></td><td data-label="Footprint"><code>C_1206_3216Metric</code></td></tr>
-<tr><td data-label="Refs">C217, C218, C305, C310, C378, C379, C390, C394, C395, C396, C397</td><td data-label="Qty" class="n">11</td><td data-label="Part">100p C0G 5%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C1546.html">C1546</a></td><td data-label="Footprint"><code>C_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">C221, C303</td><td data-label="Qty" class="n">2</td><td data-label="Part">1n C0G</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C1636.html">C1636</a></td><td data-label="Footprint"><code>C_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">C301, C302</td><td data-label="Qty" class="n">2</td><td data-label="Part">100p C0G 5%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C14858.html">C14858</a></td><td data-label="Footprint"><code>C_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">C306, C307</td><td data-label="Qty" class="n">2</td><td data-label="Part">2.2u 50V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C377773.html">C377773</a></td><td data-label="Footprint"><code>C_0805_2012Metric</code></td></tr>
-<tr><td data-label="Refs">C308, C309</td><td data-label="Qty" class="n">2</td><td data-label="Part">10p C0G 5%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C32949.html">C32949</a></td><td data-label="Footprint"><code>C_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">C311, C312, C503</td><td data-label="Qty" class="n">3</td><td data-label="Part">47p C0G</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C1567.html">C1567</a></td><td data-label="Footprint"><code>C_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">C340, C341</td><td data-label="Qty" class="n">2</td><td data-label="Part">47u 10V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C96123.html">C96123</a></td><td data-label="Footprint"><code>C_1206_3216Metric</code></td></tr>
-<tr><td data-label="Refs">C402</td><td data-label="Qty" class="n">1</td><td data-label="Part">4.7u 10V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C19666.html">C19666</a></td><td data-label="Footprint"><code>C_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">C504</td><td data-label="Qty" class="n">1</td><td data-label="Part">1u 25V X5R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C52923.html">C52923</a></td><td data-label="Footprint"><code>C_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">D1</td><td data-label="Qty" class="n">1</td><td data-label="Part">LED RGB</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C601684.html">C601684</a></td><td data-label="Footprint"><code>LED_RGB_1615_C601684</code></td></tr>
-<tr><td data-label="Refs">D101</td><td data-label="Qty" class="n">1</td><td data-label="Part">PESD5V0S1BA</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C2827694.html">C2827694</a></td><td data-label="Footprint"><code>D_SOD-323</code></td></tr>
-<tr><td data-label="Refs">D102, D103, D104, D105, D310, D311</td><td data-label="Qty" class="n">6</td><td data-label="Part">1N4148WS</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C2128.html">C2128</a></td><td data-label="Footprint"><code>D_SOD-323</code></td></tr>
-<tr><td data-label="Refs">D301, D302, D304, D305, D306, D307, D308, D309</td><td data-label="Qty" class="n">8</td><td data-label="Part">PESD5V0S1BB</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C97640.html">C97640</a></td><td data-label="Footprint"><code>D_SOD-523</code></td></tr>
-<tr><td data-label="Refs">D401, D402</td><td data-label="Qty" class="n">2</td><td data-label="Part">PESD5V0U1BL</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C85389.html">C85389</a></td><td data-label="Footprint"><code>D_SOD-882_USB</code></td></tr>
-<tr><td data-label="Refs">F101</td><td data-label="Qty" class="n">1</td><td data-label="Part">PPTC 1.5A</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C22379952.html">C22379952</a></td><td data-label="Footprint"><code>Fuse_1206_3216Metric</code></td></tr>
-<tr><td data-label="Refs">F102</td><td data-label="Qty" class="n">1</td><td data-label="Part">2A fuse</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C3105.html">C3105</a></td><td data-label="Footprint"><code>Fuse_1206_3216Metric</code></td></tr>
-<tr><td data-label="Refs">FB201</td><td data-label="Qty" class="n">1</td><td data-label="Part">600R @100M</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C1002.html">C1002</a></td><td data-label="Footprint"><code>L_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">FB301, FB302, FB305, FB306, FB307, FB308, FB309, FB310, FB311, FB312, FB320, FB321</td><td data-label="Qty" class="n">12</td><td data-label="Part">BLM18HE601</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C88979.html">C88979</a></td><td data-label="Footprint"><code>L_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">FB303, FB304, FB322</td><td data-label="Qty" class="n">3</td><td data-label="Part">BLM18GG471</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C88977.html">C88977</a></td><td data-label="Footprint"><code>L_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">FB501</td><td data-label="Qty" class="n">1</td><td data-label="Part">120R @100M</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C14709.html">C14709</a></td><td data-label="Footprint"><code>L_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">L101</td><td data-label="Qty" class="n">1</td><td data-label="Part">2.2uH</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C3222669.html">C3222669</a></td><td data-label="Footprint"><code>Murata_DFE322512F</code></td></tr>
-<tr><td data-label="Refs">L301</td><td data-label="Qty" class="n">1</td><td data-label="Part">0805USB-672</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C3211198.html">C3211198</a></td><td data-label="Footprint"><code>L_CommonModeChoke_Coilcraft_0805USB</code></td></tr>
-<tr><td data-label="Refs">L303, L304</td><td data-label="Qty" class="n">2</td><td data-label="Part">15uH</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C44888.html">C44888</a></td><td data-label="Footprint"><code>L_Sunlord_SWPA5040S</code></td></tr>
-<tr><td data-label="Refs">L305</td><td data-label="Qty" class="n">1</td><td data-label="Part">1uH</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C98359.html">C98359</a></td><td data-label="Footprint"><code>L_Sunlord_SWPA4020S</code></td></tr>
-<tr><td data-label="Refs">Q101</td><td data-label="Qty" class="n">1</td><td data-label="Part">2N7002</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C8545.html">C8545</a></td><td data-label="Footprint"><code>SOT-23</code></td></tr>
-<tr><td data-label="Refs">Q102, Q401, Q402</td><td data-label="Qty" class="n">3</td><td data-label="Part">MMBT3904</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C20526.html">C20526</a></td><td data-label="Footprint"><code>SOT-23</code></td></tr>
-<tr><td data-label="Refs">R1, R2, R3, R404</td><td data-label="Qty" class="n">4</td><td data-label="Part">1k</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C21190.html">C21190</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R108, R110, R202, R203, R351, R360</td><td data-label="Qty" class="n">6</td><td data-label="Part">2k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C22975.html">C22975</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R109</td><td data-label="Qty" class="n">1</td><td data-label="Part">68k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C23231.html">C23231</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R111, R112, R113, R132, R133, R136, R207, R341, R362, R370, R371, R372, R373, R406, R407</td><td data-label="Qty" class="n">15</td><td data-label="Part">10k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C25804.html">C25804</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R121, R405</td><td data-label="Qty" class="n">2</td><td data-label="Part">100R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C22775.html">C22775</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R130, R135</td><td data-label="Qty" class="n">2</td><td data-label="Part">1M 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C22935.html">C22935</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R134, R140, R340, R353</td><td data-label="Qty" class="n">4</td><td data-label="Part">100k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C25803.html">C25803</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R141</td><td data-label="Qty" class="n">1</td><td data-label="Part">1k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C21190.html">C21190</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R204, R205, R206, R305, R306</td><td data-label="Qty" class="n">5</td><td data-label="Part">33R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C23140.html">C23140</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R303, R304, R350</td><td data-label="Qty" class="n">3</td><td data-label="Part">47k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C25819.html">C25819</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R342, R361</td><td data-label="Qty" class="n">2</td><td data-label="Part">4.7k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C23162.html">C23162</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R352</td><td data-label="Qty" class="n">1</td><td data-label="Part">6.8k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C23212.html">C23212</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R374, R375, R376, R377</td><td data-label="Qty" class="n">4</td><td data-label="Part">20k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C4184.html">C4184</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R384, R385, R386, R387</td><td data-label="Qty" class="n">4</td><td data-label="Part">33R</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C25105.html">C25105</a></td><td data-label="Footprint"><code>R_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">R390</td><td data-label="Qty" class="n">1</td><td data-label="Part">2.2k 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C4190.html">C4190</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R408, R409</td><td data-label="Qty" class="n">2</td><td data-label="Part">22R 1%</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C23345.html">C23345</a></td><td data-label="Footprint"><code>R_0603_1608Metric</code></td></tr>
-<tr><td data-label="Refs">R501, R502</td><td data-label="Qty" class="n">2</td><td data-label="Part">10k</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C25744.html">C25744</a></td><td data-label="Footprint"><code>R_0402_1005Metric</code></td></tr>
-<tr><td data-label="Refs">SW1</td><td data-label="Qty" class="n">1</td><td data-label="Part">UP</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C115354.html">C115354</a></td><td data-label="Footprint"><code>SKRAAKE010</code></td></tr>
-<tr><td data-label="Refs">SW2</td><td data-label="Qty" class="n">1</td><td data-label="Part">MFB</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C115354.html">C115354</a></td><td data-label="Footprint"><code>SKRAAKE010</code></td></tr>
-<tr><td data-label="Refs">SW3</td><td data-label="Qty" class="n">1</td><td data-label="Part">DOWN</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C115354.html">C115354</a></td><td data-label="Footprint"><code>SKRAAKE010</code></td></tr>
-<tr><td data-label="Refs">U1</td><td data-label="Qty" class="n">1</td><td data-label="Part">ESP32-WROVER-IE-N16R8</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C701352.html">C701352</a></td><td data-label="Footprint"><code>ESP32-WROVER-IE</code></td></tr>
-<tr><td data-label="Refs">U6</td><td data-label="Qty" class="n">1</td><td data-label="Part">TPS61023</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C919459.html">C919459</a></td><td data-label="Footprint"><code>SOT-563</code></td></tr>
-<tr><td data-label="Refs">U7</td><td data-label="Qty" class="n">1</td><td data-label="Part">MAX17048</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C2682616.html">C2682616</a></td><td data-label="Footprint"><code>DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm</code></td></tr>
-<tr><td data-label="Refs">U101</td><td data-label="Qty" class="n">1</td><td data-label="Part">BQ24074</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C54313.html">C54313</a></td><td data-label="Footprint"><code>VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm</code></td></tr>
-<tr><td data-label="Refs">U102</td><td data-label="Qty" class="n">1</td><td data-label="Part">TPS63001</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C28060.html">C28060</a></td><td data-label="Footprint"><code>VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm</code></td></tr>
-<tr><td data-label="Refs">U201</td><td data-label="Qty" class="n">1</td><td data-label="Part">TLV320AIC3104</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C181753.html">C181753</a></td><td data-label="Footprint"><code>Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm</code></td></tr>
-<tr><td data-label="Refs">U202</td><td data-label="Qty" class="n">1</td><td data-label="Part">TLV75518</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C2877863.html">C2877863</a></td><td data-label="Footprint"><code>SOT-23-5</code></td></tr>
-<tr><td data-label="Refs">U203</td><td data-label="Qty" class="n">1</td><td data-label="Part">TPS7A2030</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C963429.html">C963429</a></td><td data-label="Footprint"><code>SOT-23-5</code></td></tr>
-<tr><td data-label="Refs">U301</td><td data-label="Qty" class="n">1</td><td data-label="Part">MAX98306</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C124549.html">C124549</a></td><td data-label="Footprint"><code>TDFN-14-1EP_3x3mm_P0.4mm_EP1.78x2.35mm</code></td></tr>
-<tr><td data-label="Refs">U302</td><td data-label="Qty" class="n">1</td><td data-label="Part">HT97220LSQER</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C46955890.html">C46955890</a></td><td data-label="Footprint"><code>TQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</code></td></tr>
-<tr><td data-label="Refs">U401</td><td data-label="Qty" class="n">1</td><td data-label="Part">CH340K</td><td data-label="LCSC"><a href="https://www.lcsc.com/product-detail/C968586.html">C968586</a></td><td data-label="Footprint"><code>SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm</code></td></tr>
-  </tbody>
-</table>
-</div>
-<h3>Pricing and order package</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Item</th><th>Rev C result</th></tr></thead>
-<tbody>
-<tr><td>Pod schematic &amp; PCB</td><td data-label="Rev C">203 parts across 5 sheets; 62 BOM rows, 59 unique LCSC codes (33 Basic / 26 Extended), 194 top-side machine placements (9 hand-pad/test-pad refs omitted).</td></tr>
-<tr><td>5-board assembled quote</td><td data-label="Rev C"><strong>~$297.77</strong> for 5 assembled RF4/Eco4 boards (~$59.55/ea) or <strong>~$301.46</strong> for 5 assembled 6-layer RF6 boards (free VIPPO), down from $387.04 before via/stackup optimization. Components alone: $113.26–$123.66 for 5 boards.</td></tr>
-<tr><td>Dock C bare PCB</td><td data-label="Rev C">Separate 2-layer 0.8 mm FR-4 bare board (32.6 × 10.2 mm, Lead-free HASL, no assembly, 29 plated through-holes).</td></tr>
-</tbody>
-</table>
-</div>
-<p>Key active parts: <code>U1</code> ESP32-WROVER-IE-N16R8 (<code>C701352</code>), <code>U201</code> TLV320AIC3104 (<code>C181753</code>), <code>U301</code> MAX98306 (<code>C124549</code>), <code>U302</code> HT97220LSQER (<code>C46955890</code>), <code>U101</code> BQ24074 (<code>C54313</code>), <code>U102</code> TPS63001 (<code>C28060</code>), <code>U6</code> TPS61023 (<code>C919459</code>), <code>U7</code> MAX17048 (<code>C2682616</code>), <code>U401</code> CH340K (<code>C968586</code> / <code>C18208922</code>), <code>D101</code> PESD5V0S1BA (<code>C2827694</code>), and <code>L301</code> Coilcraft 0805USB-672MLC (<code>C3211198</code> — low-stock watch at 35 in stock; confirm vertical orientation in JLC preview).</p>
-<p>Off-board hardware: protected 2000 mAh pouch cell (Adafruit 2011) + keyed pigtail, remote Semitec 103AT-2 thermistor, U.FL-to-IP67 RP-SMA bulkhead coax + 2.4 GHz antenna, 15.80 mm P75-J1-60g spring probes (14 per helmet mount, 5 for desk dock), 8 × 2 mm N52 magnets (two in the pod and two per frame), a contact-window gasket, electronics-compatible RTV, USB-C device pigtails with 5.1 kΩ CC resistors, IMSA TJ-101 jack, 3.5 mm TRS / 2.5 mm mic jacks, and axial R1 ID resistors.</p>
-
-<h3>Bambu Lab X2D print slices (Compact D)</h3>
-<p>Sliced in <code>hardware/case/compact-d/</code> for a 0.4 mm nozzle on Textured PEI with verified plate CRCs and G-code MD5s: <strong>ASA plate 1</strong> (case halves and both helmet mounts) is <strong>5 h 16 m</strong> model / 5 h 34 m total (54.52 g, 117 layers), <strong>ASA plate 2</strong> (desk dock) is <strong>1 h 03 m</strong> model / 1 h 20 m total (11.24 g, 106 layers), and the unchanged <strong>TPU 95A button boot</strong> is <strong>5 m 03 s</strong> model / 10 m 11 s total (0.66 g, 27 layers). Fabricate the clear <em>LedLens</em> separately in PC or PETG Translucent.</p>
-
-<h2 id="verified">What's verified — and the bench bring-up plan</h2>
-<div class="two">
-<div class="tile"><b>Verified in software, CAD &amp; CAM</b><p>Pod &amp; Dock C ERC 0/0, active and strict DRC 0/0/0, 203-part netlist &amp; 19/19 GPIO parity, 194/194 BOM/CPL/paste/orientation match, 345/345 pod drills and 29/29 Dock C holes; all 3 mount STLs clear at 1.20 mm nominal probe compression; <strong>5,801,443</strong> host DSP/logic/rate-match checks + UBSan dock/fault/gauge suite + 72 noise-gate cases + all 4 ESP-IDF 5.5.5 firmware builds (including <code>peer_e3</code> duplex intercom voice).</p></div>
-<div class="tile"><b>First-article bench tests before wearing</b><p>Inspect solder joints, U1/L301/U401 pin 1 and Dock C continuity unpowered; power up at J102 on a current-limited supply; verify USB500, battery-free USB flashing, charge termination under load and TS thermistor cutoff; scope differential bridged output, clipping, stereo channel balance and electret bias on dummy loads; run transmitting phone-against-pod RF tests on both faces; verify Bluetooth HFP/A2DP + two-way student intercom speech, 16-session battery runtime and the fit of the actual pack and wiring.</p></div>
-</div>
-
-<p class="it-status"><strong>Mechanical tests still ahead.</strong> On a bench fixture I’ll check the release force and contact continuity through repeated docking, temperature changes, vibration and cable pulls. I’ll check the clips for cracks and permanent bending, then test the empty housing for leaks. The animation illustrates the intended motion. It can’t establish a holding force or qualify the mount for a crash.</p>
-
-<h2>Files</h2>
-<ul class="src">
-<li><a href="https://github.com/MrBlahhhh/helmet-headset">MrBlahhhh/helmet-headset</a> — Rev C electronics, Compact D case and mount CAD, RF4/RF6 PCBs, Dock C carrier, firmware and validation suites.</li>
-<li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/orders">orders/</a> — packaged <code>Helmet-Headset-RevC-RF-Unpack-First.zip</code> and <code>Helmet-Dock-C-Gerbers.zip</code>.</li>
-<li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/review/rev-c">review/rev-c</a> &amp; <a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/review/eco/short">review/eco/short</a> — full electrical, mechanical, firmware and RF validation reports.</li>
-<li><a href="https://github.com/MrBlahhhh/helmet-headset/tree/main/hardware/case/compact-d">hardware/case/compact-d</a> — Compact D X2D ASA and TPU <code>.gcode.3mf</code> print plates, fit kit and interface drawings.</li>
-<li><a href="https://github.com/MrBlahhhh/Touge-mesh-firmware">MrBlahhhh/Touge-mesh-firmware</a> — 2.4 GHz ESP-NOW LR mesh firmware this hardware is sized for.</li>
+<h2 id="radio">Three buttons I can tell apart by feel</h2>
+<p>For two-way conversation in the car, I wrote the firmware to pair with the <a href="/car/tech/2026/12/23/instructor-hub.html">Instructor Hub</a> as a Bluetooth hands-free headset. It also supports pairing directly with a phone for calls and music. For bike-to-bike talk, the plan is a short Bluetooth link to a base station on each bike. The stations would carry the conversation between bikes.</p>
+<p>I gave the middle button a raised dot and set it lower than the two volume buttons. Here’s how I’ve programmed them.</p>
+<ul>
+  <li><strong>Tap the middle</strong> to mute or unmute my mic on the intercom. On the phone, that same tap answers or ends a call, or pauses and resumes music.</li>
+  <li><strong>Tap + or −</strong> to change volume. Hold either one while music is playing to skip forward or back.</li>
+  <li><strong>Hold + and − together for three seconds</strong> to open a three-minute pairing window. The light flashes blue.</li>
 </ul>
+
+<h2 id="pod">Will one charge last the weekend?</h2>
+<p>My target is two days of instructing. With two students and four 20-minute sessions apiece, that’s 2 hours 40 minutes in the car each day. The biggest variable is how long I leave the intercom connected in the paddock.</p>
+<figure class="shot">
+  <a href="/assets/images/helmet-headset/inside.webp"><img src="/assets/images/helmet-headset/inside.webp" width="1680" height="1546" loading="lazy" alt="Exploded CAD view of the three-button lid, six-layer red circuit board, pouch cell with temperature sensor and antenna in the base"></a>
+  <figcaption>The three switches line up with the raised bars on the soft top. The board sits above the cell. The thin strip across the cell is the temperature sensor for the charger.</figcaption>
+</figure>
+<p>Switching off after each session puts the two-day estimate at about <strong>830 mAh</strong>. Leaving the voice link open for eight hours each day would take about <strong>2,500 mAh</strong>. The cells I ordered are rated at <strong>1,600 mAh</strong> each. I still need to measure the fit, usable capacity and actual current draw.</p>
+<p>If I forget to switch off, the firmware gives me a warning tone after 29 quiet minutes on the intercom and shuts down a minute later. Speech in either direction restarts the timer.</p>
+
+<h2 id="audio">Why I put two amplifiers in the pod</h2>
+<p>I measured 14 Ω across my helmet’s speaker pair and 146 Ω across the dynamic mic with a meter. The speakers share one channel. A MAX98306 drives both ends of that circuit, and the mic needs no bias voltage. The calculated ceiling into a 14 Ω test resistor is about 0.65 W.</p>
+<p>The motorcycle speakers share a ground at the 3.5 mm plug and need separate left and right channels. I used an HT97220LSQER for those, and the codec supplies bias for the electret mic. The mount identifies the wiring. It can’t tell me the impedance of the speakers or whether a particular mic will work.</p>
+
+<h2 id="pcb">The two boards</h2>
+<p>The <strong>40 × 84 mm Rev C4</strong> board carries the ESP32 radio, audio circuits, charger and battery gauge. I chose the six-layer RF6 layout and put all 207 machine-fitted parts on one face. That leaves a flat contact area on the back.</p>
+<div class="pair">
+  <figure>
+    <a href="/assets/images/helmet-headset/routed-top.png"><img src="/assets/images/helmet-headset/routed-top.png" width="1152" height="2352" loading="lazy" alt="Rev C4 component side with the radio footprint at the antenna end and the button footprints down the middle"></a>
+    <figcaption>Component side. The three external buttons sit in a row. A fourth switch inside the case is for programming.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/helmet-headset/routed-bottom.png"><img src="/assets/images/helmet-headset/routed-bottom.png" width="1152" height="2352" loading="lazy" alt="Back of the Rev C4 board with two rows of seven gold contacts at the tail"></a>
+    <figcaption>The spring pins in the mount press against these two rows of gold pads.</figcaption>
+  </figure>
+</div>
+<p>I want to hear the student clearly with a phone transmitting right beside the headset. I put 470 Ω resistors at the mic and stereo amplifier inputs and simulated pickup from 0.6 to 4.2 GHz. To find out whether any of that pickup turns into audible buzz, I’ll hold a phone against each face of the pod during a call and a data transfer.</p>
+
+<h3>One Dock C board for all three mounts</h3>
+<p>Each mount takes the same 32.6 × 10.2 mm board. I fit the spring contacts, the identification resistor or link, and just the leads that mount needs.</p>
+<div class="two">
+  <figure>
+    <a href="/assets/images/helmet-headset/dock-c-top.png"><img src="/assets/images/helmet-headset/dock-c-top.png" width="1376" height="536" loading="lazy" alt="Contact side of the two-layer Dock C board showing the square first pad and two rows of holes"></a>
+    <figcaption>The spring strips sit on this face. The square pad marks pin 1.</figcaption>
+  </figure>
+  <figure>
+    <a href="/assets/images/helmet-headset/dock-c-bottom.png"><img src="/assets/images/helmet-headset/dock-c-bottom.png" width="1376" height="536" loading="lazy" alt="Dock C wiring side with R1 ID on the left, audio connections below and four boxed USB pads on the right"></a>
+    <figcaption>R1 identifies the mount. The four boxed USB pads on the right get wires only in the desk dock.</figcaption>
+  </figure>
+</div>
+
+{% include helmet-headset-schematics.html %}
+
+<h2 id="parts">Rev C4 parts list</h2>
+<p>The assembly order lists 207 components in 67 rows, with 64 distinct LCSC part numbers. The battery, temperature sensor, antenna, Dock C board and mount hardware are separate.</p>
+<details>
+  <summary>View the full parts list</summary>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Rev C4 assembly parts">
+    <table>
+      <caption>One Rev C4 RF6 headset board</caption>
+      <thead><tr><th scope="col">Refs</th><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">LCSC</th><th scope="col">Footprint</th></tr></thead>
+      <tbody>
+{% include helmet-headset-bom.html %}
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<h2 id="verified">What I’ll listen for first</h2>
+<p>The firmware builds and the controls and audio processing have passed software tests. We’ve had a two-way conversation through the two-ESP32 Instructor Hub on the bench with other headsets. I still need to try this one with the hub and my phone.</p>
+<p>I’ll switch between the Speedcom and the pod with the same person talking into the same mic. I want to know whether I can hear the end of a student’s sentence when the engine comes up through the revs.</p>
 </div>
