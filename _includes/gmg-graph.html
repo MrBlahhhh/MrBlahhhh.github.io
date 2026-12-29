@@ -1,43 +1,88 @@
-<figure class="gm-chart">
-  <div class="gm-chart-head"><b>Brisket flat</b><span>Demo · first 2 hours</span></div>
-  <div class="gm-legend">Internal temperature <b>137.5°F</b></div>
+<figure class="gm-chart" id="simulation">
+  <div class="gm-chart-head"><b>Run the brisket profile</b><span>Simulation · no grill connected</span></div>
+  <div class="gm-legend">
+    <span>Brisket<b>176°F</b></span>
+    <span>Pit sensor<b>224°F</b></span>
+    <span>GMG setpoint<b>225°F</b></span>
+  </div>
   <div class="gm-plot">
-    <span style="top:8.33%">165°</span><span style="top:37.5%">130°</span>
-    <span style="top:62.5%">100°</span><span style="top:87.5%">70°</span>
-    <svg viewBox="0 0 119 120" preserveAspectRatio="none" role="img" aria-label="In the first two simulated hours the brisket rises from 64.4 to 162.9 degrees Fahrenheit, just below the wrap checkpoint.">
-      <path d="M0 10H119" stroke="#75dfab" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
-      <path d="M0 45H119 M0 75H119 M0 105H119" stroke="#ffffff24" vector-effect="non-scaling-stroke"/>
-      <!-- Minutes and degrees Fahrenheit from the demo hub's seeded brisket history. -->
-      <g transform="translate(0 175) scale(1 -1)" fill="none" stroke-width="3" stroke-linejoin="round">
-        <polyline vector-effect="non-scaling-stroke" points="0,64.4 1,66.4 2,68.2 3,70.2 4,72.0 5,73.8 6,75.6 7,77.4 8,79.2 9,80.8 10,82.4 11,84.0 12,85.6 13,87.3 14,88.9 15,90.3 16,91.9 17,93.4 18,94.8 19,96.3 20,97.7 21,99.0 22,100.4 23,101.7 24,102.9 25,104.2 26,105.4 27,106.7 28,108.0 29,109.2 30,110.3 31,111.6 32,112.6 33,113.7 34,114.8 35,115.9 36,117.0 37,118.0 38,119.1 39,120.0 40,121.1 41,122.0 42,122.9 43,124.0 44,124.9 45,125.8 46,126.7 47,127.4 48,128.3 49,129.2 50,129.9 51,130.8 52,131.5 53,132.4 54,133.2 55,133.9 56,134.6 57,135.3 58,136.0 59,136.8 60,137.5 61,138.2 62,138.9 63,139.5 64,140.2 65,140.9 66,141.4 67,142.2 68,142.7 69,143.2 70,143.8 71,144.5 72,145.0 73,145.6 74,146.1 75,146.7 76,147.2 77,147.7 78,148.1 79,148.6 80,149.2 81,149.7 82,150.1 83,150.6 84,151.0 85,151.5 86,151.9 87,152.4 88,152.8 89,153.1 90,153.7 91,154.0 92,154.4 93,154.8 94,155.1 95,155.5 96,156.0 97,156.4 98,156.7 99,156.9 100,157.3 101,157.6 102,158.0 103,158.4 104,158.7 105,158.9 106,159.3 107,159.6 108,160.0 109,160.2 110,160.5 111,160.7 112,161.1 113,161.2 114,161.6 115,161.8 116,162.1 117,162.3 118,162.7 119,162.9"/>
+    <span style="top:6.66%">280°</span><span style="top:43.33%">225°</span>
+    <span style="top:76%">176°</span><span style="top:93.33%">150°</span>
+    <svg viewBox="0 0 100 150" preserveAspectRatio="none" role="img" aria-label="The brisket reaches 176°F and the hub requests 275°F. The grill confirms the new setting on the next poll. The measured pit temperature rises gradually.">
+      <path d="M0 10H100 M0 65H100 M0 114H100 M0 140H100" stroke="#ffffff24" vector-effect="non-scaling-stroke"/>
+      <g transform="translate(0 290) scale(1 -1)" fill="none" stroke-width="3" stroke-linejoin="round">
+        <polyline vector-effect="non-scaling-stroke" points="0,150 10,160 20,165 30,166 40,174 50,176 60,176 70,177 80,180 90,198 100,203"/>
+        <polyline vector-effect="non-scaling-stroke" points="0,224 10,226 20,225 30,223 40,224 50,224 60,225 70,244 80,271 90,275 100,274"/>
+        <path d="M0 225H60V275H100" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
       </g>
     </svg>
-    <div class="gm-cursor" hidden><i></i></div>
+    <div class="gm-cursor" hidden><i></i><i></i></div>
   </div>
-  <div class="gm-axis"><span>0 min</span><span>30</span><span>60</span><span>90</span><span>119</span></div>
-  <label hidden>Explore the cook <output>1h 00m</output>
-    <input aria-label="Elapsed cook time in minutes" type="range" min="0" max="119" value="60">
-  </label>
-  <figcaption>The demo’s first 120 readings stop just short of the 165°F wrap checkpoint (dashed line). This simulated curve isn’t a cooking time estimate.</figcaption>
+  <div class="gm-axis"><span>Smoke</span><span>Wrap</span><span>Raise pit</span><span>Finish</span></div>
+  <div class="gm-event" aria-live="polite" aria-atomic="true">
+    <strong>176°F · Request sent</strong>
+    <p>The hub sends UT275! once. The last reported setpoint is still 225°F.</p>
+  </div>
+  <div class="gm-playback" hidden>
+    <label>Sample <output>6 / 11</output>
+      <input aria-label="Simulation sample" type="range" min="0" max="10" value="5">
+    </label>
+    <div class="gm-buttons">
+      <button type="button" data-play>Run simulation</button>
+      <button type="button" data-next>Next sample</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+  </div>
+  <figcaption>I fed sample temperatures to the Python hub and recorded its commands and decisions against a mock GMG. The horizontal axis shows selected events. The heating curve is illustrative, with no predicted cooking times.</figcaption>
 </figure>
 <script>
 (() => {
   const chart = document.currentScript.previousElementSibling;
   const slider = chart.querySelector('input');
   const cursor = chart.querySelector('.gm-cursor');
-  const points = chart.querySelector('polyline').points;
-  function showMinute() {
-    const minute = slider.valueAsNumber;
-    const temp = points.getItem(minute).y;
-    const elapsed = Math.floor(minute / 60) + 'h ' + String(minute % 60).padStart(2, '0') + 'm';
-    chart.querySelector('output').value = elapsed;
-    chart.querySelector('.gm-legend b').textContent = temp.toFixed(1) + '°F';
-    cursor.style.left = minute / slider.max * 100 + '%';
-    cursor.firstElementChild.style.top = (175 - temp) / 120 * 100 + '%';
-    slider.setAttribute('aria-valuetext', elapsed + ', ' + temp.toFixed(1) + '°F');
+  const play = chart.querySelector('[data-play]');
+  const next = chart.querySelector('[data-next]');
+  const values = chart.querySelectorAll('.gm-legend b');
+  const [core, pit] = Array.from(chart.querySelectorAll('polyline'), line => line.points);
+  const events = [
+    ['Smoke uncovered', 'The controller is already set to 225°F. The hub just watches the probe.'],
+    ['Approaching the wrap', 'The core is still below the 165°F checkpoint. No command goes to the grill.'],
+    ['Wrap the brisket', 'The program pauses. The grill stays on at 225°F. Confirm the wrap to resume the simulation.'],
+    ['Finish wrapped', 'The admin confirmed the wrap. The next stage still calls for 225°F, so the hub skips the write.'],
+    ['Waiting for 176°F', 'Two more degrees in the brisket will trigger a hotter finish.'],
+    ['Request sent', 'The hub sends UT275! once. The last reported setpoint is still 225°F.'],
+    ['Setpoint confirmed', 'The next UR001! poll reports a 275°F setting. The chamber is still at 225°F.'],
+    ['Heating up', 'The stock controller brings the pit up to temperature. The hub sends no further setpoint command.'],
+    ['Nearly at 275°F', 'The pit sensor reads 271°F. The hub still uses the brisket reading for the final trigger.'],
+    ['Almost Done', 'The core is within about 5°F of the separate 203°F probe alarm.'],
+    ['Profile complete', 'The target alarm fires. The GMG stays set to 275°F until I change it or start cool-down.']
+  ];
+  let timer;
+  let index = 0;
+  function show(i, running = false) {
+    clearTimeout(timer);
+    index = i;
+    const done = i === events.length - 1;
+    const wrap = i === 2;
+    const temperatures = [core.getItem(i).y, pit.getItem(i).y, i < 6 ? 225 : 275];
+    slider.value = i;
+    slider.setAttribute('aria-valuetext', events[i][0] + ', ' + temperatures[0] + '°F internal');
+    chart.querySelector('output').value = (i + 1) + ' / ' + events.length;
+    values.forEach((v, j) => v.textContent = temperatures[j] + '°F');
+    cursor.style.left = core.getItem(i).x + '%';
+    Array.from(cursor.children).forEach((dot, j) => dot.style.top = (290 - temperatures[j]) / 150 * 100 + '%');
+    chart.querySelector('.gm-event strong').textContent = temperatures[0] + '°F · ' + events[i][0];
+    chart.querySelector('.gm-event p').textContent = events[i][1];
+    next.disabled = done || wrap;
+    const auto = running && !wrap && !done;
+    play.textContent = wrap ? 'Wrapped · Resume' : done ? 'Replay' : auto ? 'Pause replay' : i ? 'Continue' : 'Run simulation';
+    play.onclick = () => show(done ? 0 : auto ? i : i + 1, !auto);
+    if (auto) timer = setTimeout(() => show(i + 1, true), 2700);
   }
-  slider.addEventListener('input', showMinute);
-  showMinute();
-  cursor.hidden = slider.parentElement.hidden = false;
+  slider.oninput = () => show(slider.valueAsNumber);
+  chart.querySelector('[data-reset]').onclick = () => show(0);
+  next.onclick = () => show(index + 1);
+  show(0);
+  cursor.hidden = slider.parentElement.parentElement.hidden = false;
 })();
 </script>

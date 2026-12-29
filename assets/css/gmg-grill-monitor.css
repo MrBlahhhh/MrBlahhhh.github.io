@@ -76,7 +76,7 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
 .gm-action small {color:#ff9190}
 .gm-action .gm-top {padding:4px 0 8px}
 .gm-action .gm-top span {font-size:4cqw; color:var(--ember)}
-.gm-action .gm-progress {height:4px; margin-bottom:10px; background:linear-gradient(90deg,var(--mint) 49%,transparent 49% 51%,var(--ember) 51%); border-radius:4px}
+.gm-action .gm-progress {height:4px; margin-bottom:10px; background:linear-gradient(90deg,var(--mint) 32%,transparent 32% 34%,var(--ember) 34% 66%,transparent 66% 68%,#434950 68%); border-radius:4px}
 .gm-action p {color:#babec5; margin:9px 0 12px}
 .gm-actions {display:flex; gap:8px}
 .gm-actions span {flex:1; border:1px solid #86888c; border-radius:12px; padding:8px 0; text-align:center; font-weight:600; font-size:4.2cqw}
@@ -84,23 +84,43 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
 .gm-tabs {padding:14px 5px 17px; font-size:4.1cqw; color:#b2b5bb}
 .gm-tabs b {color:var(--ember)}
 
-/* Single-probe simulator trace */
+/* The hub replay distinguishes the reported setting from the measured pit. */
 .gm-chart,.gm-flow,.gm-alerts > div,.gm-code,.gm-safety {background:var(--surface); border-radius:18px; border:1px solid var(--edge); padding:clamp(15px,3.8cqw,30px)}
-.gm-chart {font-variant-numeric:tabular-nums}
+.gm-chart {scroll-margin-top:24px; font-variant-numeric:tabular-nums; --pit:#8ecbff}
 .gm-chart-head,.gm-legend,.gm-axis,.gm-chart label:not([hidden]) {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px}
 .gm-chart-head {font-size:21px; letter-spacing:-.035em}
 .gm-chart-head span,.gm-code > span {color:var(--dust)}
-.gm-legend {margin:20px 0 24px; font-size:14px; color:var(--dust); justify-content:start; column-gap:8%}
+.gm-legend {margin:20px 0 24px; color:var(--dust); display:grid; grid-template-columns:1fr 1fr 1.25fr; align-items:end; line-height:1.35; font-size:clamp(12px,2.2cqw,15px)}
 .gm-legend b {display:block; font:700 clamp(19px,3.6cqw,30px)/1.3 system-ui,sans-serif; color:var(--ember)}
-.gm-plot > span:first-child {color:var(--mint)}
+.gm-legend span:nth-child(2) b {color:var(--pit)}
+.gm-legend span:last-child b {color:var(--mint)}
+.gm-legend span:last-child {text-decoration:underline dashed var(--mint); text-underline-offset:3px}
 .gm-plot {height:clamp(155px,28cqw,244px); position:relative; margin:0 5px 0 37px}
 .gm-plot > span,.gm-axis {font:12px/1 var(--mono); color:var(--dust)}
 .gm-plot > span {position:absolute; white-space:nowrap; right:calc(100% + 8px); transform:translateY(-50%)}
 .gm-plot svg {display:block; width:100%; height:100%}
 .gm-plot polyline {stroke:var(--ember)}
+.gm-plot polyline + polyline {stroke:var(--pit)}
+.gm-plot g path {stroke:var(--mint)}
 .gm-cursor {position:absolute; top:0; height:100%; border-left:1px dashed #ffffff87}
 .gm-cursor i {width:11px; height:11px; border-radius:50%; background:var(--ember); border:2px solid var(--surface); position:absolute; transform:translate(-55%,-50%)}
-.gm-axis {margin:0 0 18px 30px}
+.gm-cursor i + i {background:var(--pit)}
+.gm-axis {position:relative; margin:6px 5px 18px 37px; font-size:clamp(10px,1.8cqw,13px)}
+.gm-axis span:nth-child(2),.gm-axis span:nth-child(3) {position:absolute; left:20%; transform:translateX(-50%)}
+.gm-axis span:nth-child(3) {left:60%}
+.gm-axis span:first-child {transform:translateX(-7px)}
+.gm-packet code {white-space:nowrap}
+.gm-event {margin:20px 0; border-left:3px solid var(--ember); padding-left:15px}
+.gm-event p {font-size:.94em; margin-top:3px; line-height:1.5}
+.gm-buttons {display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+.gm-buttons button {border:1px solid #8291a2; background:none; color:var(--cream); padding:10px 16px; border-radius:12px; font:600 15px/1.45 system-ui,sans-serif; cursor:pointer}
+.gm-buttons button:first-child {background:var(--ember); border-color:var(--ember); color:#101113; min-width:170px}
+.gm-buttons button:disabled {opacity:.5; cursor:default}
+.gm-buttons button:focus-visible,.gm-buttons button:enabled:hover {outline:2px solid var(--mint); outline-offset:2px}
+@container (max-width:520px) {
+  .gm-buttons button:first-child {width:100%}
+  .gm-buttons button {flex:1 0 auto; padding-inline:10px}
+}
 .gm-chart label {font-size:15px; font-weight:600; border-top:1px solid var(--edge); padding-top:14px}
 .gm-chart output {font:600 16px var(--mono); color:var(--ember)}
 .gm-chart input {width:100%; height:32px; margin:0; cursor:pointer; accent-color:var(--ember)}
@@ -129,9 +149,20 @@ body:has(.gmg) .hero .article__info .left-col a {color:#ff9a69}
 .gmg .gm-code pre,.gmg .gm-code code {background:none; margin:0; color:#f8e7d6; font:clamp(12px,2.1cqw,16px)/1.65 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; padding:0; border:0}
 .gmg .gm-code pre {padding:18px 20px}
 .gm-code b {color:var(--mint)}
+.gm-samples {display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px}
+.gm-samples > div,.gm-packet {background:var(--surface); border:1px solid var(--edge); border-radius:16px; padding:clamp(16px,3cqw,25px); font-size:.93em}
+.gm-samples h3 {margin:8px 0 16px}
+.gm-samples p {margin-bottom:10px}
+.gm-packet {margin-top:18px}
+.gm-packet summary + p {margin-top:15px}
+.gm-packet + p {margin-top:18px}
+.gm-packet summary {color:var(--mint); font-weight:650; cursor:pointer}
+.gm-packet dl {margin:15px 0 0; display:grid; grid-template-columns:auto 1fr; gap:10px 16px}
+.gm-packet dt {font:600 14px/1.8 var(--mono); color:var(--ember)}
+.gm-packet dd {margin:0}
 .gmg .gm-safety {background:#241e1b; border:1px solid #ff884e66; max-width:none; margin-top:26px; font-size:.93em}
 @container (max-width:740px) {
-  .gm-intro,.gm-recipe {grid-template-columns:1fr; gap:24px}
+  .gm-intro,.gm-recipe,.gm-samples {grid-template-columns:1fr; gap:24px}
   .gm-intro figure {width:min(100%,338px)}
   .gmg .gm-recipe img {aspect-ratio:2.2; object-fit:cover}
   .gm-flow {grid-template-columns:1fr 39%; text-align:left; gap:2px 4%}

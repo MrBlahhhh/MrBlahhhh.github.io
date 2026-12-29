@@ -1,12 +1,12 @@
-<link rel="stylesheet" href="/assets/css/gmg-grill-monitor.css?v=2">
+<link rel="stylesheet" href="/assets/css/gmg-grill-monitor.css?v=3">
 <div class="gmg">
   <section class="gm-intro">
     <div>
       <span class="gm-tag">01 / Hardware</span>
       <h2 id="hardware">One probe in the flat</h2>
-      <p>I put a CHEF iQ Sense Gen 3 probe in the thickest part of the brisket flat. It measures the temperature inside the meat and the air around it. My Green Mountain Grills pellet grill has its own sensor, so I can compare the air at the brisket with what the controller sees.</p>
-      <p>A USB-powered Seeed Studio XIAO ESP32-S3 listens for the probe’s Bluetooth broadcasts. I designed the bridge to sit on the cool side of the hopper, with a U.FL pigtail that puts the 2.4 GHz antenna clear of the metal.</p>
-      <p>My home server runs <code>grillhub</code>, a Python service that collects the readings, talks to the grill over Wi-Fi and logs the cook in SQLite. I can check the brisket and adjust the pit from my Android phone.</p>
+      <p>I want the brisket to tell the grill when to turn up the heat. For that I need two readings. One tells me how far the meat has cooked. The other tells the grill how hot the chamber is.</p>
+      <p>I insert a <a href="https://chefiq.com/products/iq-sense">CHEF iQ Sense Gen 3</a> into the thickest part of the flat. Sensors along the steel shaft read inside the brisket. A <a href="https://chefiq.com/pages/new-iq-sense-faq">sensor at the ceramic end</a> reads the air near the meat. That air can be cooler than the chamber sensor across the grill.</p>
+      <p>A USB-powered Seeed Studio XIAO ESP32-S3 listens on the cool side of the hopper. A U.FL pigtail lets me position the 2.4 GHz antenna clear of the metal. My Python service, <code>grillhub</code>, runs the profile and logs readings in SQLite. I use Android to follow the cook and approve hands-on steps.</p>
     </div>
     <figure>
       <div class="gm-board">
@@ -20,13 +20,13 @@
 
   <section>
     <span class="gm-tag">02 / Recipe control</span>
-    <h2 id="profiles">225°F at the pit, 203°F in the brisket</h2>
-    <p>Once the GMG reports a running fire, I start the profile as an admin. Each stage pairs a pit setting with a timer or an internal temperature. When the trigger is met, the hub advances unless the recipe calls for a pause.</p>
+    <h2 id="profiles">When the brisket hits 176°F, turn up the pit</h2>
+    <p>Both brisket recipes in the app keep a steady pit setting. To show what the controller can do, I made a <a href="#simulation">custom three-stage profile</a> with a hotter finish. Each stage has a pit setting and ends on a timer or a core temperature. This one uses the probe throughout.</p>
     <div class="gm-intro">
       <div class="gm-notes">
-        <p><span>1</span><strong>Smoke uncovered.</strong> On entering a stage, the hub sends a UDP command only if the setpoint needs to change. It checks the next status report for the requested setting. Here that’s 225°F. Then it watches the brisket temperature.</p>
-        <p><span>2</span><strong>Wrap at 165°F internal.</strong> The hub pauses the recipe and the pit stays on. I wrap the brisket, check the probe position, tap <b>Step done</b> and confirm <b>Resume</b>.</p>
-        <p><span>3</span><strong>Finish wrapped.</strong> The hub advances to the next stage. Both stages call for 225°F, so there’s no second setpoint command. At 203°F internal the profile ends and the grill keeps running at 225°F.</p>
+        <p><span>1</span><strong>Smoke at 225°F.</strong> Once the GMG reports a running fire, I start the profile as an admin. At 165°F internal, the hub pauses for the wrap. The grill stays on.</p>
+        <p><span>2</span><strong>Wrap and resume.</strong> I wrap the brisket, check the probe, tap <b>Step done</b> and confirm <b>Resume</b>. The second stage keeps the pit at 225°F. No new command is needed.</p>
+        <p><span>3</span><strong>Raise the pit to 275°F.</strong> At 176°F internal, the hub automatically sends <code>UT275!</code>. I don’t have to touch the phone. At 203°F internal the profile finishes. The grill keeps running at 275°F until I change it or start cool-down.</p>
       </div>
       <figure>
         <div class="gm-phone">
@@ -50,25 +50,59 @@
     {% include gmg-graph.html %}
   </section>
 
-  <section class="gm-recipe">
-    <div>
-      <span class="gm-tag">03 / Recipe library</span>
-      <h2 id="recipes">52 cook profiles</h2>
-      <p>Each recipe includes ingredients, prep and finishing steps, plus the pit settings, temperature or timer triggers and any hands-on pauses. The brisket profile even reminds me to have butcher paper or foil ready before I start.</p>
+  <section>
+    <div class="gm-recipe">
+      <div>
+        <span class="gm-tag">03 / Recipe library</span>
+        <h2 id="recipes">Two brisket recipes from the 52 cook profiles</h2>
+        <p>These are the settings I built into the app. Both pause for a wrap at 165°F. Neither includes the automatic heat increase in the simulation.</p>
+      </div>
+      <img src="/assets/images/gmg-grill-monitor/brisket.webp" alt="Sliced brisket illustration from the app’s recipe library" width="760" height="504" loading="lazy">
     </div>
-    <img src="/assets/images/gmg-grill-monitor/brisket.webp" alt="Sliced brisket illustration from the app’s recipe library" width="760" height="504" loading="lazy">
+    <div class="gm-samples">
+      <div>
+        <span class="gm-tag">225°F pit · 203°F finish</span>
+        <h3>GMG brisket</h3>
+        <p>Trim a 10–15 lb whole brisket to a ¼-inch fat cap. Coat with mustard or olive oil and season with salt, coarse pepper and garlic powder.</p>
+        <p>Smoke fat side down. At 165°F internal, wrap in butcher paper or foil. Resume at 225°F, check tenderness at 203°F and rest wrapped before slicing across the grain.</p>
+        <a href="https://greenmountaingrills.com/the-ultimate-brisket-on-a-pellet-grill-step-by-step-recipe-for-juicy-smoky-perfection/">Original GMG recipe</a>
+      </div>
+      <div>
+        <span class="gm-tag">275°F pit · 204°F finish</span>
+        <h3>Central Texas brisket</h3>
+        <p>Trim a 14–18 lb whole brisket to a ¼-inch fat cap. Season all over with Meat Church Holy Cow rub and let it sit for 20–30 minutes.</p>
+        <p>Smoke fat side up. At 165°F internal, wrap tightly in unwaxed butcher paper. Resume at 275°F, check at 204°F and rest in the paper for 30 minutes before slicing.</p>
+        <a href="https://www.traeger.com/recipes/central-texas-bbq-brisket">Original Traeger recipe</a>
+      </div>
+    </div>
   </section>
 
   <section>
     <span class="gm-tag">04 / Grill controls</span>
-    <h2 id="controls">What goes over Wi-Fi</h2>
-    <p>The phone sends my request to the hub. The hub talks directly to the GMG controller on the local network using UDP port 8080. Here’s how the profile changes the setpoint.</p>
-    <div class="gm-code"><span>Hub → GMG · example exchange</span><pre><code><b>UR001!</b>   Read grill status
-<b>UT225!</b>   Request a 225°F pit
-<b>UR001!</b>   Check the reported setpoint</code></pre></div>
-    <p>On a timed stage, the timer starts when the GMG confirms the setting, even if the pit is still heating.</p>
-    <p>Only an admin can change the setpoint (150–500°F) or run a profile. The app asks for confirmation before ignition, cold smoke or cool-down and shutoff. A manual command pauses the profile. Profiles never switch the grill on or off, even when I cancel one.</p>
-    <p>With read-only access I can still see the grill status. If the GMG goes offline, a required probe goes stale or the controller fails to confirm a change, the profile pauses. The thermometer can still report while the grill link is down. I check the grill in person before resuming.</p>
+    <h2 id="controls">The stock GMG controller still runs the fire</h2>
+    <p><strong>I keep the factory PID controller and its chamber sensor.</strong> The PID loop compares the chamber reading with the setpoint and adjusts pellet feed and combustion air to hold it. My hub changes the setpoint. It never drives the auger or fan directly. The <a href="https://greenmountaingrills.com/wp-content/uploads/2024/04/DBWF_CHOICE_MANUAL-LR.pdf#page=6">GMG Choice manual</a> shows how that control loop works.</p>
+    <p>The plug-in GMG <strong>food probe</strong> is optional. The dashboard can display its reading, but the recipe follows the selected CHEF iQ core reading. I can leave the GMG food jack empty.</p>
+    <h3>How the hub verifies a temperature change</h3>
+    <p>The Android app talks to my hub. The hub can broadcast <code>UL!</code> to discover the grill, then sends short ASCII commands directly to its Wi-Fi controller on UDP port 8080. Here’s the exchange at the 176°F trigger.</p>
+    <div class="gm-code"><span>Simulated traffic · hub ↔ GMG</span><pre><code><b>UR001!</b>   Read status
+  ← UR   Pit 224°F · Set 225°F
+<b>UT275!</b>   Request 275°F
+<b>UR001!</b>   Read status again
+  ← UR   Pit 225°F · Set 275°F</code></pre></div>
+    <p>The new setting shows up before the chamber heats up. The hub verifies it on the next status poll, normally about five seconds later. A timed stage starts counting at confirmation. If the setting doesn’t match, the hub pauses instead of repeating the write.</p>
+    <details class="gm-packet">
+      <summary>Inside the binary GMG reply</summary>
+      <p>The parser expects at least 34 bytes starting with <code>UR</code>. Offsets start at zero. Temperature fields are two-byte Fahrenheit values, low byte first.</p>
+      <dl>
+        <dt>2–3</dt><dd>Actual pit temperature. <code>E1 00</code> means 225°F.</dd>
+        <dt>4–5, 16–17</dt><dd>Wired food probe inputs, when present.</dd>
+        <dt>6–7</dt><dd>Pit setpoint. <code>13 01</code> means 256 + 19, or 275°F.</dd>
+        <dt>24–27</dt><dd>Warning flags. The hub checks bit <code>0x80</code> for low pellets.</dd>
+        <dt>30, 32, 33</dt><dd>Grill state, fire state and fire progress. Fire state <code>3</code> means running and <code>5</code> means failure.</dd>
+      </dl>
+    </details>
+    <p>Only an admin can change the setpoint (150–500°F) or run a profile. The app asks for confirmation before ignition (<code>UK001!</code>), cold smoke (<code>UK002!</code>) or cool-down and shutoff (<code>UK004!</code>). A manual command pauses the profile. Profiles never send power commands.</p>
+    <p>With read-only access I can still see the grill status. A failed status poll or a gap longer than 15 seconds in grill readings pauses the profile. The thermometer can still report while the grill link is down. I check the grill in person before resuming.</p>
   </section>
 
   <section>
@@ -86,7 +120,14 @@
   <section>
     <span class="gm-tag">06 / The phone connection</span>
     <h2 id="architecture">Bluetooth only has to reach the hopper</h2>
-    <p>The probe sends Bluetooth Low Energy (BLE) advertisements. The ESP32 decodes the broadcast and posts the temperatures to the hub over my home LAN. My phone never connects to the probe over Bluetooth.</p>
+    <p>Out of its charging dock, the probe broadcasts Bluetooth Low Energy (BLE) advertisements. The XIAO listens passively. It checks the manufacturer field <code>0x05CD</code>, the packet type and the format version before accepting a reading. My phone never pairs with the probe.</p>
+    <p>Each Gen 3 temperature packet carries a core value, the ambient temperature and four individual sensor readings. The hub uses the probe’s own core value for the recipe. It doesn’t calculate an average or use the air temperature to decide when to wrap.</p>
+    <details class="gm-packet">
+      <summary>How a BLE packet becomes 176°F</summary>
+      <p>After the manufacturer ID, the first two bytes identify the packet and version. Bytes 2–3 hold ambient, 4–5 hold core and 6–13 hold the individual readings. Each temperature is a signed, little-endian integer in tenths of a degree Celsius.</p>
+      <p>For example, <code>20 03</code> in the core field is <code>0x0320</code>, or 800. Dividing by ten and converting to Fahrenheit gives 176°F. A missing value such as <code>0x7FFF</code> becomes <code>null</code>.</p>
+    </details>
+    <p>The ESP32 sends the readings as JSON over my home LAN. It tracks the age of the last temperature separately from the last battery or name packet. If the required core reading is more than 30 seconds old, the hub pauses the profile even if the radio is still talking.</p>
     <figure>
       <div class="gm-flow">
         <div class="gm-node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 42 4-8 19-19 4 4-19 19zM27 13l8 8 5-5-8-8zM13 21q0-8 8-8M6 21Q6 6 21 6"/></svg><b>CHEF iQ Sense</b>Gen 3 probe</div>
@@ -101,7 +142,7 @@
       <figcaption>The bridge stays close to the probe. The grill has its own two-way link to the hub.</figcaption>
     </figure>
     <p>I pair the app with the hub once. Anywhere my phone can reach my private Tailscale network, it can read the cook and send authorized commands. The cook history stays on my server, with no vendor cloud in the loop.</p>
-    <p class="gm-safety"><strong>What I’ve verified.</strong> I tested the wrap, resume and finish against a simulated GMG. I still need to confirm reception with the lid closed and test control on a supervised cook. I stay with the grill, check the meat with a thermometer against the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA’s food safety guidance</a> and start cool-down myself.</p>
+    <p class="gm-safety"><strong>What I’ve verified.</strong> I tested the wrap, resume, automatic pit change and finish against a simulated GMG. I still need to confirm reception with the lid closed and test control on a supervised cook. I stay with the grill, check the meat with a thermometer against the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA’s food safety guidance</a> and start cool-down myself.</p>
   </section>
 
   <section>
