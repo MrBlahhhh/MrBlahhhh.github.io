@@ -50,7 +50,8 @@ pageview:
   provider: false
 
 search:
-  provider: default
+  # TeXt opens search on any S key event, including Ctrl+Shift+S.
+  provider: false
 
 analytics:
   provider: false
