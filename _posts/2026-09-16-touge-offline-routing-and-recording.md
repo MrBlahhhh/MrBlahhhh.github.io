@@ -41,6 +41,9 @@ article_header:
 .tg .row.wide{grid-template-columns:1fr;gap:14px}
 .tg .row.wide figure{order:0}
 .tg figcaption a{white-space:nowrap;color:var(--acc2)}
+/* TeXt binds the gallery only after the last lazy image loads. Until then, the full-size link covers the screenshot. */
+.tg figure{position:relative}
+.tg figure>img:not(.popup-image)+figcaption a::after{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:8/5;cursor:zoom-in}
 .tg figcaption{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .tg ul.tight{margin:0;padding-left:18px}
 .tg ul.tight li{margin:4px 0}
