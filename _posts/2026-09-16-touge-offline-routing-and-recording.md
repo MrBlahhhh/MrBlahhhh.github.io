@@ -1,12 +1,12 @@
 ---
 title: "Touge plans back-road drives and keeps the group in sight"
 date: 2026-09-16 00:00:00 -0400
-last_modified_at: 2026-12-30 15:49:00 -0500
+last_modified_at: 2026-12-30 16:05:00 -0500
 categories: car tech
-tags: [touge, android, tablet, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
+tags: [touge, android, tablet, recording, highlights, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
 cover: /assets/images/touge/anime-tablet/cover.webp
 lightbox: true
-excerpt: "I use Touge to plan back-road drives, save maps offline and keep the group in sight. Here’s how I set up two Virginia routes on a tablet with the Anime theme."
+excerpt: "Plan a back-road drive, keep the group in sight and record the best bends. I’ll show you how I make a one-minute highlights reel with my own car, titles and telemetry on an Android tablet."
 article_header:
   type: overlay
   theme: dark
@@ -19,12 +19,17 @@ article_header:
 <style>
 .tg{--ink:#f5f8ff;--mute:#b0bcd1;--acc:#ff5270;--acc2:#43d8f3;--bg:#090c16;--card:#11172a;--line:#2d384e}
 .tg *{box-sizing:border-box}
-.tg .hero{margin:0 0 28px;padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.tg .hero{margin:0 0 22px;padding:4px 0 8px;border-bottom:1px solid var(--line)}
 .tg .hero h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:0 0 10px;letter-spacing:-.02em}
 .tg .hero p{font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:52ch;margin:0}
 .tg .reel{margin:22px 0 0;background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.4)}
 .tg .reel video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#000}
 .tg .reel figcaption{background:var(--card)}
+.tg .reel.titles video{aspect-ratio:16/9}
+.tg .jump{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.tg .jump a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--acc2);border-radius:6px;padding:7px 13px;background:var(--card);color:var(--acc2);font-weight:700;text-decoration:none}
+.tg .jump a:hover,.tg .jump a:focus-visible{background:var(--acc2);color:var(--bg)}
+.tg [id]{scroll-margin-top:5rem}
 .tg .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0}
 .tg .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .tg .stat b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -78,25 +83,20 @@ article_header:
 <div class="tg" markdown="1">
 
 <div class="hero">
-<span class="k">Android · maps · group drives</span>
-
-<p>I built Touge for the point in a group drive when the road gets interesting and the phones lose signal. Downloaded maps keep the route visible. With compatible radios, I can still see where the other drivers last reported.</p>
-<figure class="reel">
-<video controls playsinline preload="metadata" poster="/assets/images/touge/anime-tablet/video-poster.webp">
-<source src="/assets/images/touge/v3/touge-intro.mp4" type="video/mp4">
+<nav class="jump" aria-label="Explore Touge">
+<a href="#recording">Record video</a>
+<a href="#highlights">Make a highlights reel</a>
+<a href="#reel-titles">Design your titles</a>
+<a href="#ride-together">Ride together</a>
+<a href="#get-it">Get Touge</a>
+</nav>
+<p>I built Touge for the back roads where the group spreads out and cell service disappears. I can plan the drive, see the other cars and record the best bends. Back home I can turn the footage into a one-minute reel with my own titles and a photo of my car.</p>
+<figure class="reel titles">
+<video controls playsinline preload="none" width="960" height="540" aria-label="Five Touge opening and closing title designs" poster="/assets/images/touge/anime-tablet/touge-highlight-poster.png">
+<source src="/assets/images/touge/anime-tablet/touge-highlight-themes.mp4" type="video/mp4">
 </video>
-<figcaption>The original 18-second preview has sound. The screenshots below show the current tablet layout.</figcaption>
+<figcaption>Watch five openings and finishes in 26 seconds. Anime, Formula and Rally Stage come first. Coast road and Downhill use my #78 BMW 135i. This silent preview shows new artwork from the development build, with sample times and section counts. The Play test build already includes recording and highlights. Its title artwork can differ from what you see here.</figcaption>
 </figure>
-<div class="stats">
-<div class="stat"><b>1 s</b><span>2.4 GHz update target</span></div>
-<div class="stat"><b>32</b><span>radio slots per ride</span></div>
-<div class="stat"><b>Up to 8</b><span>routes per leg</span></div>
-<div class="stat"><b>½ mi</b><span>police corridor</span></div>
-<div class="stat"><b>5</b><span>guidance modes</span></div>
-<div class="stat"><b>16</b><span>app themes</span></div>
-<div class="stat"><b>50 mi</b><span>radar radius</span></div>
-<div class="stat"><b>0</b><span>accounts</span></div>
-</div>
 </div>
 
 <div class="get" id="get-it">
@@ -119,13 +119,195 @@ article_header:
 <p class="note">If Play says Touge is unavailable, check that you’re using the account that joined the group. New members may need to wait a few more minutes.</p>
 </div>
 
-I planned two drives in Virginia, one from Tazewell to Marion and a round trip from Floyd to Woolwine. I captured these screens on a 1920 × 1200 Android tablet emulator in landscape. The roads are real. Demo mode moves the cars, including three simulated companions. I didn’t connect a radio or tire sensors for these screenshots.
+I took the screenshots in landscape on a 1920 × 1200 Android tablet emulator. To get the same look, pick **Setup → Display & layout → Theme → Anime**. I use the dark palette and a flat map. Tap a screenshot to see it full size.
 
-To get the same look, open **Setup → Display & layout → Theme** and pick **Anime**. I use the dark palette and a flat map. Tap any screenshot to zoom in.
+<h2 id="recording">Record a drive with the gauges in the picture</h2>
+
+<p class="lead">I can leave the camera running for a whole track session or let Touge pick out the winding roads. On the tablet, I can check the camera framing without leaving the map.</p>
+
+<div class="row">
+<figure><img src="/assets/images/touge/anime-tablet/recording-setup.webp" width="1920" height="1200" alt="Setup with Recording selected, Record the drive on, a Test recording button and Tablet camera preview enabled" loading="lazy" decoding="async"><figcaption>The ten-second test checks that the saved file plays. <a href="/assets/images/touge/anime-tablet/recording-setup.webp" aria-label="Full size — Setup with Recording selected, Record the drive on, a Test recording button and Tablet camera preview enabled">Full size</a></figcaption></figure>
+<div>
+<span class="k">Start in Setup → Recording</span>
+<ul class="tight">
+<li>Turn on <b>Record the drive</b>. Video is off by default. The GPX track is separate.</li>
+<li>Tap <b>Test recording</b> before setting off. Leave the warning sound on for a lost camera, low storage or a recording failure.</li>
+<li>With <b>Tablet camera preview</b> on, you can hide the small live view without stopping the recording.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/camera-modes.webp" width="1920" height="1200" alt="Good roads selected alongside Never and Always, with built-in camera, 1080p and 30 fps selected" loading="lazy" decoding="async"><figcaption>I’m using the built-in camera at 1080p and 30 frames per second. <a href="/assets/images/touge/anime-tablet/camera-modes.webp" aria-label="Full size — Good roads selected alongside Never and Always, with built-in camera, 1080p and 30 fps selected">Full size</a></figcaption></figure>
+<div>
+<span class="k">Choose when to film</span>
+<ul class="tight">
+<li><b>Good roads</b> watches for promising roads while the map is open and following the car. Panning the map or switching off the screen pauses that search.</li>
+<li><b>Always</b> works like a dashcam, even with the screen off. <b>Never</b> disables automatic recording.</li>
+<li>Pick the built-in camera, a compatible USB camera or a GoPro. The camera panel also handles pairing a supported DJI. Available resolutions and frame rates depend on the camera.</li>
+</ul>
+</div>
+</div>
+
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/anime-video-layout.webp" width="1920" height="1200" alt="Anime video layout editor with the road map selected at 115 percent and a dashed rectangle over the road" loading="lazy" decoding="async"><figcaption>I moved the map and enlarged it to 115%. The dashed rectangle keeps the middle of the road clear. <a href="/assets/images/touge/anime-tablet/anime-video-layout.webp" aria-label="Full size — Anime video layout editor with the road map selected at 115 percent and a dashed rectangle over the road">Full size</a></figcaption></figure>
+<div>
+<span class="k">Make the video your own</span>
+<ul class="tight">
+<li>Under <b>Overlay look</b>, choose <b>Match the app</b> or give the recording its own theme. Tap <b>Edit card layout</b> to move and resize the gauges, then <b>Save</b>.</li>
+<li>The editor uses sample readings. The gauges in the recording depend on your sensors and connected car data. Choose whether to include speed, your logo and microphone audio.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/track-preview.webp" width="1920" height="1200" alt="An in-car recording playing in Preview with a corner ahead, the track map, pedal traces and gauges" loading="lazy" decoding="async"><figcaption>Playing an earlier recording from NCCAR. The gauges were drawn into this footage when it was recorded. <a href="/assets/images/touge/anime-tablet/track-preview.webp" aria-label="Full size — An in-car recording playing in Preview with a corner ahead, the track map, pedal traces and gauges">Full size</a></figcaption></figure>
+<div>
+<span class="k">Check the picture and timing</span>
+<ul class="tight">
+<li>With a compatible USB webcam, use <b>Camera exposure</b> to meter the road through the windshield. The stripes that flag washed-out areas stay in the preview.</li>
+<li>If the picture arrives behind the gauges, use <b>Camera delay</b> to measure the lag.</li>
+<li>Open <b>More → Recordings</b> to watch a drive or choose a clip. The same screen includes <b>YouTube Live</b> setup.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="highlights">Turn a drive into a one-minute highlights reel</h2>
+
+<p class="lead">This demo takes 3 minutes 16 seconds of video down to one minute. I used earlier track footage and seven example highlight markers to show how changing a selection changes the cut.</p>
+
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/recordings.webp" width="1920" height="1200" alt="Recordings with Length and Edit titles at the top, then a three-minute-sixteen-second demo drive with seven highlights and a Generate highlights reel button" loading="lazy" decoding="async"><figcaption>Set Length and Edit titles at the top. Generate highlights reel belongs to the drive below. <a href="/assets/images/touge/anime-tablet/recordings.webp" aria-label="Full size — Recordings with Length and Edit titles at the top, then a three-minute-sixteen-second demo drive with seven highlights and a Generate highlights reel button">Full size</a></figcaption></figure>
+<div>
+<span class="k">Find the controls before you drive</span>
+<ul class="tight">
+<li>Open <b>More → Recordings</b>. The <b>Highlights reel</b> panel is there even if you haven’t recorded anything yet.</li>
+<li>On a drive with highlights, tap <b>Generate highlights reel</b>. Touge identifies moments while recording, so older drives without highlights won’t have that button.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/reel-length.webp" width="1920" height="1200" alt="Reel length dialog with the one-minute preset selected and separate minutes and seconds fields" loading="lazy" decoding="async"><figcaption>I tapped 1 min, then Apply. Touge remembers the limit for next time. <a href="/assets/images/touge/anime-tablet/reel-length.webp" aria-label="Full size — Reel length dialog with the one-minute preset selected and separate minutes and seconds fields">Full size</a></figcaption></figure>
+<div>
+<span class="k">Length includes both titles</span>
+<ul class="tight">
+<li>Choose a preset from 30 seconds to 15 minutes, or type your own minutes and seconds.</li>
+<li>With a three-second intro and two-second outro, my one-minute limit leaves 55 seconds for driving. A reel can finish earlier if there’s less usable footage.</li>
+</ul>
+</div>
+</div>
+
+<div class="row">
+<figure><img src="/assets/images/touge/anime-tablet/twistiest-highlights.webp" width="1920" height="1200" alt="Twistiest roads selects two sequences of turns in driving order, with the Anime intro and outro enabled" loading="lazy" decoding="async"><figcaption>Two stretches of linked turns fit the minute, including the titles. <a href="/assets/images/touge/anime-tablet/twistiest-highlights.webp" aria-label="Full size — Twistiest roads selects two sequences of turns in driving order, with the Anime intro and outro enabled">Full size</a></figcaption></figure>
+<div>
+<span class="k">Start with the bends</span>
+<ul class="tight">
+<li><b>Twistiest roads</b> looks for runs of linked turns across the drive. The white bars below the estimate show where those selections came from.</li>
+<li>The clips play in driving order. Tap <b>Preview</b> to watch one before deciding whether to keep it.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/mixed-highlights.webp" width="1920" height="1200" alt="Mixed highlights selected with a marked moment and a twisty road listed beside the one-minute estimate" loading="lazy" decoding="async"><figcaption>With Mixed highlights, the first selection changes to a marked moment at 00:21. <a href="/assets/images/touge/anime-tablet/mixed-highlights.webp" aria-label="Full size — Mixed highlights selected with a marked moment and a twisty road listed beside the one-minute estimate">Full size</a></figcaption></figure>
+<div>
+<span class="k">Try a different cut</span>
+<ul class="tight">
+<li><b>Mixed highlights</b> prioritizes flags and tire-pressure drops, then considers turns, braking and lateral acceleration.</li>
+<li>The estimate updates when I change the mix, the time limit or the titles. I can switch the intro and outro off to leave more room for footage.</li>
+</ul>
+</div>
+</div>
+
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/exclude-highlight.webp" width="1920" height="1200" alt="Reel after excluding a marked moment, with high lateral G, a twisty road, hard braking and Undo exclusion visible" loading="lazy" decoding="async"><figcaption>I excluded the marked moment. The new cut includes a corner, a twisty section and a braking event. <a href="/assets/images/touge/anime-tablet/exclude-highlight.webp" aria-label="Full size — Reel after excluding a marked moment, with high lateral G, a twisty road, hard braking and Undo exclusion visible">Full size</a></figcaption></figure>
+<div>
+<span class="k">Swap a section without trimming by hand</span>
+<ul class="tight">
+<li><b>Exclude</b> takes that section out of the reel. Touge fills the space with other highlights if it can. The original recording stays intact.</li>
+<li>Tap <b>Undo exclusion</b> to put it back. When the selection looks right, check <b>Edit titles</b> and tap <b>Create reel</b>.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="reel-titles">Put your own car on the opening and closing titles</h2>
+
+<p class="lead">Go to <b>More → Recordings → Edit titles</b>. I used one side-on photo of my 135i and gave the opening and finish different words.</p>
+
+<div class="row flip wide">
+<figure><img src="/assets/images/touge/anime-tablet/reel-titles.webp" width="1920" height="1200" alt="Reel titles with the 135i Track Day opening beside samples including Night run, Coast road and Mountain pass" loading="lazy" decoding="async"><figcaption>The sample thumbnails use my photo, so I can see which look suits the car. <a href="/assets/images/touge/anime-tablet/reel-titles.webp" aria-label="Full size — Reel titles with the 135i Track Day opening beside samples including Night run, Coast road and Mountain pass">Full size</a></figcaption></figure>
+<div>
+<span class="k">Pick a starting point</span>
+<ul class="tight">
+<li>Choose from 30 starting points under <b>Samples</b>. A tap applies the theme, words and motion. Your chosen photo stays in place.</li>
+<li>Use <b>Intro</b> and <b>Outro</b> to check both ends. Pause the preview to read the smaller type.</li>
+</ul>
+</div>
+</div>
+
+<div class="row">
+<figure><img src="/assets/images/touge/anime-tablet/reel-themes.webp" width="1920" height="1200" alt="Theme panel showing the Anime finish and thumbnail versions in Midnight, Coast, Alpine, Desert, Blueprint and Tape" loading="lazy" decoding="async"><figcaption>The reel can follow the app or have its own look. <a href="/assets/images/touge/anime-tablet/reel-themes.webp" aria-label="Full size — Theme panel showing the Anime finish and thumbnail versions in Midnight, Coast, Alpine, Desert, Blueprint and Tape">Full size</a></figcaption></figure>
+<div>
+<span class="k">Choose the theme</span>
+<ul class="tight">
+<li>Keep <b>App theme</b> to follow the map, or choose a look made for reels. Pick day, night or the same setting as the app.</li>
+<li>The finish preview uses the section count from the three-part cut above.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/reel-words.webp" width="1920" height="1200" alt="Words tab with NCCAR, 135i and Track Day for the intro, and Laps Complete for the outro" loading="lazy" decoding="async"><figcaption>The intro reads “135i Track Day” and the finish reads “Laps Complete.” <a href="/assets/images/touge/anime-tablet/reel-words.webp" aria-label="Full size — Words tab with NCCAR, 135i and Track Day for the intro, and Laps Complete for the outro">Full size</a></figcaption></figure>
+<div>
+<span class="k">Write your own titles</span>
+<ul class="tight">
+<li>Use <b>Words</b> to set the small tag and both headline lines. I put the date on the opening and the section count on the finish.</li>
+<li>Touge leaves place names and map positions out of the titles unless you type them.</li>
+</ul>
+</div>
+</div>
+
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/reel-photo.webp" width="1920" height="1200" alt="The original red number 78 BMW above the photo treatments, with Poster and Framed card selected for both titles" loading="lazy" decoding="async"><figcaption>The original photo is above the treatment choices. Poster turns it into the red and black print on the left. <a href="/assets/images/touge/anime-tablet/reel-photo.webp" aria-label="Full size — The original red number 78 BMW above the photo treatments, with Poster and Framed card selected for both titles">Full size</a></figcaption></figure>
+<div>
+<span class="k">Add the car</span>
+<ul class="tight">
+<li>Open <b>Photo → Choose a photo</b>. Match the theme, keep the original or try treatments such as Poster, Ink and Halftone.</li>
+<li>Use a framed card or fill the screen. Show the picture at the start, the finish or both. Touge keeps a copy on this device.</li>
+</ul>
+</div>
+</div>
+
+<div class="row flip">
+<figure><img src="/assets/images/touge/anime-tablet/reel-style.webp" width="1920" height="1200" alt="Style panel with Side slate, Livery wipe, lettering, colour, three-second intro and two-second outro controls" loading="lazy" decoding="async"><figcaption>My closing card uses a livery wipe, with three seconds for the intro and two for the outro. <a href="/assets/images/touge/anime-tablet/reel-style.webp" aria-label="Full size — Style panel with Side slate, Livery wipe, lettering, colour, three-second intro and two-second outro controls">Full size</a></figcaption></figure>
+<div>
+<span class="k">Set the pace</span>
+<ul class="tight">
+<li><b>Style</b> controls layout, transitions, lettering, colour and the time each title stays up.</li>
+<li>Use <b>Save this design</b> on the Samples tab to name a look you want to reuse. Tap <b>Done</b> to keep your changes.</li>
+</ul>
+</div>
+</div>
+
+<p class="lead"><a href="{% post_url 2026-12-30-touge-highlights-reel-titles %}">See nine more title pairs and follow my step-by-step reel walkthrough</a>.</p>
+
+## Ride together
+
+I planned two Virginia drives, one from Tazewell to Marion and a round trip from Floyd to Woolwine. The roads are real. Demo mode moves the cars, including three simulated companions. I didn’t connect a radio or tire sensors for these screenshots.
 
 Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
 
-## Ride together
+<div class="stats">
+<div class="stat"><b>1 s</b><span>2.4 GHz update target</span></div>
+<div class="stat"><b>32</b><span>radio slots per ride</span></div>
+<div class="stat"><b>Up to 8</b><span>routes per leg</span></div>
+<div class="stat"><b>½ mi</b><span>police corridor</span></div>
+<div class="stat"><b>5</b><span>guidance modes</span></div>
+<div class="stat"><b>16</b><span>app themes</span></div>
+<div class="stat"><b>50 mi</b><span>radar radius</span></div>
+<div class="stat"><b>0</b><span>accounts</span></div>
+</div>
 
 <p class="lead">On the tablet, the group card sits right under the next turn. I can see who’s falling behind without leaving the map.</p>
 
@@ -152,6 +334,13 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </ul>
 </div>
 </div>
+
+<figure class="reel">
+<video controls playsinline preload="none" poster="/assets/images/touge/anime-tablet/video-poster.webp">
+<source src="/assets/images/touge/v3/touge-intro.mp4" type="video/mp4">
+</video>
+<figcaption>My original 18-second introduction to Touge, with sound. It shows an earlier version of the app.</figcaption>
+</figure>
 
 <span class="k">How positions travel</span>
 <div class="wire">
@@ -550,16 +739,8 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 </div>
 
-## From a drive to a highlights reel
-
-<p class="lead">Open <b>More → Recordings → Edit titles</b>. I can start with a sample, change the words and add a car photo before I’ve recorded a single mile.</p>
-
-<figure><img src="/assets/images/touge/anime-tablet/reel-titles.webp" width="1920" height="1200" alt="Reel titles with an illustrated Drive Highlights preview beside the Samples, Theme, Words, Photo and Style controls" loading="lazy" decoding="async"><figcaption>The preview is on the left. Tap Intro or Outro to check both ends of the reel. <a href="/assets/images/touge/anime-tablet/reel-titles.webp" aria-label="Full size — Reel titles with an illustrated Drive Highlights preview beside the Samples, Theme, Words, Photo and Style controls">Full size</a></figcaption></figure>
-
-<div class="grid3 four">
-<div class="tile"><b>Ride &amp; video recording</b><p>Touge records rides as GPX automatically. Use the built-in camera, a USB webcam, a GoPro HERO10 or a DJI action camera for video. Pick a telemetry overlay in Recording settings.</p></div>
-<div class="tile"><b>Highlights reel</b><p>Tap <strong>Length</strong> to choose how long the reel should run. <a href="{% post_url 2026-12-30-touge-highlights-reel-titles %}">See how I make a reel with my own titles and a photo of my car</a>.</p></div>
-<div class="tile"><b>Manual camera exposure</b><p>Set a USB webcam's shutter, gain, gamma, contrast and sharpness against a live preview, with a draggable meter box, preview-only highlight zebras, one-shot exposure lock and Day/Overcast/Night presets.</p></div>
+<div class="grid3">
+<div class="tile"><b>Ride recording</b><p>Touge keeps a GPX track automatically. <a href="#recording">Set up video</a> or <a href="#highlights">turn a drive into a reel</a>.</p></div>
 <div class="tile"><b>Waze reports</b><p>Install the WzSabre proxy app for Waze reports through SABRE, the same connection used by JBV1.</p></div>
 <div class="tile"><b>Routing server</b><p>My Valhalla server covers four states, with FOSSGIS as a fallback elsewhere. A subscription of about $3/month covers the server, or you can enter your own Valhalla URL.</p></div>
 </div>
