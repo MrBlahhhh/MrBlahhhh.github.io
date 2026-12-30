@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F56 Cooper S · 70 mph CFD viewer | Garage &amp; Code</title>
-<meta name="description" content="Rotate the standard MINI F56 Cooper S at 70 mph to explore pressure on the body, air speed through the center of the car, drag and lift.">
-<link rel="stylesheet" href="viewer.css?v=2">
-<script src="viewer.js?v=2" defer></script>
+<meta name="description" content="Compare the standard MINI F56 Cooper S with three GP3-style front arches at 70 mph. See the airflow, pressure on the body, drag and lift.">
+<link rel="stylesheet" href="viewer.css?v=3">
+<script src="viewer.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -17,9 +17,10 @@
     </div>
     <a target="_top" href="/car/tech/2026/12/22/f56-aero.html">F56 front design ↗</a>
   </header>
-  <p class="scope">This simulation uses the <strong>standard body</strong> with rotating wheels and a moving road. The <a target="_top" href="/car/tech/2026/12/22/f56-aero.html#cooling">GP3-style duct test</a> covers the cooling passages separately.</p>
-  <iframe src="airflow.html?v=flow36" title="F56 whole-car airflow and reverse flow" allowfullscreen style="display:block;width:100%;height:clamp(710px,82svh,880px);border:0;border-radius:10px"></iframe>
-  <p>I use <strong>Reverse flow</strong> to check the mirrors, under the nose and behind the hatch. <a href="airflow.html?v=flow36" target="_blank" rel="noopener">Open the 3D view ↗</a></p>
+  <div id="runs" role="group" aria-label="Run"><button aria-pressed="true">Standard body</button></div>
+  <p class="scope" id="about" aria-live="polite">The standard Cooper S body with no splitter.</p>
+  <iframe id="air" src="airflow.html?v=37" title="F56 whole-car airflow and reverse flow" allowfullscreen style="display:block;width:100%;height:clamp(710px,82svh,880px);border:0;border-radius:10px"></iframe>
+  <p class="scope"><strong>Reverse flow</strong> shows air moving toward the nose. I check it at the mirrors, under the nose and behind the hatch. <a id="airLink" href="airflow.html?v=37" target="_blank" rel="noopener">Open the 3D view ↗</a></p>
   <section id="maps" class="display" aria-label="Flow maps">
     <div class="views" role="group" aria-label="View">
       <button data-view="body" aria-pressed="true">Rotate</button>
@@ -42,7 +43,7 @@
       <div id="ticks"><span>−600</span><span>−300</span><span>0</span><span>+300</span><span>+600</span></div>
     </div>
     <p id="hint">Drag the car or use the arrows to rotate in 15° steps.</p>
-    <noscript>Enable JavaScript to rotate the car, switch views and change units.</noscript>
+    <noscript>Enable JavaScript to switch runs, rotate the car and change units.</noscript>
   </section>
   <section aria-labelledby="force-title">
     <div class="line">
@@ -52,15 +53,18 @@
         <button data-unit="N" aria-pressed="false">N</button>
       </div>
     </div>
-    <div id="forces" aria-live="polite">
-      <div>Drag <strong data-newtons="538.410918">121.0 lb</strong></div>
-      <div>Lift <strong data-newtons="188.632126">42.4 lb</strong></div>
-    </div>
+    <div class="wide"><table id="forces">
+      <thead><tr><th scope="col">Run</th><th scope="col">Drag</th><th scope="col">Lift or downforce</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="scope"><strong>I can’t pick a winner among the three arches yet.</strong> The gaps between them are about as big as the amount each average moved while I took it.</p>
+    <p class="scope">Don’t read the gap to the standard body as an exact gain. That run used a finer grid on the body and fewer steps.</p>
   </section>
   <details>
     <summary>Reading the maps and forces</summary>
     <p>Blue shows lower pressure and red shows higher pressure relative to the surrounding air. The air speed view cuts through the center of the car. Colors stop changing at the ends of each scale.</p>
-    <p>Drag pushes backward and lift pushes upward. The values are for the whole car and include cooling drag.</p>
+    <p>Drag pushes backward and lift pushes upward. Downforce pushes down. The values are for the whole car and include cooling drag. “Moved” is how far the average shifted between the first and second half of the steps I averaged.</p>
+    <p>The wheels turn and the road moves at 70 mph in every run. The three arch runs share one grid setup and average steps 801 to 1,600. The standard body averages steps 501 to 1,000. The <a target="_top" href="/car/tech/2026/12/22/f56-aero.html#cooling">GP3-style duct test</a> covers the cooling passages separately.</p>
     <p>Modified CFD views based on <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design’s 2014 MINI Cooper S</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
   </details>
 </main>

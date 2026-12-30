@@ -1,0 +1,17 @@
+{
+ "note": "One entry per run, in the order shown. drag and up are whole-car averages in newtons (up is lift, negative is downforce). drift is how far each average moved between the two halves of the averaging window. Maps are KEY-0..23, -under, -top and -speed.webp in maps/, air lines are in air/ on the same server. parts is a file in data/car drawn over the standard body.",
+ "runs": [
+  {"key": "F4", "name": "Standard body", "drag": 538.41, "up": 188.63, "drift": {"drag": -11.6, "up": 0.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/",
+   "text": "The standard Cooper S body with no splitter.",
+   "air": "Standard body at 70 mph. Both grille ducts connect to the radiator. The lower duct also passes through the intercooler."},
+  {"key": "long", "name": "Long arches", "drag": 533.38, "up": -67.57, "drift": {"drag": 7.4, "up": 18.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-long",
+   "text": "My GP3-style lip and splitter with the long arch panels. They reach back over the fender behind the wheel.",
+   "air": "GP3-style front with the long arches at 70 mph. The simulation used the full shapes."},
+  {"key": "slim", "name": "Slim arches", "drag": 525.94, "up": -85.22, "drift": {"drag": -5.7, "up": -10.1}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-slim",
+   "text": "The same lip and splitter. These arches replace the factory trim and stop at its edge. They stick out 14 mm more than stock.",
+   "air": "GP3-style front with the slim arches at 70 mph. The simulation used the full shapes."},
+  {"key": "wide", "name": "Wide arches", "drag": 529.23, "up": -71.32, "drift": {"drag": 1.5, "up": 11.4}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-wide",
+   "text": "The slim arches made wider. They stick out 27 mm more than stock.",
+   "air": "GP3-style front with the wide arches at 70 mph. The simulation used the full shapes."}
+ ]
+}

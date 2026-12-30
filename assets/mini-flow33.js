@@ -1209,7 +1209,7 @@ class DirectionArrows{
 
 // A single inlet sequence, divided into increasing prefixes. Camera presets
 // never change its membership. The original part rakes use a separate renderer.
-const airRuns={"whole-sealed": {"kinds": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "active": ["roof", "side", "under", "radiator", "snorkel", "unknown"], "count": 62782, "chunks": [{"file": "whole-sealed-air0.bin", "count": 6278, "bytes": 1063731}, {"file": "whole-sealed-air6278.bin", "count": 6278, "bytes": 1067182}, {"file": "whole-sealed-air12556.bin", "count": 12557, "bytes": 2117349}, {"file": "whole-sealed-air25113.bin", "count": 12556, "bytes": 2132325}, {"file": "whole-sealed-air37669.bin", "count": 12557, "bytes": 2122091}, {"file": "whole-sealed-air50226.bin", "count": 12556, "bytes": 2131931}]}, "whole-windscreen": {"kinds": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "active": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "count": 62799, "chunks": [{"file": "whole-windscreen-air0.bin", "count": 6280, "bytes": 1068106}, {"file": "whole-windscreen-air6280.bin", "count": 6280, "bytes": 1068745}, {"file": "whole-windscreen-air12560.bin", "count": 12560, "bytes": 2121788}, {"file": "whole-windscreen-air25120.bin", "count": 12559, "bytes": 2129438}, {"file": "whole-windscreen-air37679.bin", "count": 12560, "bytes": 2120074}, {"file": "whole-windscreen-air50239.bin", "count": 12560, "bytes": 2138211}]}, "F4": {"kinds": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "active": ["roof", "side", "under", "unknown"], "count": 66374, "chunks": [{"file": "F4-air0.bin", "count": 6637, "bytes": 1379649}, {"file": "F4-air6637.bin", "count": 6638, "bytes": 1373779}, {"file": "F4-air13275.bin", "count": 13275, "bytes": 2738844}, {"file": "F4-air26550.bin", "count": 13274, "bytes": 2732019}, {"file": "F4-air39824.bin", "count": 13275, "bytes": 2747849}, {"file": "F4-air53099.bin", "count": 13275, "bytes": 2751508}]}, "whole-stock": {"kinds": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "active": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "count": 62790, "chunks": [{"file": "whole-stock-air0.bin", "count": 6279, "bytes": 1070956}, {"file": "whole-stock-air6279.bin", "count": 6279, "bytes": 1076564}, {"file": "whole-stock-air12558.bin", "count": 12558, "bytes": 2139198}, {"file": "whole-stock-air25116.bin", "count": 12558, "bytes": 2126908}, {"file": "whole-stock-air37674.bin", "count": 12558, "bytes": 2142747}, {"file": "whole-stock-air50232.bin", "count": 12558, "bytes": 2131154}]}, "whole-bonnet": {"kinds": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "active": ["roof", "side", "under", "radiator", "cowl", "snorkel", "unknown"], "count": 62800, "chunks": [{"file": "whole-bonnet-air0.bin", "count": 6280, "bytes": 1078203}, {"file": "whole-bonnet-air6280.bin", "count": 6280, "bytes": 1070577}, {"file": "whole-bonnet-air12560.bin", "count": 12560, "bytes": 2134258}, {"file": "whole-bonnet-air25120.bin", "count": 12560, "bytes": 2131212}, {"file": "whole-bonnet-air37680.bin", "count": 12560, "bytes": 2118273}, {"file": "whole-bonnet-air50240.bin", "count": 12560, "bytes": 2136752}]}};
+const airRuns={};
 const destinations={
   cowl:['Cowl port','#ffd23f',true],snorkel:['Snorkel','#ff9642',true],
   roof:['Over roof','#88d7ff'],side:['Around sides','#4bd5cb'],under:['Under car','#ffbf66'],
@@ -2010,7 +2010,7 @@ const r53Parts = (() => {
 
 const $=id=>document.getElementById(id),stage=$('stage'),localArchive=null;
 const r53=document.body.dataset.car==='R53';
-const base=location.hostname==='mrblahhhh.github.io'?'https://logs.geekopolis.com/blog/135i-canards/track100/flow33/':'../';
+const base=location.hostname==='mrblahhhh.github.io'?'https://logs.geekopolis.com/blog/'+(r53?'135i-canards/track100/flow33/':'f56-aero/air/'):'../';
 const directory=base+'mini/';
 // Only exterior trajectories can be reflected. Reverse-flow samples
 // have no destination and include the inside of the driver's intake.
@@ -2020,7 +2020,11 @@ const setups=r53?{
   'whole-bonnet':['Scoop toward hood',188,82],
   'whole-stock':['Factory grille',178,91],
   'whole-sealed':['Rear port closed',0,269]
-}:{F4:['Standard body']};
+}:{};
+// The F56 runs come from the tool's runs.json, so a new run needs no rebuild.
+const f56Runs={};
+let wanted=null,switchTo=null;
+function parentPath(){try{return parent.location.pathname}catch{return ''}}
 const query=new URLSearchParams(location.search);
 const [oldRun,oldView]=location.hash.slice(1).split('/');
 const cameras={
@@ -2046,7 +2050,7 @@ const regions={
 };
 for(const [id,box] of Object.entries(regions))airRegions[id]=[box.slice(0,3),box.slice(3),id==='mirrorWake'?.28:.081];
 for(const [k,v] of Object.entries(setups))$('case').add(new Option(v[0],k));
-$('case').hidden=!r53;$('portsAero').hidden=true;$('portsOnly').hidden=!r53;
+$('case').hidden=!r53&&window!==top&&/\/f56-aero-cfd\/(index\.html)?$/.test(parentPath());$('portsAero').hidden=true;$('portsOnly').hidden=!r53;
 if(!r53){$('detail').textContent=window===top?'Pressure & forces':'Open full size';$('detail').target='_top'}
 for(const [id,[name]] of Object.entries(cameras)){
   $('view').add(new Option(name,id));
@@ -2142,12 +2146,21 @@ function f56Cut(xyz,indices,mouths){
   return {vertices:new Float32Array(v),triangles:new Uint32Array(indices)};
 }
 
-async function f56Parts(group){
-  const [list,buffer]=await Promise.all([
+async function f56Parts(group,id){
+  const extra=f56Runs[id].parts;
+  const [list,buffer,added,addedBuffer]=await Promise.all([
     fetch('data/car/parts.json').then(r=>r.json()),
-    fetch('data/car/parts.bin?v=35').then(r=>r.arrayBuffer())
+    fetch('data/car/parts.bin?v=35').then(r=>r.arrayBuffer()),
+    extra?fetch('data/car/'+extra+'.json').then(r=>r.json()):[],
+    extra?fetch('data/car/'+extra+'.bin').then(r=>r.arrayBuffer()):null
   ]);
   const mouths=f56Mouths();
+  for(const p of added){
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(addedBuffer,p.vOff,p.nV*3),3));
+    geo.setIndex(new THREE.BufferAttribute(new Uint32Array(addedBuffer,p.iOff,p.nI),1));
+    shellMesh(group,geo,new THREE.Color(p.color).getHex(),p.opacity??1,p.name);
+  }
   for(const p of list){
     const {vertices,triangles}=f56Cut(new Float32Array(buffer,p.vOff,p.nV*3),
       new Uint32Array(buffer,p.iOff,p.nI),mouths);
@@ -2250,7 +2263,7 @@ async function startMini(){
     if(reverse.active)url.searchParams.set('reverse','1');else url.searchParams.delete('reverse');
     url.hash=$('view').value;
     if(url.href!==location.href)history.replaceState(null,'',url);
-    $('detail').href=r53?'detail.html#'+$('case').value+'/car':window===top?'./#maps':url.href;
+    $('detail').href=r53?'detail.html#'+$('case').value+'/car':window===top?'./?run='+$('case').value+'#maps':url.href;
     $('play').hidden=reverse.active;
     draw();
   }
@@ -2292,10 +2305,13 @@ async function startMini(){
     $('notice').textContent='Loading air…';$('airNote').textContent='';
     const [,cowl,snorkel]=setups[id];
     $('measures').textContent=r53?'Calculated · Cowl '+cowl+' g/s · Snorkel '+snorkel+' g/s · Assumed · Engine 269 g/s · Radiator 954 CFM':
-      'Standard body at 70 mph. Both grille ducts connect to the radiator. The lower duct also passes through the intercooler.';
+      f56Runs[id].air;
     const group=new THREE.Group(),other=new THREE.Group();
     if(r53)await publicParts(group,other,id);
-    else await f56Parts(group);
+    else{
+      await f56Parts(group,id);
+      airRuns[id]??=await fetch(directory+id+'-air.json').then(r=>{if(!r.ok)throw Error('The air didn’t load.');return r.json()});
+    }
     if(serial!==seq){dispose(group);dispose(other);return}
     shell=group;passenger=other;
     scene.add(shell,passenger);
@@ -2310,6 +2326,11 @@ async function startMini(){
   if(Object.hasOwn(setups,oldRun))$('case').value=oldRun;
   if(Object.hasOwn(cameras,oldRun))$('view').value=oldRun;
   if(query.get('reverse')==='1')reverse.toggle(true);
+  switchTo=id=>{
+    if(!Object.hasOwn(setups,id)||id===$('case').value)return;
+    $('case').value=id;select().catch(problem);
+  };
+  if(wanted)$('case').value=wanted;
   await select();
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(stage);
   function tick(now){
@@ -2322,6 +2343,22 @@ async function startMini(){
 }
 function problem(e){$('notice').textContent=e.message+' Reload to retry.';console.error(e)}
 if(r53 && Object.hasOwn(setups,oldRun) && oldView)location.replace('detail.html'+location.hash);
-else startMini().catch(problem);
+else if(r53)startMini().catch(problem);
+else{
+  // The page around this view has the run buttons.
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.data?.type!=='f56-run')return;
+    if(switchTo)switchTo(e.data.run);
+    else wanted=e.data.run;
+  });
+  fetch('runs.json',{cache:'no-cache'}).then(r=>r.json()).then(({runs})=>{
+    for(const run of runs){
+      f56Runs[run.key]=run;setups[run.key]=[run.name];
+      $('case').add(new Option(run.name,run.key));
+    }
+    if(!Object.hasOwn(setups,wanted))wanted=null;
+    return startMini();
+  }).catch(problem);
+}
 
 })();
