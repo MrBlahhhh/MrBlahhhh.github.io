@@ -10,9 +10,8 @@
   {"key": "raised", "name": "Wing raised 4.5 in", "view": "rear", "preset": "around", "text": "The same GP1 wing, 4.5 in higher. It made the car worse. The wing itself pushes down a little harder, but the hatch under it lifts more than the wing gains. Air still runs backward under about 70% of the blade.",
    "flow": {"radiator": 694, "intercooler": 245},
    "columns": ["At 70 mph", "Wing where it is", "Raised 4.5 in", "Change"], "table": [["Rear axle", "36 lb lift", "47 lb lift", "11 lb more lift"], ["Front axle", "46 lb down", "42 lb down", "5 lb less"], ["Drag", "109 lb", "115 lb", "6 lb more"], ["Wing by itself", "19 lb down", "22 lb down", "4 lb more"]]},
-  {"key": "diffuser", "name": "Rear diffuser", "view": "under", "preset": "all", "draft": "The matching run without the diffuser is still solving. The first two columns come from different grids, so replace them before this goes public.",
-   "text": "First look. The matching run without the diffuser is still going, so these can move by a few pounds. Air stays attached all the way up the ramp, but the air reaching it is slow and tired. It loses most of its energy behind the splitter, at the open engine bay.",
+  {"key": "diffuser", "name": "Rear diffuser", "view": "under", "preset": "all", "text": "A ramp with fences under the back bumper. The diffuser itself pushes down 11 lb, but the rest of the car loses almost as much because the air ahead of it slows down. The rear gains a little and the front loses a little more. The air reaching it has already lost most of its energy behind the splitter.",
    "flow": {"radiator": 684, "intercooler": 245},
-   "columns": ["At 70 mph", "No diffuser", "Diffuser", "Change so far"], "table": [["Rear axle", "36 lb lift", "32 lb lift", "4 lb less lift"], ["Front axle", "46 lb down", "41 lb down", "about 5 lb less"], ["Drag", "110 lb", "110 lb", "about the same"]]}
+   "columns": ["At 70 mph", "No diffuser", "Diffuser", "Change"], "table": [["Rear axle", "36 lb lift", "32 lb lift", "4 lb less lift"], ["Front axle", "47 lb down", "41 lb down", "6 lb less"], ["Drag", "109 lb", "111 lb", "2 lb more"], ["Diffuser by itself", "none", "11 lb down", ""]]}
  ]
 }

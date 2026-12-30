@@ -28,7 +28,7 @@ html, body { height: 100%; margin: 0; } body { display: flex; flex-direction: co
 (async () => {
   const $ = id => document.getElementById(id);
   // runs.json lists the runs, their figures and what to show first. Add a run there and its file in data/.
-  let RUNS; try { const r = await fetch('runs.json?v=1'); if (!r.ok) throw 0; RUNS = (await r.json()).runs.filter(r => !r.draft); } catch (e) { $('note').textContent = 'The list of runs didn\u2019t load. Try reloading the page.'; return; }
+  let RUNS; try { const r = await fetch('runs.json?v=2'); if (!r.ok) throw 0; RUNS = (await r.json()).runs.filter(r => !r.draft); } catch (e) { $('note').textContent = 'The list of runs didn\u2019t load. Try reloading the page.'; return; }
   const run = () => RUNS.find(r => r.key === setup);
   const KINDS = { vents: ['Out through the vents', '#35e0ff'], intercooler: ['Through the intercooler', '#b06bff'], radiator: ['Through the radiator', '#ff4f86'], cowl: ['Into the airbox by the cowl', '#ffd23f'], snorkel: ['Into the airbox by the snorkel', '#f26b1d'],
     roof: ['Over the car', '#3987e5'], side: ['Round the sides', '#22a878'], under: ['Under the car', '#dfe6ee'], stalls: ['Stalls or swirls against the car', '#c39a72'] };
