@@ -83,4 +83,4 @@ Prefer to print your own? These are the digital files.
 |------|---------|-----------|
 | **R53 airbox** (v3 + v4 + prototype) | [R53 airbox](https://cults3d.com/en/3d-model/various/r53-airbox) | $50 |
 | **Cold-air intake tube / snorkel** | [R53 cold air intake tube](https://cults3d.com/en/3d-model/various/r53-cold-air-intake-tube) | $40 |
-| **Cowl scoops** (forward & rear-facing set, LHD R53) | [R53 cowl scoop set](https://cults3d.com/en/3d-model/tool/r53-mini-cooper-s-cowl-scoop-both-versions-forward-and-rear-facing) | $5 |
+| **Cowl scoops** (forward & rear-facing set, LHD R53) | [R53 cowl scoop set](https://cults3d.com/en/3d-model/tool/r53-mini-cooper-s-cowl-scoop-both-versions-forward-and-rear-facing) | $25 |
