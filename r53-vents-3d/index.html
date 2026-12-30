@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>R53 bonnet vents in 3D</title>
+<style>
+html, body { height: 100%; margin: 0; } body { display: flex; flex-direction: column; background: #06090d; color: #e6edf4; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#box { position: relative; flex: 1; min-height: 260px; overflow: hidden; background: linear-gradient(#1a2533, #06090d); } #box canvas { display: block; touch-action: none; }
+#note { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 38px); margin: 0; padding: 4px 9px; border-radius: 6px; background: rgba(9,14,20,.78); font-size: 13px; pointer-events: none; }
+#panel { padding: 10px 14px 12px; background: #101822; border-top: 1px solid #2b3a4c; } .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 9px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #38495c; border-radius: 8px; overflow: hidden; } .seg button { background: transparent; color: inherit; border: 0; padding: 8px 12px; font: inherit; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #ff8a3d; color: #111; font-weight: 600; } button:focus-visible, input:focus-visible { outline: 2px solid #8fb4d8; outline-offset: -2px; }
+#kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 6px 18px; } #kinds label, .bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+#kinds i { width: 12px; height: 12px; border-radius: 3px; flex: none; } #kinds b { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; color: #a9bbcc; } input { width: 16px; height: 16px; margin: 0; accent-color: #ff8a3d; }
+#small { font-size: 12px; color: #9db0c3; margin: 9px 0 0; } @media (max-width: 600px) { .seg button { padding: 7px 9px; } #panel { padding: 8px 10px; font-size: 13px; } #kinds { grid-template-columns: 1fr; gap: 4px; } #small { font-size: 11px; } }
+</style></head><body>
+<div id="box"><p id="note" role="status">Loading the car&hellip;</p></div>
+<div id="panel">
+<div class="bar"><div class="seg" id="setup" role="group" aria-label="Setup"></div><div class="seg" id="view" role="group" aria-label="View"></div></div>
+<div class="bar"><div class="seg" id="preset" role="group" aria-label="Air to show"></div><label><input type="checkbox" id="glass">See through the car</label><label><input type="checkbox" id="move" checked>Moving air</label></div>
+<div id="kinds"></div>
+<p id="small">Drag to turn, scroll or pinch to zoom. Go by the g/s figures, not by counting lines: some lines stop early in swirling air. The airbox and engine aren&rsquo;t drawn, and the vents and wing are simplified.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  // g/s for the whole car, from the solved fields. Change them here and in the post together.
+  const FLOW = { 'no-vents': { radiator: 691, intercooler: 246, cowl: 198, snorkel: 68 }, vents: { radiator: 723, intercooler: 253, vents: 120, cowl: 197, snorkel: 67 } };
+  const SETUPS = { 'no-vents': 'No vents', vents: 'With vents' };
+  const KINDS = { vents: ['Out through the vents', '#35e0ff'], intercooler: ['Through the intercooler', '#b06bff'], radiator: ['Through the radiator', '#ff4f86'], cowl: ['Into the airbox by the cowl', '#ffd23f'], snorkel: ['Into the airbox by the snorkel', '#f26b1d'],
+    roof: ['Over the car', '#3987e5'], side: ['Round the sides', '#22a878'], under: ['Under the car', '#dfe6ee'], stalls: ['Stalls or swirls against the car', '#c39a72'] };
+  const names = Object.keys(KINDS), COOLING = ['vents', 'intercooler', 'radiator'], isPort = k => names.indexOf(k) < 5;
+  const VIEWS = { vents: ['Vents', [-3.35, 1.75, 1.75], [-1.5, .82, .12], 1.75], bay: ['Engine bay', [-2.5, 1.35, 3], [-1.45, .66, .1], 1.8], car: ['Whole car', [-5.6, 2.4, 5.4], [-.45, .72, 0], 5.2], side: ['Side', [-.3, .85, 12], [-.3, .85, 0], 5] };
+  const PRESETS = { cooling: ['Cooling air', COOLING], ports: ['All air going in', names.filter(isPort)], all: ['All the air', names] };
+  let setup = 'vents', view = 'vents', glass = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches; const on = Object.fromEntries(names.map(k => [k, COOLING.includes(k)])); $('move').checked = moving;
+  const box = $('box'); let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { $('note').textContent = 'This view needs WebGL, and this browser has it turned off.'; return; }
+  if (!window.DecompressionStream) { $('note').textContent = 'This view needs a newer browser.'; return; }
+  const open = async s => (await new Response(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); box.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .05, 90), orbit = new THREE.OrbitControls(camera, renderer.domElement); orbit.enableDamping = true; orbit.dampingFactor = .1; orbit.maxDistance = 30; orbit.minDistance = .3;
+  scene.add(new THREE.HemisphereLight(0xdfe9f5, 0x1a2533, .8)); for (const [c, p, s] of [[0xffffff, [-2, 4, 3], .75], [0x9fb6cc, [2, 1, -3], .35]]) { const l = new THREE.DirectionalLight(c, s); l.position.set(...p); scene.add(l); }
+  const now = { value: 0 }, loaded = {};
+  // A small bright dash runs along every line at the speed of the air there.
+  const VERTEX = 'attribute vec4 spot; uniform float unit, tick; varying float t; void main() { t = spot.w * tick; gl_Position = projectionMatrix * modelViewMatrix * vec4(spot.xyz * unit, 1.); }';
+  const LINE = 'precision highp float; uniform vec3 colour; uniform float base, dash, now; varying float t; void main() { float f = fract((t - now) / .016); gl_FragColor = vec4(colour, f < .09 ? max(base, dash) : base); }';
+
+  async function load(name) {
+    const r = await fetch(`data/${name}.json`); if (!r.ok) throw Error(r.status); const D = await r.json(), all = new THREE.Group(), parts = [], sets = [];
+    for (const p of D.car) {
+      const a = new Int16Array(await open(p.place)), t = new Uint32Array(await open(p.tri)), n = p.n, m = t.length / 3, at = new Float32Array(3 * n), ix = new Uint32Array(3 * m);
+      for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) at[3 * i + k] = a[k * n + i] * D.unit;
+      for (let i = 0; i < m; i++) for (let k = 0; k < 3; k++) ix[3 * i + k] = t[k * m + i];
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals();
+      const core = p.name === 'radiator' || p.name === 'intercooler', stuff = new THREE.MeshStandardMaterial({ color: p.colour, roughness: .65, side: THREE.DoubleSide, flatShading: p.name === 'panel' || p.name === 'wing', transparent: core, opacity: core ? .35 : 1, depthWrite: !core });
+      const group = new THREE.Group(); group.add(new THREE.Mesh(g, stuff)); all.add(group); parts.push({ group, stuff, core, name: p.name });
+    }
+    for (const s of D.sets) {
+      const size = new Uint16Array(await open(s.size)), move = new Int16Array(await open(s.move)), n = s.points, spot = new Float32Array(4 * n), pairs = new Uint32Array(2 * (n - s.lines)); let at = 0, e = 0;
+      for (let l = 0; l < s.lines; l++) { const phase = Math.random() * 160; let x = 0, y = 0, z = 0, t = 0; for (let i = 0; i < size[l]; i++, at++) { x += move[at]; y += move[n + at]; z += move[2 * n + at]; t += move[3 * n + at]; spot[4 * at] = x; spot[4 * at + 1] = y; spot[4 * at + 2] = z; spot[4 * at + 3] = t + phase; if (i) { pairs[e++] = at - 1; pairs[e++] = at; } } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('spot', new THREE.BufferAttribute(spot, 4)); g.setIndex(new THREE.BufferAttribute(pairs, 1));
+      const m = new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: LINE, transparent: true, depthWrite: false, uniforms: { colour: { value: new THREE.Color(KINDS[s.kind][1]) }, base: { value: 1 }, dash: { value: 1 }, unit: { value: D.unit }, tick: { value: D.tick }, now } });
+      const group = new THREE.Group(); { const o = new THREE.LineSegments(g, m); o.frustumCulled = false; o.renderOrder = s.kind === 'vents' ? 4 : isPort(s.kind) ? 3 : 2; group.add(o); }
+      all.add(group); sets.push({ kind: s.kind, group, m });
+    }
+    all.visible = false; scene.add(all); return { all, parts, sets };
+  }
+
+  let turn = 0;
+  async function look() {
+    const mine = ++turn, name = setup; label();
+    if (!loaded[name]) { $('note').textContent = 'Loading\u2026'; loaded[name] = load(name); }
+    let L; try { L = await loaded[name]; } catch (e) { delete loaded[name]; if (mine === turn) $('note').textContent = 'The air didn\u2019t load. Pick the setup again to retry.'; return; }
+    if (mine !== turn) return;
+    for (const k in loaded) loaded[k].then(o => { o.all.visible = o === L; }).catch(() => {});
+    for (const s of L.sets) { s.group.visible = on[s.kind]; const p = isPort(s.kind), u = s.m.uniforms; u.base.value = s.kind === 'vents' ? .7 : p ? .42 : ['roof', 'side'].includes(s.kind) ? .03 : .16; u.dash.value = moving ? (p ? 1 : .3) : 0; }
+    const clear = glass || view === 'bay'; for (const p of L.parts) { if (p.core) { p.group.visible = clear; continue; } const c = clear && ['car', 'grille'].includes(p.name); p.stuff.transparent = c; p.stuff.opacity = c ? .16 : 1; p.stuff.depthWrite = !c; p.stuff.needsUpdate = true; }
+    const shown = names.filter(k => on[k]), outside = shown.some(k => !isPort(k)); $('note').textContent = !shown.length ? 'All the air is hidden. Tick a kind of air to show it.' : (setup === 'vents' ? 'With vents at 70 mph.' : 'No vents at 70 mph.') + (outside ? ' Lines around the car are 10 g/s of air each. The others are 1 g/s.' : ' Each line is 1 g/s of air.');
+  }
+  function label() {
+    press('setup', setup); press('view', view); press('preset', Object.keys(PRESETS).find(p => names.every(k => on[k] === PRESETS[p][1].includes(k))) || '');
+    for (const k of names) { $('k-' + k).checked = on[k]; const f = FLOW[setup][k]; $('n-' + k).textContent = f ? f.toLocaleString('en-US') + ' g/s' : k === 'vents' ? 'none' : ''; }
+  }
+  const press = (id, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const buttons = (id, items, pick) => items.forEach(([v, name]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = name; b.addEventListener('click', () => pick(v)); $(id).append(b); });
+  function aim() { const [, from, to, wide] = VIEWS[view], t = new THREE.Vector3(...to), way = new THREE.Vector3(...from).sub(t).normalize(), half = Math.tan(15 * Math.PI / 180); orbit.target.copy(t); camera.position.copy(t).addScaledVector(way, Math.max(wide / (2 * half * camera.aspect), .5 * wide / (2 * half))); orbit.update(); }
+  function fit() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h); const was = camera.aspect; camera.aspect = w / h; camera.updateProjectionMatrix(); if (Math.abs(was - camera.aspect) > .05) aim(); }
+  buttons('setup', Object.entries(SETUPS), v => { setup = v; look(); }); buttons('view', Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), v => { view = v; aim(); look(); }); buttons('preset', Object.entries(PRESETS).map(([k, v]) => [k, v[0]]), v => { for (const k of names) on[k] = PRESETS[v][1].includes(k); look(); });
+  for (const [k, [name, colour]] of Object.entries(KINDS)) { const l = document.createElement('label'), c = document.createElement('input'), i = document.createElement('i'), n = document.createElement('b'); c.type = 'checkbox'; c.id = 'k-' + k; n.id = 'n-' + k; i.style.background = colour; c.addEventListener('change', () => { on[k] = c.checked; look(); }); l.append(c, i, name, n); $('kinds').append(l); }
+  $('glass').addEventListener('change', e => { glass = e.target.checked; look(); }); $('move').addEventListener('change', e => { moving = e.target.checked; look(); });
+  new ResizeObserver(fit).observe(box); fit(); aim(); await look(); window.ventReady = true;
+  let last = performance.now(); (function frame(t) { const dt = Math.min(.1, Math.max(0, t - last) / 1000); last = t; if (moving) now.value = (now.value + dt / 60) % .016; orbit.update(); renderer.render(scene, camera); requestAnimationFrame(frame); })(last);
+})();
+</script></body></html>
