@@ -1,7 +1,7 @@
 ---
 title: "Touge plans back-road drives and keeps the group in sight"
 date: 2026-09-16 00:00:00 -0400
-last_modified_at: 2026-10-09 00:00:00 -0400
+last_modified_at: 2026-12-30 00:00:00 -0500
 categories: car tech
 tags: [touge, android, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
 cover: /assets/images/touge/v3/drive-cover.jpg
@@ -545,6 +545,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 
 <div class="grid3 four">
 <div class="tile"><b>Ride &amp; video recording</b><p>Rides record as GPX automatically. Connect a USB webcam, GoPro HERO10, DJI action cam or use the phone camera to record video with a live telemetry overlay (Cockpit, Rally or Anime look).</p></div>
+<div class="tile"><b>Highlights reel</b><p>Cut a recorded drive down to its twistiest minutes and give it your own intro and outro. <a href="{% post_url 2026-12-30-touge-highlights-reel-titles %}">How to make one</a>.</p></div>
 <div class="tile"><b>Manual camera exposure</b><p>Set a USB webcam's shutter, gain, gamma, contrast and sharpness against a live preview, with a draggable meter box, preview-only highlight zebras, one-shot exposure lock and Day/Overcast/Night presets.</p></div>
 <div class="tile"><b>Waze reports</b><p>Install the WzSabre proxy app for Waze reports through SABRE, the same connection used by JBV1.</p></div>
 <div class="tile"><b>Routing server</b><p>My Valhalla server covers four states, with FOSSGIS as a fallback elsewhere. A subscription of about $3/month covers the server, or you can enter your own Valhalla URL.</p></div>

@@ -1,0 +1,190 @@
+<style>
+.tr{--ink:#e9edf2;--mute:#9aa3ad;--acc:#ff3366;--acc2:#ff8a00;--bg:#0b0d10;--card:#14181e;--line:#232a33}
+.tr *{box-sizing:border-box}
+.tr .hero{margin:0 0 28px;padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.tr .reel{margin:22px 0 0;background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.tr .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.tr .reel figcaption{background:var(--card)}
+.tr .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 0}
+.tr .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tr .stat b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tr .stat span{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.tr .k{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.tr h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.01em;margin:44px 0 6px}
+.tr .lead{font-size:18px;color:var(--mute);margin:0 0 18px;max-width:64ch}
+.tr .row{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start;margin:18px 0 26px}
+.tr .row > *{min-width:0}
+.tr figure{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tr figure img{display:block;width:100%;height:auto}
+.tr figcaption{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.tr figcaption b{color:var(--ink)}
+.tr ol.steps,.tr ul.tight{margin:0 0 18px;padding-left:20px}
+.tr ol.steps li{margin:8px 0}
+.tr ul.tight li{margin:4px 0}
+.tr .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 22px}
+.tr .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tr .tile b{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}
+.tr .tile p{margin:0;color:var(--mute);font-size:15px}
+.tr .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}
+.tr .looks figure{margin:0}
+.tr .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 22px}
+.tr .phones figure{margin:0}
+.tr .note{margin:14px 0 0;font-size:15px;color:var(--mute)}
+.tr .last{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:820px){.tr .row{grid-template-columns:1fr}.tr .stats{grid-template-columns:repeat(2,1fr)}.tr .looks{grid-template-columns:repeat(2,1fr)}.tr .phones{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.tr .looks{grid-template-columns:1fr}}
+</style>
+
+<div class="tr">
+
+<div class="hero">
+<span class="k">Android · video · Touge</span>
+<p>Touge records video while I drive. Afterwards it cuts the recording down to the twistiest few minutes and puts an animated intro and outro on it. This is how I make the reel and set up those titles.</p>
+<p class="note">Touge is my Android app for back-road drives. <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}">The main post</a> covers routes, offline maps and group rides, and has <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}#get-it">the steps to get the app</a>. Highlights reels need a build newer than 255.</p>
+<figure class="reel">
+<video controls playsinline muted loop preload="metadata" poster="/assets/images/touge-reel/looks-poster.jpg">
+<source src="/assets/images/touge-reel/looks.mp4" type="video/mp4">
+</video>
+<figcaption>The nine looks made for reels, each with its intro and outro. No sound. Rendered from the app's title painter, not captured on a phone.</figcaption>
+</figure>
+<div class="stats">
+<div class="stat"><b>25</b><span>looks</span></div>
+<div class="stat"><b>30</b><span>samples</span></div>
+<div class="stat"><b>13</b><span>typefaces</span></div>
+<div class="stat"><b>12</b><span>colours</span></div>
+<div class="stat"><b>12</b><span>photo treatments</span></div>
+<div class="stat"><b>5</b><span>cuts to the drive</span></div>
+<div class="stat"><b>3</b><span>layouts</span></div>
+<div class="stat"><b>24</b><span>saved styles</span></div>
+</div>
+</div>
+
+<h2 id="make-it">Make the reel</h2>
+<p class="lead">Start from a recorded drive.</p>
+
+<div class="row">
+<figure><img src="/assets/images/touge-reel/reel-page.jpg" alt="Highlights reel page with Twistiest roads selected, a five minute length, the Midnight intro and outro switched on, a small still of the intro beside an Edit titles button, an estimated length of 01:06 and a Create reel button" width="950" height="1130" loading="lazy"><figcaption>The reel page. Emulator screenshot with test footage.</figcaption></figure>
+<div>
+<ol class="steps">
+<li>Open <b>More &gt; Recordings</b> and tap <b>Generate highlights reel</b> on a drive that has highlights.</li>
+<li>Pick <b>Twistiest roads</b> or <b>Mixed highlights</b>. Twistiest ranks the runs of linked bends across the whole drive. Mixed puts my flags and tire pressure drops first, then adds twists, hard braking and high lateral G.</li>
+<li>Tap <b>Length</b>. Five minutes is the default. Choose a preset or type minutes and seconds.</li>
+<li>Check the picks. They're listed in driving order. <b>Preview</b> plays one section. <b>Exclude</b> drops it and brings in the next best footage.</li>
+<li>Leave the intro and outro switch on and tap <b>Edit titles</b>.</li>
+<li>Tap <b>Create reel</b>. Then <b>Play</b>, <b>Save a copy</b>, <b>YouTube</b> or <b>Share</b>. Nothing uploads on its own.</li>
+</ol>
+<p>The titles count toward the length and take a quarter of it at most. Switch them off and the whole limit goes to the drive.</p>
+<p>Touge scores the turns I actually drove, from yaw rate or GPS heading. It wants at least three linked bends in alternating directions. One corner, a long ramp or a parking lot doesn't count.</p>
+</div>
+</div>
+
+<h2 id="editor">The titles editor</h2>
+<p class="lead">The card plays what the reel will show. The pages beside it change it.</p>
+
+<figure><img src="/assets/images/touge-reel/editor-samples.jpg" alt="Titles editor on a tablet: a Midnight intro card reading Night Run with a neon-outlined photo of a red coupe on the left, and the Samples page on the right with a saved style called Sunday canyon above a grid of samples" width="1920" height="1128" loading="lazy"><figcaption>The editor on a tablet, open on Samples. Emulator screenshot. The drive time on the card is a placeholder.</figcaption></figure>
+
+<ul class="tight">
+<li><b>Intro</b> and <b>Outro</b> switch the card. <b>Pause</b> holds it on the finished lettering.</li>
+<li>Five pages: <a href="#samples">Samples</a>, <a href="#theme">Theme</a>, <a href="#words">Words</a>, <a href="#photo">Photo</a> and <a href="#style">Style</a>.</li>
+<li><b>Done</b> goes back to the footage. Touge keeps the design for the next reel.</li>
+</ul>
+<p>The card and the small pictures on every page are drawn by the same painter that draws the reel. A preview can't drift from the result that way.</p>
+
+<h2 id="samples">Samples</h2>
+<p class="lead">The quickest way in.</p>
+
+<p>Tap a sample and it sets the theme, the words, the layout, the cut and the lengths. My photo stays. Then I change whatever I want on the other pages.</p>
+
+<figure><img src="/assets/images/touge-reel/samples-sheet.jpg" alt="Grid of all thirty sample title designs, each intro card above its outro card with two checkered flags, in looks from a night expressway and a coast road to blueprint, cassette tape, film leader, rally, arcade and neon" width="1920" height="1800" loading="lazy"><figcaption>All 30 samples. Each intro sits above its outro. Rendered from the app's title painter.</figcaption></figure>
+
+<p><b>Save this design</b> keeps mine under a name in <b>My styles</b>. It holds 24. Saving under a name that's already there replaces it, and deleting one asks first.</p>
+
+<h2 id="theme">Theme</h2>
+<p class="lead">Where the look comes from.</p>
+
+<div class="grid3">
+<div class="tile"><b>App theme</b><p>Follows whichever theme the app is using when the reel is made. This is the default.</p></div>
+<div class="tile"><b>Made for reels</b><p>Nine looks that exist only in titles.</p></div>
+<div class="tile"><b>The app's themes</b><p>All sixteen, picked directly, whatever the app itself is set to.</p></div>
+</div>
+
+<figure><img src="/assets/images/touge-reel/editor-theme.jpg" alt="Theme page with day or night chips, an App theme card that follows Neon, and nine cards under Made for reels: Midnight, Coast, Alpine, Desert, Blueprint, Tape, Film, Poster and Plain, each showing the same car photo redrawn its own way" width="1920" height="1128" loading="lazy"><figcaption>Theme, top of the page. <b>Day or night</b> can follow the app or be set either way. Emulator screenshot.</figcaption></figure>
+
+<div class="looks">
+<figure><img src="/assets/images/touge-reel/look-midnight.jpg" alt="Midnight intro card: a low fastback under rows of sodium lamps on an elevated expressway at night" width="1280" height="720" loading="lazy"><figcaption><b>Midnight</b> Sodium lamps over an empty expressway.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-coast.jpg" alt="Coast intro card: an open roadster on a cliff road at dusk with the sun over the sea" width="1280" height="720" loading="lazy"><figcaption><b>Coast</b> A cliff road above the sea.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-alpine.jpg" alt="Alpine intro card: a small hatchback climbing stacked hairpins between snow walls under a moon" width="1280" height="720" loading="lazy"><figcaption><b>Alpine</b> Snow walls and stacked hairpins.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-desert.jpg" alt="Desert intro card: a pickup on one straight road toward a setting sun between mesas" width="1280" height="720" loading="lazy"><figcaption><b>Desert</b> Mesas, heat haze and one long straight.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-blueprint.jpg" alt="Blueprint intro card: white line drawings of a coupe from the side and from above on drafting blue" width="1280" height="720" loading="lazy"><figcaption><b>Blueprint</b> White line drawings on drafting blue.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-tape.jpg" alt="Tape intro card: a tilted cassette over faded colour bars with a play mark in the corner" width="1280" height="720" loading="lazy"><figcaption><b>Tape</b> A camcorder cassette from the glovebox.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-film.jpg" alt="Film intro card: a countdown leader dial with grain and sprocket holes down the edge" width="1280" height="720" loading="lazy"><figcaption><b>Film</b> Countdown leader, grain and a wide frame.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-poster.jpg" alt="Poster intro card: a red open-wheel racer in front of a yellow sun with bunting overhead" width="1280" height="720" loading="lazy"><figcaption><b>Poster</b> A race poster in three flat inks.</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/look-plain.jpg" alt="Plain intro card: white lettering on black with thin rings and one line" width="1280" height="720" loading="lazy"><figcaption><b>Plain</b> Black, one line and your words.</figcaption></figure>
+</div>
+
+<figure><img src="/assets/images/touge-reel/editor-theme-app.jpg" alt="Theme page scrolled to the app's themes: Cockpit, Rally, Anime, Sunset, Festival, Kart, Arcade, Neon, Clubman, Endurance, Bronco and Jeep cards, each with its own background and its own treatment of the car photo" width="1920" height="1128" loading="lazy"><figcaption>Further down, the app's own themes. Each one redraws the photo its own way. Emulator screenshot.</figcaption></figure>
+
+<h2 id="words">Words</h2>
+<p class="lead">Every line on both cards can be mine.</p>
+
+<figure><img src="/assets/images/touge-reel/editor-words.jpg" alt="Words page with boxes for the tag beside the Touge mark, the intro headline Night and second line Run, small print chips for Drive time, Date, My text and None, then the same for the outro" width="1920" height="1128" loading="lazy"><figcaption>Words. Tapping an outro box turns the card to the outro. Emulator screenshot.</figcaption></figure>
+
+<ul class="tight">
+<li>The tag beside the Touge mark.</li>
+<li>A headline and a second line for the intro, and again for the outro.</li>
+<li>Small print under each: the drive time on the intro or the section count on the outro, the drive's date, my own text, or none.</li>
+<li>A line holds 28 letters and small print holds 48. Everything is set in capitals. A long line is squeezed, then set smaller.</li>
+<li>An empty box keeps the theme's own word.</li>
+</ul>
+<p>The titles show only what I type. Touge adds no place names and no map positions.</p>
+
+<h2 id="photo">Photo</h2>
+<p class="lead">My car on the titles, redrawn to match the look.</p>
+
+<figure><img src="/assets/images/touge-reel/editor-photo.jpg" alt="Photo page showing the chosen picture of a red coupe on track, Change photo and Remove buttons, a row of treatments starting with Match theme, Original and Poster, and chips for Framed card or Full frame and for which cards show it" width="1920" height="1128" loading="lazy"><figcaption>Photo. The picture is my 135i. Emulator screenshot.</figcaption></figure>
+
+<ol class="steps">
+<li>Tap <b>Choose a photo</b> and pick a picture. Touge copies it into its own storage, so the design still works if the original moves.</li>
+<li>Under <b>Drawn as</b>, leave <b>Match theme</b> on or pick a treatment: original, poster, ink, halftone, comic, pixel, neon, duotone, blueprint, sketch, tape or film.</li>
+<li>Under <b>Placed</b>, choose <b>Framed card</b> or <b>Full frame</b>.</li>
+<li>Under <b>Shown on</b>, choose the intro, the outro or both.</li>
+</ol>
+
+<figure><img src="/assets/images/touge-reel/photo-treatments.jpg" alt="One photo of a red coupe on track in twelve treatments: original, poster inks, ink with screentone, halftone, comic, pixel, neon outlines, duotone, blueprint, pencil sketch, worn tape and film" width="1920" height="960" loading="lazy"><figcaption>The twelve treatments in Midnight's colours. Left to right from the top: original, poster, ink, halftone, comic, pixel, neon, duotone, blueprint, sketch, tape, film.</figcaption></figure>
+
+<p>The treatments use the look's own colours. The same photo comes out orange in Midnight and blue in Blueprint.</p>
+<p>The photo stays on the phone. It isn't part of a settings backup.</p>
+
+<h2 id="style">Style</h2>
+<p class="lead">Layout, motion, lettering, colour and time.</p>
+
+<figure><img src="/assets/images/touge-reel/editor-style.jpg" alt="Style page with chips for layout, cut to the drive, thirteen typefaces under Lettering, twelve colour swatches, intro lengths from 2 to 8 seconds and outro lengths from 2 to 6 seconds" width="1920" height="1128" loading="lazy"><figcaption>Style. Emulator screenshot.</figcaption></figure>
+
+<div class="grid3">
+<div class="tile"><b>Layout</b><p>Side slate, Centered or Lower third. Lower third leaves most of the background in view.</p></div>
+<div class="tile"><b>Cut to the drive</b><p>Livery wipe, Fade, Flash, Blinds or Iris.</p></div>
+<div class="tile"><b>Lettering</b><p>The theme's own face or one of 13.</p></div>
+<div class="tile"><b>Colour</b><p>The theme's own or one of 12.</p></div>
+<div class="tile"><b>Intro length</b><p>2 to 8 seconds.</p></div>
+<div class="tile"><b>Outro length</b><p>2 to 6 seconds.</p></div>
+</div>
+
+<h2 id="outro">The outro</h2>
+<p class="lead">Every reel ends on the flags.</p>
+
+<figure><img src="/assets/images/touge-reel/editor-outro.jpg" alt="Titles editor with the Outro card showing Run Complete, 12 sections and two crossed checkered flags beside the neon car photo" width="1920" height="1128" loading="lazy"><figcaption>The outro card. Two checkered flags wave in every look and layout. Emulator screenshot. The section count is a placeholder.</figcaption></figure>
+
+<h2 id="phone">On a phone</h2>
+<p class="lead">Same five pages, with the card on top.</p>
+
+<div class="phones">
+<figure><img src="/assets/images/touge-reel/phone-samples.jpg" alt="Titles editor on a phone: the card above the page chips and the Samples page" width="700" height="1516" loading="lazy"><figcaption>Samples</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/phone-theme.jpg" alt="Theme page on a phone" width="700" height="1516" loading="lazy"><figcaption>Theme</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/phone-photo.jpg" alt="Photo page on a phone" width="700" height="1516" loading="lazy"><figcaption>Photo</figcaption></figure>
+<figure><img src="/assets/images/touge-reel/phone-style.jpg" alt="Style page on a phone" width="700" height="1516" loading="lazy"><figcaption>Style</figcaption></figure>
+</div>
+<p class="note">Phone layout drawn on the tablet emulator at a phone's size. The card gives way to the keyboard while I type.</p>
+
+<div class="last">Want it? <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}#get-it">Join the test group, then get the app</a>. Everything else Touge does is in <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}">the main post</a>.</div>
+
+</div>
