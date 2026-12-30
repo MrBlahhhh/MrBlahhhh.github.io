@@ -1,29 +1,29 @@
 ---
 title: "Touge plans back-road drives and keeps the group in sight"
 date: 2026-09-16 00:00:00 -0400
-last_modified_at: 2026-12-30 12:00:00 -0500
+last_modified_at: 2026-12-30 15:49:00 -0500
 categories: car tech
-tags: [touge, android, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
-cover: /assets/images/touge/v3/drive-cover.jpg
+tags: [touge, android, tablet, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
+cover: /assets/images/touge/anime-tablet/cover.webp
 lightbox: true
-excerpt: "My Android app builds twisty routes, works with downloaded maps and records GPX tracks. Radios keep the group connected beyond cell coverage."
+excerpt: "I use Touge to plan back-road drives, save maps offline and keep the group in sight. Here’s how I set up two Virginia routes on a tablet with the Anime theme."
 article_header:
   type: overlay
   theme: dark
   background_color: "#0B0D10"
   background_image:
     gradient: "linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .75))"
-    src: /assets/images/touge/v3/drive-cover.jpg
+    src: /assets/images/touge/anime-tablet/cover.webp
 ---
 
 <style>
-.tg{--ink:#e9edf2;--mute:#9aa3ad;--acc:#ff3366;--acc2:#ff8a00;--bg:#0b0d10;--card:#14181e;--line:#232a33}
+.tg{--ink:#f5f8ff;--mute:#b0bcd1;--acc:#ff5270;--acc2:#43d8f3;--bg:#090c16;--card:#11172a;--line:#2d384e}
 .tg *{box-sizing:border-box}
 .tg .hero{margin:0 0 28px;padding:28px 0 8px;border-bottom:1px solid var(--line)}
 .tg .hero h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:0 0 10px;letter-spacing:-.02em}
 .tg .hero p{font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:52ch;margin:0}
 .tg .reel{margin:22px 0 0;background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.4)}
-.tg .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.tg .reel video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#000}
 .tg .reel figcaption{background:var(--card)}
 .tg .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0}
 .tg .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -37,15 +37,16 @@ article_header:
 .tg .row.flip figure{order:2}
 .tg .row > *{min-width:0}
 .tg figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.tg figure img{display:block;width:100%;height:auto}
-.tg figure.tall{max-width:380px;width:100%;justify-self:center}
-.tg figure.small{max-width:640px;width:100%;justify-self:center}
+.tg figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+.tg .row.wide{grid-template-columns:1fr;gap:14px}
+.tg .row.wide figure{order:0}
+.tg figcaption a{white-space:nowrap;color:var(--acc2)}
 .tg figcaption{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .tg ul.tight{margin:0;padding-left:18px}
 .tg ul.tight li{margin:4px 0}
 .tg code{word-break:break-word}
-.tg .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 22px}
-.tg .grid3.four{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tg .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0 22px}
+.tg .grid3.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .tg .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .tg .tile b{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}
 .tg .tile p{margin:0;color:var(--mute);font-size:15px}
@@ -59,13 +60,13 @@ article_header:
 .tg .appicon b{color:var(--ink)}
 .tg .last{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .tg .get{margin:0 0 30px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.tg .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:6px 0 14px}
+.tg .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:6px 0 14px}
 .tg .step{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .tg .step b{font-size:18px;color:var(--ink)}
 .tg .step p{margin:0;color:var(--mute)}
-.tg .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
-.tg .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:10px 18px;border-radius:12px;background:var(--acc);color:#fff !important;font-weight:700;text-decoration:none}
-.tg .btn:hover{background:#ff5c85}
+.tg .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#c62b4c;color:#fff;font-weight:700}
+.tg .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:10px 18px;border-radius:12px;background:#c62b4c;color:#fff !important;font-weight:700;text-decoration:none}
+.tg .btn:hover{background:#ac1f3d}
 .tg .note{margin:0;font-size:15px;color:var(--mute)}
 @media (max-width:820px){.tg .row,.tg .row.flip{grid-template-columns:1fr}.tg .row.flip figure{order:0}}
 @media (max-width:480px){.tg .appicon{flex-direction:column;align-items:flex-start}}
@@ -78,26 +79,26 @@ article_header:
 
 <p>I built Touge for the point in a group drive when the road gets interesting and the phones lose signal. Downloaded maps keep the route visible. With compatible radios, I can still see where the other drivers last reported.</p>
 <figure class="reel">
-<video controls playsinline preload="metadata" poster="/assets/images/touge/v3/touge-intro-poster.jpg">
+<video controls playsinline preload="metadata" poster="/assets/images/touge/anime-tablet/video-poster.webp">
 <source src="/assets/images/touge/v3/touge-intro.mp4" type="video/mp4">
 </video>
-<figcaption>An 18-second preview, with sound.</figcaption>
+<figcaption>The original 18-second preview has sound. The screenshots below show the current tablet layout.</figcaption>
 </figure>
 <div class="stats">
 <div class="stat"><b>1 s</b><span>2.4 GHz update target</span></div>
 <div class="stat"><b>32</b><span>radio slots per ride</span></div>
-<div class="stat"><b>8</b><span>routes per leg</span></div>
+<div class="stat"><b>Up to 8</b><span>routes per leg</span></div>
 <div class="stat"><b>½ mi</b><span>police corridor</span></div>
-<div class="stat"><b>638</b><span>vehicles</span></div>
-<div class="stat"><b>3</b><span>themes</span></div>
-<div class="stat"><b>100 mi</b><span>radar disc</span></div>
+<div class="stat"><b>5</b><span>guidance modes</span></div>
+<div class="stat"><b>16</b><span>app themes</span></div>
+<div class="stat"><b>50 mi</b><span>radar radius</span></div>
 <div class="stat"><b>0</b><span>accounts</span></div>
 </div>
 </div>
 
 <div class="get" id="get-it">
 <span class="k">Get Touge</span>
-<p class="lead">Touge is in Google Play testing. Use the same Google account on your phone for both steps.</p>
+<p class="lead">Touge is in Google Play testing. Use the same Google account on your phone or tablet for both steps.</p>
 <div class="steps">
 <div class="step">
 <span class="num">1</span>
@@ -115,16 +116,18 @@ article_header:
 <p class="note">If Play says Touge is unavailable, check that you’re using the account that joined the group. New members may need to wait a few more minutes.</p>
 </div>
 
-I planned the Tazewell and Floyd routes in Virginia on the bench. The group demo uses **three simulated cars**. The radios are real bench hardware. I captured the app on a Samsung tablet and an Android phone.
+I planned two drives in Virginia, one from Tazewell to Marion and a round trip from Floyd to Woolwine. I captured these screens on a 1920 × 1200 Android tablet emulator in landscape. The roads are real. Demo mode moves the cars, including three simulated companions. I didn’t connect a radio or tire sensors for these screenshots.
+
+To get the same look, open **Setup → Display & layout → Theme** and pick **Anime**. I use the dark palette and a flat map. Tap any screenshot to zoom in.
 
 Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
 
 ## Ride together
 
-<p class="lead">Each car shows its position relative to yours and the age of its last report.</p>
+<p class="lead">On the tablet, the group card sits right under the next turn. I can see who’s falling behind without leaving the map.</p>
 
-<div class="row">
-<figure class="tall"><img src="/assets/images/touge/v3/phone-group.webp" alt="Phone layout in the dark theme on VA 8 north of Woolwine, Virginia: this car on the blue route with the bends ahead, a turn card for Woolwine Highway, the weather radar disc, and the group card listing Dave, Ana and Kev with distance back" loading="lazy"><figcaption>The phone layout during the demo ride on VA 8.</figcaption></figure>
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/group-card.webp" width="1920" height="1200" alt="Group card beside the next turn, with a red MINI and three cars on the route near Frog Level" loading="lazy" decoding="async"><figcaption>Dave is 440 feet back. Ana and Kev are farther down the road. <a href="/assets/images/touge/anime-tablet/group-card.webp" aria-label="Full size — Group card beside the next turn, with a red MINI and three cars on the route near Frog Level">Full size</a></figcaption></figure>
 <div>
 <span class="k">Group card</span>
 <ul class="tight">
@@ -136,7 +139,7 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </div>
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/report.webp" alt="Tablet on VA 16 south of Tazewell, Virginia, with the group close behind on the switchbacks and the report tray open: Police, Hazard, Crash, Heavy traffic, Road closed and Animal, each with a full-colour icon" loading="lazy"><figcaption>Two taps to report a problem.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/road-reports.webp" width="1920" height="1200" alt="Six report buttons open over the map in Tazewell, with Police, Hazard, Crash, Heavy traffic, Road closed and Animal" loading="lazy" decoding="async"><figcaption>Tap Report, then choose what you saw. The route stays on screen. <a href="/assets/images/touge/anime-tablet/road-reports.webp" aria-label="Full size — Six report buttons open over the map in Tazewell, with Police, Hazard, Crash, Heavy traffic, Road closed and Animal">Full size</a></figcaption></figure>
 <div>
 <span class="k">Tap to report</span>
 <ul class="tight">
@@ -173,10 +176,10 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <rect x="360" y="205" width="180" height="62" rx="12" fill="#0b0d10" stroke="#232a33"/><text x="450" y="231" text-anchor="middle">Your server</text><text x="450" y="252" text-anchor="middle" fill="#9aa3ad" font-size="12">signed, no accounts</text>
 <path d="M90,110 C90,236 220,236 358,236" fill="none" stroke="#e08a1e" stroke-width="3" marker-end="url(#po)"/>
 <path d="M542,236 C690,236 810,236 810,112" fill="none" stroke="#e08a1e" stroke-width="3" marker-end="url(#po)"/>
-<text x="450" y="178" text-anchor="middle" fill="#9aa3ad" font-size="12">fresh radio positions preferred; cell fills gaps</text>
-<text x="120" y="292" fill="#e08a1e" font-size="12">cell: every 5 s with no radio</text>
+<text x="450" y="178" text-anchor="middle" fill="#9aa3ad" font-size="12">fresh radio positions preferred, cell fills gaps</text>
+<text x="120" y="292" fill="#e08a1e" font-size="12">cell every 5 s with no radio</text>
 <text x="120" y="310" fill="#e08a1e" font-size="12">every 30 s with one, to find a lost car</text>
-<text x="580" y="292" fill="#9aa3ad" font-size="12">colours match the icons on the group card:</text>
+<text x="580" y="292" fill="#9aa3ad" font-size="12">colours match the icons on the group card</text>
 <text x="580" y="310" font-size="12"><tspan fill="#2e9e4f">green 2.4 GHz</tspan><tspan fill="#9aa3ad"> · </tspan><tspan fill="#1e88e5">blue LoRa</tspan><tspan fill="#9aa3ad"> · </tspan><tspan fill="#e08a1e">amber server</tspan></text>
 </g>
 </svg>
@@ -185,29 +188,29 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">Bluetooth connects the phone to its radio. Between cars, Touge uses 2.4 GHz, LoRa and cell.</p>
 
 <ul class="tight">
-<li><b>Bluetooth:</b> connects each phone to its radio. Incoming car positions are grouped into batches to reduce reads.</li>
-<li><b>2.4 GHz:</b> Heltec V3 and V4 radios with Touge firmware share positions over ESP-NOW, targeting one update per second per car. They can relay through other cars.</li>
-<li><b>Group size:</b> the schedule has 32 slots. Simulations cover 25 to 29 cars, including joins, reboots and groups merging. Small groups can send up to four times a second when fresh GPS fixes are available.</li>
-<li><b>LoRa:</b> provides more range and up to three relay hops. The default target is five seconds; larger groups need longer intervals.</li>
-<li><b>Cell:</b> shares positions through the ride server when radios are unavailable. With radios connected, periodic server checks help find cars outside radio range.</li>
+<li><b>Bluetooth</b> connects each phone to its radio. Touge batches incoming car positions to reduce reads.</li>
+<li>Heltec V3 and V4 radios with Touge firmware share positions over <b>2.4 GHz</b> using ESP-NOW. They aim for one update per second per car and can relay through other cars.</li>
+<li>The <b>32 radio slots</b> let cars take turns. Simulations cover 25 to 29 cars, including joins, reboots and groups merging. Small groups can send up to four times a second when fresh GPS fixes are available.</li>
+<li><b>LoRa</b> provides more range and up to three relay hops. The default target is five seconds. Larger groups need longer intervals.</li>
+<li>The <b>cellular connection</b> shares positions through the ride server when radios are unavailable. With radios connected, periodic server checks help find cars outside radio range.</li>
 <li>Updates use the ride's key. The app prefers fresh radio positions and rejects older copies from other links.</li>
 </ul>
 
 <div class="row">
-<figure class="small"><img src="/assets/images/touge/v3/chat-lanes.webp" alt="Chat screen top: the ride name, then the 2.4 GHz lane card reading channel 6, 1 car on it, slot 0, knows 2 and its clock source, and one row for mattsam reading 2.4, 0.7 Hz, -92 dBm" loading="lazy"><figcaption>Radio status and per-car signal readings from the bench test.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/radio-timing.webp" width="1920" height="1200" alt="Group and radio settings with the one-second radio target, LoRa relay switch and five-second server interval" loading="lazy" decoding="async"><figcaption>The radio sets its own timing. The highlighted five seconds applies to the server. <a href="/assets/images/touge/anime-tablet/radio-timing.webp" aria-label="Full size — Group and radio settings with the one-second radio target, LoRa relay switch and five-second server interval">Full size</a></figcaption></figure>
 <div>
-<span class="k">Signal, on the chat screen</span>
+<span class="k">Radio and server timing</span>
 <ul class="tight">
-<li>The chat screen shows the 2.4 GHz channel, slot and nearby cars. A missing radio status report turns the card red.</li>
-<li>Each car shows its active link, update rate and signal strength. LoRa also shows signal-to-noise ratio.</li>
-<li>Colours show signal quality. Red names warn that a packet used the full hop allowance. The Range screen explains the readings.</li>
+<li>Open <b>Setup → Group &amp; radio</b> to check the 2.4 GHz target and turn on LoRa relay if you have a paired radio.</li>
+<li>Choose how often to send your position to the server. This setting leaves the radio timing alone.</li>
+<li>Once connected, open <b>Group radio chat and SOS</b> to check signal strength and how often each car is reporting.</li>
 <li>Messages show whether they arrived directly, through relays or through the server.</li>
 </ul>
 </div>
 </div>
 
 <div class="row flip">
-<figure class="small"><img src="/assets/images/touge/v3/group-links.webp" alt="Group card with two cars: mattsam with a green antenna, 40 ft, now, and mattpixel with amber cell bars, 60 ft, 15 seconds" loading="lazy"><figcaption>Green: 2.4 GHz. Amber: server. Each position shows its age.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/group-markers.webp" width="1920" height="1200" alt="Three blue antennas on the group card and three colour-coded car markers around a hairpin" loading="lazy" decoding="async"><figcaption>The blue antennas show the link. The markers show where Dave, Ana and Kev are on the bend. <a href="/assets/images/touge/anime-tablet/group-markers.webp" aria-label="Full size — Three blue antennas on the group card and three colour-coded car markers around a hairpin">Full size</a></figcaption></figure>
 <div>
 <span class="k">Colours on the map and the card</span>
 <ul class="tight">
@@ -218,18 +221,18 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </div>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/link-diagnostics.webp" alt="Link diagnostics: phone reads 8.2 a second, positions 0.8 a second in 0.8 batches, 0 batches missed, writes 1.0 a second with 0 lost, per car 9a50 on 2.4 GHz at 0.8 Hz and LoRa at 0.2 Hz, radio 2.4 and LoRa counters, phone queue, radio dropped 0 phone writes, then LoRa airtime, queue, reach and relay lines, and three switches for testing the Bluetooth link" loading="lazy"><figcaption>Live counters in Setup › Group &amp; radio › Advanced.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/sharing.webp" width="1920" height="1200" alt="Group and radio panel with separate controls for sharing my position and keeping the server updated in the background" loading="lazy" decoding="async"><figcaption>I can check whether I’m sharing before I join a ride. <a href="/assets/images/touge/anime-tablet/sharing.webp" aria-label="Full size — Group and radio panel with separate controls for sharing my position and keeping the server updated in the background">Full size</a></figcaption></figure>
 <div>
-<span class="k">Link diagnostics</span>
+<span class="k">Sharing your position</span>
 <ul class="tight">
-<li>Link diagnostics shows Bluetooth reads, position updates, batches, dropped writes and each car's update rate.</li>
-<li>A write is counted as dropped when the radio identifies it. The same counters are logged every five seconds.</li>
+<li><b>Share my position with the group</b> controls whether other drivers receive my location.</li>
+<li>With sharing on, I can keep the server updated in the background while I switch to another app.</li>
 </ul>
 </div>
 </div>
 
 <div class="row flip">
-<figure class="tall"><img src="/assets/images/touge/v3/invite.webp" alt="Ride screen on the phone: ride name thurs, Start a new ride, Lock everyone out, Share link, and the ride's QR code, blurred here" loading="lazy"><figcaption>The QR code contains the ride key, so it is blurred here.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/ride.webp" width="1920" height="1200" alt="Ride screen with a name field, Start a ride, Scan a QR code and Join from link" loading="lazy" decoding="async"><figcaption>I can start a ride here or join one from the driver’s invite. <a href="/assets/images/touge/anime-tablet/ride.webp" aria-label="Full size — Ride screen with a name field, Start a ride, Scan a QR code and Join from link">Full size</a></figcaption></figure>
 <div>
 <span class="k">Start or join a ride</span>
 <ul class="tight">
@@ -242,12 +245,13 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </div>
 
 <div class="row">
-<figure class="tall"><img src="/assets/images/touge/v3/icons.webp" alt="Map profile screen for Mini Cooper S R53 showing custom white hood stripes, body color swatches, and vehicle categories for Bikes, MINI, Sports and Daily drivers" loading="lazy"><figcaption>Choose from 638 vehicles, pick a colour and add MINI hood stripes.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/mini-profile.webp" width="1920" height="1200" alt="Map profile preview of a red Mini Cooper S R53 with white hood stripes above the body colour swatches" loading="lazy" decoding="async"><figcaption>I gave the R53 white stripes so I can pick it out on the map. <a href="/assets/images/touge/anime-tablet/mini-profile.webp" aria-label="Full size — Map profile preview of a red Mini Cooper S R53 with white hood stripes above the body colour swatches">Full size</a></figcaption></figure>
 <div>
 <span class="k">Your car</span>
 <ul class="tight">
-<li>Choose from 638 vehicles across cars, bikes and trikes, including model-specific generations.</li>
-<li>Search by make or model, pick a body colour (plus custom hood stripes for MINIs) and preview what others will see on their map.</li>
+<li>Choose a car, bike or trike. For models like the MINI you can pick the generation too.</li>
+<li>Pick a body colour and preview your marker. On a MINI you can set the hood stripes separately.</li>
+<li>Use <b>Save setup</b> in My Garage to keep the marker, camera settings, gauges, theme and logo together for this vehicle.</li>
 </ul>
 </div>
 </div>
@@ -255,13 +259,13 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 ### The radio
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/group-radio.webp" alt="Setup, Group and radio: Meshtastic radio, Group radio chat and SOS, Done with this radio, the 2.4 GHz lane with a 1 s target, seen every 1.4 s from mattpixel, and the LoRa relay, on, seen every 3.8 s" loading="lazy"><figcaption>This bench test: 2.4 GHz updates every 1.4 s; LoRa every 3.8 s.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/meshtastic.webp" width="1920" height="1200" alt="First of four Meshtastic setup steps, searching for nearby radios with an option to use cellular" loading="lazy" decoding="async"><figcaption>Power up one radio per car. Its name will appear here when Touge finds it. <a href="/assets/images/touge/anime-tablet/meshtastic.webp" aria-label="Full size — First of four Meshtastic setup steps, searching for nearby radios with an option to use cellular">Full size</a></figcaption></figure>
 <div>
 <span class="k">Standard Meshtastic on LoRa</span>
 <ul class="tight">
 <li>Select a radio and pair using the PIN on its screen.</li>
 <li><b>Configure this radio for the ride</b> sets the region, speed, three-hop limit, owner name and encrypted ride channel.</li>
-<li>Choose Turbo, Short, Medium or Long. Short is the default; slower settings trade airtime for range. Larger groups and relays need more airtime.</li>
+<li>Choose Turbo, Short, Medium or Long. Short is the default. Slower settings trade airtime for range. Larger groups and relays need more airtime.</li>
 <li><b>Done with this radio</b> leaves the ride, restores the stock name and channel, and unpairs it.</li>
 <li>Hold the radio's button for four seconds to shut it down.</li>
 <li>Stock Meshtastic nodes on the same channel can exchange LoRa positions. Touge firmware adds the 2.4 GHz link.</li>
@@ -271,7 +275,7 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 
 <div class="grid3 four">
 <div class="tile"><b>Radio hardware</b><p>Touge supports the Heltec V3, V4 and Meshnology N30. For a V4, check whether the listing is the 22 or 28 dBm version and which antenna connections it includes.</p></div>
-<div class="tile"><b>Install the firmware</b><p>Use the <a href="https://mrblahhhh.github.io/Touge-mesh-firmware/">web flasher</a> in Chrome or Edge over USB. Update preserves settings; Fresh install clears them. The firmware source is on <a href="https://github.com/MrBlahhhh/Touge-mesh-firmware">GitHub</a>.</p></div>
+<div class="tile"><b>Install the firmware</b><p>Use the <a href="https://mrblahhhh.github.io/Touge-mesh-firmware/">web flasher</a> in Chrome or Edge over USB. Update preserves settings. Fresh install clears them. The firmware source is on <a href="https://github.com/MrBlahhhh/Touge-mesh-firmware">GitHub</a>.</p></div>
 <div class="tile"><b>Radio GPS</b><p>A V4 with the GNSS expansion module can supply location to a tablet without GPS. Touge uses it when the device has no good fix.</p></div>
 <div class="tile"><b>Other radios</b><p>Other compatible Meshtastic radios, including the T1000-E, provide LoRa. The 2.4 GHz link requires a supported V3 or V4 running Touge firmware.</p></div>
 </div>
@@ -281,12 +285,12 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">First setup covers your profile, the ride and offline maps.</p>
 
 <div class="row">
-<figure class="tall"><img src="/assets/images/touge/v3/wizard-first-run.webp" alt="First-run setup screen step 1 of 4: Your map profile with name, vehicle search, category chips and colour picker" loading="lazy"><figcaption>First-run setup: pick your vehicle, colour, ride and offline maps.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/first-run.webp" width="1920" height="1200" alt="Your map profile in the Anime setup wizard, showing an illustrated night drive and a row of MINI models" loading="lazy" decoding="async"><figcaption>The first screen lets everyone choose the car the rest of the group will see. <a href="/assets/images/touge/anime-tablet/first-run.webp" aria-label="Full size — Your map profile in the Anime setup wizard, showing an illustrated night drive and a row of MINI models">Full size</a></figcaption></figure>
 <div>
 <span class="k">First run</span>
 <ul class="tight">
 <li>Set your name, vehicle and colour, then follow the guided radio picker if you're using a Meshtastic node.</li>
-<li>Start or join a ride by link, QR code or radio invite. <b>Advertise</b> sends invites every 45 seconds for up to 15 minutes; anyone in radio range can join while it's running.</li>
+<li>Start or join a ride by link, QR code or radio invite. <b>Advertise</b> sends invites every 45 seconds for up to 15 minutes. Anyone in radio range can join while it's running.</li>
 <li>Download maps if you want them offline. You can skip any setup step.</li>
 </ul>
 </div>
@@ -294,28 +298,28 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 
 ## Choose a route
 
-<p class="lead">On my route from Tazewell to Marion, saving 13 minutes cost just one point on the TWIST scale.</p>
+<p class="lead">Touge found five ways from Tazewell to Marion. The choice came down to whether I wanted to spend 12 extra minutes for two more points on the TWIST scale.</p>
 
-<div class="row flip">
-<figure><img src="/assets/images/touge/virginia/tazewell-marion-twistiest-landscape.webp" alt="Eight numbered routes from Tazewell to Marion, Virginia, with Twistiest selected; the highlighted VA 16 route takes 45 minutes and scores 48 twist" width="2304" height="1440" loading="lazy"><figcaption>Tazewell to Marion: eight choices, with the 33-mile VA 16 route selected. Routes found online.</figcaption></figure>
+<div class="row flip wide">
+<figure><img src="/assets/images/touge/anime-tablet/tazewell-marion.webp" width="1920" height="1200" alt="Five colour-coded routes to Marion with the blue 42-minute route selected and a TWIST score of 48" loading="lazy" decoding="async"><figcaption>The blue route takes 42 minutes to cover 32 miles, with a TWIST score of 48. <a href="/assets/images/touge/anime-tablet/tazewell-marion.webp" aria-label="Full size — Five colour-coded routes to Marion with the blue 42-minute route selected and a TWIST score of 48">Full size</a></figcaption></figure>
 <div>
 <span class="k">Route choice</span>
 <ul class="tight">
 <li>Compare up to eight routes per leg. Each gets a number, color, travel time and TWIST score based on bends, curve radius and junctions.</li>
-<li>VA 16 scores 48 and takes 45 minutes. Two alternatives score 49 but take 58 or 59 minutes. Within two points, Twistiest favors the quicker route.</li>
+<li>In <b>Twistiest</b>, when the scores are within two points, the quicker route comes first. That puts the 42-minute drive down VA 16 at the top of my list.</li>
 <li>Valhalla calculates the routes using your driving preferences. Tap a destination name to change it.</li>
 </ul>
 </div>
 </div>
 
 <div class="row">
-<figure class="tall"><img src="/assets/images/touge/virginia/tazewell-marion-twistiest-portrait.webp" alt="The Tazewell to Marion route chooser in portrait with eight coloured route cards and Save and Start below the map" width="1440" height="2304" loading="lazy"><figcaption>The same Tazewell choices in portrait on the Samsung tablet.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/marion-alternate.webp" width="1920" height="1200" alt="The same map with the orange second route selected, showing 54 minutes, 41 miles and a TWIST score of 50" loading="lazy" decoding="async"><figcaption>Tap the orange 2 to see how much extra driving those two TWIST points buy. <a href="/assets/images/touge/anime-tablet/marion-alternate.webp" aria-label="Full size — The same map with the orange second route selected, showing 54 minutes, 41 miles and a TWIST score of 50">Full size</a></figcaption></figure>
 <div>
-<span class="k">What's on the road</span>
+<span class="k">Try another road</span>
 <ul class="tight">
-<li>Each route shows paved, unpaved and unknown surfaces. Gravel is marked brown, with a warning before starting in a road-focused mode.</li>
-<li>Live traffic adds another route option. Known closures are marked red and ranked last.</li>
-<li>Missing surface data is labelled unknown.</li>
+<li>Tap a numbered route to change the selection. The orange route scores 50 instead of 48. At 54 minutes and 41 miles, it adds 12 minutes to the trip.</li>
+<li>Check the road surface before you start. Touge marks gravel in brown and warns about it in road-focused modes. Missing surface data shows up as unknown.</li>
+<li>Live traffic adds another option. Touge marks known closures in red and ranks those routes last.</li>
 </ul>
 </div>
 </div>
@@ -325,7 +329,7 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">Use highways to get there, back roads for the ride and the quickest way home.</p>
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/virginia/floyd-woolwine-loop-trip-landscape.webp" alt="Trip starting at Floyd, with Woolwine as the first stop and Floyd as the second; Twistiest is selected outbound and Fastest on the return" width="2304" height="1440" loading="lazy"><figcaption>Floyd–Woolwine–Floyd: Twistiest out, Fastest home.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/floyd-woolwine.webp" width="1920" height="1200" alt="Edit route screen with Woolwine first, Floyd second, Twistiest on the way out and Fastest coming back" loading="lazy" decoding="async"><figcaption>I set the trip to Woolwine to Twistiest and the return leg to Fastest. <a href="/assets/images/touge/anime-tablet/floyd-woolwine.webp" aria-label="Full size — Edit route screen with Woolwine first, Floyd second, Twistiest on the way out and Fastest coming back">Full size</a></figcaption></figure>
 <div>
 <span class="k">Trips</span>
 <ul class="tight">
@@ -336,14 +340,14 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 </div>
 </div>
 
-<div class="row">
-<figure><img src="/assets/images/touge/virginia/floyd-woolwine-loop-routes-landscape.webp" alt="The Floyd–Woolwine return trip on VA 8 and Woolwine Highway, showing a blue route with a 25-mile, 27-minute estimate and Save and Start controls" width="2304" height="1440" loading="lazy"><figcaption>The Floyd–Woolwine return trip follows VA 8. The outbound and return roads overlap on the map. Routes found online.</figcaption></figure>
+<div class="row wide">
+<figure><img src="/assets/images/touge/anime-tablet/trip-preview.webp" width="1920" height="1200" alt="Preview on Woolwine Highway with two leg tabs, a 13-minute outbound leg and a 27-minute trip total" loading="lazy" decoding="async"><figcaption>The tabs switch legs. The whole trip stays at the bottom, 25 miles in 27 minutes. <a href="/assets/images/touge/anime-tablet/trip-preview.webp" aria-label="Full size — Preview on Woolwine Highway with two leg tabs, a 13-minute outbound leg and a 27-minute trip total">Full size</a></figcaption></figure>
 <div>
 <span class="k">A trip you can keep</span>
 <ul class="tight">
 <li>Build the trip in the regular route screen and compare the ways there.</li>
 <li>Select the roads you want, then tap <b>Save</b> to keep the plan as GPX.</li>
-<li>The Floyd example is a 25-mile return trip with a 27-minute estimate, planned on the bench.</li>
+<li>Tap <b>1 Woolwine</b> or <b>2 Floyd</b> to check a leg without losing the trip total.</li>
 </ul>
 </div>
 </div>
@@ -352,8 +356,8 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 
 <p class="lead">Pick the roads you want by adding points on the map.</p>
 
-<div class="row flip">
-<figure class="tall"><img src="/assets/images/touge/v3/editor.webp" alt="Route editor in dark Cockpit theme with Snap to roads enabled and six numbered pins traced through Floyd, Virginia, with Reverse, Close loop, Save and Start along the bottom" loading="lazy"><figcaption>Snap to roads: tap along the map and drag pins onto the roads you want.</figcaption></figure>
+<div class="row flip wide">
+<figure><img src="/assets/images/touge/anime-tablet/route-editor.webp" width="1920" height="1200" alt="Four numbered pins on connected blue roads with Snap to roads enabled, Reverse and Close loop below the map" loading="lazy" decoding="async"><figcaption>Drag a pin to try another road before saving the route. <a href="/assets/images/touge/anime-tablet/route-editor.webp" aria-label="Full size — Four numbered pins on connected blue roads with Snap to roads enabled, Reverse and Close loop below the map">Full size</a></figcaption></figure>
 <div>
 <span class="k">Route editor</span>
 <ul class="tight">
@@ -369,7 +373,7 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <p class="lead">Keep a route you planned, send its GPX file or bring it back into Touge.</p>
 
 <div class="row">
-<figure><img src="/assets/images/touge/virginia/saved-and-imported-routes-landscape.webp" alt="Rides and routes library with Floyd-Woolwine-Loop, its imported copy and Tazewell-Marion-VA16 above recorded rides; each plan has Route it, Follow and share controls" width="2304" height="1440" loading="lazy"><figcaption>Virginia plans alongside recorded rides. The imported Floyd copy keeps its filename and appears at the top.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/saved-routes.webp" width="1920" height="1200" alt="Saved Tazewell to Marion and Floyd to Woolwine routes above recorded drives, each with Follow, Route it and share controls" loading="lazy" decoding="async"><figcaption>Both Virginia plans are saved. I can ride the same line again or recalculate from a new start. <a href="/assets/images/touge/anime-tablet/saved-routes.webp" aria-label="Full size — Saved Tazewell to Marion and Floyd to Woolwine routes above recorded drives, each with Follow, Route it and share controls">Full size</a></figcaption></figure>
 <div>
 <span class="k">Rides and routes</span>
 <ul class="tight">
@@ -377,20 +381,20 @@ Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap cont
 <li>The share button exports the GPX through Android's share sheet. <b>Import</b> opens the file picker so you can bring it into Touge again.</li>
 <li><b>Follow</b> follows the saved road line, including roads missing from the map.</li>
 <li><b>Route it</b> reopens a Touge plan's editable stops and leg styles, then calculates a route from the start you choose. An ordinary recorded track can also be routed with road names, lane guidance and rerouting.</li>
-<li>The app keeps the latest 30 recordings; imported files stay until you delete them.</li>
+<li>The app keeps the latest 30 recordings. Imported files stay until you delete them.</li>
 </ul>
 </div>
 </div>
 
 ## Drive it
 
-<div class="row flip">
-<figure><img src="/assets/images/touge/v3/drive-tablet-cockpit.webp" alt="Refreshed Cockpit theme on the tablet in Floyd, Virginia with 3D buildings, Asphalt surface chip, speed readout, right-hand Ride, Search, Routes, Calm and More rail, media tab and Report button" loading="lazy"><figcaption>Refreshed Cockpit theme on the tablet: clean map, single-column action rail and non-overlapping cards.</figcaption></figure>
+<div class="row flip wide">
+<figure><img src="/assets/images/touge/anime-tablet/navigation.webp" width="1920" height="1200" alt="A slight left coming up on a winding purple route, with the group card, radar and arrival time all visible on the tablet" loading="lazy" decoding="async"><figcaption>The next turn is 700 feet away. The smaller arrow underneath tells me what comes after it. <a href="/assets/images/touge/anime-tablet/navigation.webp" aria-label="Full size — A slight left coming up on a winding purple route, with the group card, radar and arrival time all visible on the tablet">Full size</a></figcaption></figure>
 <div>
 <span class="k">Turn by turn</span>
 <ul class="tight">
 <li>Spoken directions briefly lower the music. Lane arrows appear where the map includes lane data.</li>
-<li>Choose between three full themes in Setup — <b>Cockpit</b>, <b>Rally</b> (roadbook pages, tulips and dash dials) and <b>Anime</b> (ink, screentone and speed lines) — each with day and night palettes.</li>
+<li>Anime uses ink outlines, screentone and speed lines. There are 16 app themes in <b>Setup → Display &amp; layout</b>, with separate day and night controls.</li>
 <li>The map follows your direction of travel and holds its heading when you stop.</li>
 <li>Speed limits work offline on a planned route. Without a route, Touge needs the server to look them up.</li>
 <li>The ETA, remaining distance and TWIST score update as you drive.</li>
@@ -420,7 +424,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <p class="lead">A card appears two miles before a stop with three choices.</p>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/stop-ahead.webp" alt="Stop ahead card for Woolwine, Virginia, 1.9 miles out on VA 8, with Skip, Later and Go on" loading="lazy"><figcaption>Skip, postpone or keep the next stop.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/woolwine-stop.webp" width="1920" height="1200" alt="Stop ahead card 1.5 miles before Woolwine with Skip, Later and Go on" loading="lazy" decoding="async"><figcaption>At 1.5 miles out I can still move Woolwine to the end of the trip. <a href="/assets/images/touge/anime-tablet/woolwine-stop.webp" aria-label="Full size — Stop ahead card 1.5 miles before Woolwine with Skip, Later and Go on">Full size</a></figcaption></figure>
 <div>
 <span class="k">Stop ahead</span>
 <ul class="tight">
@@ -444,13 +448,13 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <p class="lead">Weather radar and reports of police and hazards ahead.</p>
 
 <div class="row flip">
-<figure class="small"><img src="/assets/images/touge/v3/corner.webp" alt="Top right corner of the tablet: status chip reading No radio, the time, wifi and 100 percent, and the 50 mile weather radar disc over VA 16 with road reports marked on it" loading="lazy"><figcaption>Connection status and weather radar.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/weather.webp" width="1920" height="1200" alt="Map of Tazewell with the next left in 250 feet and a round weather radar in the upper right" loading="lazy" decoding="async"><figcaption>The radar shows 25- and 50-mile rings. Its age appears just below the circle. <a href="/assets/images/touge/anime-tablet/weather.webp" aria-label="Full size — Map of Tazewell with the next left in 250 feet and a round weather radar in the upper right">Full size</a></figcaption></figure>
 <div>
 <span class="k">The top corner</span>
 <ul class="tight">
 <li>The status chip shows the active radio link, time, signal and battery. <code>GPS: radio</code> means the radio is supplying your location.</li>
-<li>The Waze chip shows the last update and report count. It changes colour when updates are late; tap it to browse reports.</li>
-<li>The weather radar shows NEXRAD within 100 miles, with distance rings. It refreshes every five minutes or five miles, and supports a custom tile feed.</li>
+<li>The Waze chip shows the last update and report count. It changes colour when updates are late. Tap it to browse reports.</li>
+<li>The weather radar shows NEXRAD within 50 miles, with distance rings. It refreshes every five minutes or five miles, and supports a custom tile feed.</li>
 </ul>
 </div>
 </div>
@@ -467,7 +471,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 ## Alerts you control
 
 <div class="row">
-<figure class="tall"><img src="/assets/images/touge/v3/alerts.webp" alt="Alerts screen in dark theme listing Police and cameras, Crashes, Hazards on the road, Closed roads, Traffic and Animals with separate Map and Voice buttons, Warn this far ahead chips and Chime before the words switch" loading="lazy"><figcaption>Separate map and voice switches for each alert type, plus lead distance and chime.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/alert-controls.webp" width="1920" height="1200" alt="Separate map and voice controls for six alert categories, with 1.5 miles selected as the warning distance" loading="lazy" decoding="async"><figcaption>Here I’ve left traffic and animal reports on the map and turned off their spoken alerts. <a href="/assets/images/touge/anime-tablet/alert-controls.webp" aria-label="Full size — Separate map and voice controls for six alert categories, with 1.5 miles selected as the warning distance">Full size</a></figcaption></figure>
 <div>
 <span class="k">Map and voice, separately</span>
 <ul class="tight">
@@ -483,14 +487,14 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <p class="lead">Show detector alerts on the map and change its logic mode automatically.</p>
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/v1-explainer.webp" alt="Setup, Devices and sensors: the Valentine One Gen 2 switch and the How the V1 is driven explainer covering the three modes, when Touge switches, what it mutes on top, and the card" loading="lazy"><figcaption>Valentine One controls and mode explanations.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/detector.webp" width="1920" height="1200" alt="Devices and sensors settings with the Valentine One Gen 2 switch and the option to mute X and K bands in town" loading="lazy" decoding="async"><figcaption>The detector controls sit between tire pressures and car data in Setup. <a href="/assets/images/touge/anime-tablet/detector.webp" aria-label="Full size — Devices and sensors settings with the Valentine One Gen 2 switch and the option to mute X and K bands in town">Full size</a></figcaption></figure>
 <div>
 <span class="k">Valentine One</span>
 <ul class="tight">
 <li>Connect a Valentine One Gen 2 over Bluetooth to show signal direction, band, frequency and strength on the map.</li>
 <li>Touge selects Advanced Logic (<b>L</b>) in dense urban areas and Logic (<b>l</b>) elsewhere. A manual change on the detector lasts until Touge changes modes or reconnects.</li>
 <li>Extra muting covers saved false alerts, weak signals and speeds less than 10 mph over a known limit. X/K muting in town is optional.</li>
-<li>Close JBV1 first: the detector connects to one app at a time.</li>
+<li>Close JBV1 first. The detector connects to one app at a time.</li>
 </ul>
 </div>
 </div>
@@ -500,11 +504,11 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 <p class="lead">Watch tire pressure and temperature, with alerts for leaks.</p>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v2/tires.png" alt="Tires screen with four wheel tiles; rear left is leaking" loading="lazy"><figcaption>Pressure and leak warnings for each tire.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/tire-sensors.webp" width="1920" height="1200" alt="Tires screen with front and rear wheel positions all marked Not bound" loading="lazy" decoding="async"><figcaption>Tap a wheel, then choose its sensor. All four slots are empty on the emulator. <a href="/assets/images/touge/anime-tablet/tire-sensors.webp" aria-label="Full size — Tires screen with front and rear wheel positions all marked Not bound">Full size</a></figcaption></figure>
 <div>
 <span class="k">Tire pressure</span>
 <ul class="tight">
-<li>Assign supported Bluetooth sensors to each wheel: Zeepin/TPMSII, DJTPMS or Tesla.</li>
+<li>Assign a supported Bluetooth sensor to each wheel. Touge works with Zeepin/TPMSII, DJTPMS and Tesla sensors.</li>
 <li>Alerts cover pressure below 20 psi, a 2 psi/minute leak, a 10 psi drop from peak pressure, or temperatures above 158°F.</li>
 <li>A red warning strip and spoken alert identify the tire.</li>
 </ul>
@@ -514,7 +518,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 ## Maps, search, and your own server
 
 <div class="row flip">
-<figure><img src="/assets/images/touge/v3/packs.webp" alt="Map packs screen listing regions with measured sizes and installed state" loading="lazy"><figcaption>A pack covering 100 miles around you is 401 MB.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/map-packs.webp" width="1920" height="1200" alt="Map packs showing estimated download sizes for four radii and an installed Blue Ridge pack" loading="lazy" decoding="async"><figcaption>For this location, 25 miles needs 26 MB. A 100-mile radius needs 397 MB. <a href="/assets/images/touge/anime-tablet/map-packs.webp" aria-label="Full size — Map packs showing estimated download sizes for four radii and an installed Blue Ridge pack">Full size</a></figcaption></figure>
 <div>
 <span class="k">Map packs</span>
 <ul class="tight">
@@ -526,26 +530,32 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="grid3">
-<div class="tile"><b>Offline routing</b><p>Enable on-device routing to calculate routes without signal. It needs extra storage: about 300 MB for North Carolina. Touge uses the server when available and labels the route source.</p></div>
+<div class="tile"><b>Offline routing</b><p>Enable on-device routing to calculate routes without signal. It needs extra storage, about 300 MB for North Carolina. Touge uses the server when available and labels the route source.</p></div>
 <div class="tile"><b>Live traffic</b><p>TomTom supplies traffic colours and incidents, refreshed every two minutes. Add a TomTom API key in settings. Duplicate closures from TomTom and Waze merge.</p></div>
 <div class="tile"><b>Off-road mode</b><p>Routes on forest roads and tracks, including offline. It records your trail and lets you leave the planned route without reroute prompts.</p></div>
 </div>
 
 <div class="row">
-<figure class="tall"><img src="/assets/images/touge/v3/search.webp" alt="Find a destination screen in dark theme with address search box and shortcut tiles for Fuel, Food, Coffee and Views" loading="lazy"><figcaption>Find a destination with one-tap Fuel, Food, Coffee and Views shortcuts.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/food-search.webp" width="1920" height="1200" alt="Food search along the route with five restaurants and the extra distance each stop would add" loading="lazy" decoding="async"><figcaption>Pizza Perfect is 32 miles ahead. The detour adds 0.9 miles. <a href="/assets/images/touge/anime-tablet/food-search.webp" aria-label="Full size — Food search along the route with five restaurants and the extra distance each stop would add">Full size</a></figcaption></figure>
 <div>
 <span class="k">Search</span>
 <ul class="tight">
 <li>Search all downloaded packs, including places outside the current map view.</li>
-<li>Fuel, food, coffee and viewpoints have shortcuts. Along a route, results are ordered by when you'll reach them.</li>
-<li>Recent and starred places appear before you type. Food search filters chains and checks opening hours when available.</li>
+<li>Tap <b>Fuel</b>, <b>Food</b>, <b>Coffee</b> or <b>Views</b> while following a route. Each result shows how far ahead it is and how many miles the detour adds.</li>
+<li>Recent and starred places appear before you type. Turn on <b>Independents only</b> to hide restaurants tagged as chains.</li>
 </ul>
 </div>
 </div>
 
+## From a drive to a highlights reel
+
+<p class="lead">Open <b>More → Recordings → Edit titles</b>. I can start with a sample, change the words and add a car photo before I’ve recorded a single mile.</p>
+
+<figure><img src="/assets/images/touge/anime-tablet/reel-titles.webp" width="1920" height="1200" alt="Reel titles with an illustrated Drive Highlights preview beside the Samples, Theme, Words, Photo and Style controls" loading="lazy" decoding="async"><figcaption>The preview is on the left. Tap Intro or Outro to check both ends of the reel. <a href="/assets/images/touge/anime-tablet/reel-titles.webp" aria-label="Full size — Reel titles with an illustrated Drive Highlights preview beside the Samples, Theme, Words, Photo and Style controls">Full size</a></figcaption></figure>
+
 <div class="grid3 four">
-<div class="tile"><b>Ride &amp; video recording</b><p>Rides record as GPX automatically. Connect a USB webcam, GoPro HERO10, DJI action cam or use the phone camera to record video with a live telemetry overlay (Cockpit, Rally or Anime look).</p></div>
-<div class="tile"><b>Highlights reel</b><p>Cut a recorded drive down to its twistiest minutes and give it your own intro and outro. <a href="{% post_url 2026-12-30-touge-highlights-reel-titles %}">How to make one</a>.</p></div>
+<div class="tile"><b>Ride &amp; video recording</b><p>Touge records rides as GPX automatically. Use the built-in camera, a USB webcam, a GoPro HERO10 or a DJI action camera for video. Pick a telemetry overlay in Recording settings.</p></div>
+<div class="tile"><b>Highlights reel</b><p>Tap <strong>Length</strong> to choose how long the reel should run. <a href="{% post_url 2026-12-30-touge-highlights-reel-titles %}">See how I make a reel with my own titles and a photo of my car</a>.</p></div>
 <div class="tile"><b>Manual camera exposure</b><p>Set a USB webcam's shutter, gain, gamma, contrast and sharpness against a live preview, with a draggable meter box, preview-only highlight zebras, one-shot exposure lock and Day/Overcast/Night presets.</p></div>
 <div class="tile"><b>Waze reports</b><p>Install the WzSabre proxy app for Waze reports through SABRE, the same connection used by JBV1.</p></div>
 <div class="tile"><b>Routing server</b><p>My Valhalla server covers four states, with FOSSGIS as a fallback elsewhere. A subscription of about $3/month covers the server, or you can enter your own Valhalla URL.</p></div>
@@ -553,10 +563,10 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 
 ## The settings screen
 
-<p class="lead">Search for a setting or open one of seven categories to check what’s configured.</p>
+<p class="lead">The tablet keeps the category list on the left while I change settings on the right. If I forget where something lives, I use the search box at the top.</p>
 
-<div class="row flip">
-<figure><img src="/assets/images/touge/v3/settings.webp" alt="Setup on the tablet: the You card, then the categories with live summaries, starting with Maps and navigation, Group and radio, Sound and alerts, Display and layout and Devices and sensors; Maps and navigation open on the right with map packs, Home, vehicle and default route" loading="lazy"><figcaption>Settings grouped into seven categories.</figcaption></figure>
+<div class="row flip wide">
+<figure><img src="/assets/images/touge/anime-tablet/theme-picker.webp" width="1920" height="1200" alt="Two-pane tablet Setup with Display and layout open and Anime selected among the illustrated theme previews" loading="lazy" decoding="async"><figcaption>Choose Display &amp; layout, then tap Anime. The check mark shows the active theme. <a href="/assets/images/touge/anime-tablet/theme-picker.webp" aria-label="Full size — Two-pane tablet Setup with Display and layout open and Anime selected among the illustrated theme previews">Full size</a></figcaption></figure>
 <div>
 <span class="k">Categories</span>
 <ul class="tight">
@@ -568,7 +578,7 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="row">
-<figure><img src="/assets/images/touge/v3/settings-search.webp" alt="Setup search for radio, listing Bluetooth to the radio, Server check-in while on the radio, Start or join a ride, Share my position with the group, Share through the server in the background, 2.4 GHz lane, LoRa relay, Send my position every, and Cellular fallback, each with its category and current value" loading="lazy"><figcaption>Search results for "radio", with current values.</figcaption></figure>
+<figure><img src="/assets/images/touge/anime-tablet/settings-search.webp" width="1920" height="1200" alt="Search results for radio in Setup, showing the Bluetooth connection, server check-in interval and ride settings" loading="lazy" decoding="async"><figcaption>Searching for “radio” brings up the connection and the 30-second server check-in together. <a href="/assets/images/touge/anime-tablet/settings-search.webp" aria-label="Full size — Search results for radio in Setup, showing the Bluetooth connection, server check-in interval and ride settings">Full size</a></figcaption></figure>
 <div>
 <span class="k">Search</span>
 <ul class="tight">
@@ -586,8 +596,8 @@ The prompt appears when you are at least a quarter mile off route, travelling at
 </div>
 
 <div class="appicon">
-<img src="/assets/images/touge/v3/app-icon.png" alt="Touge app icon: an orange S-curve mountain road on a dark charcoal background">
-<p><b>The Touge icon:</b> an orange switchback on a dark background.</p>
+<img src="/assets/images/touge/v3/app-icon.png" alt="Touge app icon with an orange S-curve mountain road on a dark charcoal background">
+<p>Look for the orange switchback on the <b>Touge</b> icon.</p>
 </div>
 
 <div class="last">Want it? <a href="#get-it">Join the test group, then get the app</a>.</div>
