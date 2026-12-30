@@ -45,11 +45,11 @@ An earlier S setup gave 5.03 kPa. The inlet geometry and setup differed, so comp
 
 Before the collector I changed the front pickups, then the housing around the filter. I ran these three at the same 330 g/s.
 
-| Version | What changed | Total pressure loss |
+| Rev | What changed | Total pressure loss |
 |:--|:--|--:|
-| Rev P | Pickups face forward | 5.74 kPa |
-| Rev Q | Pickups turn down over the lower openings | 6.35 kPa |
-| Rev R | Q's pickups, with more room around the filter | 6.10 kPa |
+| P | Pickups face forward | 5.74 kPa |
+| Q | Pickups turn down over the lower openings | 6.35 kPa |
+| R | Q's pickups, with more room around the filter | 6.10 kPa |
 
 **Turning the pickups down cost about 0.6 kPa.** I still went that way, because P's pickups don't reach the lower openings in the car. P also had an easier test, since its mouths drew from open air.
 
