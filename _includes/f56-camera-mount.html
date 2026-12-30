@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="/assets/css/f56-camera-mount.css">
+<div class="fcm">
+  <section id="mount">
+    <h2>Where the weight sits</h2>
+    <p>I use <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}#get-it">Touge</a>, my Android app, to plan back-road drives and record video. For the MINI I wanted a little <a href="https://www.aliexpress.com/item/3256807071189507.html">REDEAGLE 160° USB camera</a> up by the glass, with enough adjustment to get the right amount of road in the frame.</p>
+    <p>The camera only weighs a few grams. I used 5&nbsp;g as an estimate. The surprise was the printed holder around it. The slicer put that at about 12&nbsp;g, all hanging off the end of the arm. In my sideways load simulation the holder accounted for about 60% of the movement at the camera.</p>
+    <p>I kept the windshield pad, tether hole and M5 pivot fixed. Between them I could open up both walls of the arm. I started with two stacked X braces and let the optimizer change their width, height and angle, along with the rails down the sides.</p>
+    <div class="fcm-links"><a href="#replay">Watch the changes ↓</a><a href="#print-files">Download the STLs ↓</a></div>
+  </section>
+
+  <section id="replay">
+    <span class="fcm-label">01 &nbsp; / &nbsp; The shape</span>
+    <h2>Watch the upper X</h2>
+    <p>Select <strong>Original</strong> to see the uncut arm, then move the slider one step. That first X pattern was my starting point. Every teal frame shows a shape the solver actually evaluated. I rebuilt each one from its saved dimensions and rendered it from the same angle.</p>
+    <figure class="fcm-player">
+      <div class="fcm-grid">
+        <div class="fcm-picture">
+          <img width="800" height="880" src="/assets/images/f56-camera-mount/step-10.webp" alt="Open-X windshield arm with thin diagonal braces running between the pad and the pivot" id="fcm-frame">
+        </div>
+        <div class="fcm-info">
+          <div class="fcm-label" id="fcm-count">Pass 2 · Evaluation 15 of 15</div>
+          <h3 id="fcm-title">The arm I chose</h3>
+          <p id="fcm-description">The two Xs meet 40.50 mm above the print bed. Both sets of diagonals stay at 2.40 mm.</p>
+          <div class="fcm-bars">
+            <div>Upper brace <b id="fcm-upper">2.40 mm</b></div>
+            <div class="fcm-meter"><i></i></div>
+            <div>Lower brace <b id="fcm-lower">2.40 mm</b></div>
+            <div class="fcm-meter"><i></i></div>
+          </div>
+          <div class="fcm-metric">Solid volume removed <strong id="fcm-saving">19.46%</strong></div>
+        </div>
+      </div>
+      <div class="fcm-controls" hidden>
+        <div class="fcm-transport">
+          <button type="button" id="fcm-play">▶ Play</button>
+          <button type="button" id="fcm-prev" aria-label="Previous shape">‹</button>
+          <input type="range" min="0" max="10" value="10" step="1" id="fcm-step" aria-label="Saved arm shape">
+          <button type="button" id="fcm-next" aria-label="Next shape">›</button>
+        </div>
+        <div class="fcm-jumps">
+          <button type="button" data-frame="0">Original</button>
+          <button type="button" data-frame="1">First X</button>
+          <button type="button" data-frame="4">Wider X</button>
+          <button type="button" data-frame="10">Open X</button>
+        </div>
+      </div>
+    </figure>
+    <p class="fcm-caption">The gray arm is the reference. I picked ten of the 29 shapes evaluated over two passes. The brace widths are the design dimensions before I rounded the edges for printing.</p>
+    <p>I used <a href="https://github.com/JuliaTopOpt/TopOpt.jl">TopOpt.jl</a> to map the rails and braces onto a 3D grid. For each shape I simulated loads in three directions at three camera angles, then repeated the three loads with a longer overhang. That gave me twelve ways to find a weak spot. The optimizer used those results to decide which dimensions to change next.</p>
+    <p>On the first pass I allowed 0.059&nbsp;mm of travel in the direction of the load. The upper brace grew from <strong>3.05 to 4.50&nbsp;mm</strong> as the side rails narrowed. You can see the top diamond close up. I raised the limit to 0.080&nbsp;mm and started again from that shape. The lower brace reached my 2.40&nbsp;mm minimum first. The upper brace followed.</p>
+  </section>
+
+  <section id="tradeoff">
+    <span class="fcm-label">02 &nbsp; / &nbsp; The trade-off</span>
+    <h2>What I got for three grams</h2>
+    <p>I chose the open X. The arm lost <strong>19.5% of its solid volume</strong>, but each new opening also needed walls around it. With four walls and 35% gyroid infill, the slicer estimated an <strong>11.1% reduction</strong> in the plastic used for the arm.</p>
+    <figure class="fcm-compare">
+      <div><img loading="lazy" width="800" height="880" src="/assets/images/f56-camera-mount/step-00.webp" alt="Original uncut windshield arm"><h3>Original</h3><strong>26.49 g</strong><span>0.033 mm</span></div>
+      <div><img loading="lazy" width="800" height="880" src="/assets/images/f56-camera-mount/step-04.webp" alt="First pass with a wide upper X"><h3>Wider X</h3><strong>25.02 g</strong><span>0.050 mm</span></div>
+      <div><img loading="lazy" width="800" height="880" src="/assets/images/f56-camera-mount/step-10.webp" alt="Selected arm with thin upper and lower X braces"><h3>Open X</h3><strong>23.54 g</strong><span>0.064 mm</span></div>
+      <figcaption>Estimated arm mass including the brim, then simulated peak movement at the camera under 3 g of acceleration. All three use the same holder.</figcaption>
+    </figure>
+    <p>For this comparison I ran a separate simulation on the finished STLs. I included the arm’s own weight, treated the joint and pad as rigid and tracked the camera pocket in all three directions. Its peak movement almost doubled. The largest value came with the holder tilted to −25° and the load acting sideways. How steady the footage looks on a rough road is still an open question.</p>
+  </section>
+
+  <section id="print-files">
+    <span class="fcm-label">03 &nbsp; / &nbsp; The print</span>
+    <h2>Two pieces, one M5 pivot</h2>
+    <p>The orange holder has two fingers that slip between the three tabs on the teal arm. The arm takes the captive M5 nut. I left two exits for the USB cable so I can route the lead without bending it against the glass.</p>
+    <figure class="fcm-fit">
+      <div class="fcm-model">
+        <img width="1600" height="1024" loading="lazy" src="/assets/images/f56-camera-mount/cover.webp" alt="The two orange fingers of the camera holder fit between three teal tabs on the windshield arm">
+        <canvas id="fcm-assembly" tabindex="0" aria-label="3D model of the two pieces. Drag or use arrow keys to rotate." hidden></canvas>
+      </div>
+      <div class="fcm-aim" hidden>
+        <label for="fcm-angle">Aim <output id="fcm-degrees" for="fcm-angle">0°</output></label>
+        <input type="range" id="fcm-angle" min="-25" max="30" step="1" value="0">
+        <button type="button" id="fcm-reset">Reset view</button>
+      </div>
+      <figcaption><span id="fcm-rotate" hidden>Drag to rotate. Slide to tilt the holder through the modeled range. </span>Colors identify the two parts. Both print in black PPA-CF.</figcaption>
+    </figure>
+    <p>I sent the pair to my Bambu Lab X2D at 0.20&nbsp;mm per layer, with the arm flat on the windshield pad and the holder resting on its top rails. I used regular ASA tree supports with 0.45&nbsp;mm of side clearance for removal. At the underside of the part I wanted a smooth face, so I used four interlaced ASA layers with zero top gap and zero spacing between lines.</p>
+    <div class="fcm-files">
+      <h3>Print the matching pair</h3>
+      <p>The holder has a 36.5&nbsp;mm square opening. Both files are in millimeters. Use this pair together at 100% scale. The finger layout changed from my earlier mount.</p>
+      <a class="fcm-primary" href="/assets/downloads/f56-camera-mount/F56-Open-X-camera-mount.zip" download>Download both STLs <span>ZIP · 4.7 MB ↓</span></a>
+      <a href="/assets/downloads/f56-camera-mount/F56-Open-X-windshield-arm.stl" download>Open-X windshield arm <span>STL · 8.2 MB ↓</span></a>
+      <a href="/assets/downloads/f56-camera-mount/F56-two-tab-camera-holder.stl" download>Two-tab camera holder <span>STL · 6.4 MB ↓</span></a>
+    </div>
+    <p class="fcm-caption">These are prototype parts. The motion estimates don’t establish clamp retention or heat resistance in a car.</p>
+    <h3>Camera and app</h3>
+    <p>I designed the holder for the <a href="https://www.aliexpress.com/item/3256807071189507.html">REDEAGLE 1.8&nbsp;mm fisheye on AliExpress</a>. To try Touge on Android, <a href="{% post_url 2026-09-16-touge-offline-routing-and-recording %}#get-it">join the testing group</a> first, then <a href="https://play.google.com/apps/testing/com.geekopolis.touge">get Touge on Google Play</a> using the same account.</p>
+  </section>
+</div>
+<script defer src="/assets/f56-camera-mount.js"></script>

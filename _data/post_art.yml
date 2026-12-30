@@ -156,3 +156,6 @@ gmg-grill-monitor:
   image: gmg-grill-monitor/sunset.webp
   alt: "A pellet grill silhouetted against the sunset in the GMG Grill Monitor app artwork"
   position: "85% 50%"
+f56-camera-mount:
+  image: f56-camera-mount/cover.webp
+  alt: "CAD render of the teal X-braced windshield arm pivoting on the orange camera holder"
