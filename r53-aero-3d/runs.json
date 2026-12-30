@@ -1,0 +1,18 @@
+{
+ "note": "One entry per run in the R53 tool, in the order shown. flow is g/s for the whole car. table rows are [what, without the part, with it, change]; the two columns must come from the same grid. To add a run: export_run.py KEY VIEW PARTS [ADDED], then an entry here.",
+ "runs": [
+  {"key": "base", "name": "My car now", "text": "Front plate, plywood splitter, my airbox and snorkel, and the GP1 wing with a gurney. No bonnet vents. The parts below are added to this car.",
+   "flow": {"radiator": 691, "intercooler": 246, "cowl": 198, "snorkel": 68},
+   "columns": ["At 70 mph", "My car now"], "table": [["Drag", "110 lb"], ["Front axle", "46 lb down"], ["Rear axle", "36 lb lift"], ["Air through the radiator", "691 g/s"], ["Air through the intercooler", "246 g/s"]]},
+  {"key": "vents", "name": "Bonnet vents", "view": "vents", "preset": "cooling", "text": "Two louvered vents beside the bonnet scoop. A little more air gets through the radiator and intercooler. The drag and downforce changes were too small for this grid to settle.",
+   "flow": {"radiator": 723, "intercooler": 253, "vents": 120, "cowl": 197, "snorkel": 67},
+   "columns": ["At 70 mph", "No vents", "Vents", "Change"], "table": [["Air through the radiator", "691 g/s", "723 g/s", "+5%"], ["Air through the intercooler", "246 g/s", "253 g/s", "+3%"], ["Air out through the vents", "none", "120 g/s", ""]]},
+  {"key": "raised", "name": "Wing raised 4.5 in", "view": "rear", "preset": "around", "text": "The same GP1 wing, 4.5 in higher. It made the car worse. The wing itself pushes down a little harder, but the hatch under it lifts more than the wing gains. Air still runs backward under about 70% of the blade.",
+   "flow": {"radiator": 694, "intercooler": 245},
+   "columns": ["At 70 mph", "Wing where it is", "Raised 4.5 in", "Change"], "table": [["Rear axle", "36 lb lift", "47 lb lift", "11 lb more lift"], ["Front axle", "46 lb down", "42 lb down", "5 lb less"], ["Drag", "109 lb", "115 lb", "6 lb more"], ["Wing by itself", "19 lb down", "22 lb down", "4 lb more"]]},
+  {"key": "diffuser", "name": "Rear diffuser", "view": "under", "preset": "all", "draft": "The matching run without the diffuser is still solving. The first two columns come from different grids, so replace them before this goes public.",
+   "text": "First look. The matching run without the diffuser is still going, so these can move by a few pounds. Air stays attached all the way up the ramp, but the air reaching it is slow and tired. It loses most of its energy behind the splitter, at the open engine bay.",
+   "flow": {"radiator": 684, "intercooler": 245},
+   "columns": ["At 70 mph", "No diffuser", "Diffuser", "Change so far"], "table": [["Rear axle", "36 lb lift", "32 lb lift", "4 lb less lift"], ["Front axle", "46 lb down", "41 lb down", "about 5 lb less"], ["Drag", "110 lb", "110 lb", "about the same"]]}
+ ]
+}
