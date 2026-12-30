@@ -12,6 +12,12 @@
    "air": "GP3-style front with the slim arches at 70 mph. The simulation used the full shapes."},
   {"key": "wide", "name": "Wide arches", "drag": 529.23, "up": -71.32, "drift": {"drag": 1.5, "up": 11.4}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-wide",
    "text": "The slim arches made wider. They stick out 27 mm more than stock.",
-   "air": "GP3-style front with the wide arches at 70 mph. The simulation used the full shapes."}
+   "air": "GP3-style front with the wide arches at 70 mph. The simulation used the full shapes."},
+  {"key": "gt", "name": "Rear wing", "drag": 560.53, "up": -313.78, "drift": {"drag": -3.4, "up": -4.9}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-gt",
+   "text": "The slim arches with a 59-inch rear wing on two swan-neck mounts, set nearly level.",
+   "air": "GP3-style front with slim arches and the rear wing at 70 mph. The simulation used the full shapes."},
+  {"key": "tip", "name": "Infinity Wings", "drag": 525.35, "up": -87.62, "drift": {"drag": -0.2, "up": 4.4}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-tip",
+   "text": "The slim arches with a small curved wing on each outer corner of the splitter, ahead of the tire.",
+   "air": "GP3-style front with slim arches and Infinity Wings on the splitter at 70 mph. The simulation used the full shapes."}
  ]
 }
