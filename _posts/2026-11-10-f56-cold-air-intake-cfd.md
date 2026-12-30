@@ -1,7 +1,7 @@
 ---
 title: "What a wider airbox spout does for the MINI F56"
 date: 2026-11-10 00:00:00 -0500
-last_modified_at: 2026-12-08 20:50:00 -0500
+last_modified_at: 2026-12-30 08:10:00 -0500
 categories: car tech
 tags: [mini, f56, b48, intake, cold-air-intake, airbox, cfd, openfoam, 3d-printing, fusion-360, cults3d]
 cover: /assets/images/f56-intake/flow-wide-355-top.jpg

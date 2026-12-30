@@ -1,6 +1,7 @@
 ---
 title: "Cooling the front and rear brakes on my E82 135i"
 date: 2026-11-23 00:00:00 -0500
+last_modified_at: 2026-12-30 08:10:00 -0500
 categories: car tech
 tags: [3d-printing, bmw, 135i, e82, e88, e90, brake-cooling, brake-ducts, track, cults3d, cfd]
 cover: /assets/images/135i-brake-ducts/front-duct-installed.jpg
@@ -54,7 +55,7 @@ I scanned my 135i, printed a duct for each axle and modeled the airflow. You can
 
 I never felt the brakes fade. The first real warning was hardware damage. After repeated overheating, the **ceramic piston tips broke up in both the front and rear calipers**.
 
-The factory front bumper passages let air into the wheel wells without aiming it at the calipers. The rears have no dedicated cooling. I put one duct on the front control arm and one on the rear subframe so each outlet points at a caliper.
+The factory front bumper passages let air into the wheel wells without aiming it at the calipers. The rears have no dedicated cooling. I put one duct on the front control arm and one on the rear subframe so each outlet points toward the brake.
 
 ## Designed from a 3D scan
 
@@ -83,7 +84,7 @@ Because it's on the arm, not the strut or the backing plate, it **moves with the
 
 ## The rear duct
 
-The rear duct takes air through a wide finned mouth under the floor and sweeps it round to the caliper off the subframe, tucked in among the rear links. The mouth is a nod to the **Ford Mustang GTD**, which feeds its rear brakes the same way, scaled and reshaped to fit under the 135i.
+The rear duct takes air through a wide finned mouth under the floor and sweeps it round toward the brake, tucked in among the rear links. In the simulation [most of that air misses the caliper](#rear-aim). The mouth is a nod to the **Ford Mustang GTD**, which feeds its rear brakes the same way, scaled and reshaped to fit under the 135i.
 
 ![Rear duct finned inlet mouth under the floor](/assets/images/135i-brake-ducts/rear-duct-mouth.jpg){:.img-md}
 *The finned mouth sits below the floor, ahead of the rear tire.*
@@ -91,8 +92,8 @@ The rear duct takes air through a wide finned mouth under the floor and sweeps i
 ![Rear duct mounted at the subframe, side profile](/assets/images/135i-brake-ducts/rear-duct-mounted.jpg){:.img-md}
 *It picks up on the subframe hardware: no brackets to make.*
 
-![Rear duct outlet aimed at the rear caliper](/assets/images/135i-brake-ducts/rear-duct-outlet.jpg){:.img-md}
-*The outlet nozzle, pointed at the rear caliper.*
+![Rear duct outlet beside the rear brake](/assets/images/135i-brake-ducts/rear-duct-outlet.jpg){:.img-md}
+*The outlet nozzle at the rear brake.*
 
 ## Front air shields
 
@@ -116,6 +117,41 @@ I simulated both ducts in clean air at **100 mph** with the suspension at ride h
 | **Rear duct** | 225 CFM |
 
 The calculated flow at different sections inside each duct agrees within 1%. The full front corner view shows a separate **125 mph** run with the bumper duct, splitter, end plates, ramps, fender flares, arm duct, shield and brake in place.
+
+### A new bumper duct aimed at the air shield
+{: #bumper-duct }
+
+My original bumper duct blew past the brake. I turned the outlet up and out so its air lands on the [air shield](/car/tech/2026/07/26/135i-front-brake-air-shields.html), which feeds the inside face of the rotor. I ran both on the car at **165 mph**.
+
+| Average air speed next to the part | Original bumper duct | New bumper duct |
+|------|--:|--:|
+| **Air shield** | 23 mph | 89 mph |
+| **Rotor** | 13 mph | 30 mph |
+| **Caliper** | 13 mph | 17 mph |
+
+[![Air speed on the front brake with the original and new bumper ducts](/assets/images/135i-brake-ducts/bumper-duct-v4.jpg)](/assets/images/135i-brake-ducts/bumper-duct-v4.jpg)
+
+*Original on the left, new on the right. Yellow is fast air. The bumper duct is tan.*
+
+The new duct carries about 710 CFM. **It helps the rotor a lot and the caliper only a little.** The control-arm duct behind it gets about 182 CFM at 165 mph. That's less than its clean-air figure at 100 mph, because the splitter and bumper are in front of it.
+
+The original-duct run also had a canard on the bumper, and the new one didn't. That can shift the air a little, but not by this much. The rotor in the model is a solid disc that doesn't spin. This bumper duct isn't part of the sets below.
+
+### Where the rear duct's air goes
+{: #rear-aim }
+
+I also ran the rear duct with the whole rear corner around it at 100 mph, then tried a new outlet aimed higher. I followed the air to the first part it came close to.
+
+| At 100 mph | Current rear duct | Re-aimed outlet |
+|------|--:|--:|
+| Air through the duct | 204 CFM | 225 CFM |
+| Reaches the **caliper** first | 5 CFM (2%) | 4 CFM (2%) |
+| Reaches the **wheel** first | 90 CFM (44%) | 107 CFM (47%) |
+| Reaches the **hub carrier or links** first | 94 CFM (46%) | 93 CFM (41%) |
+
+**The new outlet flows 10% more air, but it doesn't put more on the caliper.** The aim still needs work.
+
+This only shows where the air goes first, not how much heat it takes away. Parts of the rear suspension in the model are estimated, and so is how far the wheel moves up from where I scanned it.
 
 ## Fitment
 

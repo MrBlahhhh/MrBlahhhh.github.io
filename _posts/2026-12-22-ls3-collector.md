@@ -1,6 +1,7 @@
 ---
 title: "The ledge inside my 135i’s LS3 intake"
 date: 2026-12-22 20:55:00 -0500
+last_modified_at: 2026-12-30 08:10:00 -0500
 categories: car tech
 tags: [bmw, e82, 135i, ls3, intake, cfd, openfoam, 3d-printing]
 cover: /assets/images/ls3-collector/flow.png
@@ -38,6 +39,31 @@ I expected most of the gain right at the corner. On the finer mesh, the end of t
 I used OpenFOAM's steady compressible solver with the same total pressure at both pickups and drew 0.330 kg/s at the outlet. The normal grid had about 276,000 cells and ran for 2,400 iterations. The finer grid had about 443,000 cells and ran for 2,000. I averaged saved fields every 100 iterations starting at 600. T had lower loss in every matched sample.
 
 An earlier S setup gave 5.03 kPa. The inlet geometry and setup differed, so comparing that number directly with T's 5.42 kPa would reverse the conclusion. The pressure also wandered, and the finer S model included a slit repair that the normal grid couldn't resolve. The real improvement could be smaller. I haven't measured it on a flow bench or converted it into a horsepower claim.
+
+## The versions before this one
+{: #earlier-versions }
+
+Before the collector I changed the front pickups, then the housing around the filter. I ran these three at the same 330 g/s.
+
+| Version | What changed | Total pressure loss |
+|:--|:--|--:|
+| Rev P | Pickups face forward | 5.74 kPa |
+| Rev Q | Pickups turn down over the lower openings | 6.35 kPa |
+| Rev R | Q's pickups, with more room around the filter | 6.10 kPa |
+
+**Turning the pickups down cost about 0.6 kPa.** I still went that way, because P's pickups don't reach the lower openings in the car. P also had an easier test, since its mouths drew from open air.
+
+[![Air speed through the forward-facing Rev P pickups and the downward Rev Q pickups](/assets/images/ls3-collector/pickups-p-q.png)](/assets/images/ls3-collector/pickups-p-q.png)
+
+*P on the left, Q on the right. Air speeds up around the inside of Q's turn.*
+
+**Opening up the housing got back about 0.25 kPa.** R has 54% more space on the dirty side of the filter, but the fast stream coming out of the boot barely changed.
+
+[![Air speed around the filter in the Rev Q and Rev R housings](/assets/images/ls3-collector/filter-q-r.png)](/assets/images/ls3-collector/filter-q-r.png)
+
+*Q above, R below. The filter is the pale circle in the two slices on the right.*
+
+Treat these as rough. None of the three settled as steadily as I wanted, and I only ran one mesh. Q lost more than P in all 19 saved samples, so I trust that direction. R beat Q in 15 of 19, so that gain is less certain. These runs share a setup with the 5.03 kPa S run above, so don't compare them with the S and T table.
 
 ## What I'm fitting next
 
