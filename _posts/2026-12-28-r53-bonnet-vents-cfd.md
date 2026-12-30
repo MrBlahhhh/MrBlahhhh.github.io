@@ -34,7 +34,7 @@ I'm not giving drag or downforce numbers yet. The differences were too small for
 ## See it in 3D
 {: #vents-3d }
 
-<div style="position:relative;height:min(90svh,860px);min-height:680px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-vents-3d/?v=2" title="Airflow through the R53 bonnet vents, intercooler and radiator in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<div style="position:relative;height:min(90svh,860px);min-height:680px;margin:1rem 0;border-radius:12px;overflow:hidden;background:#06090d"><iframe src="/r53-vents-3d/?v=3" title="Airflow through the R53 bonnet vents, intercooler and radiator in 3D" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 
 *Switch between **No vents** and **With vents**, then try **Engine bay** to see through the bonnet. The light blue lines are the air that leaves through the vents. [Open it full screen](/r53-vents-3d/)*
 

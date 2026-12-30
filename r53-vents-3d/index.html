@@ -45,7 +45,7 @@ html, body { height: 100%; margin: 0; } body { display: flex; flex-direction: co
   const LINE = 'precision highp float; uniform vec3 colour; uniform float base, dash, now; varying float t; void main() { float f = fract((t - now) / .016); gl_FragColor = vec4(colour, f < .09 ? max(base, dash) : base); }';
 
   async function load(name) {
-    const r = await fetch(`data/${name}.json`); if (!r.ok) throw Error(r.status); const D = await r.json(), all = new THREE.Group(), parts = [], sets = [];
+    const r = await fetch(`data/${name}.json?v=3`); if (!r.ok) throw Error(r.status); const D = await r.json(), all = new THREE.Group(), parts = [], sets = [];
     for (const p of D.car) {
       const a = new Int16Array(await open(p.place)), t = new Uint32Array(await open(p.tri)), n = p.n, m = t.length / 3, at = new Float32Array(3 * n), ix = new Uint32Array(3 * m);
       for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) at[3 * i + k] = a[k * n + i] * D.unit;
