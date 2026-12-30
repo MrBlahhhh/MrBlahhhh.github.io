@@ -76,8 +76,8 @@ r53-can-bus-wire-colours:
   alt: "Connecting to the CAN wiring behind the dash"
   position: "50% 51%"
 touge-offline-routing-and-recording:
-  image: touge/v3/drive-cover.jpg
-  alt: "Offline route displayed in Touge"
+  image: touge/anime-tablet/cover.webp
+  alt: "Three cars follow a red MINI along a winding route in the Anime tablet layout"
 pumpwitness:
   image: pumpwitness/dashboard.webp
   alt: "PumpWitness light and dark dashboards"
