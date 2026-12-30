@@ -1,7 +1,7 @@
 ---
 title: "Touge plans back-road drives and keeps the group in sight"
 date: 2026-09-16 00:00:00 -0400
-last_modified_at: 2026-12-30 00:00:00 -0500
+last_modified_at: 2026-12-30 12:00:00 -0500
 categories: car tech
 tags: [touge, android, navigation, offline, maplibre, pmtiles, valhalla, meshtastic, lora, esp-now, heltec, tpms, radar, valentine-one, waze, android-auto, kotlin, compose, openstreetmap, motorcycle, bronco, back-roads]
 cover: /assets/images/touge/v3/drive-cover.jpg

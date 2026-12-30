@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "Make a Touge highlights reel with your own titles"
-date: 2026-12-30 00:00:00 -0500
+date: 2026-12-30 12:00:00 -0500
 categories: car tech
 tags: [touge, android, video, highlights, dashcam, back-roads, kotlin, compose]
 cover: /assets/images/touge-reel/cover.jpg
