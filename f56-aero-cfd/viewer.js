@@ -83,7 +83,7 @@ function select(next) {
   run = next;
   for (const b of $('runs').children) b.setAttribute('aria-pressed', b.value === run.key);
   $('about').textContent = run.text;
-  $('airLink').href = 'airflow.html?v=37&case=' + run.key;
+  $('airLink').href = 'airflow.html?v=38&case=' + run.key;
   showMap();
   showForces();
   tellAir();
