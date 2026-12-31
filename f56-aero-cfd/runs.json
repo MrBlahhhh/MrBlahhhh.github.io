@@ -33,6 +33,9 @@
    "air": "GP3-style front with slim arches and Infinity Wings on the splitter at 70 mph. The simulation used the full shapes."},
   {"key": "spat", "name": "Tire spats, 26 mm", "drag": 521.99, "up": -77.15, "drift": {"drag": -7.6, "up": -9.9}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-spat",
    "text": "The slim arches with a small deflector under the splitter ahead of each front tire. It hangs 26 mm below the splitter.",
+   "air": "GP3-style front with slim arches and tire spats under the splitter at 70 mph. The simulation used the full shapes."},
+  {"key": "spat17", "name": "Tire spats, 17 mm", "drag": 522.33, "up": -100.89, "drift": {"drag": 1.7, "up": -8.9}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-spat17",
+   "text": "The same deflectors made shallower. They hang 17 mm below the splitter instead of 26 mm.",
    "air": "GP3-style front with slim arches and tire spats under the splitter at 70 mph. The simulation used the full shapes."}
  ]
 }
