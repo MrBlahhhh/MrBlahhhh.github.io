@@ -1,186 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>F56 aero parts at 70 mph in 3D</title>
-<style>
-html, body { height: 100%; margin: 0; } body { display: flex; flex-direction: column; background: #06090d; color: #e6edf4; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-#box { position: relative; flex: 1; min-height: 300px; overflow: hidden; background: linear-gradient(#1a2533, #06090d); } #box canvas { display: block; touch-action: none; }
-#note { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 38px); margin: 0; padding: 4px 9px; border-radius: 6px; background: rgba(9,14,20,.78); font-size: 13px; pointer-events: none; }
-#panel { padding: 10px 14px 12px; background: #101822; border-top: 1px solid #2b3a4c; } .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 9px; }
-.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #38495c; border-radius: 8px; overflow: hidden; } .seg button { background: transparent; color: inherit; border: 0; padding: 8px 12px; font: inherit; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: #ff8a3d; color: #111; font-weight: 600; } button:focus-visible, input:focus-visible { outline: 2px solid #8fb4d8; outline-offset: -2px; }
-#kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 6px 18px; } #kinds label, .bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-#kinds i { width: 12px; height: 12px; border-radius: 3px; flex: none; } #kinds b { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; color: #a9bbcc; } input { width: 16px; height: 16px; margin: 0; accent-color: #ff8a3d; }
-#about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px 22px; margin-bottom: 10px; align-items: start; } #about p { margin: 0; } #about table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } #about th, #about td { text-align: right; padding: 2px 0 2px 12px; font-weight: 400; } #about th { color: #9db0c3; font-size: 12px; } #about th:first-child, #about td:first-child { text-align: left; padding-left: 0; } #about td:last-child { font-weight: 600; }
-#more summary { cursor: pointer; margin-bottom: 7px; } #kinds b { white-space: nowrap; }
-#small { font-size: 12px; color: #9db0c3; margin: 9px 0 0; } @media (max-width: 600px) { #about { grid-template-columns: 1fr; } .bar { margin-bottom: 7px; } .seg button { padding: 7px 9px; } #panel { padding: 8px 10px; font-size: 13px; } #kinds { grid-template-columns: 1fr; gap: 4px; } #small { font-size: 11px; } }
-#run { max-width: 100%; font: inherit; color: inherit; background: #101822; border: 1px solid #38495c; border-radius: 8px; padding: 8px 10px; } a { color: #94dcff; } #links { margin-left: auto; } [hidden] { display: none !important; } @media (max-width: 600px) { #kinds { grid-template-columns: 1fr 1fr; font-size: 12px; gap: 5px 12px; } #kinds b { display: none; } }
-</style></head><body>
-<div id="box"><p id="note" role="status">Loading the car&hellip;</p></div>
-<div id="panel">
-<div class="bar" id="top"><select id="run" aria-label="Run"></select></div>
-<div class="bar"><div class="seg" id="view" role="group" aria-label="View"></div></div>
-<div class="bar"><div class="seg" id="preset" role="group" aria-label="Air to show"></div><label><input type="checkbox" id="glass">See through the car</label><label><input type="checkbox" id="move" checked>Moving air</label></div>
-<details id="more"><summary>What the colors mean</summary><div id="kinds"></div></details>
-<p id="small">Drag to turn, scroll or pinch to zoom. Each line is colored by the first thing on this list that it goes through or touches. <span id="big"><a id="full" target="_top">Open full size</a> &middot;</span> <a id="reverse" target="_top">Reverse flow view</a> &middot; The added parts are drawn as simple shapes. The body is a simplified export of <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design&rsquo;s 2014 MINI Cooper S</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
-</div>
+<link rel="stylesheet" href="/aero-3d/view.css?v=1">
+</head><body>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="body.js?v=1"></script>
 <script>
-// Match the F4 grilles in f56-aero/clean.py. Installed mm -> trace metres,
-// including the 5 mm tyre overlap and the axle-to-nose translation.
-function f56Mouths(){
-  const point=(x,y,z)=>[x/1000-.441,y/1000-.1705,z/1000+.45-.759266663];
-  function mouth(profile,lip){
-    const rim=profile.map(([x,y])=>point(x,y,lip));
-    const rear=point(0,0,475)[2]; // front of the shared radiator chamber
-    const planes=[(x,y,z)=>z-rear],walls=[];
-    for(let i=0;i<rim.length;i++){
-      const a=rim[i],b=rim[(i+1)%rim.length];
-      // The profile winds counterclockwise. Positive distances lie inside.
-      planes.push((x,y)=>(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]));
-      const c=[b[0],b[1],rear],d=[a[0],a[1],rear];
-      walls.push(...a,...b,...c,...a,...c,...d);
-    }
-    return {planes,walls};
-  }
-  return [
-    mouth([[-288,238],[288,238],[288,320],[-288,320]],699),
-    mouth([[-478,588],[478,588],[478,612],[425,660],[-425,660],[-478,612]],660)
-  ];
-}
-
-// Subtract the two convex throats from every overlaid skin, including trim.
-// Keep each polygon outside a plane and clip the remainder on the next one.
-// Only the portion inside every plane is discarded. Preserve shared vertices.
-function f56Cut(xyz,indices,mouths){
-  const v=Array.from(xyz);
-  for(const {planes} of mouths){
-    const out=[],edges=planes.map(()=>new Map());
-    const distance=(plane,i)=>plane(v[3*i],v[3*i+1],v[3*i+2]);
-    for(let f=0;f<indices.length;f+=3){
-      const a=indices[f],b=indices[f+1],c=indices[f+2];
-      if(planes.some(p=>distance(p,a)<=0&&distance(p,b)<=0&&distance(p,c)<=0)){
-        out.push(a,b,c);
-        continue;
-      }
-      let poly=[a,b,c];
-      for(let k=0;k<planes.length&&poly.length>=3;k++){
-        const inside=[],outside=[];
-        let i=poly[poly.length-1],di=distance(planes[k],i);
-        for(const j of poly){
-          const dj=distance(planes[k],j);
-          if(di*dj<0){
-            const key=i<j?i+':'+j:j+':'+i;
-            if(!edges[k].has(key)){
-              edges[k].set(key,v.length/3);
-              const t=di/(di-dj);
-              for(let q=0;q<3;q++)v.push(v[3*i+q]+t*(v[3*j+q]-v[3*i+q]));
-            }
-            const cut=edges[k].get(key);
-            inside.push(cut);outside.push(cut);
-          }
-          if(dj<=0)outside.push(j);
-          if(dj>=0)inside.push(j);
-          i=j;di=dj;
-        }
-        for(let t=2;t<outside.length;t++)out.push(outside[0],outside[t-1],outside[t]);
-        poly=inside;
-      }
-    }
-    indices=out;
-  }
-  return {vertices:new Float32Array(v),triangles:new Uint32Array(indices)};
-}
-
-(async () => {
-  const $ = id => document.getElementById(id), AIR = 'https://logs.geekopolis.com/blog/f56-aero/air/kinds/', MID = -.441;
-  // The tool around this view says which run is picked, maybe before the list is here.
-  let wanted, pick = k => { wanted = k; }; addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.type === 'f56-run') pick(e.data.run); });
-  let RUNS; try { const r = await fetch('runs.json', { cache: 'no-cache' }); if (!r.ok) throw 0; RUNS = (await r.json()).runs; } catch (e) { $('note').textContent = 'The list of runs didn\u2019t load. Try reloading the page.'; return; }
+const MID = -.441, LOGS = 'https://logs.geekopolis.com/blog/';
+const START = { 'Rear wing': 'rear', 'Hatch lip': 'rear', 'Rear diffuser': 'under', 'Tire spats': 'nose', 'Arches and lip': 'front', 'Infinity Wings': 'corner', 'Splitter fences': 'corner' };
+window.AERO = {
+  speed: '70 mph', air: LOGS + 'f56-aero/air/kinds2/', mid: MID, bright: 4, message: 'f56-run',
   // Written by f56-aero-tool/kinds.py. A line has the first kind that fits, in this order.
-  const KINDS = { intercooler: ['Through the intercooler', '#b06bff'], radiator: ['Through the radiator only', '#ff4f86'], part: ['Along the added part', '#ffb02e'], wheels: ['Touches a tire', '#35e0ff'],
-    roof: ['Over the car', '#3987e5'], side: ['Round the sides', '#22a878'], under: ['Under the car', '#dfe6ee'], stalls: ['Stalls or swirls against the car', '#c39a72'] };
-  const names = Object.keys(KINDS), bright = k => names.indexOf(k) < 3;
+  kinds: { intercooler: ['Through the intercooler', '#b06bff'], radiator: ['Through the radiator only', '#ff4f86'], ducts: ['Through the brake ducts', '#c6ff4d'], part: ['Along the added part', '#ffb02e'], wheels: ['Touches a tire', '#35e0ff'],
+    roof: ['Over the car', '#3987e5'], side: ['Round the sides', '#22a878'], under: ['Under the car', '#dfe6ee'], stalls: ['Stalls or swirls against the car', '#c39a72'] },
   // Name, look-at point, direction to the camera, width to fit. The nose points to +z.
-  const VIEWS = { car: ['Whole car', [MID, .5, -1.4], [.95, .42, 1], 5.6], front: ['Front', [MID, .4, -.1], [.6, .3, 1], 3.7], corner: ['Front corner', [.18, .15, -.1], [.75, .4, 1], 2], rear: ['Rear', [MID, .75, -3.1], [.85, .4, -1], 4.6], under: ['Underneath', [MID, 0, -1.4], [1, -.62, .45], 5.6], nose: ['Under the nose', [MID, 0, -.1], [.45, -.7, 1], 3.2], side: ['Side', [MID, .5, -1.4], [1, .05, 0], 5] };
-  const PRESETS = { all: ['All the air', names], hits: ['Air that hits something', ['intercooler', 'radiator', 'part', 'wheels', 'stalls']], cooling: ['Cooling air', ['intercooler', 'radiator']], part: ['Added part', ['part']], around: ['Around the car', ['roof', 'side', 'under']] };
-  const START = { 'Rear wing': 'rear', 'Hatch lip': 'rear', 'Rear diffuser': 'under', 'Tire spats': 'nose', 'Arches and lip': 'front', 'Infinity Wings': 'corner', 'Splitter fences': 'corner' };
-  const ask = new URLSearchParams(location.search).get('case'), inside = window !== top && /\/f56-aero-cfd\/(index\.html)?$/.test((() => { try { return parent.location.pathname; } catch (e) { return ''; } })());
-  let run = RUNS.find(r => r.key === (wanted || ask)) || RUNS[0], view = 'car', preset = 'all', glass = false, auto = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches; const on = Object.fromEntries(names.map(k => [k, true])); $('move').checked = moving;
-  $('top').hidden = inside; $('big').hidden = !inside; $('more').open = innerWidth > 600 || innerHeight > 700;
-  const box = $('box'); let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { $('note').textContent = 'This view needs WebGL, and this browser has it turned off.'; return; }
-  if (!window.DecompressionStream) { $('note').textContent = 'This view needs a newer browser.'; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); box.prepend(renderer.domElement);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .05, 90), orbit = new THREE.OrbitControls(camera, renderer.domElement); orbit.enableDamping = true; orbit.dampingFactor = .1; orbit.maxDistance = 30; orbit.minDistance = .3;
-  scene.add(new THREE.HemisphereLight(0xdfe9f5, 0x33465a, .85)); for (const [c, p, s] of [[0xffffff, [3, 4, 2], .7], [0x9fb6cc, [-3, 1, -2], .35], [0xbfd0e0, [2, -4, 2], .7]]) { const l = new THREE.DirectionalLight(c, s); l.position.set(...p); scene.add(l); }
-  const now = { value: 0 }, loaded = {};
-  // A small bright dash runs along every line at the speed of the air there.
-  const VERTEX = 'attribute vec4 spot; varying float t; void main() { t = spot.w; gl_Position = projectionMatrix * modelViewMatrix * vec4(spot.xyz, 1.); }';
-  const LINE = 'precision highp float; uniform vec3 colour; uniform float base, dash, now; varying float t; void main() { float f = fract((t - now) / .016); gl_FragColor = vec4(colour, f < .09 ? max(base, dash) : base); }';
-  const get = async (url, how) => { const r = await fetch(url); if (!r.ok) throw Error(r.status); return r[how](); };
-  function mesh(group, at, ix, colour, name) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: colour, roughness: .65, side: THREE.DoubleSide })); m.name = name; group.add(m); return m;
-  }
-  // The body is the same in every run.
-  const body = new THREE.Group(); scene.add(body);
-  const bodyReady = (async () => {
-    const [list, buffer] = await Promise.all([get('data/car/parts.json', 'json'), get('data/car/parts.bin?v=35', 'arrayBuffer')]), mouths = f56Mouths();
-    for (const p of list) { const c = f56Cut(new Float32Array(buffer, p.vOff, p.nV * 3), new Uint32Array(buffer, p.iOff, p.nI), mouths); mesh(body, c.vertices, c.triangles, p.color, p.name); }
-    for (const { walls } of mouths) mesh(body, new Float32Array(walls), Uint32Array.from({ length: walls.length / 3 }, (_, i) => i), 0x263746, 'Grille duct');
-  })(); bodyReady.catch(() => {});
-
-  async function load(r) {
-    const all = new THREE.Group(), sets = []; all.visible = false;
-    const [head, air, list, shapes] = await Promise.all([get(AIR + r.key + '.json', 'json'), fetch(AIR + r.key + '.bin').then(x => { if (!x.ok) throw Error(x.status); return new Response(x.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), r.parts ? get('data/car/' + r.parts + '.json', 'json') : [], r.parts ? get('data/car/' + r.parts + '.bin', 'arrayBuffer') : null]);
-    for (const p of list) mesh(all, new Float32Array(shapes, p.vOff, p.nV * 3), new Uint32Array(shapes, p.iOff, p.nI), p.color, p.name);
-    const h = new DataView(air), n = h.getUint32(4, true), m = h.getUint32(8, true); if (h.getUint32(0, true) !== 0x31524941 || air.byteLength !== 12 + 3 * n + 9 * m) throw Error('air');
-    const size = new Uint16Array(air, 12, n), kind = new Uint8Array(air, 12 + 2 * n, n), b = new Uint8Array(air, 12 + 3 * n), d = (axis, j) => (b[2 * axis * m + j] | b[(2 * axis + 1) * m + j] << 8) << 16 >> 16;
-    const spot = new Float32Array(4 * m), pairs = head.kinds.map(() => []); let j = 0;
-    for (let l = 0; l < n; l++) { const phase = Math.random(); let x = 0, y = 0, z = 0, t = 0; for (let i = 0; i < size[l]; i++, j++) { x += d(0, j); y += d(1, j); z += d(2, j); t = (t + d(3, j)) & 65535; spot.set([x / 5000, y / 5000, z / 5000, t / 60e4 + phase * .016], 4 * j); if (i) pairs[kind[l]].push(j - 1, j); } }
-    const at = new THREE.BufferAttribute(spot, 4);
-    head.kinds.forEach((k, i) => {
-      if (!pairs[i].length) return; const g = new THREE.BufferGeometry(); g.setAttribute('spot', at); g.setIndex(new THREE.BufferAttribute(new Uint32Array(pairs[i]), 1));
-      const s = new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: LINE, transparent: true, depthWrite: false, uniforms: { colour: { value: new THREE.Color(KINDS[k][1]) }, base: { value: 1 }, dash: { value: 1 }, now } }), group = new THREE.Group();
-      // The simulation is half a car: draw the other half as its mirror image.
-      for (const side of [1, -1]) { const o = new THREE.LineSegments(g, s); o.frustumCulled = false; o.renderOrder = bright(k) ? 3 : 2; o.scale.x = side; o.position.x = side < 0 ? 2 * MID : 0; group.add(o); }
-      all.add(group); sets.push({ kind: k, group, s });
-    });
-    scene.add(all); return { all, sets, head, part: r.key === 'F4' ? '' : list[list.length > 2 ? 2 : 0].name };
-  }
-
-  let turn = 0;
-  async function look(first) {
-    const mine = ++turn, r = run; $('run').value = r.key; $('full').href = 'airflow.html?case=' + r.key; $('reverse').href = 'reverse.html?case=' + r.key; label();
-    if (!loaded[r.key]) { $('note').textContent = 'Loading\u2026'; loaded[r.key] = load(r); }
-    let L; try { L = await loaded[r.key]; await bodyReady; } catch (e) { delete loaded[r.key]; if (mine === turn) $('note').textContent = 'The air didn\u2019t load. Pick the run again to retry.'; return; }
-    if (mine !== turn) return;
-    for (const old of Object.keys(loaded).filter(k => k !== r.key).slice(0, -2)) { const o = loaded[old]; delete loaded[old]; o.then(o => { scene.remove(o.all); o.all.traverse(m => { if (m.geometry) { m.geometry.dispose(); m.material.dispose(); } }); }).catch(() => {}); }
-    for (const k in loaded) loaded[k].then(o => { o.all.visible = o === L; }).catch(() => {});
-    if (first) { view = START[L.part] || 'car'; aim(); }
-    label(L); const few = names.filter(k => on[k]).every(k => !['roof', 'side'].includes(k));
-    for (const s of L.sets) { const u = s.s.uniforms, k = s.kind; s.group.visible = on[k]; u.base.value = bright(k) ? .42 : ['roof', 'side'].includes(k) ? .035 : few ? .3 : .16; u.dash.value = moving ? (bright(k) ? 1 : .35) : 0; }
-    for (const m of body.children) { m.material.transparent = glass; m.material.opacity = glass ? .16 : 1; m.material.depthWrite = !glass; m.material.needsUpdate = true; }
-    const shown = names.filter(k => on[k]); $('note').textContent = !shown.length ? 'All the air is hidden. Tick a kind of air to show it.' : r.name + ' at 70 mph.' + (shown.every(k => L.head.fine.includes(k)) ? ' Each line is 1 g/s of air.' : shown.some(k => L.head.fine.includes(k)) ? ' Lines around the car are 10 g/s of air each. ' + (L.head.fine.includes('part') && on.part && L.part ? 'Lines through the cores and along the part' : 'Lines through the cores') + ' are 1 g/s.' : ' Each line is 10 g/s of air.');
-    document.body.dataset.ready = r.key;
-  }
-  function label(L) {
-    press('view', view); press('preset', Object.keys(PRESETS).find(p => names.every(k => on[k] === PRESETS[p][1].includes(k))) || '');
-    for (const k of names) $('k-' + k).checked = on[k]; if (!L) return;
-    const f = L.head.flow; $('n-intercooler').textContent = f.intercooler ? f.intercooler + ' g/s' : ''; $('n-radiator').textContent = f.radiator ? f.radiator - f.intercooler + ' g/s' : '';
-    $('t-part').textContent = L.part ? 'Along the ' + L.part.replace('Infinity', 'infinity').toLowerCase().replace('infinity wings', 'Infinity Wings') : KINDS.part[0];
-    $('k-part').parentNode.hidden = !L.part; document.querySelector('#preset [data-v=part]').hidden = !L.part;
-  }
-  const press = (id, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-  const buttons = (id, items, pick) => items.forEach(([v, name]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = name; b.addEventListener('click', () => pick(v)); $(id).append(b); });
-  function aim() { const [, to, way, wide] = VIEWS[view], t = new THREE.Vector3(...to), half = Math.tan(15 * Math.PI / 180); orbit.target.copy(t); camera.position.copy(t).addScaledVector(new THREE.Vector3(...way).normalize(), Math.max(wide / (2 * half * camera.aspect), .5 * wide / (2 * half))); orbit.update(); }
-  function fit() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h); const was = camera.aspect; camera.aspect = w / h; camera.updateProjectionMatrix(); if (Math.abs(was - camera.aspect) > .05) aim(); }
-  pick = key => { const r = RUNS.find(r => r.key === key); if (!r || r === run && turn) return; run = r; if (!inside) history.replaceState(null, '', '?case=' + key); if (key === 'F4' && on.part && names.every(k => on[k] === (k === 'part'))) for (const k of names) on[k] = true; look(true); };
-  for (const r of RUNS) $('run').add(new Option(r.name, r.key)); $('run').addEventListener('change', e => pick(e.target.value));
-  buttons('view', Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), v => { view = v; aim(); look(); }); buttons('preset', Object.entries(PRESETS).map(([k, v]) => [k, v[0]]), v => { for (const k of names) on[k] = PRESETS[v][1].includes(k); if (v === 'cooling' && !glass) auto = glass = true; else if (v !== 'cooling' && auto) auto = glass = false; $('glass').checked = glass; look(); });
-  for (const [k, [name, colour]] of Object.entries(KINDS)) { const l = document.createElement('label'), c = document.createElement('input'), i = document.createElement('i'), s = document.createElement('span'), n = document.createElement('b'); c.type = 'checkbox'; c.id = 'k-' + k; n.id = 'n-' + k; s.id = 't-' + k; s.textContent = name; i.style.background = colour; c.addEventListener('change', () => { on[k] = c.checked; look(); }); l.append(c, i, s, n); $('kinds').append(l); }
-  $('glass').addEventListener('change', e => { glass = e.target.checked; auto = false; look(); }); $('move').addEventListener('change', e => { moving = e.target.checked; look(); });
-  new ResizeObserver(fit).observe(box); fit(); aim(); if (!turn) look(true);
-  let last = performance.now(); (function frame(t) { const dt = Math.min(.1, Math.max(0, t - last) / 1000); last = t; if (moving) now.value = (now.value + dt / 60) % .016; orbit.update(); renderer.render(scene, camera); requestAnimationFrame(frame); })(last);
-})();
-</script></body></html>
+  views: { car: ['Whole car', [MID, .5, -1.4], [.95, .42, 1], 5.6], front: ['Front', [MID, .4, -.1], [.6, .3, 1], 3.7], corner: ['Front corner', [.18, .15, -.1], [.75, .4, 1], 2], rear: ['Rear', [MID, .75, -3.1], [.85, .4, -1], 4.6], under: ['Underneath', [MID, 0, -1.4], [1, -.62, .45], 5.6], nose: ['Under the nose', [MID, 0, -.1], [.45, -.7, 1], 3.2], side: ['Side', [MID, .5, -1.4], [1, .05, 0], 5] },
+  presets: { all: ['All the air', ['intercooler', 'radiator', 'ducts', 'part', 'wheels', 'roof', 'side', 'under', 'stalls']], hits: ['Air that hits something', ['intercooler', 'radiator', 'ducts', 'part', 'wheels', 'stalls']], cooling: ['Cooling air', ['intercooler', 'radiator', 'ducts']], part: ['Added part', ['part']], stalls: ['Stalls and swirls', ['stalls']], around: ['Around the car', ['roof', 'side', 'under']] },
+  runs: async () => { const r = await fetch('runs.json', { cache: 'no-cache' }); if (!r.ok) throw 0; return (await r.json()).runs; },
+  start: (r, L) => ({ view: START[L.info.part] || 'car' }),
+  // The solver's own figures. The standard body has none: see its note.
+  info: (r, head, list) => { const f = head.flow || {}, part = r.key === 'F4' ? '' : list[list.length > 2 ? 2 : 0].name; return { part, flow: { intercooler: f.intercooler, radiator: f.radiator && f.radiator - f.intercooler }, names: part ? { part: 'Along the ' + part.replace('Infinity', 'infinity').toLowerCase().replace('infinity wings', 'Infinity Wings') } : {} }; },
+  bodyKey: r => r.key === 'F4' ? 'stock' : 'ducts',
+  async body(key, get, mesh) {
+    const [list, buffer] = await Promise.all([get('data/car/parts.json', 'json'), get('data/car/parts.bin?v=35', 'arrayBuffer')]), mouths = f56Mouths(key === 'ducts');
+    for (const p of list) { const c = f56Cut(new Float32Array(buffer, p.vOff, p.nV * 3), new Uint32Array(buffer, p.iOff, p.nI), mouths); mesh(c.vertices, c.triangles, p.color, p.name, 'body'); }
+    for (const { walls } of mouths) mesh(new Float32Array(walls), Uint32Array.from({ length: walls.length / 3 }, (_, i) => i), 0x263746, 'Duct', 'body');
+  },
+  async parts(r, get, mesh) {
+    if (!r.parts) return [];
+    const [list, b] = await Promise.all([get('data/car/' + r.parts + '.json', 'json'), get('data/car/' + r.parts + '.bin', 'arrayBuffer')]);
+    for (const p of list) mesh(new Float32Array(b, p.vOff, p.nV * 3), new Uint32Array(b, p.iOff, p.nI), p.color, p.name); return list;
+  },
+  inside: () => window !== top && /\/f56-aero-cfd\/(index\.html)?$/.test((() => { try { return parent.location.pathname; } catch (e) { return ''; } })()),
+  small: `<a data-link="airflow.html?case=" target="_top">Open full size</a> &middot; <a data-link="reverse.html?case=" target="_top">Reverse flow view</a> &middot; The added parts are drawn as simple shapes. The body is a simplified export of <a href="https://sketchfab.com/3d-models/2014-mini-cooper-s-f56-bec89391257c426d824a8b0434bbcf6b" target="_blank" rel="noopener">Ddiaz Design&rsquo;s 2014 MINI Cooper S</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.`
+};
+</script>
+<script src="/aero-3d/view.js?v=1"></script>
+</body></html>

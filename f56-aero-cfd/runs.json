@@ -2,7 +2,7 @@
  "note": "One entry per run, in the order shown. drag and up are whole-car averages in newtons (up is lift, negative is downforce). drift is how far each average moved between the two halves of the averaging window. Maps are KEY-0..23, -under, -top and -speed.webp in maps/, air lines are in air/ on the same server. parts is a file in data/car drawn over the standard body.",
  "runs": [
   {"key": "F4", "name": "Standard body", "drag": 538.41, "up": 188.63, "drift": {"drag": -11.6, "up": 0.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/",
-   "text": "The standard Cooper S body with no splitter.",
+   "text": "The standard Cooper S body with no splitter. The engine bay in this model is wrong. Both grilles open into one space, so about a quarter of the intercooler's air turns around and leaves by the top grille. It also has no brake ducts. I'm fixing it, so don't go by this run's cooling air.",
    "air": "Standard body at 70 mph. Both grille ducts connect to the radiator. The lower duct also passes through the intercooler."},
   {"key": "long", "name": "Long arches", "drag": 533.38, "up": -67.57, "drift": {"drag": 7.4, "up": 18.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-long",
    "text": "My GP3-style lip and splitter with the long arch panels. They reach back over the fender behind the wheel.",
