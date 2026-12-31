@@ -1,5 +1,6 @@
 // The air view of the R53, F56 and 135i. Each car's page sets AERO first and then loads this file.
 // AERO: name, speed, air (folder of KEY.json, KEY.bin and KEY-car.bin), mid (x of the mirror plane when half a car was solved),
+// A link can pick the run and the view: ?case=KEY#wing.
 // bright (how many of the kinds go through something), kinds, views, presets, runs() and start(). See car-aero/aero-view/README.md.
 (async () => {
   const $ = id => document.getElementById(id), { kinds: KINDS, views: VIEWS, presets: PRESETS } = AERO, names = Object.keys(KINDS), bright = k => names.indexOf(k) < AERO.bright;
@@ -66,7 +67,7 @@
     for (const old of Object.keys(loaded).filter(k => k !== r.key).slice(0, -2)) { const o = loaded[old]; delete loaded[old]; o.then(o => { scene.remove(o.all); o.all.traverse(m => { if (m.geometry) { m.geometry.dispose(); m.material.dispose(); } }); }).catch(() => {}); }
     for (const k in loaded) loaded[k].then(o => { o.all.visible = o === L; }).catch(() => {});
     for (const k in bodies) bodies[k].then(g => { g.visible = g === body; }).catch(() => {});
-    if (first) { const s = AERO.start(r, L); view = s.view && VIEWS[s.view] ? s.view : 'car'; if (s.preset) for (const k of names) on[k] = PRESETS[s.preset][1].includes(k); if (names.some(k => on[k]) && !names.some(k => on[k] && L.has.has(k))) for (const k of names) on[k] = true; aim(); }
+    if (first) { const s = AERO.start(r, L); view = s.view && VIEWS[s.view] ? s.view : 'car'; if (first === 'link' && VIEWS[location.hash.slice(1)]) { view = location.hash.slice(1); see(!!VIEWS[view][4]); } if (s.preset) for (const k of names) on[k] = PRESETS[s.preset][1].includes(k); if (names.some(k => on[k]) && !names.some(k => on[k] && L.has.has(k))) for (const k of names) on[k] = true; aim(); }
     label(L); const few = names.filter(k => on[k]).every(k => !['roof', 'side'].includes(k));
     for (const s of L.sets) { const u = s.s.uniforms, k = s.kind; s.group.visible = on[k]; u.base.value = bright(k) ? (few || L.head.fine.includes(k) ? .42 : .26) : ['roof', 'side'].includes(k) ? .035 : few ? .3 : .16; u.dash.value = moving ? (bright(k) ? (few || L.head.fine.includes(k) ? 1 : .75) : k === 'stalls' && few ? .8 : .35) : 0; }
     for (const g of [L.all, body]) if (g) for (const m of g.children) { const role = m.userData.role; if (role === 'core' || role === 'inner') m.visible = glass; else if (role === 'body') { m.material.transparent = glass; m.material.opacity = glass ? .16 : 1; m.material.depthWrite = !glass; m.material.needsUpdate = true; } }
@@ -91,6 +92,6 @@
   buttons('view', Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), v => { view = v; see(!!VIEWS[v][4]); aim(); look(); }); buttons('preset', Object.entries(PRESETS).map(([k, v]) => [k, v[0]]), v => { for (const k of names) on[k] = PRESETS[v][1].includes(k); see(v === 'cooling'); look(); });
   for (const [k, [name, colour]] of Object.entries(KINDS)) { const l = document.createElement('label'), c = document.createElement('input'), i = document.createElement('i'), s = document.createElement('span'), n = document.createElement('b'); c.type = 'checkbox'; c.id = 'k-' + k; n.id = 'n-' + k; s.id = 't-' + k; s.textContent = name; i.style.background = colour; c.addEventListener('change', () => { on[k] = c.checked; look(); }); l.append(c, i, s, n); $('kinds').append(l); }
   $('glass').addEventListener('change', e => { glass = e.target.checked; auto = false; look(); }); $('move').addEventListener('change', e => { moving = e.target.checked; look(); });
-  new ResizeObserver(fit).observe(box); fit(); aim(); if (!turn) look(true);
+  new ResizeObserver(fit).observe(box); fit(); aim(); if (!turn) look('link');
   let last = performance.now(); (function frame(t) { const dt = Math.min(.1, Math.max(0, t - last) / 1000); last = t; if (moving) now.value = (now.value + dt / 60) % .016; orbit.update(); renderer.render(scene, camera); requestAnimationFrame(frame); })(last);
 })();

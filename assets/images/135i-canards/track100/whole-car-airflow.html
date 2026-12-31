@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>135i · Whole-car airflow at 100 mph</title>
+<script>
+// This is the older viewer. Links to a solved run open the shared one unless they ask for the detail (detail=1) or reverse flow.
+(()=>{const q=new URLSearchParams(location.search),k=q.get('case'),RUNS=["fullW5TabA","fullW5Plain","fullW5K0","fullW5K1","fullW5K2","fullW5K3","fullW5K5","track100","flat2","flat4","cup2","earlyHood","centerVent","side300","centerGurney","side375","side375Lip","tunnelCenter","tunnelCenter3in","gurney","gurneySquare","gurneyFins","gurneyDarts","gurneyWedge305","gurneyDart305","gurneyVane152","auditDomain","auditWheels","auditFine","fineW0V2","fineW5V2","tunnelWing","tunnelWingVgTall","tunnelWingVgHalf","tunnelWingVgSmall","rampOriginal","rampBlank","rampR2","trueWing","wingInstalledW0","wingSteep4W0","frontW0V2","frontW1V2","frontW0C1","frontW3V2","frontW0C4","frontW2V2","frontW4V2","frontW5V2","frontW6V2","frontW0C2","frontW0C3","frontW0C5","wingCleanW0","wingPair7x18","wingChordW0","wingPair5x14","wingTabA","wingTabB","wingTabC","wingTabE"],VIEW={"whole":"car","front":"front","endplate":"corner","canard":"corner","ducts":"corner","arm-duct":"corner","side-vent":"hood","hood":"hood","splitter":"nose","under-splitter":"nose","wing":"wing","under-wing":"wing","rear-glass":"wing","rear-quarter":"wing","side-high":"side"};
+if(location.protocol==='file:'||q.has('detail')||q.get('reverse')==='1'||(k?!RUNS.includes(k):location.hash))return;
+const v=VIEW[location.hash.slice(1)];location.replace('/135i-aero-3d/'+(k?'?case='+k:'')+(v?'#'+v:''))})();
+</script>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1b27;color:#e6eef2;font:14px/1.45 system-ui,sans-serif}
