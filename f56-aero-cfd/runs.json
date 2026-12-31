@@ -42,6 +42,15 @@
    "air": "GP3-style front with slim arches and splitter fences at 70 mph. The simulation used the full shapes."},
   {"key": "fence49", "name": "Splitter fences, 49 mm", "drag": 518.79, "up": -78.61, "drift": {"drag": 2.4, "up": -0.4}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-fence49",
    "text": "The same blades made shorter. They rise to 49 mm instead of 73 mm.",
-   "air": "GP3-style front with slim arches and splitter fences at 70 mph. The simulation used the full shapes."}
+   "air": "GP3-style front with slim arches and splitter fences at 70 mph. The simulation used the full shapes."},
+  {"key": "diffuser", "name": "Rear diffuser, 6°", "drag": 535.99, "up": -44.57, "drift": {"drag": -2.1, "up": 5.8}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-diffuser",
+   "text": "The slim arches with a ramped channel on each side under the back bumper. The roof of each one rises at 6°.",
+   "air": "GP3-style front with slim arches and a rear diffuser at 70 mph. The simulation used the full shapes."},
+  {"key": "diffuser4", "name": "Rear diffuser, 4°", "drag": 533.7, "up": -43.7, "drift": {"drag": 0.5, "up": 13.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-diffuser4",
+   "text": "The same diffuser with a gentler ramp, 4° instead of 6°.",
+   "air": "GP3-style front with slim arches and a rear diffuser at 70 mph. The simulation used the full shapes."},
+  {"key": "taper", "name": "Hatch lip, 8° down", "drag": 517.41, "up": -122.73, "drift": {"drag": 6.0, "up": -3.9}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-taper",
+   "text": "The slim arches with a wide lip on the back edge of the roof. It slopes down 8° at the end.",
+   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."}
  ]
 }
