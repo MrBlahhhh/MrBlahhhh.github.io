@@ -39,6 +39,9 @@
    "air": "GP3-style front with slim arches and tire spats under the splitter at 70 mph. The simulation used the full shapes."},
   {"key": "fence", "name": "Splitter fences, 73 mm", "drag": 518.77, "up": -80.41, "drift": {"drag": 1.0, "up": 0.2}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-fence",
    "text": "The slim arches with a thin upright blade on each outer corner of the splitter. It rises to 73 mm.",
+   "air": "GP3-style front with slim arches and splitter fences at 70 mph. The simulation used the full shapes."},
+  {"key": "fence49", "name": "Splitter fences, 49 mm", "drag": 518.79, "up": -78.61, "drift": {"drag": 2.4, "up": -0.4}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-fence49",
+   "text": "The same blades made shorter. They rise to 49 mm instead of 73 mm.",
    "air": "GP3-style front with slim arches and splitter fences at 70 mph. The simulation used the full shapes."}
  ]
 }
