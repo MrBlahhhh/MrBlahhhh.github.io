@@ -51,6 +51,15 @@
    "air": "GP3-style front with slim arches and a rear diffuser at 70 mph. The simulation used the full shapes."},
   {"key": "taper", "name": "Hatch lip, 8° down", "drag": 517.41, "up": -122.73, "drift": {"drag": 6.0, "up": -3.9}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-taper",
    "text": "The slim arches with a wide lip on the back edge of the roof. It slopes down 8° at the end.",
+   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "taper4", "name": "Hatch lip, 4° down", "drag": 520.10, "up": -153.25, "drift": {"drag": 0.6, "up": 8.0}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-taper4",
+   "text": "The same lip with a gentler slope, 4° down at the end instead of 8°.",
+   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "kick7", "name": "Hatch lip, 7° up", "drag": 538.58, "up": -206.24, "drift": {"drag": 2.2, "up": -2.0}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick7",
+   "text": "The same lip turned up 7° at the end.",
+   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "kick", "name": "Hatch lip, 14° up", "drag": 558.12, "up": -247.88, "drift": {"drag": -4.9, "up": -13.6}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick",
+   "text": "The same lip turned up 14° at the end.",
    "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."}
  ]
 }
