@@ -27,6 +27,9 @@
    "air": "GP3-style front with slim arches and Infinity Wings on the splitter at 70 mph. The simulation used the full shapes."},
   {"key": "tiplow", "name": "Infinity Wings, low", "drag": 522.28, "up": -87.81, "drift": {"drag": -0.6, "up": -2.1}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-tiplow",
    "text": "The same small curved wings with a flatter middle. It sits 42 mm above the splitter instead of 61 mm.",
+   "air": "GP3-style front with slim arches and Infinity Wings on the splitter at 70 mph. The simulation used the full shapes."},
+  {"key": "tipcurl", "name": "Infinity Wings, high", "drag": 523.84, "up": -81.57, "drift": {"drag": 0.8, "up": 9.2}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-tipcurl",
+   "text": "The same small curved wings with a higher middle and more curl. It sits 89 mm above the splitter instead of 61 mm.",
    "air": "GP3-style front with slim arches and Infinity Wings on the splitter at 70 mph. The simulation used the full shapes."}
  ]
 }
