@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>135i aero parts at 100 mph in 3D</title>
 <link rel="stylesheet" href="/aero-3d/view.css?v=1">
+<style>/* runs the older detailed viewer doesn't have */ body:has(#run option[value="fullW5K8"]:checked) .old { display: none; }</style>
 </head><body>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -15,7 +16,7 @@ window.AERO = {
   presets: { all: ['All the air', ['radiator', 'oil', 'hood', 'ducts', 'canard', 'infinity', 'wing', 'wheels', 'roof', 'side', 'under', 'stalls']], hits: ['Air that hits something', ['radiator', 'oil', 'hood', 'ducts', 'canard', 'infinity', 'wing', 'wheels', 'stalls']], cooling: ['Cooling air', ['radiator', 'oil', 'hood', 'ducts']], part: ['Aero parts', ['canard', 'infinity', 'wing']], stalls: ['Stalls and swirls', ['stalls']], around: ['Around the car', ['roof', 'side', 'under']] },
   runs: async () => { const r = await fetch('runs.json?v=2'); if (!r.ok) throw 0; return (await r.json()).runs; },
   start: r => ({ view: r.view, preset: 'all' }),
-  small: 'Half the car was simulated and the other half is its mirror image. <a data-link="' + OLD + '" target="_top">Detailed view of this run</a> has reverse flow, hood pressure and lines down to 1 g/s.'
+  small: 'Half the car was simulated and the other half is its mirror image. <span class="old"><a data-link="' + OLD + '" target="_top">Detailed view of this run</a> has reverse flow, hood pressure and lines down to 1 g/s.</span>'
 };
 </script>
 <script src="/aero-3d/view.js?v=2"></script>
