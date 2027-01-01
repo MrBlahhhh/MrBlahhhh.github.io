@@ -67,6 +67,9 @@
   {"key": "kick7", "name": "Hatch lip, 7° up", "drag": 538.58, "up": -206.24, "drift": {"drag": 2.2, "up": -2.0}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick7",
    "text": "The same lip turned up 7° at the end.",
    "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "kick7twin", "name": "Hatch lip, 7° up + raised Infinity Wings", "drag": 559.16, "up": -202.98, "drift": {"drag": -1.4, "up": 5.6}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick7twin",
+   "text": "The 7° hatch lip with the raised Infinity Wings on the splitter, 180 mm plates.",
+   "air": "GP3-style front with slim arches, the 7° hatch lip and raised Infinity Wings at 70 mph. The simulation used the full shapes."},
   {"key": "kick", "name": "Hatch lip, 14° up", "drag": 558.12, "up": -247.88, "drift": {"drag": -4.9, "up": -13.6}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick",
    "text": "The same lip turned up 14° at the end.",
    "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."}
