@@ -81,6 +81,9 @@
    "air": "GP3-style front with slim arches, the 7° hatch lip and raised Infinity Wings at 70 mph. The simulation used the full shapes."},
   {"key": "kick", "name": "Hatch lip, 14° up", "drag": 558.12, "up": -247.88, "drift": {"drag": -4.9, "up": -13.6}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick",
    "text": "The same lip turned up 14° at the end.",
-   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."}
+   "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "kick20", "name": "Longer hatch lip, 20° up", "drag": 589.9, "up": -277.39, "drift": {"drag": -5.9, "up": -7.2}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick20",
+   "text": "A lip 46 mm longer in the middle, turned up 20° at the end. The grid around this lip is finer than on the other lips.",
+   "air": "GP3-style front with slim arches and a longer lip on the back of the roof at 70 mph. The simulation used the full shapes."}
  ]
 }
