@@ -84,6 +84,9 @@
    "air": "GP3-style front with slim arches and a lip on the back of the roof at 70 mph. The simulation used the full shapes."},
   {"key": "kick20", "name": "Longer hatch lip, 20° up", "drag": 589.9, "up": -277.39, "drift": {"drag": -5.9, "up": -7.2}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-kick20",
    "text": "A lip 46 mm longer in the middle, turned up 20° at the end. The grid around this lip is finer than on the other lips.",
-   "air": "GP3-style front with slim arches and a longer lip on the back of the roof at 70 mph. The simulation used the full shapes."}
+   "air": "GP3-style front with slim arches and a longer lip on the back of the roof at 70 mph. The simulation used the full shapes."},
+  {"key": "slot", "name": "Two-piece hatch lip with a slot", "drag": 577.9, "up": -268.76, "drift": {"drag": 1.9, "up": 7.7}, "maps": "https://logs.geekopolis.com/blog/f56-aero/maps/", "parts": "parts-slot",
+   "text": "The 7° lip with a second blade above and behind it and a 17 mm slot between them. The grid around this lip is finer than on the 7° and 14° ones. The four small bridges that hold the blade aren’t drawn.",
+   "air": "GP3-style front with slim arches and a two-piece lip on the back of the roof at 70 mph. The simulation used the full shapes."}
  ]
 }
